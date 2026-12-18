@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>看房盲评 · 租房助手</title>
+<style>
+:root{--ink:#183733;--lake:#066b60;--muted:#526864;--edge:#cbdad3;--mint:#e4f3ed}
+*{box-sizing:border-box}
+body{background:#f7f5ee;color:var(--ink);font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif;margin:0}
+main{width:min(720px,93%);margin:clamp(12px,4vh,48px) auto}
+header,nav,footer,.line{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+h1{font-size:clamp(19px,4vw,24px);margin:0;display:flex;align-items:center;gap:7px}
+button,select{background:white;color:var(--lake);border:1px solid var(--edge);border-radius:8px;font:inherit;font-size:15px;min-height:44px;padding:6px 12px;cursor:pointer}
+button:hover:enabled,button[aria-pressed=true],#save{color:white;background:var(--lake)}
+:focus-visible{outline:3px solid #b56400;outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+#notice,small,footer,nav{color:var(--muted);font-size:14px}
+#notice{min-height:24px;margin:8px 0 14px}
+#notice.warn{color:#99380d}
+article{background:white;border:1px solid var(--edge);border-radius:16px;overflow:hidden}
+section{padding:clamp(14px,3vw,26px)}
+.request{background:var(--mint)}
+h2{font-size:clamp(20px,4vw,26px);line-height:1.45;margin:10px 0 0}
+strong{color:var(--lake);font-size:24px}
+#description{font-size:18px;line-height:1.8;margin:10px 0}
+nav{border-top:1px dashed var(--edge);padding-top:14px}
+aside{position:sticky;bottom:0;background:#f7f5ee;padding:14px 0}
+.grades{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.grades button{min-height:60px;font-weight:bold;font-size:16px;padding:6px 0}
+kbd{display:inline-block;border:1px solid;border-radius:4px;padding:0 5px;margin-right:6px;font:inherit;font-size:13px}
+footer{margin-bottom:18px}
+progress{width:100%;height:10px;accent-color:var(--lake)}
+@media(max-width:470px){button,select{font-size:14px;padding:5px 8px}.grades button{font-size:14px}#description{font-size:17px}.grades{gap:4px}kbd{margin-right:3px}#notice{margin-bottom:6px}}
+</style>
+<main>
+<header>
+<h1><svg width="30" height="32" viewBox="0 0 30 32" aria-hidden="true"><path d="M2 14 15 3 28 14V29H2Z" fill="#066b60"/><path d="m8 18 5 5 9-10" stroke="white" stroke-width="2.6" fill="none"/></svg>看房盲评</h1>
+<div>
+<input hidden type="file" id="file" accept=".json">
+<button id="open">导入进度</button>
+<button id="save">导出进度</button>
+</div>
+</header>
+<p id="notice" role="status"></p>
+<article>
+<section class="request">
+<div class="line">
+<select id="query" aria-label="切换需求"></select>
+<small id="count"></small>
+</div>
+<progress id="bar" aria-label="本题已评"></progress>
+<h2 id="text"></h2>
+</section>
+<section>
+<div class="line"><b id="location"></b><span><strong id="price"></strong> 元/月</span></div>
+<p id="description" aria-live="polite"></p>
+<nav>
+<button id="prev">上一套</button>
+<span id="index"></span>
+<button id="next">下一套</button>
+</nav>
+</section>
+</article>
+<aside>
+<small>硬条件已筛选。只看公开描述对偏好的支持程度，未提及按无依据处理。</small>
+<div class="grades">
+<button><kbd>0</kbd>无依据</button>
+<button><kbd>1</kbd>部分符合</button>
+<button><kbd>2</kbd>全部符合</button>
+</div>
+</aside>
+<footer><span id="total"></span><button id="pending">下一个未评</button></footer>
+<small id="note"></small>
+</main>
+<script type="application/json" id="sheet"><!--SHEET--></script>
+<script>
+"use strict";
+const el = id => document.getElementById(id);
+const {tasks, units, version, emptyCount} = JSON.parse(el("sheet").textContent);
+const keys = Object.keys(tasks);
+const size = keys.reduce((n,k) => n + tasks[k].ids.length,0);
+const buttons = [...document.querySelectorAll(".grades button")];
+let labels = {}, key = keys[0], position = 0, dirty = false;
+const done = k => Object.keys(labels[k] || {}).length;
+const complete = k => done(k) === tasks[k].ids.length;
+const missing = k => tasks[k].ids.findIndex(id => labels[k]?.[id] === undefined);
+function tell(message, warn=false) {
+  el("notice").textContent = message;
+  el("notice").classList.toggle("warn", warn);
+}
+function draw() {
+  const {text,ids} = tasks[key], uid = ids[position], u = units[uid];
+  for (const k of keys) {
+    el("query").options[keys.indexOf(k)].text = k+"  ·  "+done(k)+" / "+tasks[k].ids.length+(complete(k)?" ✓":"");
+  }
+  el("query").value = key;
+  el("count").textContent = "已完成 "+keys.filter(complete).length+" / "+keys.length+" 题";
+  el("bar").max = ids.length;
+  el("bar").value = done(key);
+  el("text").textContent = text;
+  el("location").textContent = [u.city+u.district,u.rentalMode==="WHOLE"?"整租":"分间",u.layout].join(" · ");
+  el("price").textContent = u.monthlyRentFen / 100;
+  el("description").textContent = u.publicDescription;
+  el("index").textContent = "第 "+(position+1)+" / "+ids.length+" 套";
+  el("prev").disabled = position===0;
+  el("next").disabled = position===ids.length-1;
+  buttons.forEach((b,i) => b.setAttribute("aria-pressed",String(labels[key]?.[uid]===i)));
+  const count = keys.reduce((n,k) => n+done(k),0);
+  el("total").textContent = "累计已评 "+count+" / "+size+" 套次";
+  el("pending").disabled = count===size;
+}
+function resume() {
+  key = keys.find(k => !complete(k)) || keys[0];
+  position = Math.max(0,missing(key));
+  draw();
+}
+function rate(i) {
+  const ids = tasks[key].ids;
+  (labels[key] ??= {})[ids[position]] = i;
+  dirty = true;
+  if (complete(key)) {
+    tell(keys.every(complete)?"全部完成，请导出进度。":"本题已完成。可导出进度或点击「下一个未评」。");
+  } else {
+    position = ids.findIndex((id,j) => j>position && labels[key][id]===undefined);
+    if (position<0) position = missing(key);
+    tell("已评 "+i+" 分。关闭或刷新前请导出进度。");
+  }
+  draw();
+}
+function valid(x) {
+  const obj = v => v && typeof v==="object" && !Array.isArray(v);
+  return obj(x) && x.version===version && obj(x.labels) &&
+    Object.entries(x.labels).every(([k,row]) => keys.includes(k) && obj(row) &&
+      Object.entries(row).every(([id,i]) => tasks[k].ids.includes(id) && [0,1,2].includes(i)));
+}
+el("open").onclick = () => el("file").click();
+el("file").onchange = async e => {
+  const file = e.target.files[0];
+  e.target.value = "";
+  if (!file) return;
+  try {
+    const x = JSON.parse(await file.text());
+    if (!valid(x)) throw Error();
+    if (Object.keys(labels).length && !confirm("导入会替换当前进度。确定继续吗？")) return;
+    labels = x.labels;
+    dirty = false;
+    resume();
+    tell("已导入进度。继续评分后请重新导出。");
+  } catch { tell("无法导入，请检查文件、版本和分值。当前进度已保留。",true); }
+};
+el("save").onclick = () => {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify({version,labels})],{type:"application/json"}));
+  a.download = "rent-review-"+Date.now()+".json";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href),60000);
+  dirty = false;
+  tell("已请求下载。请确认文件已保存再关闭页面。");
+};
+for (const k of keys) el("query").add(new Option(k,k));
+el("query").onchange = e => {
+  key=e.target.value;
+  position=Math.max(0,missing(key));
+  tell(complete(key)?"本题已完成，可逐套复查。":"已切换需求。关闭或刷新前请导出进度。");
+  el("query").blur();
+  draw();
+};
+el("prev").onclick = () => { position--; draw(); };
+el("next").onclick = () => { position++; draw(); };
+el("pending").onclick = () => {
+  if (complete(key)) resume();
+  else {position=missing(key); draw();}
+  tell("已定位到未评房源。关闭或刷新前请导出进度。");
+};
+buttons.forEach((b,i) => b.onclick = () => rate(i));
+window.addEventListener("keydown", e => {
+  if (!e.repeat && !e.ctrlKey && !e.altKey && !e.metaKey && e.target!==el("query") && /^[012]$/.test(e.key)) rate(Number(e.key));
+});
+window.addEventListener("beforeunload", e => {
+  if (dirty) {e.preventDefault(); e.returnValue = true;}
+});
+el("note").textContent = "离线合成房源 · 另有 "+emptyCount+" 道无候选题，单独检查。可按数字键 0、1、2 评分。";
+tell("评分后自动跳到下一套未评房源。请在关闭或刷新前导出进度。");
+draw();
+</script>
+</html>

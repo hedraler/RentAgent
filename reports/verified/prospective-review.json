@@ -1,0 +1,11 @@
+{
+  "reviewedAt": "2026-12-15T13:52:37.047139+00:00",
+  "records": 120,
+  "emptyContext": 60,
+  "updates": 60,
+  "fileSha256": "729ef7297ff76dea3b507806bd4e6e75b376467f37604f56dacfa66b48f0a5ce",
+  "datasetSha256": "81e0b30615b79752cb97082ed66f8c78582d50cd28718fb64fbcee8a84b87ec1",
+  "appSha256": "8fa1f27f2b0a5a77dad3401b0c4887515f9bb30c350faf5e0ae9993734859390",
+  "changes": [],
+  "review": "Independent AI author and second AI reviewer, each limited to this file. Not human annotation. No clear errors. Retained two natural ambiguities (N060 and N118), where the counter for properties does not explicitly require a WHOLE rental. No case edits or exclusions."
+}

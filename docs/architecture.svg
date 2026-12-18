@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1220" height="786" viewBox="0 0 1220 786" role="img" aria-labelledby="title desc"><title id="title">RentAgent  /  系统架构</title><desc id="desc">完整演示模式　·　浏览器只访问同源 API。大模型只建议查询操作，模拟申请需要本人确认。</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#54837a"/></marker><marker id="gold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#ab6a2d"/></marker></defs>
+<style>text{font:15px "Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;fill:#395d58}.head{font-size:29px;font-weight:700;fill:#103b39}.caption{font-size:14px;fill:#496a63}.kicker{font-size:15px;font-weight:650;fill:#09685a;letter-spacing:1px}.title,.inverse{font-size:18px;font-weight:650;fill:#123c37}.inverse{fill:white}.reverse{fill:#e4f7ef}.copy{font-size:15px}.bg{fill:#f7f9f6}.white{fill:white;stroke:#cbded5;stroke-width:1.3}.group{fill:#eef4ef;stroke:#d5e5de}.tone{fill:#deefe6;stroke:#a0ccba}.warm{fill:#fff1dc;stroke:#e8c797}.strong{fill:#086457}.line{fill:none;stroke:#54837a;stroke-width:2;stroke-linejoin:round}.signal{stroke:#ab6a2d}.async{stroke-dasharray:6 5}.warn{fill:#965821;font-size:14px;font-weight:600}</style>
+<rect class="bg" x="0" y="0" width="1220" height="786" rx="20"/>
+<text class="head" x="36" y="49" text-anchor="start">RentAgent  /  系统架构</text>
+<text class="caption" x="36" y="80" text-anchor="start">完整演示模式　·　浏览器只访问同源 API。大模型只建议查询操作，模拟申请需要本人确认。</text>
+<rect class="group" x="32" y="105" width="1156" height="140" rx="14"/>
+<text class="kicker" x="53" y="134" text-anchor="start">01　访问与身份</text>
+<rect class="white" x="54" y="149" width="286" height="76" rx="13"/>
+<text class="title" x="197" y="181" text-anchor="middle">Vue 3 + TypeScript</text>
+<text class="copy" x="197" y="206" text-anchor="middle">对话、房源、确认卡与日历</text>
+<rect class="white" x="424" y="149" width="302" height="76" rx="13"/>
+<text class="title" x="575" y="181" text-anchor="middle">Nginx 同源入口</text>
+<text class="copy" x="575" y="206" text-anchor="middle">静态资源 · POST SSE 关闭缓冲</text>
+<rect class="white" x="810" y="149" width="355" height="76" rx="13"/>
+<text class="title" x="987.5" y="181" text-anchor="middle">FastAPI + Pydantic</text>
+<text class="copy" x="987.5" y="206" text-anchor="middle">身份、版本、限流与消息幂等</text>
+<path class="line normal" d="M340 187H422" marker-end="url(#arrow)"/>
+<path class="line normal" d="M726 187H808" marker-end="url(#arrow)"/>
+<rect class="group" x="32" y="278" width="1156" height="160" rx="14"/>
+<text class="kicker" x="53" y="307" text-anchor="start">02　服务端决策</text>
+<rect class="white" x="54" y="324" width="286" height="94" rx="13"/>
+<text class="title" x="197" y="353" text-anchor="middle">检索与证据</text>
+<text class="copy" x="197" y="378" text-anchor="middle">向量 + 关键词 → RRF → 重排</text>
+<text class="copy" x="197" y="403" text-anchor="middle">按单元核验 · 规则引用</text>
+<rect class="strong" x="424" y="324" width="302" height="94" rx="13"/>
+<text class="inverse" x="575" y="353" text-anchor="middle">LangGraph 主图</text>
+<text class="reverse" x="575" y="378" text-anchor="middle">意图与条件 → 计划 → 工具</text>
+<text class="reverse" x="575" y="403" text-anchor="middle">LangChain 约束参数与调用次数</text>
+<rect class="warm" x="810" y="324" width="355" height="94" rx="13"/>
+<text class="title" x="987.5" y="353" text-anchor="middle">预约工作流</text>
+<text class="copy" x="987.5" y="378" text-anchor="middle">预览 → 中断 → 本人确认 → 查单</text>
+<text class="copy" x="987.5" y="403" text-anchor="middle">原号恢复 · 事务占位 · 可撤回</text>
+<path class="line normal" d="M986 225V260H575V322" marker-end="url(#arrow)"/>
+<path class="line signal" d="M986 259V322" marker-end="url(#gold)"/>
+<path class="line normal" d="M424 372H342" marker-end="url(#arrow)"/>
+<text class="warn" x="1002" y="274" text-anchor="start">显式业务请求</text>
+<path class="line normal" d="M198 418V482" marker-end="url(#arrow)"/>
+<path class="line normal" d="M575 418V482" marker-end="url(#arrow)"/>
+<path class="line signal" d="M988 418V482" marker-end="url(#gold)"/>
+<rect class="white" x="54" y="484" width="286" height="93" rx="13"/>
+<text class="title" x="197" y="512.5" text-anchor="middle">检索存储</text>
+<text class="copy" x="197" y="537.5" text-anchor="middle">Milvus Lite · MySQL ngram</text>
+<text class="copy" x="197" y="562.5" text-anchor="middle">公开文档清单与版本墓碑</text>
+<rect class="tone" x="424" y="484" width="302" height="93" rx="13"/>
+<text class="title" x="575" y="512.5" text-anchor="middle">独立 stdio MCP</text>
+<text class="copy" x="575" y="537.5" text-anchor="middle">核验可租单元、估算通勤</text>
+<text class="copy" x="575" y="562.5" text-anchor="middle">发布时段只读 · 隔离模型密钥</text>
+<rect class="white" x="810" y="484" width="355" height="93" rx="13"/>
+<text class="title" x="987.5" y="512.5" text-anchor="middle">独立业务库</text>
+<text class="copy" x="987.5" y="537.5" text-anchor="middle">MySQL 会话、偏好、操作与回执</text>
+<text class="copy" x="987.5" y="562.5" text-anchor="middle">Redis 只留短期缓存和限流计数</text>
+<path class="line async" d="M810 531H728" marker-end="url(#arrow)"/>
+<rect class="white" x="32" y="612" width="1156" height="140" rx="14"/>
+<text class="kicker" x="53" y="643" text-anchor="start">03　按需启用的模型与追踪</text>
+<text class="title" x="53" y="679" text-anchor="start">百炼</text>
+<text class="copy" x="135" y="679" text-anchor="start">Qwen Plus 解析与选工具　·　text-embedding-v4 生成 1,024 维向量　·　qwen3-rerank 对候选重排</text>
+<text class="title" x="53" y="715" text-anchor="start">核算</text>
+<text class="copy" x="135" y="715" text-anchor="start">SQLite 预留及结算　·　按 runId 记录脱敏节点、候选和耗时　·　Langfuse SDK 异步导出，外部项目默认关闭</text>
+</svg>

@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>RentAgent · 找房条件解析首测</title>
+<style>
+:root{--ink:#153735;--muted:#4e6765;--green:#07685a;--line:#d4e1dc;--paper:#f6f8f5;--rust:#9c3924;
+  font:16px/1.65 "Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;
+  color:var(--ink);background:var(--paper);font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}
+body,h1,h2,p,blockquote{margin:0}
+.wrap{width:min(1080px,92%);margin:auto}
+a{color:var(--green);text-underline-offset:4px}
+a:hover{text-decoration-thickness:2px}
+nav,.brand,.tools,.examples,.actions,.key,footer,.top,.subtle{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{background:white;border-bottom:1px solid var(--line)}
+nav{min-height:70px;padding:12px 0;gap:22px;font-size:14px}
+.brand{font-size:21px;font-weight:700;letter-spacing:-.6px;text-decoration:none;margin-right:auto;gap:10px;color:var(--ink)}
+.top{justify-content:space-between;margin-top:34px}
+h1{font-size:clamp(24px,3vw,37px);line-height:1.4;text-wrap:balance;letter-spacing:-.025em}
+button,select{font:inherit;font-size:14px;background:white;color:var(--ink);min-height:40px;border:1px solid #bed2ca;border-radius:10px;cursor:pointer;max-width:100%;padding:7px 13px}
+select{font-weight:550}
+button:hover,select:hover{border-color:var(--green)}
+button:disabled{opacity:.5;cursor:default}
+button[aria-pressed=true]{color:white;background:var(--green);border-color:var(--green)}
+:focus-visible{outline:3px solid #c86e1f;outline-offset:4px}
+#overview,.help,.subtle,.key,.examples,footer{font-size:14px;color:var(--muted)}
+#overview{margin-top:10px}
+#overview b{color:var(--ink);font-weight:650}
+#strip{display:flex;gap:3px;overflow:hidden;border-radius:6px;height:13px;margin:18px 0 12px}
+#breakdown{display:flex;gap:8px;flex-wrap:wrap}
+#breakdown button{display:flex;gap:8px;align-items:center;border-color:transparent;background:transparent;padding:6px 10px;min-height:38px}
+#breakdown button:hover{background:#e6eeea}
+#breakdown button[aria-pressed=true]{color:var(--ink);background:white;border-color:var(--green);box-shadow:0 0 0 1px var(--green)}
+.dot{width:11px;height:11px;flex:none;border-radius:3px;background:var(--shade)}
+#breakdown strong{font-size:16px}
+#panel{margin:20px 0 28px;background:white;border:1px solid var(--line);border-radius:22px;padding:clamp(16px,2.4vw,32px)}
+.tools{gap:9px;justify-content:space-between}
+.actions{gap:8px}
+#choice{width:206px}
+#position{font-size:14px;color:var(--muted)}
+.examples{gap:6px 18px;align-items:baseline}
+.examples button{border:none;color:var(--green);padding:0;background:transparent;text-decoration:underline;text-decoration-color:#acc9bf;text-underline-offset:4px;min-height:38px}
+.examples button:hover{text-decoration-color:currentColor}
+blockquote{border-left:4px solid #69a893;background:#f0f6f2;font-size:clamp(18px,2vw,23px);font-weight:600;line-height:1.6;padding:14px 18px;border-radius:0 11px 11px 0;margin:18px 0 10px;text-wrap:pretty}
+#outcome{color:var(--green);font-weight:650}
+#outcome.bad{color:var(--rust)}
+.subtle{gap:6px 18px;margin:10px 0 14px}
+.key{justify-content:space-between;margin:20px 0 8px}
+label{display:inline-flex;align-items:center;gap:7px;cursor:pointer;min-height:36px}
+input{width:17px;height:17px;margin:0;accent-color:var(--green)}
+table{width:100%;border-collapse:collapse;table-layout:fixed;text-align:left;font-size:15px}
+th,td{padding:13px 10px;vertical-align:middle;border-bottom:1px solid #e2ebe6;overflow-wrap:anywhere}
+thead th{color:var(--muted);font-size:14px;font-weight:500;background:#f3f7f4}
+thead th:first-child{width:19%}
+tbody th{font-weight:600}
+th small,td small{display:block;margin-top:1px;font-size:12px;font-weight:400;color:var(--muted)}
+td.expected{background:#f3f8f4;color:#174d42}
+td.missed{background:#fef1e8;color:var(--rust);font-weight:550}
+td.missed small{color:var(--rust)}
+td.none{color:var(--muted);background:#fafafa}
+.help{margin-top:14px;max-width:80ch;line-height:1.8}
+h2{font-size:20px;line-height:1.5}
+footer{gap:10px 22px;border-top:1px solid var(--line);margin-top:26px!important;padding:19px 0 42px}
+@media(max-width:870px){
+  .tools{gap:10px 24px}
+  #breakdown{gap:6px}
+  #breakdown button{padding:6px 8px}
+  .top{margin-top:22px}
+  #choice{max-width:48vw}
+}
+@media(max-width:720px){
+  nav{gap:8px 14px;font-size:13px}
+  .brand{font-size:18px}
+  nav .dataLink{display:none}
+  #panel{border-radius:16px;padding:14px}
+  #breakdown{display:grid;grid-template-columns:1fr 1fr}
+  #breakdown button{justify-content:flex-start;font-size:13px;gap:6px}
+  #breakdown button:first-child{grid-column:1/-1}
+  #breakdown strong{margin-left:auto}
+  .tools,.actions{width:100%}
+  .actions{display:grid;grid-template-columns:1fr 1fr auto}
+  #choice{max-width:none;grid-column:1/-1;width:100%;font-size:16px}
+  .examples{gap:0 16px}
+  blockquote{padding:12px;margin-top:14px}
+  button,select{min-height:44px}
+  .key{gap:4px;margin-top:14px}
+  table,tbody{display:block}
+  thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  tbody tr{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-top:1px solid var(--line);margin-top:10px}
+  th,td{display:block;padding:9px 7px;font-size:14px}
+  tbody th{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:8px}
+  td{grid-column:span 2}
+  td:first-of-type,td:nth-of-type(2){grid-column:span 3}
+  td:before{display:block;content:attr(data-label);font-weight:400;color:var(--muted);font-size:12px;margin-bottom:4px}
+  td small{font-size:11px}
+}
+@media(max-width:360px){
+  .wrap{width:94%}
+  #panel{padding:12px}
+  #breakdown button{padding:6px 4px}
+  .actions{gap:5px}
+  td{padding:9px 5px}
+}
+@media print{nav,.examples,.actions,#breakdown button:first-child,footer{display:none}body{print-color-adjust:exact}.wrap{width:100%}tr{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><nav class="wrap" aria-label="相关实验">
+  <a class="brand" href="showcase.html"><svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#07685a"/><path d="M6 18 16 9l10 9M9 16v11h6v-7h4v7h3" fill="none" stroke="#fff" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/><path d="m27 17 1.9 4.4L33 23l-4.1 1.4L27 29l-1.5-4.6L21 23l4.5-1.6Z" fill="#f7d79f"/></svg>RentAgent</a>
+  <a href="showcase.html#ranking">检索实验</a><a href="showcase.html#agent">五轮对话</a><a class="dataLink" href="../reports/verified/parsing-prospective.json">首测记录</a>
+</nav></header>
+<main class="wrap">
+  <div class="top"><h1>这句话改了哪些找房条件？</h1>
+    <select id="cohort" aria-label="选择对话类型">
+      <option value="all">全部请求</option><option value="initial">新会话</option><option value="update">承接上文</option>
+    </select>
+  </div>
+  <p id="overview" aria-live="polite"></p>
+  <div id="strip" aria-hidden="true"></div>
+  <div id="breakdown" role="group" aria-label="按模型提议和最终组合的对错筛选"></div>
+  <section id="panel" aria-label="逐项核对筛选条件">
+    <div class="tools">
+      <div class="actions">
+        <select id="choice" aria-label="选择题目"></select>
+        <button id="back" type="button">上一题</button><button id="next" type="button">下一题</button>
+        <span id="position"></span>
+      </div>
+      <div class="examples" aria-label="直接查看案例">
+        <button type="button" data-jump="N014">严格低于</button>
+        <button type="button" data-jump="N085">清空区间</button>
+        <button type="button" data-jump="N090">取消偏好</button>
+        <button type="button" data-jump="N012">提前追问</button>
+      </div>
+    </div>
+    <div aria-live="polite">
+      <blockquote id="question"></blockquote>
+      <div class="subtle"><span id="outcome"></span><span id="usage"></span></div>
+    </div>
+    <div class="key"><span>浅绿列为预期值，标出所有与预期不符的字段。</span><label><input type="checkbox" id="allFields">展示全部字段</label></div>
+    <table aria-label="上一轮条件、标注和三个解析结果">
+      <thead><tr><th scope="col">筛选条件</th><th scope="col">先前值</th><th scope="col">预期值</th><th scope="col">本地规则</th><th scope="col">模型提议</th><th scope="col">最终组合</th></tr></thead>
+      <tbody id="values"></tbody>
+    </table>
+    <p class="help">默认只列出前文、预期或任一方案提到的字段。每列都把本轮变更合并到同一份前文，再补齐默认值。一个字段有误，整题就计错。提前追问也计错，不虚构缺失的字段值。</p>
+  </section>
+  <h2>为什么模型和组合总分相同，答对的题却不同？</h2>
+  <p class="help" id="paired"></p>
+  <p class="help">这些请求由独立智能体编写和复核，题目是合成的。三列共享一次提取流程。模型列记录本地纠偏前的有效提议，遇到前置追问时没有调用模型。费用与耗时按整道题计算。这里播放首次结果，切换题目不访问外部接口。</p>
+  <noscript>请启用本地脚本，或直接阅读同目录下的 agent-evaluation.md。</noscript>
+</main>
+<footer class="wrap"><a href="../reports/verified/parsing-prospective.json">原始首测记录</a><a href="../reports/diagnostics.json">字段错误统计</a><a href="parsing-dataset.md">题库与评分</a><a href="agent-evaluation.md">任务评测</a><a href="interview.md">面试问答</a></footer>
+<script type="application/json" id="dataset">__PARSING_DATA__</script>
+<script>
+'use strict';
+const get=id=>document.getElementById(id);
+const {rows,fields,defaults}=JSON.parse(get('dataset').textContent);
+const node=(tag,text,cls='')=>{
+  const el=document.createElement(tag);
+  if(text!==undefined)el.textContent=text;
+  if(cls)el.className=cls;
+  return el;
+};
+const arms=['local','qwen','combined'];
+const titles=['先前值','预期值','本地规则','模型提议','最终组合'];
+const cohorts={all:()=>true,initial:r=>!Object.keys(r.previous).length,update:r=>!!Object.keys(r.previous).length};
+const categories=[
+  ['all','全部',()=>true],
+  ['both','两者都对',p=>p.qwen&&p.combined,'#177363'],
+  ['qwen','仅模型对',p=>p.qwen&&!p.combined,'#427da2'],
+  ['combined','仅组合对',p=>!p.qwen&&p.combined,'#d39e4c'],
+  ['neither','两者都错',p=>!p.qwen&&!p.combined,'#ac543d']
+];
+const valueLabels={WHOLE:'整租',ROOM:'分间',match:'按匹配度',rent:'按月租',route:'按通勤'};
+const units={budget:' 元',minimum:' 元',minutes:' 分钟',minArea:' ㎡',maxArea:' ㎡'};
+const format=(key,v)=>{
+  if(v===null)return '未设置';
+  if(typeof v==='boolean')return v?'是':'否';
+  if(typeof v==='number')return v+(units[key]||'');
+  return Object.hasOwn(valueLabels,v)?valueLabels[v]:v;
+};
+const pathNames={clarification:'提前追问',qwen:'Qwen 提议后合并',fallback:'回退至本地规则'};
+let group='all',selection=[],active;
+function selectCase(id){
+  const index=selection.findIndex(r=>r.id===id);
+  if(index<0)return;
+  const r=active=selection[index];
+  get('choice').value=id;
+  get('position').textContent=(index+1)+' / '+selection.length;
+  get('back').disabled=index===0;
+  get('next').disabled=index===selection.length-1;
+  get('question').textContent=r.text;
+  const previous={...defaults,...r.previous};
+  const expected={...previous,...r.expected};
+  const states=[previous,expected,...arms.map(arm=>r.patches[arm]===null?null:{...previous,...r.patches[arm]})];
+  const touched={...r.previous,...r.expected,...r.patches.local,...r.patches.qwen,...r.patches.combined};
+  const values=get('values');values.replaceChildren();
+  let count=0;
+  for(const [key,name] of Object.entries(fields)){
+    if(!get('allFields').checked&&!Object.hasOwn(touched,key))continue;
+    const tr=node('tr'),th=node('th',name);
+    th.scope='row';th.append(node('small',key));tr.append(th);
+    tr.dataset.field=key;
+    states.forEach((state,i)=>{
+      const value=state?format(key,state[key]):r.path==='clarification'?'先追问':'无有效输出';
+      const td=node('td',value,i===1?'expected':'');
+      td.dataset.label=titles[i];
+      if(!state)td.className='none';
+      else if(i>1&&state[key]!==expected[key]){
+        td.className='missed';
+        const error=expected[key]===previous[key]?'不应改动':state[key]===previous[key]?'漏改':'取值错误';
+        td.append(node('small',error));
+        if(i===4)count++;
+      }
+      tr.append(td);
+    });
+    values.append(tr);
+  }
+  const note=r.passed.combined?'最终组合正确':states[4]===null?'最终组合未输出变更':'最终组合有 '+count+' 处差异';
+  get('outcome').classList.toggle('bad',!r.passed.combined);
+  get('outcome').textContent=id+'　'+note;
+  get('usage').textContent=pathNames[r.path]+'　'+r.ms.toFixed(2)+' 毫秒　'+r.calls+' 次调用　约 ¥'+r.cost.toFixed(7);
+}
+function showGroup(key,selected){
+  const subset=rows.filter(cohorts[get('cohort').value]);
+  const success=arms.map(arm=>subset.filter(r=>r.passed[arm]).length);
+  get('overview').replaceChildren(node('b',subset.length+' 条合成请求首测'),'，每条核对 '+Object.keys(fields).length+' 个字段。本地规则答对 '+success[0]+' 条，模型提议答对 '+success[1]+' 条，最终组合答对 ',
+    node('b',success[2]+' 条（'+(100*success[2]/subset.length).toFixed(2)+'%）'),'。');
+  const controls=get('breakdown'),strip=get('strip');
+  controls.replaceChildren();strip.replaceChildren();
+  const sets=categories.map(([, ,test])=>subset.filter(r=>test(r.passed)));
+  group=sets[categories.findIndex(c=>c[0]===key)].length?key:'all';
+  categories.forEach(([name,label,,color],i)=>{
+    const matches=sets[i],b=node('button');b.type='button';b.dataset.group=name;
+    if(color){
+      const dot=node('span',undefined,'dot');dot.style.setProperty('--shade',color);b.append(dot);
+      if(matches.length){
+        const segment=node('div');segment.style.backgroundColor=color;segment.style.flexGrow=matches.length;strip.append(segment);
+      }
+    }
+    b.append(label,node('strong',matches.length));
+    b.disabled=matches.length===0;
+    b.setAttribute('aria-pressed',String(name===group));
+    b.addEventListener('click',()=>{
+      showGroup(name,active.id);
+      get('breakdown').querySelector('[aria-pressed=true]').focus({preventScroll:true});
+    });
+    controls.append(b);
+    if(group===name)selection=matches;
+  });
+  const choice=get('choice');choice.replaceChildren();
+  for(const r of selection){
+    const option=node('option',r.id+'　'+(cohorts.initial(r)?'新会话':'条件更新'));
+    option.value=r.id;choice.append(option);
+  }
+  selectCase(selection.some(r=>r.id===selected)?selected:selection[0].id);
+}
+function jump(id){
+  get('cohort').value='all';
+  showGroup('all',id);
+}
+get('choice').addEventListener('change',e=>selectCase(e.target.value));
+get('cohort').addEventListener('change',()=>showGroup(group,active.id));
+get('back').addEventListener('click',()=>selectCase(selection[get('choice').selectedIndex-1].id));
+get('next').addEventListener('click',()=>selectCase(selection[get('choice').selectedIndex+1].id));
+get('allFields').addEventListener('change',()=>selectCase(active.id));
+document.querySelectorAll('[data-jump]').forEach(b=>b.addEventListener('click',()=>jump(b.dataset.jump)));
+const counts=categories.map(([, ,test])=>rows.filter(r=>test(r.passed)).length);
+get('paired').textContent='全部 '+counts[0]+' 条中，模型提议与组合共同答对 '+counts[1]+' 条，共同答错 '+counts[4]+' 条。组合纠正了 '+counts[3]+' 条模型错误，也改错了 '+counts[2]+' 条有效提议。可以点选“仅模型对”和“仅组合对”，对比两类情况。';
+const fromLocation=()=>jump(location.hash.slice(1)||'N014');
+window.addEventListener('hashchange',fromLocation);fromLocation();
+</script>
+</body></html>

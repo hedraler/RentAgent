@@ -1,0 +1,82 @@
+{
+  "started": "2026-12-16T00:06:39.342139+08:00",
+  "python": "3.11.9",
+  "cleanConfig": true,
+  "port": 18048,
+  "runs": [
+    {
+      "id": "d10a1535e01647369e5155e707a65b0b",
+      "units": [
+        "U102",
+        "U103",
+        "U104"
+      ],
+      "ms": 57.14,
+      "mcp": [
+        "check_units"
+      ],
+      "cloudCalls": 0
+    },
+    {
+      "id": "fb36170b081645b59582103ed4b42a3d",
+      "units": [
+        "U102",
+        "U103"
+      ],
+      "ms": 30.46,
+      "mcp": [
+        "check_units",
+        "estimate_routes"
+      ],
+      "cloudCalls": 0
+    }
+  ],
+  "health": {
+    "service": "RentAgent",
+    "mode": "demo",
+    "parser": "local",
+    "storage": "sqlite",
+    "cache": "local",
+    "mcp": "stdio",
+    "routes": "sample",
+    "vectors": "offline",
+    "index": {
+      "changed": 8,
+      "ignored": 0,
+      "degraded": []
+    },
+    "appSha256": "065df01252039176ca2ec5eddb7f5e693c98fa3b839bbb494a107baf0d239bd1",
+    "langfuse": false
+  },
+  "startupMs": 4068.33,
+  "vue": true,
+  "secondStartFoundExistingWorker": true,
+  "exitCode": 0,
+  "completed": "2026-12-16T00:06:44.765854+08:00",
+  "installation": {
+    "fresh": true,
+    "command": "setup.cmd",
+    "seconds": 192.3,
+    "pipCheck": true
+  },
+  "verification": {
+    "context": "Unpacked release candidate in a new directory without .env, preinstalled project dependencies or web assets. Local pip and npm caches were available. No optional Milvus libraries. No external model request.",
+    "defaultAuditPassed": true,
+    "pymilvusInstalled": false,
+    "milvusLiteInstalled": false,
+    "pytest": {
+      "name": "pytest",
+      "tests": 672,
+      "passed": 671,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1,
+      "seconds": 62.815,
+      "skippedNames": [
+        "test_mysql_storage_booking_and_competing_sessions"
+      ],
+      "sameTestNamesAsFullRun": true,
+      "explicitMySQLTestPassedInFullRun": true
+    }
+  }
+}

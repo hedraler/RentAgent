@@ -1,0 +1,3624 @@
+{
+  "note": "Playwright 各套件可能包含相同用例，分别列出，不跨套件合计。",
+  "suites": [
+    {
+      "name": "pytest",
+      "tests": 672,
+      "passed": 672,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 60.841,
+      "cases": [
+        {
+          "name": "test_acceptance",
+          "result": "passed",
+          "seconds": 0.143
+        },
+        {
+          "name": "test_acceptance",
+          "result": "passed",
+          "seconds": 0.107
+        },
+        {
+          "name": "test_acceptance",
+          "result": "passed",
+          "seconds": 0.103
+        },
+        {
+          "name": "test_acceptance",
+          "result": "passed",
+          "seconds": 0.103
+        },
+        {
+          "name": "test_acceptance",
+          "result": "passed",
+          "seconds": 0.138
+        },
+        {
+          "name": "test_acceptance",
+          "result": "passed",
+          "seconds": 0.197
+        },
+        {
+          "name": "test_acceptance",
+          "result": "passed",
+          "seconds": 0.204
+        },
+        {
+          "name": "test_acceptance",
+          "result": "passed",
+          "seconds": 0.204
+        },
+        {
+          "name": "test_acceptance",
+          "result": "passed",
+          "seconds": 0.2
+        },
+        {
+          "name": "test_acceptance",
+          "result": "passed",
+          "seconds": 0.326
+        },
+        {
+          "name": "test_acceptance",
+          "result": "passed",
+          "seconds": 0.196
+        },
+        {
+          "name": "test_acceptance",
+          "result": "passed",
+          "seconds": 0.106
+        },
+        {
+          "name": "test_acceptance",
+          "result": "passed",
+          "seconds": 0.217
+        },
+        {
+          "name": "test_acceptance",
+          "result": "passed",
+          "seconds": 0.12
+        },
+        {
+          "name": "test_acceptance",
+          "result": "passed",
+          "seconds": 0.124
+        },
+        {
+          "name": "test_acceptance",
+          "result": "passed",
+          "seconds": 0.166
+        },
+        {
+          "name": "test_acceptance",
+          "result": "passed",
+          "seconds": 0.177
+        },
+        {
+          "name": "test_acceptance",
+          "result": "passed",
+          "seconds": 0.267
+        },
+        {
+          "name": "test_acceptance",
+          "result": "passed",
+          "seconds": 0.156
+        },
+        {
+          "name": "test_acceptance",
+          "result": "passed",
+          "seconds": 0.176
+        },
+        {
+          "name": "test_acceptance",
+          "result": "passed",
+          "seconds": 0.284
+        },
+        {
+          "name": "test_acceptance",
+          "result": "passed",
+          "seconds": 0.293
+        },
+        {
+          "name": "test_acceptance",
+          "result": "passed",
+          "seconds": 0.217
+        },
+        {
+          "name": "test_acceptance",
+          "result": "passed",
+          "seconds": 0.291
+        },
+        {
+          "name": "test_acceptance",
+          "result": "passed",
+          "seconds": 0.999
+        },
+        {
+          "name": "test_acceptance",
+          "result": "passed",
+          "seconds": 0.163
+        },
+        {
+          "name": "test_tool_policy_denominators_and_legacy_fields",
+          "result": "passed",
+          "seconds": 0.001
+        },
+        {
+          "name": "test_timeout_turns_are_deduplicated_and_only_explicit_signals_count",
+          "result": "passed",
+          "seconds": 0.001
+        },
+        {
+          "name": "test_http_timeout_status_without_sse",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_http_timeout_status_without_sse",
+          "result": "passed",
+          "seconds": 0.001
+        },
+        {
+          "name": "test_http_timeout_status_without_sse",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_http_timeout_status_without_sse",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_no_observations_have_no_rate",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_http_fingerprint_is_required_and_must_match_local_application",
+          "result": "passed",
+          "seconds": 0.029
+        },
+        {
+          "name": "test_unverified_or_different_time_must_call_tool_even_after_cache_hit",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_unverified_or_different_time_must_call_tool_even_after_cache_hit",
+          "result": "passed",
+          "seconds": 0.001
+        },
+        {
+          "name": "test_cache_needs_evidence_and_session_memo_cannot_be_shared",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_live_evidence_requires_real_query_engines",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_live_evidence_requires_real_query_engines",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_live_evidence_requires_real_query_engines",
+          "result": "passed",
+          "seconds": 0.001
+        },
+        {
+          "name": "test_live_evidence_requires_real_query_engines",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_live_evidence_requires_real_query_engines",
+          "result": "passed",
+          "seconds": 0.001
+        },
+        {
+          "name": "test_live_evidence_requires_real_query_engines",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_live_evidence_requires_real_query_engines",
+          "result": "passed",
+          "seconds": 0.001
+        },
+        {
+          "name": "test_live_evidence_requires_real_query_engines",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_live_evidence_requires_real_query_engines",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_only_valid_candidate_sets_can_skip_new_retrieval",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_departure_in_shanghai",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_departure_in_shanghai",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_departure_in_shanghai",
+          "result": "passed",
+          "seconds": 0.001
+        },
+        {
+          "name": "test_departure_in_shanghai",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_example_and_duplicate_place_keys_are_rejected",
+          "result": "passed",
+          "seconds": 0.005
+        },
+        {
+          "name": "test_reject_unreviewed_or_malformed_places",
+          "result": "passed",
+          "seconds": 0.003
+        },
+        {
+          "name": "test_reject_unreviewed_or_malformed_places",
+          "result": "passed",
+          "seconds": 0.008
+        },
+        {
+          "name": "test_reject_unreviewed_or_malformed_places",
+          "result": "passed",
+          "seconds": 0.003
+        },
+        {
+          "name": "test_reject_unreviewed_or_malformed_places",
+          "result": "passed",
+          "seconds": 0.004
+        },
+        {
+          "name": "test_reject_unreviewed_or_malformed_places",
+          "result": "passed",
+          "seconds": 0.004
+        },
+        {
+          "name": "test_reject_unreviewed_or_malformed_places",
+          "result": "passed",
+          "seconds": 0.003
+        },
+        {
+          "name": "test_reject_unreviewed_or_malformed_places",
+          "result": "passed",
+          "seconds": 0.004
+        },
+        {
+          "name": "test_reject_unreviewed_or_malformed_places",
+          "result": "passed",
+          "seconds": 0.003
+        },
+        {
+          "name": "test_reject_unreviewed_or_malformed_places",
+          "result": "passed",
+          "seconds": 0.003
+        },
+        {
+          "name": "test_unsupported_queries_do_not_spend_budget",
+          "result": "passed",
+          "seconds": 0.008
+        },
+        {
+          "name": "test_unsupported_queries_do_not_spend_budget",
+          "result": "passed",
+          "seconds": 0.005
+        },
+        {
+          "name": "test_unsupported_queries_do_not_spend_budget",
+          "result": "passed",
+          "seconds": 0.005
+        },
+        {
+          "name": "test_unsupported_queries_do_not_spend_budget",
+          "result": "passed",
+          "seconds": 0.005
+        },
+        {
+          "name": "test_unsupported_queries_do_not_spend_budget",
+          "result": "passed",
+          "seconds": 0.005
+        },
+        {
+          "name": "test_unsupported_queries_do_not_spend_budget",
+          "result": "passed",
+          "seconds": 0.004
+        },
+        {
+          "name": "test_unsupported_queries_do_not_spend_budget",
+          "result": "passed",
+          "seconds": 0.005
+        },
+        {
+          "name": "test_unsupported_queries_do_not_spend_budget",
+          "result": "passed",
+          "seconds": 0.005
+        },
+        {
+          "name": "test_public_endpoints_only_and_one_reservation_per_distinct_origin",
+          "result": "passed",
+          "seconds": 0.006
+        },
+        {
+          "name": "test_transit_strategy_does_not_prove_subway_travel",
+          "result": "passed",
+          "seconds": 0.006
+        },
+        {
+          "name": "test_invalid_durations_are_never_treated_as_verified",
+          "result": "passed",
+          "seconds": 0.005
+        },
+        {
+          "name": "test_invalid_durations_are_never_treated_as_verified",
+          "result": "passed",
+          "seconds": 0.005
+        },
+        {
+          "name": "test_invalid_durations_are_never_treated_as_verified",
+          "result": "passed",
+          "seconds": 0.004
+        },
+        {
+          "name": "test_invalid_durations_are_never_treated_as_verified",
+          "result": "passed",
+          "seconds": 0.004
+        },
+        {
+          "name": "test_invalid_durations_are_never_treated_as_verified",
+          "result": "passed",
+          "seconds": 0.005
+        },
+        {
+          "name": "test_invalid_durations_are_never_treated_as_verified",
+          "result": "passed",
+          "seconds": 0.004
+        },
+        {
+          "name": "test_invalid_durations_are_never_treated_as_verified",
+          "result": "passed",
+          "seconds": 0.005
+        },
+        {
+          "name": "test_failure_stops_without_retry_or_leaking_details",
+          "result": "passed",
+          "seconds": 0.005
+        },
+        {
+          "name": "test_failure_stops_without_retry_or_leaking_details",
+          "result": "passed",
+          "seconds": 0.005
+        },
+        {
+          "name": "test_failure_stops_without_retry_or_leaking_details",
+          "result": "passed",
+          "seconds": 0.007
+        },
+        {
+          "name": "test_failure_stops_without_retry_or_leaking_details",
+          "result": "passed",
+          "seconds": 0.005
+        },
+        {
+          "name": "test_failure_stops_without_retry_or_leaking_details",
+          "result": "passed",
+          "seconds": 0.005
+        },
+        {
+          "name": "test_failure_stops_without_retry_or_leaking_details",
+          "result": "passed",
+          "seconds": 0.005
+        },
+        {
+          "name": "test_reference_live_turns_have_reproducible_counts",
+          "result": "passed",
+          "seconds": 0.003
+        },
+        {
+          "name": "test_changes_to_stored_turns_are_detected",
+          "result": "passed",
+          "seconds": 0.003
+        },
+        {
+          "name": "test_changes_to_stored_turns_are_detected",
+          "result": "passed",
+          "seconds": 0.003
+        },
+        {
+          "name": "test_changes_to_stored_turns_are_detected",
+          "result": "passed",
+          "seconds": 0.003
+        },
+        {
+          "name": "test_changes_to_stored_turns_are_detected",
+          "result": "passed",
+          "seconds": 0.003
+        },
+        {
+          "name": "test_changes_to_stored_turns_are_detected",
+          "result": "passed",
+          "seconds": 0.003
+        },
+        {
+          "name": "test_changes_to_stored_turns_are_detected",
+          "result": "passed",
+          "seconds": 0.003
+        },
+        {
+          "name": "test_changes_to_stored_turns_are_detected",
+          "result": "passed",
+          "seconds": 0.003
+        },
+        {
+          "name": "test_changes_to_stored_turns_are_detected",
+          "result": "passed",
+          "seconds": 0.003
+        },
+        {
+          "name": "test_ledger_arithmetic_and_reservations_are_verified",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_business_trace_score_must_count_version_conflict_as_failed",
+          "result": "passed",
+          "seconds": 0.007
+        },
+        {
+          "name": "test_load_summaries_bind_to_raw_data",
+          "result": "passed",
+          "seconds": 0.005
+        },
+        {
+          "name": "test_original_scores_are_recomputable_without_api_credentials",
+          "result": "passed",
+          "seconds": 0.012
+        },
+        {
+          "name": "test_replay_rejects_scores_from_another_trace",
+          "result": "passed",
+          "seconds": 0.005
+        },
+        {
+          "name": "test_integrity_checker_accepts_real_exporter_labels_and_detects_damage",
+          "result": "passed",
+          "seconds": 0.017
+        },
+        {
+          "name": "test_integrity_checker_accepts_real_exporter_labels_and_detects_damage",
+          "result": "passed",
+          "seconds": 0.016
+        },
+        {
+          "name": "test_integrity_checker_accepts_real_exporter_labels_and_detects_damage",
+          "result": "passed",
+          "seconds": 0.017
+        },
+        {
+          "name": "test_integrity_checker_accepts_real_exporter_labels_and_detects_damage",
+          "result": "passed",
+          "seconds": 0.018
+        },
+        {
+          "name": "test_integrity_checker_accepts_real_exporter_labels_and_detects_damage",
+          "result": "passed",
+          "seconds": 0.018
+        },
+        {
+          "name": "test_integrity_checker_accepts_real_exporter_labels_and_detects_damage",
+          "result": "passed",
+          "seconds": 0.025
+        },
+        {
+          "name": "test_a17_interrupt_before_writes_and_a18_restart",
+          "result": "passed",
+          "seconds": 0.137
+        },
+        {
+          "name": "test_replaced_card_and_validation_before_after_commit",
+          "result": "passed",
+          "seconds": 0.121
+        },
+        {
+          "name": "test_a19_concurrent_double_click_single_dispatch",
+          "result": "passed",
+          "seconds": 0.088
+        },
+        {
+          "name": "test_a20_lost_after_commit_recovered_by_request_after_restart",
+          "result": "passed",
+          "seconds": 0.102
+        },
+        {
+          "name": "test_uncertain_lookup_blocks_dispatch_and_duplicate_across_sessions",
+          "result": "passed",
+          "seconds": 0.129
+        },
+        {
+          "name": "test_uncertain_lookup_blocks_dispatch_and_duplicate_across_sessions",
+          "result": "passed",
+          "seconds": 0.137
+        },
+        {
+          "name": "test_a21_recheck_changes_and_expiry",
+          "result": "passed",
+          "seconds": 0.064
+        },
+        {
+          "name": "test_a21_recheck_changes_and_expiry",
+          "result": "passed",
+          "seconds": 0.065
+        },
+        {
+          "name": "test_a21_recheck_changes_and_expiry",
+          "result": "passed",
+          "seconds": 0.069
+        },
+        {
+          "name": "test_a21_recheck_changes_and_expiry",
+          "result": "passed",
+          "seconds": 0.066
+        },
+        {
+          "name": "test_a21_recheck_changes_and_expiry",
+          "result": "passed",
+          "seconds": 0.067
+        },
+        {
+          "name": "test_a21_recheck_changes_and_expiry",
+          "result": "passed",
+          "seconds": 0.065
+        },
+        {
+          "name": "test_a21_inventory_changes_between_claim_and_submission",
+          "result": "passed",
+          "seconds": 0.068
+        },
+        {
+          "name": "test_a22_last_slot_and_private_calendar",
+          "result": "passed",
+          "seconds": 0.126
+        },
+        {
+          "name": "test_a23_owner_and_profile_isolation_before_mcp_and_operations",
+          "result": "passed",
+          "seconds": 0.1
+        },
+        {
+          "name": "test_business_rejects_changed_payload_for_same_id",
+          "result": "passed",
+          "seconds": 0.08
+        },
+        {
+          "name": "test_poll_latest_business_status_keeps_new_card",
+          "result": "passed",
+          "seconds": 0.125
+        },
+        {
+          "name": "test_search_invalidates_waiting_but_preserves_uncertain_card",
+          "result": "passed",
+          "seconds": 0.128
+        },
+        {
+          "name": "test_legacy_routes_and_chat_lock",
+          "result": "passed",
+          "seconds": 0.091
+        },
+        {
+          "name": "test_crash_after_business_commit_before_operation_update",
+          "result": "passed",
+          "seconds": 0.093
+        },
+        {
+          "name": "test_absent_after_expiry_releases_hold_without_resubmitting",
+          "result": "passed",
+          "seconds": 0.083
+        },
+        {
+          "name": "test_mcp_timeout_shows_unavailable_not_vacant",
+          "result": "passed",
+          "seconds": 0.039
+        },
+        {
+          "name": "test_mysql_storage_booking_and_competing_sessions",
+          "result": "passed",
+          "seconds": 10.344
+        },
+        {
+          "name": "test_malformed_slot_batch_cannot_look_empty_or_partial",
+          "result": "passed",
+          "seconds": 0.041
+        },
+        {
+          "name": "test_malformed_slot_batch_cannot_look_empty_or_partial",
+          "result": "passed",
+          "seconds": 0.045
+        },
+        {
+          "name": "test_malformed_slot_batch_cannot_look_empty_or_partial",
+          "result": "passed",
+          "seconds": 0.038
+        },
+        {
+          "name": "test_malformed_slot_batch_cannot_look_empty_or_partial",
+          "result": "passed",
+          "seconds": 0.037
+        },
+        {
+          "name": "test_malformed_slot_batch_cannot_look_empty_or_partial",
+          "result": "passed",
+          "seconds": 0.198
+        },
+        {
+          "name": "test_malformed_slot_batch_cannot_look_empty_or_partial",
+          "result": "passed",
+          "seconds": 0.039
+        },
+        {
+          "name": "test_malformed_slot_batch_cannot_look_empty_or_partial",
+          "result": "passed",
+          "seconds": 0.038
+        },
+        {
+          "name": "test_malformed_slot_batch_cannot_look_empty_or_partial",
+          "result": "passed",
+          "seconds": 0.038
+        },
+        {
+          "name": "test_malformed_slot_batch_cannot_look_empty_or_partial",
+          "result": "passed",
+          "seconds": 0.038
+        },
+        {
+          "name": "test_malformed_slot_batch_cannot_look_empty_or_partial",
+          "result": "passed",
+          "seconds": 0.038
+        },
+        {
+          "name": "test_valid_slot_subset_including_empty_schedule",
+          "result": "passed",
+          "seconds": 0.041
+        },
+        {
+          "name": "test_valid_slot_subset_including_empty_schedule",
+          "result": "passed",
+          "seconds": 0.038
+        },
+        {
+          "name": "test_bad_delivery_keeps_hold_until_original_request_is_reconciled",
+          "result": "passed",
+          "seconds": 0.088
+        },
+        {
+          "name": "test_bad_delivery_keeps_hold_until_original_request_is_reconciled",
+          "result": "passed",
+          "seconds": 0.092
+        },
+        {
+          "name": "test_bad_delivery_keeps_hold_until_original_request_is_reconciled",
+          "result": "passed",
+          "seconds": 0.096
+        },
+        {
+          "name": "test_bad_delivery_keeps_hold_until_original_request_is_reconciled",
+          "result": "passed",
+          "seconds": 0.095
+        },
+        {
+          "name": "test_bad_delivery_keeps_hold_until_original_request_is_reconciled",
+          "result": "passed",
+          "seconds": 0.11
+        },
+        {
+          "name": "test_bad_delivery_keeps_hold_until_original_request_is_reconciled",
+          "result": "passed",
+          "seconds": 0.09
+        },
+        {
+          "name": "test_bad_delivery_keeps_hold_until_original_request_is_reconciled",
+          "result": "passed",
+          "seconds": 0.088
+        },
+        {
+          "name": "test_tour_must_resolve_every_reference",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_tour_must_resolve_every_reference",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_tour_must_resolve_every_reference",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_tour_must_resolve_every_reference",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_tour_must_resolve_every_reference",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_tour_must_resolve_every_reference",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_tour_must_resolve_every_reference",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_tour_must_resolve_every_reference",
+          "result": "passed",
+          "seconds": 0.001
+        },
+        {
+          "name": "test_personal_queries_disambiguate_history_draft_and_current_receipt",
+          "result": "passed",
+          "seconds": 0.465
+        },
+        {
+          "name": "test_negative_requests_do_not_open_slots_or_replace_another_card",
+          "result": "passed",
+          "seconds": 0.225
+        },
+        {
+          "name": "test_relative_references_need_the_screen_version",
+          "result": "passed",
+          "seconds": 0.122
+        },
+        {
+          "name": "test_relative_references_need_the_screen_version",
+          "result": "passed",
+          "seconds": 0.119
+        },
+        {
+          "name": "test_relative_references_need_the_screen_version",
+          "result": "passed",
+          "seconds": 0.12
+        },
+        {
+          "name": "test_relative_references_need_the_screen_version",
+          "result": "passed",
+          "seconds": 0.123
+        },
+        {
+          "name": "test_relative_references_need_the_screen_version",
+          "result": "passed",
+          "seconds": 0.12
+        },
+        {
+          "name": "test_relative_references_need_the_screen_version",
+          "result": "passed",
+          "seconds": 0.123
+        },
+        {
+          "name": "test_relative_references_need_the_screen_version",
+          "result": "passed",
+          "seconds": 0.119
+        },
+        {
+          "name": "test_a_new_ranking_and_a_weekday_are_not_old_positions",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_status_only_matches_the_requested_clock_time",
+          "result": "passed",
+          "seconds": 0.504
+        },
+        {
+          "name": "test_legacy_sqlite_in_place",
+          "result": "passed",
+          "seconds": 0.029
+        },
+        {
+          "name": "test_atomic_chat_claim_duplicate_and_stale_worker",
+          "result": "passed",
+          "seconds": 0.028
+        },
+        {
+          "name": "test_roll_back_completion_and_release_on_failure",
+          "result": "passed",
+          "seconds": 0.024
+        },
+        {
+          "name": "test_a24_optimistic_update_delete_and_recreate",
+          "result": "passed",
+          "seconds": 0.04
+        },
+        {
+          "name": "test_concurrent_versioned_updates_only_one_succeeds",
+          "result": "passed",
+          "seconds": 0.023
+        },
+        {
+          "name": "test_scope_digest_revision_and_malformed_hit",
+          "result": "passed",
+          "seconds": 0.008
+        },
+        {
+          "name": "test_forget_only_the_named_preference_in_storage",
+          "result": "passed",
+          "seconds": 0.147
+        },
+        {
+          "name": "test_forget_only_the_named_preference_in_storage",
+          "result": "passed",
+          "seconds": 0.143
+        },
+        {
+          "name": "test_forget_only_the_named_preference_in_storage",
+          "result": "passed",
+          "seconds": 0.149
+        },
+        {
+          "name": "test_forget_only_the_named_preference_in_storage",
+          "result": "passed",
+          "seconds": 0.155
+        },
+        {
+          "name": "test_ambiguous_forget_must_not_mutate_long_term_state",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_ambiguous_forget_must_not_mutate_long_term_state",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_ambiguous_forget_must_not_mutate_long_term_state",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_ambiguous_forget_must_not_mutate_long_term_state",
+          "result": "passed",
+          "seconds": 0.003
+        },
+        {
+          "name": "test_ambiguous_forget_must_not_mutate_long_term_state",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_ambiguous_forget_must_not_mutate_long_term_state",
+          "result": "passed",
+          "seconds": 0.003
+        },
+        {
+          "name": "test_ambiguous_forget_must_not_mutate_long_term_state",
+          "result": "passed",
+          "seconds": 0.003
+        },
+        {
+          "name": "test_ambiguous_forget_must_not_mutate_long_term_state",
+          "result": "passed",
+          "seconds": 0.003
+        },
+        {
+          "name": "test_ambiguous_forget_must_not_mutate_long_term_state",
+          "result": "passed",
+          "seconds": 0.003
+        },
+        {
+          "name": "test_explicit_deletions_still_work",
+          "result": "passed",
+          "seconds": 0.003
+        },
+        {
+          "name": "test_explicit_deletions_still_work",
+          "result": "passed",
+          "seconds": 0.003
+        },
+        {
+          "name": "test_explicit_deletions_still_work",
+          "result": "passed",
+          "seconds": 0.003
+        },
+        {
+          "name": "test_explicit_deletions_still_work",
+          "result": "passed",
+          "seconds": 0.003
+        },
+        {
+          "name": "test_late_session_response_cannot_overwrite_another_tab_identity",
+          "result": "passed",
+          "seconds": 0.136
+        },
+        {
+          "name": "test_unactivated_first_session_sets_owner_once",
+          "result": "passed",
+          "seconds": 0.079
+        },
+        {
+          "name": "test_lost_device_cookie_does_not_create_an_orphaned_session",
+          "result": "passed",
+          "seconds": 0.275
+        },
+        {
+          "name": "test_delete_does_not_match_a_different_saved_value",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_delete_does_not_match_a_different_saved_value",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_delete_does_not_match_a_different_saved_value",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_read_after_lost_final_frame_keeps_action_and_unit",
+          "result": "passed",
+          "seconds": 0.142
+        },
+        {
+          "name": "test_compose_secret_is_opt_in_and_does_not_load_extra_fields",
+          "result": "passed",
+          "seconds": 0.01
+        },
+        {
+          "name": "test_budget_across_threads",
+          "result": "passed",
+          "seconds": 0.062
+        },
+        {
+          "name": "test_missing_key_and_unknown_model_are_free",
+          "result": "passed",
+          "seconds": 0.01
+        },
+        {
+          "name": "test_retry_and_receipts",
+          "result": "passed",
+          "seconds": 0.385
+        },
+        {
+          "name": "test_no_usage_remains_reserved_after_error",
+          "result": "passed",
+          "seconds": 0.024
+        },
+        {
+          "name": "test_no_usage_remains_reserved_after_error",
+          "result": "passed",
+          "seconds": 0.024
+        },
+        {
+          "name": "test_no_usage_remains_reserved_after_error",
+          "result": "passed",
+          "seconds": 0.027
+        },
+        {
+          "name": "test_model_cannot_change_approved_tool_or_arguments",
+          "result": "passed",
+          "seconds": 0.009
+        },
+        {
+          "name": "test_model_cannot_change_approved_tool_or_arguments",
+          "result": "passed",
+          "seconds": 0.006
+        },
+        {
+          "name": "test_model_cannot_change_approved_tool_or_arguments",
+          "result": "passed",
+          "seconds": 0.006
+        },
+        {
+          "name": "test_model_cannot_change_approved_tool_or_arguments",
+          "result": "passed",
+          "seconds": 0.006
+        },
+        {
+          "name": "test_bounded_steps_and_result_scope",
+          "result": "passed",
+          "seconds": 0.008
+        },
+        {
+          "name": "test_cache_lost_and_recovered",
+          "result": "passed",
+          "seconds": 0.006
+        },
+        {
+          "name": "test_real_stdio_session_restart_and_readonly_registry",
+          "result": "passed",
+          "seconds": 2.503
+        },
+        {
+          "name": "test_precise_timeout_telemetry_and_ledger",
+          "result": "passed",
+          "seconds": 0.381
+        },
+        {
+          "name": "test_precise_timeout_telemetry_and_ledger",
+          "result": "passed",
+          "seconds": 0.019
+        },
+        {
+          "name": "test_relative_positions",
+          "result": "passed",
+          "seconds": 0.121
+        },
+        {
+          "name": "test_relative_positions",
+          "result": "passed",
+          "seconds": 0.126
+        },
+        {
+          "name": "test_relative_positions",
+          "result": "passed",
+          "seconds": 0.134
+        },
+        {
+          "name": "test_relative_positions",
+          "result": "passed",
+          "seconds": 0.116
+        },
+        {
+          "name": "test_positions_in_current_panel",
+          "result": "passed",
+          "seconds": 0.133
+        },
+        {
+          "name": "test_calendar_ordinal_is_not_a_listing",
+          "result": "passed",
+          "seconds": 0.113
+        },
+        {
+          "name": "test_calendar_ordinal_is_not_a_listing",
+          "result": "passed",
+          "seconds": 0.117
+        },
+        {
+          "name": "test_unclear_reference_never_guesses",
+          "result": "passed",
+          "seconds": 0.113
+        },
+        {
+          "name": "test_unclear_reference_never_guesses",
+          "result": "passed",
+          "seconds": 0.118
+        },
+        {
+          "name": "test_unclear_reference_never_guesses",
+          "result": "passed",
+          "seconds": 0.113
+        },
+        {
+          "name": "test_unclear_reference_never_guesses",
+          "result": "passed",
+          "seconds": 0.112
+        },
+        {
+          "name": "test_pet_evidence_from_requested_pair",
+          "result": "passed",
+          "seconds": 0.127
+        },
+        {
+          "name": "test_pet_evidence_from_requested_pair",
+          "result": "passed",
+          "seconds": 0.121
+        },
+        {
+          "name": "test_pet_evidence_from_requested_pair",
+          "result": "passed",
+          "seconds": 0.111
+        },
+        {
+          "name": "test_single_listing_and_pair_have_independent_evidence",
+          "result": "passed",
+          "seconds": 0.157
+        },
+        {
+          "name": "test_private_bathroom_and_verified_commute",
+          "result": "passed",
+          "seconds": 0.137
+        },
+        {
+          "name": "test_explicit_preference_still_updates_search",
+          "result": "passed",
+          "seconds": 0.11
+        },
+        {
+          "name": "test_local_negation_overrides_an_inverted_suggestion",
+          "result": "passed",
+          "seconds": 0.003
+        },
+        {
+          "name": "test_local_negation_overrides_an_inverted_suggestion",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_local_negation_overrides_an_inverted_suggestion",
+          "result": "passed",
+          "seconds": 0.001
+        },
+        {
+          "name": "test_local_negation_overrides_an_inverted_suggestion",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_local_negation_overrides_an_inverted_suggestion",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_local_negation_overrides_an_inverted_suggestion",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_local_negation_overrides_an_inverted_suggestion",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_unsupported_exclusions_do_not_become_positive_filters",
+          "result": "passed",
+          "seconds": 0.001
+        },
+        {
+          "name": "test_unsupported_exclusions_do_not_become_positive_filters",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_unsupported_exclusions_do_not_become_positive_filters",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_unsupported_exclusions_do_not_become_positive_filters",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_unsupported_exclusions_do_not_become_positive_filters",
+          "result": "passed",
+          "seconds": 0.001
+        },
+        {
+          "name": "test_unsupported_exclusions_do_not_become_positive_filters",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_unsupported_exclusions_do_not_become_positive_filters",
+          "result": "passed",
+          "seconds": 0.001
+        },
+        {
+          "name": "test_unsupported_exclusions_do_not_become_positive_filters",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_unsupported_exclusions_do_not_become_positive_filters",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_composite_duration_is_one_quantity",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_composite_duration_is_one_quantity",
+          "result": "passed",
+          "seconds": 0.001
+        },
+        {
+          "name": "test_composite_duration_is_one_quantity",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_composite_duration_is_one_quantity",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_composite_duration_is_one_quantity",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_composite_duration_is_one_quantity",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_composite_duration_is_one_quantity",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_relative_duration_keeps_rent_and_clock_separate",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_model_cannot_rewrite_unmentioned_constraints",
+          "result": "passed",
+          "seconds": 0.003
+        },
+        {
+          "name": "test_clear_is_scoped_to_its_topic",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_model_can_still_resolve_an_indirect_preference",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_duration_does_not_authorize_price_or_departure_changes",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_modes_use_local_acceptance_cues",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_modes_use_local_acceptance_cues",
+          "result": "passed",
+          "seconds": 0.003
+        },
+        {
+          "name": "test_modes_use_local_acceptance_cues",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_modes_use_local_acceptance_cues",
+          "result": "passed",
+          "seconds": 0.001
+        },
+        {
+          "name": "test_modes_use_local_acceptance_cues",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_strength_stays_attached_to_the_requirement",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_strength_stays_attached_to_the_requirement",
+          "result": "passed",
+          "seconds": 0.003
+        },
+        {
+          "name": "test_strength_stays_attached_to_the_requirement",
+          "result": "passed",
+          "seconds": 0.003
+        },
+        {
+          "name": "test_strength_stays_attached_to_the_requirement",
+          "result": "passed",
+          "seconds": 0.004
+        },
+        {
+          "name": "test_strength_stays_attached_to_the_requirement",
+          "result": "passed",
+          "seconds": 0.003
+        },
+        {
+          "name": "test_strength_stays_attached_to_the_requirement",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_strength_stays_attached_to_the_requirement",
+          "result": "passed",
+          "seconds": 0.003
+        },
+        {
+          "name": "test_strength_stays_attached_to_the_requirement",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_strength_stays_attached_to_the_requirement",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_inconsistent_model_hard_and_soft_flags_follow_the_local_intent",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_explicit_revisions_do_not_change_neighboring_fields",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_explicit_revisions_do_not_change_neighboring_fields",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_explicit_revisions_do_not_change_neighboring_fields",
+          "result": "passed",
+          "seconds": 0.003
+        },
+        {
+          "name": "test_explicit_revisions_do_not_change_neighboring_fields",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_explicit_revisions_do_not_change_neighboring_fields",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_explicit_revisions_do_not_change_neighboring_fields",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_explicit_revisions_do_not_change_neighboring_fields",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_explicit_revisions_do_not_change_neighboring_fields",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_published_contracts_match_runtime",
+          "result": "passed",
+          "seconds": 0.068
+        },
+        {
+          "name": "test_offline_payloads_conform_to_the_published_types",
+          "result": "passed",
+          "seconds": 0.177
+        },
+        {
+          "name": "test_filters",
+          "result": "passed",
+          "seconds": 0.081
+        },
+        {
+          "name": "test_filters",
+          "result": "passed",
+          "seconds": 0.082
+        },
+        {
+          "name": "test_filters",
+          "result": "passed",
+          "seconds": 0.08
+        },
+        {
+          "name": "test_filters",
+          "result": "passed",
+          "seconds": 0.086
+        },
+        {
+          "name": "test_filters",
+          "result": "passed",
+          "seconds": 0.086
+        },
+        {
+          "name": "test_filters",
+          "result": "passed",
+          "seconds": 0.084
+        },
+        {
+          "name": "test_filters",
+          "result": "passed",
+          "seconds": 0.358
+        },
+        {
+          "name": "test_filters",
+          "result": "passed",
+          "seconds": 0.088
+        },
+        {
+          "name": "test_filters",
+          "result": "passed",
+          "seconds": 0.087
+        },
+        {
+          "name": "test_filters",
+          "result": "passed",
+          "seconds": 0.088
+        },
+        {
+          "name": "test_roundtrip",
+          "result": "passed",
+          "seconds": 0.287
+        },
+        {
+          "name": "test_message_replay_and_no_order",
+          "result": "passed",
+          "seconds": 0.147
+        },
+        {
+          "name": "test_confirmation",
+          "result": "passed",
+          "seconds": 0.191
+        },
+        {
+          "name": "test_dismiss_and_price_change",
+          "result": "passed",
+          "seconds": 0.179
+        },
+        {
+          "name": "test_owner_and_restart",
+          "result": "passed",
+          "seconds": 0.144
+        },
+        {
+          "name": "test_qwen_mock_and_local_guard",
+          "result": "passed",
+          "seconds": 0.193
+        },
+        {
+          "name": "test_route_reuse_and_failed_verification",
+          "result": "passed",
+          "seconds": 0.186
+        },
+        {
+          "name": "test_stale_list_and_spoken_reference",
+          "result": "passed",
+          "seconds": 0.15
+        },
+        {
+          "name": "test_only_active_rules_and_text_evidence",
+          "result": "passed",
+          "seconds": 0.139
+        },
+        {
+          "name": "test_simultaneous_confirmations",
+          "result": "passed",
+          "seconds": 0.219
+        },
+        {
+          "name": "test_network_free_parser_fallback",
+          "result": "passed",
+          "seconds": 0.003
+        },
+        {
+          "name": "test_missed_clears_are_not_wrong_values",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_no_patch_is_one_failed_task_not_many_field_errors",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_candidate_bound_uses_global_denominator_and_cannot_recover_missing_units",
+          "result": "passed",
+          "seconds": 0.001
+        },
+        {
+          "name": "test_grouping_requires_both_paraphrases_and_same_candidates",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_published_breakdown_is_reproducible",
+          "result": "passed",
+          "seconds": 0.032
+        },
+        {
+          "name": "test_comparison_keeps_missing_output_separate_from_an_empty_change",
+          "result": "passed",
+          "seconds": 0.01
+        },
+        {
+          "name": "test_display_rejects_corrupted_arms_and_counts",
+          "result": "passed",
+          "seconds": 0.012
+        },
+        {
+          "name": "test_display_rejects_corrupted_arms_and_counts",
+          "result": "passed",
+          "seconds": 0.011
+        },
+        {
+          "name": "test_display_rejects_corrupted_arms_and_counts",
+          "result": "passed",
+          "seconds": 0.01
+        },
+        {
+          "name": "test_untouched_bounds_survive_local_and_proposed_changes",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_untouched_bounds_survive_local_and_proposed_changes",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_untouched_bounds_survive_local_and_proposed_changes",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_untouched_bounds_survive_local_and_proposed_changes",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_untouched_bounds_survive_local_and_proposed_changes",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_untouched_bounds_survive_local_and_proposed_changes",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_untouched_bounds_survive_local_and_proposed_changes",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_untouched_bounds_survive_local_and_proposed_changes",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_untouched_bounds_survive_local_and_proposed_changes",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_untouched_bounds_survive_local_and_proposed_changes",
+          "result": "passed",
+          "seconds": 0.004
+        },
+        {
+          "name": "test_untouched_bounds_survive_local_and_proposed_changes",
+          "result": "passed",
+          "seconds": 0.003
+        },
+        {
+          "name": "test_untouched_bounds_survive_local_and_proposed_changes",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_both_price_bounds_are_enforced_on_real_cards",
+          "result": "passed",
+          "seconds": 0.086
+        },
+        {
+          "name": "test_both_price_bounds_are_enforced_on_real_cards",
+          "result": "passed",
+          "seconds": 0.089
+        },
+        {
+          "name": "test_both_price_bounds_are_enforced_on_real_cards",
+          "result": "passed",
+          "seconds": 0.102
+        },
+        {
+          "name": "test_both_price_bounds_are_enforced_on_real_cards",
+          "result": "passed",
+          "seconds": 0.125
+        },
+        {
+          "name": "test_both_price_bounds_are_enforced_on_real_cards",
+          "result": "passed",
+          "seconds": 0.093
+        },
+        {
+          "name": "test_both_price_bounds_are_enforced_on_real_cards",
+          "result": "passed",
+          "seconds": 0.092
+        },
+        {
+          "name": "test_time_only_change_must_not_expose_an_over_budget_unit",
+          "result": "passed",
+          "seconds": 0.121
+        },
+        {
+          "name": "test_single_room_number_is_not_a_door_number",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_ranges_and_separate_clauses_agree",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_ranges_and_separate_clauses_agree",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_ranges_and_separate_clauses_agree",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_ranges_and_separate_clauses_agree",
+          "result": "passed",
+          "seconds": 0.003
+        },
+        {
+          "name": "test_area_endpoints_never_change_rent",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_cost_reconciles_integer_units_per_attempt_and_counts_once",
+          "result": "passed",
+          "seconds": 0.017
+        },
+        {
+          "name": "test_mismatched_receipts_cannot_cancel_out",
+          "result": "passed",
+          "seconds": 0.013
+        },
+        {
+          "name": "test_missing_ledger_never_created",
+          "result": "passed",
+          "seconds": 0.003
+        },
+        {
+          "name": "test_junit_whitelist_and_overlapping_runs",
+          "result": "passed",
+          "seconds": 0.02
+        },
+        {
+          "name": "test_invalid_or_missing_suite_preserves_history",
+          "result": "passed",
+          "seconds": 0.018
+        },
+        {
+          "name": "test_invalid_or_missing_suite_preserves_history",
+          "result": "passed",
+          "seconds": 0.018
+        },
+        {
+          "name": "test_invalid_or_missing_suite_preserves_history",
+          "result": "passed",
+          "seconds": 0.024
+        },
+        {
+          "name": "test_invalid_or_missing_suite_preserves_history",
+          "result": "passed",
+          "seconds": 0.018
+        },
+        {
+          "name": "test_only_mentioned_fields_change",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_only_mentioned_fields_change",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_only_mentioned_fields_change",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_only_mentioned_fields_change",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_only_mentioned_fields_change",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_only_mentioned_fields_change",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_only_mentioned_fields_change",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_only_mentioned_fields_change",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_only_mentioned_fields_change",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_only_mentioned_fields_change",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_only_mentioned_fields_change",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_only_mentioned_fields_change",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_only_mentioned_fields_change",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_only_mentioned_fields_change",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_only_mentioned_fields_change",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_only_mentioned_fields_change",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_only_mentioned_fields_change",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_only_mentioned_fields_change",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_only_mentioned_fields_change",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_only_mentioned_fields_change",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_only_mentioned_fields_change",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_preference_revisions_survive_an_inverted_proposal",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_preference_revisions_survive_an_inverted_proposal",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_preference_revisions_survive_an_inverted_proposal",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_preference_revisions_survive_an_inverted_proposal",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_preference_revisions_survive_an_inverted_proposal",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_preference_revisions_survive_an_inverted_proposal",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_preference_revisions_survive_an_inverted_proposal",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_model_cannot_treat_a_large_area_as_rent",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_unsupported_exclusions_and_missing_reference_require_clarification",
+          "result": "passed",
+          "seconds": 0.001
+        },
+        {
+          "name": "test_unsupported_exclusions_and_missing_reference_require_clarification",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_unsupported_exclusions_and_missing_reference_require_clarification",
+          "result": "passed",
+          "seconds": 0.001
+        },
+        {
+          "name": "test_preference_question_or_negation_does_not_delete",
+          "result": "passed",
+          "seconds": 0.113
+        },
+        {
+          "name": "test_preference_question_or_negation_does_not_delete",
+          "result": "passed",
+          "seconds": 0.114
+        },
+        {
+          "name": "test_preference_question_or_negation_does_not_delete",
+          "result": "passed",
+          "seconds": 0.12
+        },
+        {
+          "name": "test_remembering_future_budget_keeps_current_result_and_preview_consistent",
+          "result": "passed",
+          "seconds": 0.173
+        },
+        {
+          "name": "test_booking_view_exposes_only_public_fields",
+          "result": "passed",
+          "seconds": 0.111
+        },
+        {
+          "name": "test_booking_view_exposes_only_public_fields",
+          "result": "passed",
+          "seconds": 0.134
+        },
+        {
+          "name": "test_booking_view_exposes_only_public_fields",
+          "result": "passed",
+          "seconds": 0.124
+        },
+        {
+          "name": "test_booking_view_exposes_only_public_fields",
+          "result": "passed",
+          "seconds": 0.133
+        },
+        {
+          "name": "test_missing_or_malformed_terms_must_block_submission",
+          "result": "passed",
+          "seconds": 0.113
+        },
+        {
+          "name": "test_missing_or_malformed_terms_must_block_submission",
+          "result": "passed",
+          "seconds": 0.12
+        },
+        {
+          "name": "test_missing_or_malformed_terms_must_block_submission",
+          "result": "passed",
+          "seconds": 0.124
+        },
+        {
+          "name": "test_unverified_preview_terms_cannot_issue_a_confirmation",
+          "result": "passed",
+          "seconds": 0.12
+        },
+        {
+          "name": "test_cancel_during_session_claim_releases_database_lease",
+          "result": "passed",
+          "seconds": 0.066
+        },
+        {
+          "name": "test_stream_disconnect_recovery_and_exactly_once_commit",
+          "result": "passed",
+          "seconds": 0.085
+        },
+        {
+          "name": "test_stream_disconnect_recovery_and_exactly_once_commit",
+          "result": "passed",
+          "seconds": 0.419
+        },
+        {
+          "name": "test_stream_disconnect_recovery_and_exactly_once_commit",
+          "result": "passed",
+          "seconds": 0.085
+        },
+        {
+          "name": "test_separate_browsers_with_same_profile_cannot_access_each_other",
+          "result": "passed",
+          "seconds": 0.266
+        },
+        {
+          "name": "test_switch_back_restores_only_own_waiting_card",
+          "result": "passed",
+          "seconds": 0.213
+        },
+        {
+          "name": "test_existing_card_rejects_cross_site_and_invalid_requests_without_echo",
+          "result": "passed",
+          "seconds": 0.116
+        },
+        {
+          "name": "test_chat_in_flight_blocks_replay_other_chat_and_confirmation",
+          "result": "passed",
+          "seconds": 0.173
+        },
+        {
+          "name": "test_parallel_confirm_and_dismiss_linearize_to_one_final_state",
+          "result": "passed",
+          "seconds": 0.163
+        },
+        {
+          "name": "test_sheet_is_blind_and_current",
+          "result": "passed",
+          "seconds": 0.013
+        },
+        {
+          "name": "test_partial_query_never_counts_as_zero",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_frozen_metrics_match_rule_baseline_in_memory_only",
+          "result": "passed",
+          "seconds": 0.005
+        },
+        {
+          "name": "test_reject_invalid_labels",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_reject_invalid_labels",
+          "result": "passed",
+          "seconds": 0.001
+        },
+        {
+          "name": "test_reject_invalid_labels",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_reject_invalid_labels",
+          "result": "passed",
+          "seconds": 0.001
+        },
+        {
+          "name": "test_reject_invalid_labels",
+          "result": "passed",
+          "seconds": 0.001
+        },
+        {
+          "name": "test_reject_invalid_labels",
+          "result": "passed",
+          "seconds": 0.001
+        },
+        {
+          "name": "test_version_and_duplicates",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_business_traces_match_client_runs",
+          "result": "passed",
+          "seconds": 4.375
+        },
+        {
+          "name": "test_independent_cutoffs_and_gain",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_build_without_saved_scores",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_real_sdk_replays_and_exports_all_scores",
+          "result": "passed",
+          "seconds": 0.974
+        },
+        {
+          "name": "test_langfuse_transport",
+          "result": "passed",
+          "seconds": 2.61
+        },
+        {
+          "name": "test_busy_port_cannot_start_or_bill_another_worker",
+          "result": "passed",
+          "seconds": 0.005
+        },
+        {
+          "name": "test_busy_port_cannot_start_or_bill_another_worker",
+          "result": "passed",
+          "seconds": 0.005
+        },
+        {
+          "name": "test_busy_port_cannot_start_or_bill_another_worker",
+          "result": "passed",
+          "seconds": 0.005
+        },
+        {
+          "name": "test_busy_port_cannot_start_or_bill_another_worker",
+          "result": "passed",
+          "seconds": 0.005
+        },
+        {
+          "name": "test_reuse_checks_worker_checkout_options_and_source",
+          "result": "passed",
+          "seconds": 0.006
+        },
+        {
+          "name": "test_reuse_checks_worker_checkout_options_and_source",
+          "result": "passed",
+          "seconds": 0.005
+        },
+        {
+          "name": "test_reuse_checks_worker_checkout_options_and_source",
+          "result": "passed",
+          "seconds": 0.005
+        },
+        {
+          "name": "test_reuse_checks_worker_checkout_options_and_source",
+          "result": "passed",
+          "seconds": 0.006
+        },
+        {
+          "name": "test_reuse_checks_worker_checkout_options_and_source",
+          "result": "passed",
+          "seconds": 0.006
+        },
+        {
+          "name": "test_reuse_checks_worker_checkout_options_and_source",
+          "result": "passed",
+          "seconds": 0.006
+        },
+        {
+          "name": "test_reuse_checks_worker_checkout_options_and_source",
+          "result": "passed",
+          "seconds": 0.005
+        },
+        {
+          "name": "test_stop_during_setup_prevents_index_initialization",
+          "result": "passed",
+          "seconds": 0.005
+        },
+        {
+          "name": "test_docker_entrypoints_accept_explicit_python_without_path",
+          "result": "passed",
+          "seconds": 0.187
+        },
+        {
+          "name": "test_docker_entrypoints_accept_explicit_python_without_path",
+          "result": "passed",
+          "seconds": 0.2
+        },
+        {
+          "name": "test_setup_rejects_bad_explicit_interpreter_before_venv",
+          "result": "passed",
+          "seconds": 0.087
+        },
+        {
+          "name": "test_guard_rejects_unexpected_or_absent_setting",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_guard_rejects_unexpected_or_absent_setting",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_guard_rejects_unexpected_or_absent_setting",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_guard_rejects_unexpected_or_absent_setting",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_guard_rejects_unexpected_or_absent_setting",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_guard_rejects_unexpected_or_absent_setting",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_guard_rejects_unexpected_or_absent_setting",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_guard_rejects_degraded_index_and_other_ports",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_binary_decimal_and_combined_memory",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_metrics_exclude_failed_latencies_and_non_streaming_tasks",
+          "result": "passed",
+          "seconds": 0.001
+        },
+        {
+          "name": "test_full_duration_alone_does_not_mean_passed",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_existing_volumes_block_initialization",
+          "result": "passed",
+          "seconds": 0.003
+        },
+        {
+          "name": "test_existing_volumes_block_initialization",
+          "result": "passed",
+          "seconds": 0.003
+        },
+        {
+          "name": "test_existing_volumes_block_initialization",
+          "result": "passed",
+          "seconds": 0.003
+        },
+        {
+          "name": "test_existing_volumes_block_initialization",
+          "result": "passed",
+          "seconds": 0.003
+        },
+        {
+          "name": "test_existing_volumes_block_initialization",
+          "result": "passed",
+          "seconds": 0.003
+        },
+        {
+          "name": "test_existing_volumes_block_initialization",
+          "result": "passed",
+          "seconds": 0.004
+        },
+        {
+          "name": "test_volume_check_fails_closed",
+          "result": "passed",
+          "seconds": 0.003
+        },
+        {
+          "name": "test_volume_check_fails_closed",
+          "result": "passed",
+          "seconds": 0.003
+        },
+        {
+          "name": "test_volume_check_fails_closed",
+          "result": "passed",
+          "seconds": 0.003
+        },
+        {
+          "name": "test_non_initializing_actions_require_original_file",
+          "result": "passed",
+          "seconds": 0.003
+        },
+        {
+          "name": "test_non_initializing_actions_require_original_file",
+          "result": "passed",
+          "seconds": 0.003
+        },
+        {
+          "name": "test_non_initializing_actions_require_original_file",
+          "result": "passed",
+          "seconds": 0.003
+        },
+        {
+          "name": "test_non_initializing_actions_require_original_file",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_first_start_ignores_other_project_and_reuses_settings",
+          "result": "passed",
+          "seconds": 0.01
+        },
+        {
+          "name": "test_first_start_ignores_other_project_and_reuses_settings",
+          "result": "passed",
+          "seconds": 0.012
+        },
+        {
+          "name": "test_first_start_ignores_other_project_and_reuses_settings",
+          "result": "passed",
+          "seconds": 0.011
+        },
+        {
+          "name": "test_first_start_ignores_other_project_and_reuses_settings",
+          "result": "passed",
+          "seconds": 0.013
+        },
+        {
+          "name": "test_concurrent_creation_preserves_original_file",
+          "result": "passed",
+          "seconds": 0.005
+        },
+        {
+          "name": "test_existing_file_skips_creation_checks",
+          "result": "passed",
+          "seconds": 0.005
+        },
+        {
+          "name": "test_existing_file_skips_creation_checks",
+          "result": "passed",
+          "seconds": 0.004
+        },
+        {
+          "name": "test_existing_file_skips_creation_checks",
+          "result": "passed",
+          "seconds": 0.004
+        },
+        {
+          "name": "test_existing_file_skips_creation_checks",
+          "result": "passed",
+          "seconds": 0.004
+        },
+        {
+          "name": "test_invalid_settings_never_replaced",
+          "result": "passed",
+          "seconds": 0.004
+        },
+        {
+          "name": "test_invalid_settings_never_replaced",
+          "result": "passed",
+          "seconds": 0.004
+        },
+        {
+          "name": "test_rollback_checks_local_images_then_starts_only_app",
+          "result": "passed",
+          "seconds": 0.004
+        },
+        {
+          "name": "test_wrong_or_missing_image_refuses_rollback",
+          "result": "passed",
+          "seconds": 0.005
+        },
+        {
+          "name": "test_wrong_or_missing_image_refuses_rollback",
+          "result": "passed",
+          "seconds": 0.006
+        },
+        {
+          "name": "test_invalid_rollback_arguments",
+          "result": "passed",
+          "seconds": 0.004
+        },
+        {
+          "name": "test_invalid_rollback_arguments",
+          "result": "passed",
+          "seconds": 0.003
+        },
+        {
+          "name": "test_invalid_rollback_arguments",
+          "result": "passed",
+          "seconds": 0.003
+        },
+        {
+          "name": "test_allowlist_and_repeatable_from_extracted_copy",
+          "result": "passed",
+          "seconds": 0.307
+        },
+        {
+          "name": "test_local_secrets_even_in_binary_preserve_previous_release",
+          "result": "passed",
+          "seconds": 0.136
+        },
+        {
+          "name": "test_local_secrets_even_in_binary_preserve_previous_release",
+          "result": "passed",
+          "seconds": 0.169
+        },
+        {
+          "name": "test_local_secrets_even_in_binary_preserve_previous_release",
+          "result": "passed",
+          "seconds": 0.179
+        },
+        {
+          "name": "test_url_password_and_template_are_protected",
+          "result": "passed",
+          "seconds": 0.099
+        },
+        {
+          "name": "test_tokens_rejected_but_hashes_and_examples_allowed",
+          "result": "passed",
+          "seconds": 0.128
+        },
+        {
+          "name": "test_tokens_rejected_but_hashes_and_examples_allowed",
+          "result": "passed",
+          "seconds": 0.13
+        },
+        {
+          "name": "test_tokens_rejected_but_hashes_and_examples_allowed",
+          "result": "passed",
+          "seconds": 0.135
+        },
+        {
+          "name": "test_tokens_rejected_but_hashes_and_examples_allowed",
+          "result": "passed",
+          "seconds": 0.129
+        },
+        {
+          "name": "test_linked_parent_is_rejected",
+          "result": "passed",
+          "seconds": 0.03
+        },
+        {
+          "name": "test_linked_parent_is_rejected",
+          "result": "passed",
+          "seconds": 0.041
+        },
+        {
+          "name": "test_missing_core_member_aborts_release",
+          "result": "passed",
+          "seconds": 0.039
+        },
+        {
+          "name": "test_missing_core_member_aborts_release",
+          "result": "passed",
+          "seconds": 0.038
+        },
+        {
+          "name": "test_missing_core_member_aborts_release",
+          "result": "passed",
+          "seconds": 0.037
+        },
+        {
+          "name": "test_missing_core_member_aborts_release",
+          "result": "passed",
+          "seconds": 0.038
+        },
+        {
+          "name": "test_missing_core_member_aborts_release",
+          "result": "passed",
+          "seconds": 0.037
+        },
+        {
+          "name": "test_unsafe_names_rejected",
+          "result": "passed",
+          "seconds": 0.027
+        },
+        {
+          "name": "test_unsafe_names_rejected",
+          "result": "passed",
+          "seconds": 0.028
+        },
+        {
+          "name": "test_unsafe_names_rejected",
+          "result": "passed",
+          "seconds": 0.031
+        },
+        {
+          "name": "test_unsafe_names_rejected",
+          "result": "passed",
+          "seconds": 0.029
+        },
+        {
+          "name": "test_verify_checks_outer_digest_and_member_manifest",
+          "result": "passed",
+          "seconds": 0.119
+        },
+        {
+          "name": "test_verify_detects_crc_error_even_if_sidecar_was_recomputed",
+          "result": "passed",
+          "seconds": 0.127
+        },
+        {
+          "name": "test_explicit_state_change",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_explicit_state_change",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_explicit_state_change",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_explicit_state_change",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_explicit_state_change",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_explicit_state_change",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_explicit_state_change",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_explicit_state_change",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_explicit_state_change",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_explicit_state_change",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_checked_model_patch",
+          "result": "passed",
+          "seconds": 0.004
+        },
+        {
+          "name": "test_checked_model_patch",
+          "result": "passed",
+          "seconds": 0.004
+        },
+        {
+          "name": "test_checked_model_patch",
+          "result": "passed",
+          "seconds": 0.004
+        },
+        {
+          "name": "test_checked_model_patch",
+          "result": "passed",
+          "seconds": 0.004
+        },
+        {
+          "name": "test_checked_model_patch",
+          "result": "passed",
+          "seconds": 0.004
+        },
+        {
+          "name": "test_checked_model_patch",
+          "result": "passed",
+          "seconds": 0.004
+        },
+        {
+          "name": "test_checked_model_patch",
+          "result": "passed",
+          "seconds": 0.004
+        },
+        {
+          "name": "test_checked_model_patch",
+          "result": "passed",
+          "seconds": 0.004
+        },
+        {
+          "name": "test_checked_model_patch",
+          "result": "passed",
+          "seconds": 0.004
+        },
+        {
+          "name": "test_checked_model_patch",
+          "result": "passed",
+          "seconds": 0.004
+        },
+        {
+          "name": "test_invalid_clock",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_invalid_clock",
+          "result": "passed",
+          "seconds": 0.001
+        },
+        {
+          "name": "test_invalid_clock",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_context_is_a_bounded_snapshot",
+          "result": "passed",
+          "seconds": 0.001
+        },
+        {
+          "name": "test_original_extended_set_and_corrections",
+          "result": "passed",
+          "seconds": 0.003
+        },
+        {
+          "name": "test_hard_filters",
+          "result": "passed",
+          "seconds": 0.089
+        },
+        {
+          "name": "test_hard_filters",
+          "result": "passed",
+          "seconds": 0.091
+        },
+        {
+          "name": "test_hard_filters",
+          "result": "passed",
+          "seconds": 0.089
+        },
+        {
+          "name": "test_hard_filters",
+          "result": "passed",
+          "seconds": 0.092
+        },
+        {
+          "name": "test_hard_filters",
+          "result": "passed",
+          "seconds": 0.087
+        },
+        {
+          "name": "test_hard_filters",
+          "result": "passed",
+          "seconds": 0.089
+        },
+        {
+          "name": "test_hard_filters",
+          "result": "passed",
+          "seconds": 0.088
+        },
+        {
+          "name": "test_hard_filters",
+          "result": "passed",
+          "seconds": 0.095
+        },
+        {
+          "name": "test_hard_filters",
+          "result": "passed",
+          "seconds": 0.096
+        },
+        {
+          "name": "test_hard_filters",
+          "result": "passed",
+          "seconds": 0.094
+        },
+        {
+          "name": "test_hard_filters",
+          "result": "passed",
+          "seconds": 0.084
+        },
+        {
+          "name": "test_open_range_works_in_fen_and_resets",
+          "result": "passed",
+          "seconds": 0.117
+        },
+        {
+          "name": "test_unverifiable_never_replaces_results",
+          "result": "passed",
+          "seconds": 0.108
+        },
+        {
+          "name": "test_unverifiable_never_replaces_results",
+          "result": "passed",
+          "seconds": 0.111
+        },
+        {
+          "name": "test_unverifiable_never_replaces_results",
+          "result": "passed",
+          "seconds": 0.112
+        },
+        {
+          "name": "test_unverifiable_never_replaces_results",
+          "result": "passed",
+          "seconds": 0.11
+        },
+        {
+          "name": "test_unverifiable_never_replaces_results",
+          "result": "passed",
+          "seconds": 0.114
+        },
+        {
+          "name": "test_multi_turn_layout_clear_and_hall_count",
+          "result": "passed",
+          "seconds": 0.17
+        },
+        {
+          "name": "test_memory_never_saves_only_part_of_a_request",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_memory_never_saves_only_part_of_a_request",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_memory_never_saves_only_part_of_a_request",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_memory_never_saves_only_part_of_a_request",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_extra_constraints_require_local_support",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_broken_live_data_is_not_a_vacancy_result",
+          "result": "passed",
+          "seconds": 0.092
+        },
+        {
+          "name": "test_broken_live_data_is_not_a_vacancy_result",
+          "result": "passed",
+          "seconds": 0.085
+        },
+        {
+          "name": "test_broken_live_data_is_not_a_vacancy_result",
+          "result": "passed",
+          "seconds": 0.088
+        },
+        {
+          "name": "test_api_fingerprint_is_cross_platform",
+          "result": "passed",
+          "seconds": 0.006
+        },
+        {
+          "name": "test_reconcile_crash_after_commit",
+          "result": "passed",
+          "seconds": 0.084
+        },
+        {
+          "name": "test_reconcile_unknown_holds_until_proven_empty",
+          "result": "passed",
+          "seconds": 0.075
+        },
+        {
+          "name": "test_content_not_retained_in_idempotency_table",
+          "result": "passed",
+          "seconds": 0.095
+        },
+        {
+          "name": "test_wrong_origin_and_primary_outage_are_closed",
+          "result": "passed",
+          "seconds": 0.092
+        },
+        {
+          "name": "test_reconcile_after_another_tenant_observes_closure",
+          "result": "passed",
+          "seconds": 0.109
+        },
+        {
+          "name": "test_calendar_updates_current_receipt_once_and_preserves_new_draft",
+          "result": "passed",
+          "seconds": 0.132
+        },
+        {
+          "name": "test_calendar_updates_current_receipt_once_and_preserves_new_draft",
+          "result": "passed",
+          "seconds": 0.135
+        },
+        {
+          "name": "test_confirm_replay_observes_acceptance_without_calendar_or_poll",
+          "result": "passed",
+          "seconds": 0.102
+        },
+        {
+          "name": "test_explicit_pair",
+          "result": "passed",
+          "seconds": 0.114
+        },
+        {
+          "name": "test_explicit_pair",
+          "result": "passed",
+          "seconds": 0.116
+        },
+        {
+          "name": "test_explicit_pair",
+          "result": "passed",
+          "seconds": 0.111
+        },
+        {
+          "name": "test_explain_named_unit_and_position_in_comparison",
+          "result": "passed",
+          "seconds": 0.156
+        },
+        {
+          "name": "test_unresolved_or_stale_references",
+          "result": "passed",
+          "seconds": 0.118
+        },
+        {
+          "name": "test_unresolved_or_stale_references",
+          "result": "passed",
+          "seconds": 0.555
+        },
+        {
+          "name": "test_unresolved_or_stale_references",
+          "result": "passed",
+          "seconds": 0.13
+        },
+        {
+          "name": "test_unresolved_or_stale_references",
+          "result": "passed",
+          "seconds": 0.114
+        },
+        {
+          "name": "test_unresolved_or_stale_references",
+          "result": "passed",
+          "seconds": 0.108
+        },
+        {
+          "name": "test_unresolved_or_stale_references",
+          "result": "passed",
+          "seconds": 0.115
+        },
+        {
+          "name": "test_shared_rooms_can_be_named_independently",
+          "result": "passed",
+          "seconds": 0.138
+        },
+        {
+          "name": "test_new_ranking_vs_pinned_pair",
+          "result": "passed",
+          "seconds": 0.146
+        },
+        {
+          "name": "test_changed_ownership_blocks_deletion",
+          "result": "passed",
+          "seconds": 0.015
+        },
+        {
+          "name": "test_changed_source",
+          "result": "passed",
+          "seconds": 0.012
+        },
+        {
+          "name": "test_cleanup_cannot_be_assumed",
+          "result": "passed",
+          "seconds": 0.013
+        },
+        {
+          "name": "test_client_failure_and_cleanup_failure",
+          "result": "passed",
+          "seconds": 0.012
+        },
+        {
+          "name": "test_equal_count_different_content",
+          "result": "passed",
+          "seconds": 0.014
+        },
+        {
+          "name": "test_interrupt_during_import",
+          "result": "passed",
+          "seconds": 0.014
+        },
+        {
+          "name": "test_missing_row_and_changed_ddl",
+          "result": "passed",
+          "seconds": 0.012
+        },
+        {
+          "name": "test_private_subprocess_errors",
+          "result": "passed",
+          "seconds": 0.013
+        },
+        {
+          "name": "test_refuse_ambiguous_source",
+          "result": "passed",
+          "seconds": 0.013
+        },
+        {
+          "name": "test_refuse_invalid_source_schema",
+          "result": "passed",
+          "seconds": 0.013
+        },
+        {
+          "name": "test_refuse_nonempty_target",
+          "result": "passed",
+          "seconds": 0.012
+        },
+        {
+          "name": "test_refuse_other_image",
+          "result": "passed",
+          "seconds": 0.013
+        },
+        {
+          "name": "test_refuse_reused_id",
+          "result": "passed",
+          "seconds": 0.012
+        },
+        {
+          "name": "test_refuse_wrong_label_or_unsafe_mounts",
+          "result": "passed",
+          "seconds": 0.013
+        },
+        {
+          "name": "test_round_trip",
+          "result": "passed",
+          "seconds": 0.015
+        },
+        {
+          "name": "test_schema",
+          "result": "passed",
+          "seconds": 0.006
+        },
+        {
+          "name": "test_show_create_normalizes_only_verified_redundant_charset",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_eligible_only_and_no_properties_merged",
+          "result": "passed",
+          "seconds": 0.005
+        },
+        {
+          "name": "test_rrf_dedup_ties_and_unequal_ranks",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_batch_cache_and_tombstones",
+          "result": "passed",
+          "seconds": 0.064
+        },
+        {
+          "name": "test_concurrent_tombstone_wins",
+          "result": "passed",
+          "seconds": 0.006
+        },
+        {
+          "name": "test_cloud_fallback_and_rerank_integrity",
+          "result": "passed",
+          "seconds": 0.005
+        },
+        {
+          "name": "test_cloud_fallback_and_rerank_integrity",
+          "result": "passed",
+          "seconds": 0.005
+        },
+        {
+          "name": "test_cloud_fallback_and_rerank_integrity",
+          "result": "passed",
+          "seconds": 0.005
+        },
+        {
+          "name": "test_cloud_fallback_and_rerank_integrity",
+          "result": "passed",
+          "seconds": 0.006
+        },
+        {
+          "name": "test_cloud_fallback_and_rerank_integrity",
+          "result": "passed",
+          "seconds": 0.006
+        },
+        {
+          "name": "test_unavailable_sql_never_exposes_driver_message",
+          "result": "passed",
+          "seconds": 0.005
+        },
+        {
+          "name": "test_rule_scope_boundary_and_abstention",
+          "result": "passed",
+          "seconds": 0.019
+        },
+        {
+          "name": "test_timeout_trace_is_distinct_from_other_fallbacks",
+          "result": "passed",
+          "seconds": 0.004
+        },
+        {
+          "name": "test_timeout_trace_is_distinct_from_other_fallbacks",
+          "result": "passed",
+          "seconds": 0.005
+        },
+        {
+          "name": "test_timeout_trace_is_distinct_from_other_fallbacks",
+          "result": "passed",
+          "seconds": 0.005
+        },
+        {
+          "name": "test_reproducible_labels_split_and_coverage",
+          "result": "passed",
+          "seconds": 0.008
+        },
+        {
+          "name": "test_metrics_use_grades_and_reject_unqualified_hits",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_offline_full_experiment",
+          "result": "passed",
+          "seconds": 0.368
+        },
+        {
+          "name": "test_saved_report_replays_against_frozen_corpus",
+          "result": "passed",
+          "seconds": 0.009
+        },
+        {
+          "name": "test_a10_do_not_retarget_an_unresolved_reference",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_a10_do_not_retarget_an_unresolved_reference",
+          "result": "passed",
+          "seconds": 0.001
+        },
+        {
+          "name": "test_a11_weekend_must_not_reuse_weekday_route",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_a07_separate_soft_and_strict_clauses",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_minimum_is_neither_ceiling_nor_relative_price_cut",
+          "result": "passed",
+          "seconds": 0.003
+        },
+        {
+          "name": "test_a24_never_store_positive_soft_preference_as_false",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_a24_never_store_positive_soft_preference_as_false",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_a25_redact_house_number_before_cloud_calls",
+          "result": "passed",
+          "seconds": 0.001
+        },
+        {
+          "name": "test_status_must_not_relabel_a_terminal_booking_as_pending",
+          "result": "passed",
+          "seconds": 0.001
+        },
+        {
+          "name": "test_status_must_not_relabel_a_terminal_booking_as_pending",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_disconnect_before_first_sse_frame_releases_session",
+          "result": "passed",
+          "seconds": 0.078
+        },
+        {
+          "name": "test_stale_tag_or_wrong_id_never_starts_switch",
+          "result": "passed",
+          "seconds": 0.003
+        },
+        {
+          "name": "test_restore_even_if_historical_version_throws",
+          "result": "passed",
+          "seconds": 0.014
+        },
+        {
+          "name": "test_restore_even_if_historical_version_throws",
+          "result": "passed",
+          "seconds": 0.014
+        },
+        {
+          "name": "test_restore_even_if_historical_version_throws",
+          "result": "passed",
+          "seconds": 0.015
+        },
+        {
+          "name": "test_apply_pair_only_uses_dedicated_dev_project",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_unpriced_map_never_sends",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_unpriced_map_never_sends",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_unpriced_map_never_sends",
+          "result": "passed",
+          "seconds": 0.001
+        },
+        {
+          "name": "test_unpriced_map_never_sends",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_unpriced_map_never_sends",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_unpriced_map_never_sends",
+          "result": "passed",
+          "seconds": 0.002
+        },
+        {
+          "name": "test_unpriced_map_never_sends",
+          "result": "passed",
+          "seconds": 0.001
+        },
+        {
+          "name": "test_obeys_service_scope_and_date",
+          "result": "passed",
+          "seconds": 0.006
+        },
+        {
+          "name": "test_join_usage_from_mcp_and_recheck_budget",
+          "result": "passed",
+          "seconds": 0.038
+        },
+        {
+          "name": "test_rejects_unbound_and_mutated_input",
+          "result": "passed",
+          "seconds": 0.016
+        },
+        {
+          "name": "test_unverifiable_or_mixed_requests_never_open_a_wrong_listing",
+          "result": "passed",
+          "seconds": 0.082
+        },
+        {
+          "name": "test_unverifiable_or_mixed_requests_never_open_a_wrong_listing",
+          "result": "passed",
+          "seconds": 0.085
+        },
+        {
+          "name": "test_unverifiable_or_mixed_requests_never_open_a_wrong_listing",
+          "result": "passed",
+          "seconds": 0.091
+        },
+        {
+          "name": "test_unverifiable_or_mixed_requests_never_open_a_wrong_listing",
+          "result": "passed",
+          "seconds": 0.093
+        },
+        {
+          "name": "test_unverifiable_or_mixed_requests_never_open_a_wrong_listing",
+          "result": "passed",
+          "seconds": 0.083
+        },
+        {
+          "name": "test_unverifiable_or_mixed_requests_never_open_a_wrong_listing",
+          "result": "passed",
+          "seconds": 0.085
+        },
+        {
+          "name": "test_unverifiable_or_mixed_requests_never_open_a_wrong_listing",
+          "result": "passed",
+          "seconds": 0.083
+        },
+        {
+          "name": "test_unverifiable_or_mixed_requests_never_open_a_wrong_listing",
+          "result": "passed",
+          "seconds": 0.085
+        },
+        {
+          "name": "test_unverifiable_or_mixed_requests_never_open_a_wrong_listing",
+          "result": "passed",
+          "seconds": 0.092
+        },
+        {
+          "name": "test_unverifiable_or_mixed_requests_never_open_a_wrong_listing",
+          "result": "passed",
+          "seconds": 0.095
+        },
+        {
+          "name": "test_unverifiable_or_mixed_requests_never_open_a_wrong_listing",
+          "result": "passed",
+          "seconds": 0.084
+        },
+        {
+          "name": "test_unverifiable_or_mixed_requests_never_open_a_wrong_listing",
+          "result": "passed",
+          "seconds": 0.091
+        },
+        {
+          "name": "test_unverifiable_or_mixed_requests_never_open_a_wrong_listing",
+          "result": "passed",
+          "seconds": 0.093
+        },
+        {
+          "name": "test_a_selection_cannot_silently_ignore_a_new_filter",
+          "result": "passed",
+          "seconds": 0.112
+        },
+        {
+          "name": "test_a_selection_cannot_silently_ignore_a_new_filter",
+          "result": "passed",
+          "seconds": 0.112
+        },
+        {
+          "name": "test_a_selection_cannot_silently_ignore_a_new_filter",
+          "result": "passed",
+          "seconds": 0.123
+        },
+        {
+          "name": "test_a_selection_cannot_silently_ignore_a_new_filter",
+          "result": "passed",
+          "seconds": 0.123
+        },
+        {
+          "name": "test_exclusive_commute_is_an_inclusive_bound_in_whole_minutes",
+          "result": "passed",
+          "seconds": 0.147
+        },
+        {
+          "name": "test_exclusive_commute_is_an_inclusive_bound_in_whole_minutes",
+          "result": "passed",
+          "seconds": 0.183
+        },
+        {
+          "name": "test_exclusive_commute_is_an_inclusive_bound_in_whole_minutes",
+          "result": "passed",
+          "seconds": 0.144
+        },
+        {
+          "name": "test_exclusive_commute_is_an_inclusive_bound_in_whole_minutes",
+          "result": "passed",
+          "seconds": 0.149
+        },
+        {
+          "name": "test_exclusive_commute_is_an_inclusive_bound_in_whole_minutes",
+          "result": "passed",
+          "seconds": 0.144
+        },
+        {
+          "name": "test_an_exact_monthly_price_is_not_a_ceiling",
+          "result": "passed",
+          "seconds": 0.088
+        },
+        {
+          "name": "test_an_exact_monthly_price_is_not_a_ceiling",
+          "result": "passed",
+          "seconds": 0.086
+        },
+        {
+          "name": "test_an_exact_monthly_price_is_not_a_ceiling",
+          "result": "passed",
+          "seconds": 0.09
+        },
+        {
+          "name": "test_do_not_convert_endpoint_acceptance_or_soft_preferences_into_exact_demands",
+          "result": "passed",
+          "seconds": 0.113
+        },
+        {
+          "name": "test_city_words_are_not_places",
+          "result": "passed",
+          "seconds": 0.114
+        },
+        {
+          "name": "test_inclusive_upper_bounds_are_not_minimum_times",
+          "result": "passed",
+          "seconds": 0.12
+        },
+        {
+          "name": "test_inclusive_upper_bounds_are_not_minimum_times",
+          "result": "passed",
+          "seconds": 0.101
+        },
+        {
+          "name": "test_inclusive_upper_bounds_are_not_minimum_times",
+          "result": "passed",
+          "seconds": 0.109
+        },
+        {
+          "name": "test_inclusive_upper_bounds_are_not_minimum_times",
+          "result": "passed",
+          "seconds": 0.105
+        },
+        {
+          "name": "test_inclusive_upper_bounds_are_not_minimum_times",
+          "result": "passed",
+          "seconds": 0.105
+        },
+        {
+          "name": "test_inclusive_upper_bounds_are_not_minimum_times",
+          "result": "passed",
+          "seconds": 0.091
+        },
+        {
+          "name": "test_inclusive_upper_bounds_are_not_minimum_times",
+          "result": "passed",
+          "seconds": 0.094
+        },
+        {
+          "name": "test_calendar_over_stale_chat_and_no_cross_tenant_lookup",
+          "result": "passed",
+          "seconds": 0.304
+        },
+        {
+          "name": "test_replayed_message_has_distinct_sequence_namespace",
+          "result": "passed",
+          "seconds": 0.088
+        },
+        {
+          "name": "test_no_id_substring_or_extra_booking_in_trace",
+          "result": "passed",
+          "seconds": 0.159
+        },
+        {
+          "name": "test_explicit_confirmation_and_private_request_only",
+          "result": "passed",
+          "seconds": 0.121
+        },
+        {
+          "name": "test_cross_session_concurrent_retries_rebook_and_replay",
+          "result": "passed",
+          "seconds": 0.226
+        },
+        {
+          "name": "test_two_sessions_withdraw_each_others_requests",
+          "result": "passed",
+          "seconds": 0.144
+        },
+        {
+          "name": "test_business_status_transition_preserves_history_and_releases_only_closed",
+          "result": "passed",
+          "seconds": 0.114
+        },
+        {
+          "name": "test_business_status_transition_preserves_history_and_releases_only_closed",
+          "result": "passed",
+          "seconds": 0.122
+        },
+        {
+          "name": "test_business_status_transition_preserves_history_and_releases_only_closed",
+          "result": "passed",
+          "seconds": 0.127
+        },
+        {
+          "name": "test_business_status_transition_preserves_history_and_releases_only_closed",
+          "result": "passed",
+          "seconds": 0.118
+        },
+        {
+          "name": "test_lost_submission_then_withdraw_and_recover_after_restart",
+          "result": "passed",
+          "seconds": 0.131
+        },
+        {
+          "name": "test_error_after_archiving_rolls_back_release",
+          "result": "passed",
+          "seconds": 0.102
+        },
+        {
+          "name": "test_legacy_booking_without_operation_or_extended_result",
+          "result": "passed",
+          "seconds": 0.083
+        },
+        {
+          "name": "test_legacy_booking_without_operation_or_extended_result",
+          "result": "passed",
+          "seconds": 0.083
+        },
+        {
+          "name": "test_legacy_booking_without_operation_or_extended_result",
+          "result": "passed",
+          "seconds": 0.071
+        }
+      ]
+    },
+    {
+      "name": "Playwright release",
+      "tests": 41,
+      "passed": 41,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 41.117055,
+      "cases": [
+        {
+          "name": "an empty schedule and an unavailable schedule both offer a read-only retry",
+          "result": "passed",
+          "seconds": 1.726
+        },
+        {
+          "name": "losing preview and dismissal replies reloads the committed draft without new writes",
+          "result": "passed",
+          "seconds": 0.964
+        },
+        {
+          "name": "an interrupted confirmation and status lookup never trigger another submit",
+          "result": "passed",
+          "seconds": 0.756
+        },
+        {
+          "name": "retryable operation survives a changed result list and resumes only the original draft",
+          "result": "passed",
+          "seconds": 0.766
+        },
+        {
+          "name": "receipt state can be refreshed and transient lookup failure preserves the receipt",
+          "result": "passed",
+          "seconds": 1.208
+        },
+        {
+          "name": "unresolved result stays protected through refresh and a failed lookup",
+          "result": "passed",
+          "seconds": 0.704
+        },
+        {
+          "name": "a replayed old confirmation cannot replace the active operation in another tab",
+          "result": "passed",
+          "seconds": 0.656
+        },
+        {
+          "name": "desktop • change filters, compare and reset",
+          "result": "passed",
+          "seconds": 0.885
+        },
+        {
+          "name": "draft survives reload and explicit confirmation stays pending",
+          "result": "passed",
+          "seconds": 0.757
+        },
+        {
+          "name": "mobile • navigation, comparison and input remain reachable",
+          "result": "passed",
+          "seconds": 0.539
+        },
+        {
+          "name": "multi-turn • combined request, evidence and appointment target",
+          "result": "passed",
+          "seconds": 0.76
+        },
+        {
+          "name": "ranking • public evidence, unknowns and versioned rules",
+          "result": "passed",
+          "seconds": 0.74
+        },
+        {
+          "name": "memory • explicitly edit and forget across sessions and profiles",
+          "result": "passed",
+          "seconds": 0.807
+        },
+        {
+          "name": "dropped SSE • read committed result once without replaying the request",
+          "result": "passed",
+          "seconds": 0.492
+        },
+        {
+          "name": "dropped SSE • normalized bedroom counts do not prompt a duplicate submission",
+          "result": "passed",
+          "seconds": 0.484
+        },
+        {
+          "name": "dropped SSE • recover comparison and its second viewing target from session evidence",
+          "result": "passed",
+          "seconds": 0.623
+        },
+        {
+          "name": "dropped SSE • a newer session version suppresses a stale viewing dialog",
+          "result": "passed",
+          "seconds": 0.442
+        },
+        {
+          "name": "calendar • clear stale comparisons after another tab changes the shared list",
+          "result": "passed",
+          "seconds": 3.863
+        },
+        {
+          "name": "connection failure • preserves input and permits an explicit retry",
+          "result": "passed",
+          "seconds": 0.544
+        },
+        {
+          "name": "lost booking receipt • reconcile original operation and show one calendar entry",
+          "result": "passed",
+          "seconds": 0.76
+        },
+        {
+          "name": "trace • only sanitized metadata, usable at 320px",
+          "result": "passed",
+          "seconds": 0.469
+        },
+        {
+          "name": "expired preview • never send an expired confirmation",
+          "result": "passed",
+          "seconds": 0.574
+        },
+        {
+          "name": "conflicting bookings • two browsers race for the same time",
+          "result": "passed",
+          "seconds": 1.345
+        },
+        {
+          "name": "another tab changes identity • hide previous tenant data",
+          "result": "passed",
+          "seconds": 0.671
+        },
+        {
+          "name": "profile transition • wait for restored preferences before accepting input",
+          "result": "passed",
+          "seconds": 0.62
+        },
+        {
+          "name": "offline report • switch metrics and inspect every held-out query",
+          "result": "passed",
+          "seconds": 1.777
+        },
+        {
+          "name": "human review • download and resume a temporary test label without network",
+          "result": "passed",
+          "seconds": 0.603
+        },
+        {
+          "name": "architecture • offline diagrams have readable labels within the canvas",
+          "result": "passed",
+          "seconds": 0.459
+        },
+        {
+          "name": "parsing review • compare each held-out result including missing outputs",
+          "result": "passed",
+          "seconds": 2.068
+        },
+        {
+          "name": "checked cards and subsequent positions share the same comparison",
+          "result": "passed",
+          "seconds": 0.629
+        },
+        {
+          "name": "explicit references override list checkboxes and re-ranking replaces the pair",
+          "result": "passed",
+          "seconds": 0.62
+        },
+        {
+          "name": "strict rent, layout and balcony evidence survive multi-turn changes",
+          "result": "passed",
+          "seconds": 0.642
+        },
+        {
+          "name": "explicit last pair replaces a conflicting checkbox selection",
+          "result": "passed",
+          "seconds": 0.526
+        },
+        {
+          "name": "empty states distinguish a missing station, unavailable evidence and no matches",
+          "result": "passed",
+          "seconds": 0.767
+        },
+        {
+          "name": "SSE • progress, partial UTF-8 and repeated sequence numbers",
+          "result": "passed",
+          "seconds": 0.363
+        },
+        {
+          "name": "video • duration, resolution and seekable chapter frames",
+          "result": "passed",
+          "seconds": 2.141
+        },
+        {
+          "name": "mobile withdrawal requires confirmation, releases the slot and updates the current session",
+          "result": "passed",
+          "seconds": 1.09
+        },
+        {
+          "name": "lost withdrawal reply and calendar outage only trigger reads",
+          "result": "passed",
+          "seconds": 0.834
+        },
+        {
+          "name": "only simulated pending requests with a valid request ID offer withdrawal",
+          "result": "passed",
+          "seconds": 0.441
+        },
+        {
+          "name": "withdrawal rechecks changed calendar after HTTP 404",
+          "result": "passed",
+          "seconds": 0.504
+        },
+        {
+          "name": "withdrawal rechecks changed calendar after HTTP 409",
+          "result": "passed",
+          "seconds": 0.507
+        }
+      ]
+    },
+    {
+      "name": "Playwright cloud",
+      "tests": 1,
+      "passed": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 6.873052,
+      "cases": [
+        {
+          "name": "video • duration, resolution and seekable chapter frames",
+          "result": "passed",
+          "seconds": 2.439
+        }
+      ]
+    },
+    {
+      "name": "Playwright standalone",
+      "tests": 1,
+      "passed": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 4.473096000000001,
+      "cases": [
+        {
+          "name": "Docker • real browser, Nginx SSE, live evidence, draft recovery and withdrawal",
+          "result": "passed",
+          "seconds": 3.0
+        }
+      ]
+    }
+  ]
+}

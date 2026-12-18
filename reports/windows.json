@@ -1,0 +1,62 @@
+{
+  "started": "2026-12-15T23:57:41.467844+08:00",
+  "python": "3.11.9",
+  "cleanConfig": true,
+  "port": 18048,
+  "runs": [
+    {
+      "id": "ff04bc4668874008936db710398d6c90",
+      "units": [
+        "U102",
+        "U103",
+        "U104"
+      ],
+      "ms": 56.05,
+      "mcp": [
+        "check_units"
+      ],
+      "cloudCalls": 0
+    },
+    {
+      "id": "1f185820583d4298bf97aac826c0cffa",
+      "units": [
+        "U102",
+        "U103"
+      ],
+      "ms": 31.18,
+      "mcp": [
+        "check_units",
+        "estimate_routes"
+      ],
+      "cloudCalls": 0
+    }
+  ],
+  "health": {
+    "service": "RentAgent",
+    "mode": "demo",
+    "parser": "local",
+    "storage": "sqlite",
+    "cache": "local",
+    "mcp": "stdio",
+    "routes": "sample",
+    "vectors": "offline",
+    "index": {
+      "changed": 8,
+      "ignored": 0,
+      "degraded": []
+    },
+    "appSha256": "065df01252039176ca2ec5eddb7f5e693c98fa3b839bbb494a107baf0d239bd1",
+    "langfuse": false
+  },
+  "startupMs": 4542.14,
+  "vue": true,
+  "secondStartFoundExistingWorker": true,
+  "exitCode": 0,
+  "completed": "2026-12-15T23:57:47.22691+08:00",
+  "installation": {
+    "fresh": true,
+    "command": "setup.cmd --vectors",
+    "seconds": 162.39,
+    "pipCheck": true
+  }
+}

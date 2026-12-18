@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>RentAgent · 从找房到看房的实验记录</title>
+<style>
+:root{--ink:#143635;--muted:#506967;--accent:#07685a;--line:#d8e4dd;--leaf:#d9ecdd;--paper:#f6f8f5;--gold:#89521a;--amber:#faebd4;--bad:#ac452e;--white:#fff;font-family:"Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;color:var(--ink);font-size:16px;background:var(--paper);font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}
+html{scroll-padding-top:20px}
+body,h1,h2,h3,p,figure,ol,ul,dl,dd{margin:0}
+body{line-height:1.65}
+button,select,a{font:inherit;color:inherit}
+a{text-underline-offset:4px;color:var(--accent)}
+a:hover{text-decoration-thickness:2px}
+button,select{cursor:pointer;border-radius:10px;border:1px solid var(--line);background:#fff;min-height:42px;padding:8px 14px;font-size:14px;font-weight:500}
+select{max-width:100%}
+button:hover{border-color:var(--accent)}
+button[aria-pressed=true]{color:#fff;background:var(--accent);border-color:var(--accent)}
+:focus-visible{outline:3px solid #c86e1f;outline-offset:3px}
+svg{display:block}
+.wrap{width:min(1132px,92%);margin:auto}
+header{background:var(--white);border-bottom:1px solid var(--line)}
+nav,.brand,.links,.inline,.heading,.controls,.actions,.byline,.quote,.line,.legend,.stamp{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+nav{justify-content:space-between;min-height:70px;padding:10px 0}
+.brand{font-size:21px;font-weight:720;letter-spacing:-.6px;gap:10px;text-decoration:none;color:var(--ink)}
+.brand small{border-left:1px solid var(--line);padding-left:15px;margin-left:8px;font-size:14px;color:var(--muted);letter-spacing:.08em;font-weight:500}
+.links{font-size:14px;gap:26px}
+.links a{text-decoration:none}
+.links a:hover{text-decoration:underline}
+.links .watch{background:var(--accent);color:white;display:inline-flex;align-items:center;gap:7px;border-radius:10px;padding:8px 14px}
+main{padding-bottom:48px}
+section{margin-top:32px}
+.intro{display:flex;gap:32px;align-items:center;justify-content:space-between;margin:40px 0 24px}
+.stamp{font-size:13px;letter-spacing:.06em;font-weight:600;color:var(--accent);margin-bottom:8px}
+.stamp:before{content:"";width:9px;height:9px;background:#31977e;border-radius:50%}
+h1{text-wrap:balance;font-size:clamp(26px,3.1vw,40px);line-height:1.4;letter-spacing:-.025em}
+h2{font-size:clamp(20px,2.1vw,26px);line-height:1.4;letter-spacing:-.02em}
+h3{font-size:17px;line-height:1.5}
+.intro p,.help,figcaption,.notes,.small{font-size:14px;color:var(--muted)}
+.intro p{margin-top:10px;max-width:740px}
+.byline{flex:0 0 auto;border-left:1px solid #c2d6c9;padding-left:24px;gap:26px;justify-content:space-between}
+.byline p{font-size:13px;margin:0}
+.byline strong{font-size:28px;display:block;font-weight:650;color:var(--accent);letter-spacing:-.02em}
+.panel{background:var(--white);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,2.4vw,32px)}
+.heading{justify-content:space-between;gap:14px}
+.heading a{font-size:14px}
+.tabs{display:inline-flex;padding:4px;background:#eef4f0;border-radius:12px;gap:3px;flex-wrap:wrap}
+.tabs button{border:none;background:transparent;color:var(--muted);min-height:35px;padding:6px 13px}
+.tabs button[aria-pressed=true]{background:white;box-shadow:0 1px 5px #0d594115;color:var(--accent);font-weight:650}
+.tabs button:hover{text-decoration:underline;text-underline-offset:4px}
+.chart{display:grid;grid-template-columns:168px minmax(120px,1fr) minmax(96px,auto);align-items:center;gap:15px 20px;margin:24px 0 20px}
+.chart .label{font-weight:550;font-size:15px;display:flex;align-items:center;gap:10px}
+.code{border:1px solid var(--line);font-size:13px;display:inline-grid;place-items:center;height:27px;width:27px;border-radius:8px;background:#f6f9f7;color:#3e615c;line-height:1}
+.track{position:relative;border-radius:5px;background:#eef3f0;height:21px}
+.fill{height:100%;border-radius:5px;background:#9ab9b1;transition:width .16s}
+.fill.B{background:#448d80}.fill.C{background:#07685a}
+.value{font-size:20px;text-align:right;font-weight:650;line-height:1.3}
+figcaption{border-top:1px solid var(--line);padding-top:14px;font-size:14px}
+figcaption strong{font-weight:650;color:var(--accent);margin-right:12px}
+.number{color:var(--accent);font:550 15px "Segoe UI",sans-serif;letter-spacing:.08em;display:inline-block;margin-right:8px;vertical-align:3px}
+.heading + .help{margin-top:8px}
+.controls{gap:8px;margin-top:20px}
+.controls select{font-size:14px;font-weight:600;margin-left:auto;min-width:210px}
+.controls button,.actions button{min-height:40px}
+.prompt{font-size:clamp(18px,2vw,23px);line-height:1.5;font-weight:600;margin:21px 0 3px}
+.prompt small{font-size:14px;font-weight:600;color:var(--accent);margin-right:12px}
+#difference{font-weight:650;color:var(--accent)}
+#difference.down{color:var(--bad)}
+.legend{font-size:13px;color:var(--muted);gap:18px;margin:18px 0 6px}
+.legend span:before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;background:#e9efed;margin-right:6px;vertical-align:-1px}
+.legend span:first-child:before{background:#226e5d}
+.legend span:nth-child(2):before{background:#e3bd81}
+.board{display:grid;grid-template-columns:146px repeat(5,minmax(0,1fr)) 85px;align-items:stretch;gap:8px}
+.board .col{font-size:13px;text-align:center;color:var(--muted);align-self:end}
+.board .arm{font-weight:600;font-size:14px;display:flex;align-items:center;gap:9px}
+.board .score{font-size:17px;font-weight:600;align-self:center;text-align:right}
+.board .col:last-of-type{text-align:right}
+.rank{display:flex;align-items:center;justify-content:center;gap:12px;font-weight:650;font-size:15px;min-height:52px;padding:8px 5px;border:none;border-radius:9px;background:#f0f4f2;color:#546b67}
+.rank small{font-size:12px;font-weight:500}
+.rank.g1{color:#75460b;background:#fbedd6}
+.rank.g2{color:#065243;background:#dceee2}
+.rank:hover{box-shadow:inset 0 0 0 1.5px currentColor}
+.rank[aria-pressed=true]{box-shadow:inset 0 0 0 2px #0c695b;color:#064f45;background:#c9ebd8}
+.rank.g1[aria-pressed=true]{color:#78460e;background:var(--amber);box-shadow:inset 0 0 0 2px #ad7131}
+.rank.g0[aria-pressed=true]{color:#395753;background:#e6eeec;box-shadow:inset 0 0 0 2px #627a73}
+.empty{grid-column:1/-1;padding:18px 2px;color:var(--muted)}
+#evidence{margin-top:16px;background:#f6f9f6;border-left:3px solid #89b8a5;border-radius:0 10px 10px 0;padding:13px 18px;font-size:15px}
+#evidence p{margin-top:5px}
+#evidence .small{margin-top:2px}
+#example{margin:10px 0 0}
+.notes{margin-top:16px}
+#agent{padding-top:10px}
+.metricRow{display:grid;grid-template-columns:repeat(4,1fr);margin:22px 0;gap:12px}
+.metricRow div{padding:14px 20px;border-left:2px solid #afd4c4}
+.metricRow dt{font-size:14px;color:var(--muted)}
+.metricRow dd{font-size:25px;font-weight:640;line-height:1.45;letter-spacing:-.025em}
+#turns{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0}
+#turns button{flex:auto}
+.chat{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:12px}
+.chat p{font-size:15px}
+.quote{align-items:flex-start;flex-direction:column;gap:15px}
+#tenant{background:#e3f0e9;color:#124a40;padding:12px 16px;border-radius:15px 15px 2px 15px;align-self:flex-end}
+#reply{border-left:3px solid var(--line);padding-left:14px}
+#trace{padding-left:20px;border-left:1px solid var(--line);font-size:14px;overflow-wrap:anywhere}
+#trace p{font-size:14px;margin-top:6px}
+#trace h3{font-weight:650;color:var(--accent);margin-bottom:8px}
+#trace code{display:block;margin-top:10px;font-size:12px;color:var(--muted);word-break:break-all}
+details{margin-top:22px}
+summary{cursor:pointer;font-weight:600}
+ul{list-style:none;padding:0}
+#cases{display:grid;grid-template-columns:1fr 1fr;gap:4px 24px;margin-top:16px}
+#cases li{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:9px 0;font-size:14px}
+#cases b{color:var(--accent);font-size:13px}
+#cases span{margin-left:auto;flex-shrink:0;font-size:13px;color:var(--accent)}
+#cases .failed{color:var(--bad)}
+footer{border-top:1px solid var(--line);font-size:14px;padding:24px 0 40px}
+footer .links{gap:12px 22px}
+footer p{margin-top:12px}
+@media(max-width:900px){
+  .byline{display:none}
+  .links{gap:15px}
+  .intro{margin-top:26px}
+  .chart{grid-template-columns:146px auto 98px;gap:12px}
+  .board{grid-template-columns:112px repeat(5,minmax(0,1fr)) 66px;gap:6px}
+  .board .arm{gap:6px}
+  .rank{flex-direction:column;gap:0;font-size:14px}
+  .metricRow div{padding:8px 12px}
+  .metricRow dd{font-size:22px}
+}
+@media(max-width:690px){
+  .brand small{display:none}
+  nav .links a:not(.watch){display:none}
+  .wrap{width:93%}
+  .panel{padding:18px 14px;border-radius:16px}
+  .intro{margin:26px 4px 20px}
+  section{margin-top:20px}
+  .chart{grid-template-columns:1fr auto;gap:5px 8px;margin:18px 0}
+  .chart .label{grid-column:1;gap:6px}
+  .chart .value{font-size:17px;grid-column:2}
+  .chart .track{height:14px;grid-column:1/-1;margin-bottom:10px}
+  .chart .label:nth-child(4),.chart .value:nth-child(6){grid-row:3}
+  .chart .label:first-child,.chart .value:nth-child(3){grid-row:1}
+  .chart .label:nth-child(7),.chart .value:nth-child(9){grid-row:5}
+  .tabs{display:grid;grid-template-columns:1fr 1fr;width:100%}
+  .tabs button,button,select{min-height:44px}
+  .controls{display:grid;grid-template-columns:repeat(2,1fr)}
+  .controls button{padding:5px 4px;min-height:44px}
+  .controls select{grid-column:1/-1;width:100%;font-size:16px}
+  .legend{gap:5px 12px;font-size:12px}
+  .board{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+  .board .col{display:none}
+  .board .arm{grid-column:1/4;align-self:end;margin:9px 0 0}
+  .board .score{grid-column:4/6;grid-row:var(--row);align-self:end;font-size:14px}
+  .board .score:before{content:"NDCG ";font-size:11px;font-weight:400}
+  .rank{padding:6px 0;font-size:13px}
+  .rank small{font-size:11px}
+  #evidence{padding:12px;font-size:14px}
+  .metricRow{grid-template-columns:1fr 1fr}
+  .metricRow div{padding:4px 8px}
+  .metricRow dt{font-size:13px}
+  #turns{display:grid;grid-template-columns:1fr 1fr}
+  #turns button{min-height:44px}
+  #turns button:last-child{grid-column:1/-1}
+  .chat,#cases{grid-template-columns:1fr}
+  #trace{border-left:none;border-top:1px solid var(--line);padding:15px 0 0}
+  .heading{align-items:flex-start}
+  .number{font-size:13px}
+  .intro p{font-size:14px}
+  .help{font-size:13px}
+}
+@media(max-width:355px){
+  .brand{font-size:18px}
+  .links .watch{padding:8px 10px;font-size:13px}
+  .rank{font-size:12px}
+  .legend{gap:6px}
+  .tabs button{font-size:13px;padding:5px}
+}
+@media(prefers-reduced-motion:reduce){.fill{transition:none}}
+@media print{.wrap{width:100%}nav .links,.controls,#turns,.tabs,footer{display:none}section{break-inside:avoid}.panel{padding:16px}.wrap{max-width:1100px}body{print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header><nav class="wrap" aria-label="页内导航">
+  <a class="brand" href="#home"><svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#07685a"/><path d="M6 18 16 9l10 9M9 16v11h6v-7h4v7h3" fill="none" stroke="#fff" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/><path d="m27 17 1.9 4.4L33 23l-4.1 1.4L27 29l-1.5-4.6L21 23l4.5-1.6Z" fill="#f7d79f"/></svg>RentAgent <small>实验记录</small></a>
+  <div class="links"><a href="#ranking">检索对照</a><a href="#agent">五轮对话</a><a href="parsing.html">解析首测</a><a href="#checks">业务验收</a><a class="watch" href="demo/rentagent-qwen.webm"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2v12l11-6Z"/></svg>三分钟演示</a></div>
+</nav></header>
+<main id="home" class="wrap">
+  <div class="intro"><div><div class="stamp">杭州模拟租房 · 2026 年 12 月 15 日</div>
+    <h1>重排让哪些房源进入了前五？</h1>
+    <p>固定房源和需求，对照向量检索、关键词融合与 Qwen 重排。点选任意房源，查看三组名次和公开资料。</p>
+  </div><div class="byline"><p><strong id="unitCount"></strong>合成出租单元</p><p><strong id="questionCount"></strong>保留查询</p></div></div>
+  <figure class="panel" id="ranking">
+    <div class="heading"><h2>三种检索方案</h2><div id="metrics" class="tabs" role="group" aria-label="切换检索指标"></div></div>
+    <div class="chart" id="chart"></div>
+    <figcaption aria-live="polite"><strong id="change"></strong><span id="method"></span></figcaption>
+  </figure>
+  <section class="panel" id="casesPanel">
+    <div class="heading"><h2>逐条看排序变化</h2><a href="../reports/retrieval-final.json">检索原始记录 ↗</a></div>
+    <p class="help" id="counts"></p>
+    <div class="controls" id="quick"><select id="choose" aria-label="按编号选择查询"></select></div>
+    <div aria-live="polite"><h3 class="prompt" id="prompt"></h3>
+    <div class="line help"><span id="candidates"></span><span id="difference"></span></div></div>
+    <div class="legend"><span>2 高度相关</span><span>1 部分相关</span><span>0 不相关</span></div>
+    <div class="board" id="board"></div>
+    <div id="evidence" aria-live="polite"></div>
+    <p id="example" class="small"></p>
+    <p class="notes">相关性等级由两项合成偏好自动生成，尚未经过人工复标。每条查询先执行相同的硬条件过滤。B 和 C 的候选集完全相同。</p>
+  </section>
+  <section id="agent">
+    <div class="heading"><h2>一次完整找房对话</h2><a id="agentLink" href="../reports/verified/agent-delivery-http.json">HTTP 实测记录 ↗</a></div>
+    <p class="help">真实 Qwen Plus、Embedding 和 Rerank，经本机 HTTP 和独立 stdio MCP 服务运行。业务演示使用 8 个虚构单元，通勤采用模拟路线。</p>
+    <dl class="metricRow" id="agentStats"></dl>
+    <p class="help" style="margin:0 0 20px">任务完成率只覆盖固定业务路径。<a href="parsing.html#N014">查看独立解析首测</a>，对照三种输出，看看“低于 2500 元”为什么可能仍保留 2500 元的房源。</p>
+    <div class="panel">
+      <div class="heading"><h3>从通勤追问到选定看房对象</h3><span class="small">五轮实际 SSE 记录</span></div>
+      <div id="turns" role="group" aria-label="切换对话轮次"></div>
+      <div class="chat" aria-live="polite">
+        <div class="quote"><p id="tenant"></p><p id="reply"></p></div>
+        <div id="trace"></div>
+      </div>
+      <p class="notes">这段任务在选择时段前结束。完整的人工确认、重启恢复与重复提交见下方验收记录。首回答指首个答案片段，和首条进度分开统计。</p>
+    </div>
+  </section>
+  <section id="checks" class="panel">
+    <div class="heading"><h2>模拟业务验收</h2><a href="../reports/acceptance.json">逐轮记录 ↗</a></div>
+    <p class="help">固定业务时钟，每项独立建库。使用本地解析、离线检索、SQLite 和进程内 MCP，不产生模型费用。</p>
+    <details><summary id="status"></summary><ul id="cases"></ul></details>
+  </section>
+  <noscript>请在浏览器中允许本地脚本，或直接阅读同目录下的 Markdown 报告。</noscript>
+</main>
+<footer><div class="wrap">
+  <div class="links"><a href="demo/rentagent.webm">离线版演示</a><a href="retrieval-results.md">检索分析</a><a href="agent-evaluation.md">Agent 对照</a><a href="review.html">人工复标工具</a><a href="../reports/load.md">容器负载</a><a href="../README.md">项目说明</a></div>
+  <p class="small">这里展示已保存的本机实验。切换指标、案例和对话均在浏览器内完成，不会发起模型请求或创建看房申请。</p>
+</div></footer>
+<script type="application/json" id="data">__MEASURED_DATA__</script>
+<script>
+'use strict';
+const {rag,agent,acceptance}=JSON.parse(document.getElementById('data').textContent);
+const byId=id=>document.getElementById(id);
+const el=(tag,content,cls)=>{
+  const node=document.createElement(tag);
+  if(content!==undefined)node.textContent=content;
+  if(cls)node.className=cls;
+  return node;
+};
+const txt=(id,s)=>byId(id).textContent=s;
+const button=(label,action)=>{
+  const item=el('button',label);item.type='button';item.addEventListener('click',action);return item;
+};
+const selectButton=(container,key)=>byId(container).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.key===key)));
+const arms=['A','B','C'];
+const captions=['纯向量','混合召回','混合加重排'];
+const metrics={
+  ndcg5:['NDCG@5','前五名越靠前、相关性越高，分数越高。仅计算有相关房源的查询。'],
+  recall10:['Recall@10','前十名覆盖的相关单元数，除以该查询的全部相关单元数。相关房源超过十套时，最高分会小于 1。'],
+  p95Ms:['P95 耗时','所有保留查询从检索开始到该步骤的累计耗时，含空答。两个分位数之差不等于重排本身的 P95。'],
+  averageCny:['平均费用','每条保留查询的累计模型费用估算，包含空答。三组复用同一查询向量，费用不能相加。']
+};
+txt('unitCount',rag.n);txt('questionCount',rag.questions.length);
+function changeMetric(metric){
+  selectButton('metrics',metric);
+  const chart=byId('chart');chart.replaceChildren();
+  const vals=arms.map(key=>rag.summary[key][metric]);
+  const peak=metric==='p95Ms'||metric==='averageCny'?Math.max(...vals):1;
+  const fmt=x=>metric==='p95Ms'?Math.round(x)+' ms':metric==='averageCny'?'¥'+x.toFixed(8):x.toFixed(4);
+  arms.forEach((letter,i)=>{
+    const label=el('div',undefined,'label');label.append(el('span',letter,'code'),captions[i]);
+    const track=el('div',undefined,'track'),fill=el('div',undefined,'fill '+letter);
+    track.setAttribute('aria-hidden','true');fill.style.width=100*vals[i]/peak+'%';track.append(fill);
+    chart.append(label,track,el('div',fmt(vals[i]),'value'));
+  });
+  const d=vals[2]-vals[1];
+  txt('change','C 相对 B '+(d>=0?'增加 ':'减少 ')+fmt(Math.abs(d)));
+  let method=metrics[metric][1];
+  if(metric==='recall10'){
+    const limits=rag.questions.filter(q=>q.positive>0).map(q=>Math.min(q.positive,10)/q.positive);
+    const mean=limits.reduce((sum,v)=>sum+v,0)/limits.length;
+    method+=' 其中 '+limits.filter(v=>v<1).length+' 条超过十套，逐题计算的平均理论上限为 '+mean.toFixed(4)+'。';
+  }
+  txt('method',method);
+}
+Object.entries(metrics).forEach(([key,[label]])=>{
+  const b=button(label,()=>changeMetric(key));b.dataset.key=key;byId('metrics').append(b);
+});
+changeMetric('ndcg5');
+const ranked=rag.questions.filter(q=>q.scores.A!==null);
+const gain=q=>q.scores.C-q.scores.B;
+const better=ranked.filter(q=>gain(q)>1e-8).length;
+const worse=ranked.filter(q=>gain(q)<-1e-8).length;
+txt('counts',ranked.length+' 条有相关房源的查询中，重排后有 '+better+' 条 NDCG@5 上升，'+(ranked.length-better-worse)+' 条持平，'+worse+' 条下降。其余 '+(rag.questions.length-ranked.length)+' 条在硬过滤后没有候选。');
+const drill=byId('choose');
+rag.questions.forEach(q=>{const option=el('option',q.id+' · '+q.category);option.value=q.id;drill.append(option)});
+const describe={
+  Q44:'双层窗和地板采暖同时匹配。向量前 20 漏掉 E140 和 E090，融合后两者才进入候选，重排把它们升至第 1 和第 4。',
+  Q34:'E121 提到小区花园，却没有明确写卧室朝向和采光。自动标签把内院视作朝花园的证据，值得请租客再核对。',
+  Q39:'唯一高度相关的 E124 排在第 6。它有独立阳台，资料也提到步行可达城市绿地。',
+  Q40:'和 Q39 是近义改写。唯一两项均匹配的 E124 重排后仍排第 6。'
+};
+function inspect(q,uid){
+  selectButton('board',uid);
+  const unit=rag.units[uid],box=byId('evidence');
+  const ranks=arms.map(key=>{const pos=q.rank[key].indexOf(uid);return key+(pos===-1?' 未召回':' 第 '+(pos+1)+' 名')}).join('　');
+  box.replaceChildren(el('strong',uid+' · '+unit.name+' · '+unit.district+' · '+(unit.rentalMode==='WHOLE'?'整租':'分间')+' · '+unit.monthlyRentFen/100+' 元/月'),
+    el('p',ranks,'small'),el('p',unit.publicDescription));
+}
+function showQuestion(id){
+  const q=rag.questions.find(r=>r.id===id);drill.value=id;selectButton('quick',id);
+  byId('prompt').replaceChildren(el('small',id),q.text);
+  const limit=q.positive?'，Recall@10 上限 '+(Math.min(10,q.positive)/q.positive).toFixed(4):'';
+  txt('candidates','硬过滤后 '+q.eligible+' 套，相关 '+q.positive+' 套'+limit);
+  const empty=q.scores.A===null;
+  const d=gain(q);
+  txt('difference',empty?'三组均正确空答':'NDCG@5 变化 '+(d>0?'+':'')+d.toFixed(3));
+  byId('difference').classList.toggle('down',d<0);
+  txt('example',describe[id]||'');
+  const board=byId('board');board.replaceChildren();
+  if(empty){
+    board.append(el('div','没有通过硬条件的单元，未调用查询向量或重排模型。','empty'));
+    txt('evidence','空答单列统计，不进入 Recall@10 和 NDCG@5 的均值。');return;
+  }
+  ['','第 1 名','第 2 名','第 3 名','第 4 名','第 5 名','NDCG@5'].forEach(s=>board.append(el('div',s,'col')));
+  arms.forEach((key,i)=>{
+    const label=el('div',undefined,'arm');label.append(el('span',key,'code'),captions[i]);board.append(label);
+    for(let j=0;j<5;j++){
+      const unit=q.rank[key][j];
+      if(!unit){board.append(el('div','—','rank'));continue}
+      const b=button(unit,()=>inspect(q,unit));b.dataset.key=unit;
+      b.className='rank g'+q.grades[unit];b.append(el('small',q.grades[unit]+' 级'));
+      b.setAttribute('aria-label',key+' 第 '+(j+1)+' 名 '+unit+'，相关性 '+q.grades[unit]+' 级');board.append(b);
+    }
+    const score=el('div',q.scores[key].toFixed(3),'score');
+    score.style.setProperty('--row',String(2*i+1));board.append(score);
+  });
+  inspect(q,q.rank.C[0]);
+}
+[['Q44','改善最多'],['Q34','退化最多'],['Q39','最佳排第六'],['Q60','无匹配']].forEach(([key,label])=>{
+  const b=button(label,()=>showQuestion(key));b.dataset.key=key;byId('quick').insertBefore(b,drill);
+});
+drill.addEventListener('change',()=>showQuestion(drill.value));showQuestion('Q44');
+const stats=agent.summary;
+byId('agentLink').href=agent.source;
+[['任务完成',stats.taskPass+' / '+stats.tasks],['工具策略通过',stats.toolPolicyPass+' / '+stats.turns],['整轮 P95',(stats.turnLatency.p95Ms/1000).toFixed(2)+' s'],['平均任务费用','¥'+stats.meanTaskCny.toFixed(6)]].forEach(([label,value])=>{
+  const pair=el('div');pair.append(el('dt',label),el('dd',value));byId('agentStats').append(pair);
+});
+function showTurn(index){
+  selectButton('turns',String(index));
+  const r=agent.journey[index],u=r.usage,trace=byId('trace');
+  txt('tenant',r.question);txt('reply',r.answer);trace.replaceChildren(el('h3',r.steps.join(' → ')));
+  const names={check_units:'核验单元',estimate_routes:'估算路线'};
+  if(!r.tools.length)trace.append(el('p','这轮没有调用房源或路线工具。'));
+  for(const [name,ids] of r.tools)trace.append(el('p',names[name]+'　'+ids.join('、')));
+  const reused=Object.values(r.reuse).flat();
+  if(reused.length)trace.append(el('p','沿用路线　'+reused.join('、')));
+  const over=Object.keys(r.rejected).filter(k=>r.rejected[k]==='over_time');
+  if(over.length)trace.append(el('p','超出通勤上限　'+over.join('、')));
+  trace.append(el('p','首进度 '+(r.progress/1000).toFixed(2)+' s　首回答 '+(r.answerMs/1000).toFixed(2)+' s　整轮 '+(r.ms/1000).toFixed(2)+' s'),
+    el('p',u.calls+' 次云调用，输入 '+u.inputTokens+'、输出 '+u.outputTokens+' Token，约 ¥'+u.costCny.toFixed(7)),el('code','run '+r.id));
+}
+['追问终点','核对路线','收紧预算','引用规则','选定房源'].forEach((label,i)=>{
+  const b=button((i+1)+'　'+label,()=>showTurn(i));b.dataset.key=String(i);byId('turns').append(b);
+});showTurn(2);
+txt('status',acceptance.filter(x=>x[2]==='passed').length+' / '+acceptance.length+' 项通过　查看 A01–A26');
+acceptance.forEach(([id,label,s])=>{
+  const row=el('li');row.append(el('b',id),label,el('span',s==='passed'?'通过':'失败',s));
+  byId('cases').append(row);
+});
+</script>
+</body></html>

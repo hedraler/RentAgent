@@ -1,0 +1,1918 @@
+{
+  "id": "b6c7564e44174fd2be5194d9bf8d0e05",
+  "started": "2026-12-15T13:13:40.620051+00:00",
+  "python": "3.11.9",
+  "platform": "Windows",
+  "sourceSha256": "37975694bd754da7a1b9a15b1696916f2ed9d9ede908a3a991dee5dc38e1183e",
+  "model": "qwen-plus",
+  "datasetSha256": "804f10e80a0a2353a5a7f5fcf1514a90b8a5c0320acfad5cf076582339d055a9",
+  "parserSha256": "b3172b0b40fa44a60479a29f613f9f6b87a1a97a9e64d6355f9af17add737f09",
+  "promptSha256": "0e22363ba3c8ae2a7a02b8fdddfb8264ae23fa39cd7c1cfe22726d775e8acaba",
+  "method": "Exact full state after merging a patch into the previous filters. Missing or invalid replies fail.",
+  "evaluatedFields": [
+    "district",
+    "mode",
+    "budget",
+    "minimum",
+    "cat",
+    "quiet",
+    "bathroom",
+    "minutes",
+    "station",
+    "order",
+    "commuteMode",
+    "condition",
+    "preferCat",
+    "preferBath",
+    "quietRequired",
+    "budgetExclusive",
+    "minimumExclusive",
+    "rooms",
+    "halls",
+    "minArea",
+    "maxArea",
+    "balcony",
+    "facing"
+  ],
+  "split": "unseen",
+  "records": [
+    {
+      "id": "U01",
+      "text": "月租两千零五十到两千八百五十元，想在滨江区跟人合租。",
+      "previous": {},
+      "expected": {
+        "minimum": 2050,
+        "budget": 2850,
+        "district": "滨江区",
+        "mode": "ROOM"
+      },
+      "runs": {
+        "local": {
+          "ok": true,
+          "patch": {
+            "minimum": 2050,
+            "budget": 2850,
+            "district": "滨江区",
+            "mode": "ROOM"
+          },
+          "errors": []
+        },
+        "qwen": {
+          "ok": true,
+          "patch": {
+            "district": "滨江区",
+            "mode": "ROOM",
+            "budget": 2850,
+            "minimum": 2050
+          },
+          "errors": []
+        },
+        "combined": {
+          "ok": true,
+          "patch": {
+            "district": "滨江区",
+            "mode": "ROOM",
+            "budget": 2850,
+            "minimum": 2050
+          },
+          "errors": []
+        }
+      },
+      "ms": 1107.04,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 630,
+        "outputTokens": 24,
+        "costCny": 0.000552,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "U02",
+      "text": "西湖区整租，房租每月别超过4.2千元，按月租升序看。",
+      "previous": {},
+      "expected": {
+        "district": "西湖区",
+        "mode": "WHOLE",
+        "budget": 4200,
+        "order": "rent"
+      },
+      "runs": {
+        "local": {
+          "ok": true,
+          "patch": {
+            "budget": 4200,
+            "district": "西湖区",
+            "mode": "WHOLE",
+            "order": "rent"
+          },
+          "errors": []
+        },
+        "qwen": {
+          "ok": true,
+          "patch": {
+            "district": "西湖区",
+            "mode": "WHOLE",
+            "budget": 4200,
+            "order": "rent"
+          },
+          "errors": []
+        },
+        "combined": {
+          "ok": true,
+          "patch": {
+            "district": "西湖区",
+            "mode": "WHOLE",
+            "budget": 4200,
+            "order": "rent"
+          },
+          "errors": []
+        }
+      },
+      "ms": 1073.39,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 630,
+        "outputTokens": 22,
+        "costCny": 0.000548,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "U03",
+      "text": "我每个月最多拿出三千零八十块交房租，能带猫住是前提。",
+      "previous": {},
+      "expected": {
+        "budget": 3080,
+        "cat": true
+      },
+      "runs": {
+        "local": {
+          "ok": true,
+          "patch": {
+            "budget": 3080,
+            "cat": true,
+            "preferCat": false
+          },
+          "errors": []
+        },
+        "qwen": {
+          "ok": true,
+          "patch": {
+            "budget": 3080,
+            "cat": true
+          },
+          "errors": []
+        },
+        "combined": {
+          "ok": true,
+          "patch": {
+            "budget": 3080,
+            "cat": true,
+            "preferCat": false
+          },
+          "errors": []
+        }
+      },
+      "ms": 819.83,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 627,
+        "outputTokens": 12,
+        "costCny": 0.0005256,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "U04",
+      "text": "月租从一千八起，合租的房间要带独卫，能清静点就更好了。",
+      "previous": {},
+      "expected": {
+        "minimum": 1800,
+        "mode": "ROOM",
+        "bathroom": true,
+        "quiet": true
+      },
+      "runs": {
+        "local": {
+          "ok": true,
+          "patch": {
+            "minimum": 1800,
+            "mode": "ROOM",
+            "quiet": true,
+            "quietRequired": false,
+            "bathroom": true,
+            "preferBath": false
+          },
+          "errors": []
+        },
+        "qwen": {
+          "ok": false,
+          "patch": {
+            "minimum": 1800,
+            "quiet": true,
+            "bathroom": true
+          },
+          "errors": [
+            "mode"
+          ]
+        },
+        "combined": {
+          "ok": true,
+          "patch": {
+            "minimum": 1800,
+            "quiet": true,
+            "bathroom": true,
+            "mode": "ROOM",
+            "quietRequired": false,
+            "preferBath": false
+          },
+          "errors": []
+        }
+      },
+      "ms": 968.04,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 633,
+        "outputTokens": 17,
+        "costCny": 0.0005404,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "U05",
+      "text": "只看滨江区，坐地铁去西湖文化广场站，单程控制在四十分钟以内。",
+      "previous": {},
+      "expected": {
+        "district": "滨江区",
+        "commuteMode": "地铁",
+        "station": "西湖文化广场",
+        "minutes": 40
+      },
+      "runs": {
+        "local": {
+          "ok": true,
+          "patch": {
+            "minutes": 40,
+            "commuteMode": "地铁",
+            "station": "西湖文化广场",
+            "district": "滨江区"
+          },
+          "errors": []
+        },
+        "qwen": {
+          "ok": false,
+          "patch": {
+            "district": "滨江区",
+            "minutes": 40,
+            "station": "西湖文化广场站",
+            "commuteMode": "地铁"
+          },
+          "errors": [
+            "station"
+          ]
+        },
+        "combined": {
+          "ok": true,
+          "patch": {
+            "district": "滨江区",
+            "minutes": 40,
+            "station": "西湖文化广场",
+            "commuteMode": "地铁"
+          },
+          "errors": []
+        }
+      },
+      "ms": 1291.99,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 630,
+        "outputTokens": 24,
+        "costCny": 0.000552,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "U06",
+      "text": "想找能走路去西湖文化广场地铁站的房子，步行时间上限一刻钟。",
+      "previous": {},
+      "expected": {
+        "station": "西湖文化广场",
+        "commuteMode": "步行",
+        "minutes": 15
+      },
+      "runs": {
+        "local": {
+          "ok": true,
+          "patch": {
+            "minutes": 15,
+            "commuteMode": "步行",
+            "station": "西湖文化广场"
+          },
+          "errors": []
+        },
+        "qwen": {
+          "ok": true,
+          "patch": {
+            "minutes": 15,
+            "station": "西湖文化广场",
+            "commuteMode": "步行"
+          },
+          "errors": []
+        },
+        "combined": {
+          "ok": true,
+          "patch": {
+            "minutes": 15,
+            "station": "西湖文化广场",
+            "commuteMode": "步行"
+          },
+          "errors": []
+        }
+      },
+      "ms": 1144.69,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 626,
+        "outputTokens": 18,
+        "costCny": 0.0005368,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "U07",
+      "text": "我住的地方得在西湖区，工作地点在滨和路站，先看通勤最快的。",
+      "previous": {},
+      "expected": {
+        "district": "西湖区",
+        "station": "滨和路",
+        "order": "route"
+      },
+      "runs": {
+        "local": {
+          "ok": true,
+          "patch": {
+            "station": "滨和路",
+            "district": "西湖区",
+            "order": "route"
+          },
+          "errors": []
+        },
+        "qwen": {
+          "ok": true,
+          "patch": {
+            "district": "西湖区",
+            "station": "滨和路",
+            "order": "route"
+          },
+          "errors": []
+        },
+        "combined": {
+          "ok": true,
+          "patch": {
+            "district": "西湖区",
+            "station": "滨和路",
+            "order": "route"
+          },
+          "errors": []
+        }
+      },
+      "ms": 1123.66,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 631,
+        "outputTokens": 16,
+        "costCny": 0.0005368,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "U08",
+      "text": "周日中午十二点前得赶到武林广场站，坐公交的话全程最多五十分钟。",
+      "previous": {},
+      "expected": {
+        "condition": "周末12:00前到达",
+        "station": "武林广场",
+        "commuteMode": "公交",
+        "minutes": 50
+      },
+      "runs": {
+        "local": {
+          "ok": true,
+          "patch": {
+            "minutes": 50,
+            "commuteMode": "公交",
+            "condition": "周末12:00前到达",
+            "station": "武林广场"
+          },
+          "errors": []
+        },
+        "qwen": {
+          "ok": true,
+          "patch": {
+            "minutes": 50,
+            "station": "武林广场",
+            "commuteMode": "公交",
+            "condition": "周末12:00前到达"
+          },
+          "errors": []
+        },
+        "combined": {
+          "ok": true,
+          "patch": {
+            "minutes": 50,
+            "station": "武林广场",
+            "commuteMode": "公交",
+            "condition": "周末12:00前到达"
+          },
+          "errors": []
+        }
+      },
+      "ms": 1564.37,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 629,
+        "outputTokens": 28,
+        "costCny": 0.0005592,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "U09",
+      "text": "平时周一到周五早晨七点一刻从家出发，骑车去江陵路站。",
+      "previous": {},
+      "expected": {
+        "condition": "工作日07:15出发",
+        "commuteMode": "骑行",
+        "station": "江陵路"
+      },
+      "runs": {
+        "local": {
+          "ok": true,
+          "patch": {
+            "commuteMode": "骑行",
+            "condition": "工作日07:15出发",
+            "station": "江陵路"
+          },
+          "errors": []
+        },
+        "qwen": {
+          "ok": false,
+          "patch": {
+            "station": "江陵路站",
+            "commuteMode": "骑行",
+            "condition": "工作日07:15出发"
+          },
+          "errors": [
+            "station"
+          ]
+        },
+        "combined": {
+          "ok": true,
+          "patch": {
+            "station": "江陵路",
+            "commuteMode": "骑行",
+            "condition": "工作日07:15出发"
+          },
+          "errors": []
+        }
+      },
+      "ms": 1251.7,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 629,
+        "outputTokens": 25,
+        "costCny": 0.0005532,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "U10",
+      "text": "工作日晚上八点半前要到凤起路站，我自己开车去，车程别超过二十五分钟。",
+      "previous": {},
+      "expected": {
+        "condition": "工作日20:30前到达",
+        "station": "凤起路",
+        "commuteMode": "驾车",
+        "minutes": 25
+      },
+      "runs": {
+        "local": {
+          "ok": true,
+          "patch": {
+            "minutes": 25,
+            "commuteMode": "驾车",
+            "condition": "工作日20:30前到达",
+            "station": "凤起路"
+          },
+          "errors": []
+        },
+        "qwen": {
+          "ok": true,
+          "patch": {
+            "minutes": 25,
+            "station": "凤起路",
+            "commuteMode": "驾车",
+            "condition": "工作日20:30前到达"
+          },
+          "errors": []
+        },
+        "combined": {
+          "ok": true,
+          "patch": {
+            "minutes": 25,
+            "station": "凤起路",
+            "commuteMode": "驾车",
+            "condition": "工作日20:30前到达"
+          },
+          "errors": []
+        }
+      },
+      "ms": 1245.37,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 633,
+        "outputTokens": 30,
+        "costCny": 0.0005664,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "U11",
+      "text": "周六14:05从家出门，搭地铁到龙翔桥站，月租上限是3600元。",
+      "previous": {},
+      "expected": {
+        "condition": "周末14:05出发",
+        "commuteMode": "地铁",
+        "station": "龙翔桥",
+        "budget": 3600
+      },
+      "runs": {
+        "local": {
+          "ok": true,
+          "patch": {
+            "budget": 3600,
+            "commuteMode": "地铁",
+            "condition": "周末14:05出发",
+            "station": "龙翔桥"
+          },
+          "errors": []
+        },
+        "qwen": {
+          "ok": true,
+          "patch": {
+            "budget": 3600,
+            "station": "龙翔桥",
+            "commuteMode": "地铁",
+            "condition": "周末14:05出发"
+          },
+          "errors": []
+        },
+        "combined": {
+          "ok": true,
+          "patch": {
+            "budget": 3600,
+            "station": "龙翔桥",
+            "commuteMode": "地铁",
+            "condition": "周末14:05出发"
+          },
+          "errors": []
+        }
+      },
+      "ms": 1522.82,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 637,
+        "outputTokens": 30,
+        "costCny": 0.0005696,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "U12",
+      "text": "每月房租不高于2900，工作日早上8点50分前到江陵路站，路上最多用32分钟。",
+      "previous": {},
+      "expected": {
+        "budget": 2900,
+        "condition": "工作日08:50前到达",
+        "station": "江陵路",
+        "minutes": 32
+      },
+      "runs": {
+        "local": {
+          "ok": true,
+          "patch": {
+            "budget": 2900,
+            "minutes": 32,
+            "condition": "工作日08:50前到达",
+            "station": "江陵路"
+          },
+          "errors": []
+        },
+        "qwen": {
+          "ok": false,
+          "patch": {
+            "budget": 2900,
+            "minutes": 32,
+            "station": "江陵路站",
+            "condition": "工作日08:50前到达"
+          },
+          "errors": [
+            "station"
+          ]
+        },
+        "combined": {
+          "ok": true,
+          "patch": {
+            "budget": 2900,
+            "minutes": 32,
+            "station": "江陵路",
+            "condition": "工作日08:50前到达"
+          },
+          "errors": []
+        }
+      },
+      "ms": 1244.45,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 640,
+        "outputTokens": 32,
+        "costCny": 0.000576,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "U13",
+      "text": "能养猫、带独卫，这两样有的话都加分，没有也能租。",
+      "previous": {},
+      "expected": {
+        "preferCat": true,
+        "preferBath": true
+      },
+      "runs": {
+        "local": {
+          "ok": true,
+          "patch": {
+            "preferCat": true,
+            "cat": false,
+            "bathroom": false,
+            "preferBath": true
+          },
+          "errors": []
+        },
+        "qwen": {
+          "ok": true,
+          "patch": {
+            "preferCat": true,
+            "preferBath": true
+          },
+          "errors": []
+        },
+        "combined": {
+          "ok": true,
+          "patch": {
+            "preferCat": true,
+            "preferBath": true,
+            "cat": false,
+            "bathroom": false
+          },
+          "errors": []
+        }
+      },
+      "ms": 889.12,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 628,
+        "outputTokens": 13,
+        "costCny": 0.0005284,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "U14",
+      "text": "只租合租房里的一间，猫必须能带过去，卫生间共用没问题。",
+      "previous": {},
+      "expected": {
+        "mode": "ROOM",
+        "cat": true
+      },
+      "runs": {
+        "local": {
+          "ok": true,
+          "patch": {
+            "mode": "ROOM",
+            "cat": true,
+            "preferCat": false
+          },
+          "errors": []
+        },
+        "qwen": {
+          "ok": true,
+          "patch": {
+            "mode": "ROOM",
+            "cat": true,
+            "bathroom": false
+          },
+          "errors": []
+        },
+        "combined": {
+          "ok": true,
+          "patch": {
+            "mode": "ROOM",
+            "cat": true,
+            "bathroom": false,
+            "preferCat": false
+          },
+          "errors": []
+        }
+      },
+      "ms": 878.06,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 628,
+        "outputTokens": 14,
+        "costCny": 0.0005304,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "U15",
+      "text": "我在家录音，周围越安静越好。房东如果同意养猫就更合心意了。",
+      "previous": {},
+      "expected": {
+        "quiet": true,
+        "preferCat": true
+      },
+      "runs": {
+        "local": {
+          "ok": true,
+          "patch": {
+            "preferCat": true,
+            "cat": false,
+            "quiet": true,
+            "quietRequired": false
+          },
+          "errors": []
+        },
+        "qwen": {
+          "ok": true,
+          "patch": {
+            "quiet": true,
+            "preferCat": true
+          },
+          "errors": []
+        },
+        "combined": {
+          "ok": true,
+          "patch": {
+            "quiet": true,
+            "preferCat": true,
+            "quietRequired": false,
+            "cat": false
+          },
+          "errors": []
+        }
+      },
+      "ms": 836.12,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 629,
+        "outputTokens": 11,
+        "costCny": 0.0005252,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "U16",
+      "text": "整套出租的房源里，先按到江陵路地铁站的步行时间从短到长排。",
+      "previous": {},
+      "expected": {
+        "mode": "WHOLE",
+        "order": "route",
+        "station": "江陵路",
+        "commuteMode": "步行"
+      },
+      "runs": {
+        "local": {
+          "ok": true,
+          "patch": {
+            "commuteMode": "步行",
+            "station": "江陵路",
+            "mode": "WHOLE",
+            "order": "route"
+          },
+          "errors": []
+        },
+        "qwen": {
+          "ok": false,
+          "patch": {
+            "mode": "WHOLE",
+            "minutes": null,
+            "station": "江陵路",
+            "order": "route"
+          },
+          "errors": [
+            "commuteMode"
+          ]
+        },
+        "combined": {
+          "ok": true,
+          "patch": {
+            "mode": "WHOLE",
+            "station": "江陵路",
+            "order": "route",
+            "commuteMode": "步行"
+          },
+          "errors": []
+        }
+      },
+      "ms": 1028.64,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 633,
+        "outputTokens": 20,
+        "costCny": 0.0005464,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "U17",
+      "text": "租金下限往上提150块，上限不动。",
+      "previous": {
+        "minimum": 2000,
+        "budget": 2950,
+        "district": "滨江区"
+      },
+      "expected": {
+        "minimum": 2150
+      },
+      "runs": {
+        "local": {
+          "ok": true,
+          "patch": {
+            "minimum": 2150
+          },
+          "errors": []
+        },
+        "qwen": {
+          "ok": true,
+          "patch": {
+            "minimum": 2150
+          },
+          "errors": []
+        },
+        "combined": {
+          "ok": true,
+          "patch": {
+            "minimum": 2150
+          },
+          "errors": []
+        }
+      },
+      "ms": 785.26,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 645,
+        "outputTokens": 9,
+        "costCny": 0.000534,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "U18",
+      "text": "房租最高能接受的数比之前少一成，最低的那条就不要了。",
+      "previous": {
+        "minimum": 2400,
+        "budget": 3800,
+        "mode": "WHOLE"
+      },
+      "expected": {
+        "minimum": null,
+        "budget": 3420
+      },
+      "runs": {
+        "local": {
+          "ok": true,
+          "patch": {
+            "minimum": null,
+            "budget": 3420
+          },
+          "errors": []
+        },
+        "qwen": {
+          "ok": true,
+          "patch": {
+            "budget": 3420,
+            "minimum": null
+          },
+          "errors": []
+        },
+        "combined": {
+          "ok": true,
+          "patch": {
+            "budget": 3420,
+            "minimum": null
+          },
+          "errors": []
+        }
+      },
+      "ms": 880.35,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 652,
+        "outputTokens": 14,
+        "costCny": 0.0005496,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "U19",
+      "text": "月租区间整体往下挪两百元，上下限都减两百。",
+      "previous": {
+        "minimum": 2500,
+        "budget": 3300,
+        "order": "rent"
+      },
+      "expected": {
+        "minimum": 2300,
+        "budget": 3100
+      },
+      "runs": {
+        "local": {
+          "ok": true,
+          "patch": {
+            "minimum": 2300,
+            "budget": 3100
+          },
+          "errors": []
+        },
+        "qwen": {
+          "ok": true,
+          "patch": {
+            "budget": 3100,
+            "minimum": 2300
+          },
+          "errors": []
+        },
+        "combined": {
+          "ok": true,
+          "patch": {
+            "budget": 3100,
+            "minimum": 2300
+          },
+          "errors": []
+        }
+      },
+      "ms": 964.47,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 648,
+        "outputTokens": 18,
+        "costCny": 0.0005544,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "U20",
+      "text": "把月租范围重新定在2200到2750，租法改为合租。",
+      "previous": {
+        "minimum": 3000,
+        "budget": 4300,
+        "mode": "WHOLE",
+        "preferBath": true
+      },
+      "expected": {
+        "minimum": 2200,
+        "budget": 2750,
+        "mode": "ROOM"
+      },
+      "runs": {
+        "local": {
+          "ok": true,
+          "patch": {
+            "minimum": 2200,
+            "budget": 2750,
+            "mode": "ROOM"
+          },
+          "errors": []
+        },
+        "qwen": {
+          "ok": true,
+          "patch": {
+            "mode": "ROOM",
+            "budget": 2750,
+            "minimum": 2200
+          },
+          "errors": []
+        },
+        "combined": {
+          "ok": true,
+          "patch": {
+            "mode": "ROOM",
+            "budget": 2750,
+            "minimum": 2200
+          },
+          "errors": []
+        }
+      },
+      "ms": 1258.52,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 662,
+        "outputTokens": 24,
+        "costCny": 0.0005776,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "U21",
+      "text": "每月租金多少都行，换成按通勤用时从短到长排。",
+      "previous": {
+        "minimum": 1900,
+        "budget": 3200,
+        "order": "rent",
+        "station": "江陵路",
+        "minutes": 25
+      },
+      "expected": {
+        "minimum": null,
+        "budget": null,
+        "order": "route"
+      },
+      "runs": {
+        "local": {
+          "ok": true,
+          "patch": {
+            "budget": null,
+            "minimum": null,
+            "order": "route"
+          },
+          "errors": []
+        },
+        "qwen": {
+          "ok": true,
+          "patch": {
+            "budget": null,
+            "minimum": null,
+            "order": "route"
+          },
+          "errors": []
+        },
+        "combined": {
+          "ok": true,
+          "patch": {
+            "budget": null,
+            "minimum": null,
+            "order": "route"
+          },
+          "errors": []
+        }
+      },
+      "ms": 934.01,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 664,
+        "outputTokens": 16,
+        "costCny": 0.0005632,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "U22",
+      "text": "不限定租哪种房了，整套和合租单间都看看，但必须带独卫。",
+      "previous": {
+        "mode": "ROOM",
+        "budget": 3200,
+        "preferBath": true
+      },
+      "expected": {
+        "mode": null,
+        "preferBath": false,
+        "bathroom": true
+      },
+      "runs": {
+        "local": {
+          "ok": true,
+          "patch": {
+            "mode": null,
+            "bathroom": true,
+            "preferBath": false
+          },
+          "errors": []
+        },
+        "qwen": {
+          "ok": true,
+          "patch": {
+            "mode": null,
+            "bathroom": true,
+            "preferBath": false
+          },
+          "errors": []
+        },
+        "combined": {
+          "ok": true,
+          "patch": {
+            "mode": null,
+            "bathroom": true,
+            "preferBath": false
+          },
+          "errors": []
+        }
+      },
+      "ms": 987.78,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 652,
+        "outputTokens": 18,
+        "costCny": 0.0005576,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "U23",
+      "text": "猫留在父母家，房东让不让养都无所谓了。卫生间我还是得单独用。",
+      "previous": {
+        "cat": true,
+        "bathroom": true,
+        "mode": "ROOM"
+      },
+      "expected": {
+        "cat": false
+      },
+      "runs": {
+        "local": {
+          "ok": true,
+          "patch": {
+            "cat": false,
+            "preferCat": false,
+            "bathroom": true,
+            "preferBath": false
+          },
+          "errors": []
+        },
+        "qwen": {
+          "ok": true,
+          "patch": {
+            "cat": false,
+            "bathroom": true,
+            "preferCat": false,
+            "preferBath": false
+          },
+          "errors": []
+        },
+        "combined": {
+          "ok": true,
+          "patch": {
+            "cat": false,
+            "bathroom": true,
+            "preferCat": false,
+            "preferBath": false
+          },
+          "errors": []
+        }
+      },
+      "ms": 1157.89,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 643,
+        "outputTokens": 24,
+        "costCny": 0.0005624,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "U24",
+      "text": "能养猫现在只算加分，别因为不能养就筛掉。独卫也不用再优先了。",
+      "previous": {
+        "cat": true,
+        "preferBath": true,
+        "quiet": true
+      },
+      "expected": {
+        "cat": false,
+        "preferCat": true,
+        "preferBath": false
+      },
+      "runs": {
+        "local": {
+          "ok": true,
+          "patch": {
+            "preferCat": true,
+            "cat": false,
+            "bathroom": false,
+            "preferBath": false
+          },
+          "errors": []
+        },
+        "qwen": {
+          "ok": true,
+          "patch": {
+            "cat": false,
+            "bathroom": false,
+            "preferCat": true,
+            "preferBath": false
+          },
+          "errors": []
+        },
+        "combined": {
+          "ok": true,
+          "patch": {
+            "cat": false,
+            "bathroom": false,
+            "preferCat": true,
+            "preferBath": false
+          },
+          "errors": []
+        }
+      },
+      "ms": 1112.99,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 648,
+        "outputTokens": 24,
+        "costCny": 0.0005664,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "U25",
+      "text": "之前说要独卫那条取消吧，共用也完全没关系，另加一条必须能养猫。",
+      "previous": {
+        "bathroom": true,
+        "district": "西湖区",
+        "budget": 2800
+      },
+      "expected": {
+        "bathroom": false,
+        "cat": true
+      },
+      "runs": {
+        "local": {
+          "ok": true,
+          "patch": {
+            "cat": true,
+            "preferCat": false,
+            "bathroom": false,
+            "preferBath": false
+          },
+          "errors": []
+        },
+        "qwen": {
+          "ok": true,
+          "patch": {
+            "cat": true,
+            "bathroom": false,
+            "preferBath": false
+          },
+          "errors": []
+        },
+        "combined": {
+          "ok": true,
+          "patch": {
+            "cat": true,
+            "bathroom": false,
+            "preferBath": false,
+            "preferCat": false
+          },
+          "errors": []
+        }
+      },
+      "ms": 1012.37,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 653,
+        "outputTokens": 18,
+        "costCny": 0.0005584,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "U26",
+      "text": "不限定住在哪个区了，目的地改成西湖文化广场站。",
+      "previous": {
+        "district": "滨江区",
+        "station": "凤起路",
+        "minutes": 45,
+        "commuteMode": "公交"
+      },
+      "expected": {
+        "district": null,
+        "station": "西湖文化广场"
+      },
+      "runs": {
+        "local": {
+          "ok": true,
+          "patch": {
+            "station": "西湖文化广场",
+            "district": null
+          },
+          "errors": []
+        },
+        "qwen": {
+          "ok": false,
+          "patch": {
+            "district": null,
+            "minutes": null,
+            "station": "西湖文化广场"
+          },
+          "errors": [
+            "minutes"
+          ]
+        },
+        "combined": {
+          "ok": true,
+          "patch": {
+            "district": null,
+            "station": "西湖文化广场"
+          },
+          "errors": []
+        }
+      },
+      "ms": 994.88,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 651,
+        "outputTokens": 18,
+        "costCny": 0.0005568,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "U27",
+      "text": "我想搬去滨江区，上班还是去西湖文化广场站。",
+      "previous": {
+        "district": "西湖区",
+        "station": "西湖文化广场",
+        "order": "route"
+      },
+      "expected": {
+        "district": "滨江区"
+      },
+      "runs": {
+        "local": {
+          "ok": true,
+          "patch": {
+            "station": "西湖文化广场",
+            "district": "滨江区"
+          },
+          "errors": []
+        },
+        "qwen": {
+          "ok": true,
+          "patch": {
+            "district": "滨江区",
+            "station": "西湖文化广场"
+          },
+          "errors": []
+        },
+        "combined": {
+          "ok": true,
+          "patch": {
+            "district": "滨江区",
+            "station": "西湖文化广场"
+          },
+          "errors": []
+        }
+      },
+      "ms": 943.07,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 642,
+        "outputTokens": 15,
+        "costCny": 0.0005436,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "U28",
+      "text": "上班地点从西湖文化广场站换到江陵路站，住的区不变。",
+      "previous": {
+        "station": "西湖文化广场",
+        "district": "拱墅区",
+        "minutes": 40
+      },
+      "expected": {
+        "station": "江陵路"
+      },
+      "runs": {
+        "local": {
+          "ok": true,
+          "patch": {
+            "station": "江陵路"
+          },
+          "errors": []
+        },
+        "qwen": {
+          "ok": true,
+          "patch": {
+            "district": "拱墅区",
+            "station": "江陵路"
+          },
+          "errors": []
+        },
+        "combined": {
+          "ok": true,
+          "patch": {
+            "station": "江陵路"
+          },
+          "errors": []
+        }
+      },
+      "ms": 1020.19,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 649,
+        "outputTokens": 16,
+        "costCny": 0.0005512,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "U29",
+      "text": "通勤最多可以比原来多花十分钟，月租上限别变。",
+      "previous": {
+        "minutes": 25,
+        "budget": 3100,
+        "station": "武林广场"
+      },
+      "expected": {
+        "minutes": 35
+      },
+      "runs": {
+        "local": {
+          "ok": true,
+          "patch": {
+            "minutes": 35
+          },
+          "errors": []
+        },
+        "qwen": {
+          "ok": true,
+          "patch": {
+            "minutes": 35
+          },
+          "errors": []
+        },
+        "combined": {
+          "ok": true,
+          "patch": {
+            "minutes": 35
+          },
+          "errors": []
+        }
+      },
+      "ms": 825.54,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 646,
+        "outputTokens": 7,
+        "costCny": 0.0005308,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "U30",
+      "text": "以后步行上班，到滨和路站最多走十二分钟。",
+      "previous": {
+        "station": "江陵路",
+        "commuteMode": "骑行",
+        "minutes": 22,
+        "quiet": true
+      },
+      "expected": {
+        "commuteMode": "步行",
+        "station": "滨和路",
+        "minutes": 12
+      },
+      "runs": {
+        "local": {
+          "ok": true,
+          "patch": {
+            "minutes": 12,
+            "commuteMode": "步行",
+            "station": "滨和路"
+          },
+          "errors": []
+        },
+        "qwen": {
+          "ok": true,
+          "patch": {
+            "minutes": 12,
+            "station": "滨和路",
+            "commuteMode": "步行"
+          },
+          "errors": []
+        },
+        "combined": {
+          "ok": true,
+          "patch": {
+            "minutes": 12,
+            "station": "滨和路",
+            "commuteMode": "步行"
+          },
+          "errors": []
+        }
+      },
+      "ms": 1137.92,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 649,
+        "outputTokens": 18,
+        "costCny": 0.0005552,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "U31",
+      "text": "不用管通勤目的地和路上花多久了，改按月租由低到高排。",
+      "previous": {
+        "station": "龙翔桥",
+        "minutes": 30,
+        "order": "route",
+        "budget": 2900
+      },
+      "expected": {
+        "station": null,
+        "minutes": null,
+        "order": "rent"
+      },
+      "runs": {
+        "local": {
+          "ok": true,
+          "patch": {
+            "minutes": null,
+            "station": null,
+            "order": "rent",
+            "condition": "工作日09:00前到达",
+            "commuteMode": "地铁"
+          },
+          "errors": []
+        },
+        "qwen": {
+          "ok": true,
+          "patch": {
+            "minutes": null,
+            "station": null,
+            "order": "rent"
+          },
+          "errors": []
+        },
+        "combined": {
+          "ok": true,
+          "patch": {
+            "minutes": null,
+            "station": null,
+            "order": "rent",
+            "commuteMode": "地铁",
+            "condition": "工作日09:00前到达"
+          },
+          "errors": []
+        }
+      },
+      "ms": 1213.8,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 658,
+        "outputTokens": 16,
+        "costCny": 0.0005584,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "U32",
+      "text": "我改坐地铁了，工作日早上九点前到就可以。",
+      "previous": {
+        "station": "江陵路",
+        "commuteMode": "驾车",
+        "condition": "周末10:30出发",
+        "minutes": 40
+      },
+      "expected": {
+        "commuteMode": "地铁",
+        "condition": "工作日09:00前到达"
+      },
+      "runs": {
+        "local": {
+          "ok": true,
+          "patch": {
+            "commuteMode": "地铁",
+            "condition": "工作日09:00前到达"
+          },
+          "errors": []
+        },
+        "qwen": {
+          "ok": false,
+          "patch": {
+            "minutes": null,
+            "commuteMode": "地铁",
+            "condition": "工作日09:00前到达"
+          },
+          "errors": [
+            "minutes"
+          ]
+        },
+        "combined": {
+          "ok": true,
+          "patch": {
+            "commuteMode": "地铁",
+            "condition": "工作日09:00前到达"
+          },
+          "errors": []
+        }
+      },
+      "ms": 1216.15,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 657,
+        "outputTokens": 27,
+        "costCny": 0.0005796,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "U33",
+      "text": "把出门时间调到周末下午两点二十，还是骑车。",
+      "previous": {
+        "station": "凤起路",
+        "commuteMode": "骑行",
+        "condition": "工作日07:30出发"
+      },
+      "expected": {
+        "condition": "周末14:20出发"
+      },
+      "runs": {
+        "local": {
+          "ok": true,
+          "patch": {
+            "commuteMode": "骑行",
+            "condition": "周末14:20出发"
+          },
+          "errors": []
+        },
+        "qwen": {
+          "ok": true,
+          "patch": {
+            "commuteMode": "骑行",
+            "condition": "周末14:20出发"
+          },
+          "errors": []
+        },
+        "combined": {
+          "ok": true,
+          "patch": {
+            "commuteMode": "骑行",
+            "condition": "周末14:20出发"
+          },
+          "errors": []
+        }
+      },
+      "ms": 1059.55,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 650,
+        "outputTokens": 17,
+        "costCny": 0.000554,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "U34",
+      "text": "周六上午十点半前到就行，不用再卡总时长了。",
+      "previous": {
+        "station": "武林广场",
+        "condition": "工作日08:15前到达",
+        "minutes": 35,
+        "commuteMode": "公交"
+      },
+      "expected": {
+        "condition": "周末10:30前到达",
+        "minutes": null
+      },
+      "runs": {
+        "local": {
+          "ok": true,
+          "patch": {
+            "minutes": null,
+            "condition": "周末10:30前到达"
+          },
+          "errors": []
+        },
+        "qwen": {
+          "ok": true,
+          "patch": {
+            "minutes": null,
+            "condition": "周末10:30前到达"
+          },
+          "errors": []
+        },
+        "combined": {
+          "ok": true,
+          "patch": {
+            "minutes": null,
+            "condition": "周末10:30前到达"
+          },
+          "errors": []
+        }
+      },
+      "ms": 1005.98,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 659,
+        "outputTokens": 18,
+        "costCny": 0.0005632,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "U35",
+      "text": "不用特意找清静的，按默认匹配度来排，房租最多三千二百五十元。",
+      "previous": {
+        "quiet": true,
+        "order": "route",
+        "station": "江陵路",
+        "budget": 3100
+      },
+      "expected": {
+        "quiet": false,
+        "order": "match",
+        "budget": 3250
+      },
+      "runs": {
+        "local": {
+          "ok": true,
+          "patch": {
+            "budget": 3250,
+            "quiet": false,
+            "quietRequired": false,
+            "order": "match"
+          },
+          "errors": []
+        },
+        "qwen": {
+          "ok": true,
+          "patch": {
+            "budget": 3250,
+            "quiet": false,
+            "order": "match"
+          },
+          "errors": []
+        },
+        "combined": {
+          "ok": true,
+          "patch": {
+            "budget": 3250,
+            "quiet": false,
+            "order": "match",
+            "quietRequired": false
+          },
+          "errors": []
+        }
+      },
+      "ms": 948.94,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 656,
+        "outputTokens": 16,
+        "costCny": 0.0005568,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "U36",
+      "text": "区域和租法都放开吧，只保留每月不超过三千块和允许带猫这两条硬要求。",
+      "previous": {
+        "district": "西湖区",
+        "mode": "WHOLE",
+        "budget": 3000,
+        "cat": true
+      },
+      "expected": {
+        "district": null,
+        "mode": null
+      },
+      "runs": {
+        "local": {
+          "ok": true,
+          "patch": {
+            "budget": 3000,
+            "district": null,
+            "mode": null,
+            "cat": true,
+            "preferCat": false
+          },
+          "errors": []
+        },
+        "qwen": {
+          "ok": true,
+          "patch": {
+            "district": null,
+            "mode": null,
+            "budget": 3000,
+            "cat": true,
+            "preferCat": false
+          },
+          "errors": []
+        },
+        "combined": {
+          "ok": true,
+          "patch": {
+            "district": null,
+            "mode": null,
+            "budget": 3000,
+            "cat": true,
+            "preferCat": false
+          },
+          "errors": []
+        }
+      },
+      "ms": 1296.02,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 658,
+        "outputTokens": 30,
+        "costCny": 0.0005864,
+        "unsettledCny": 0.0
+      }
+    }
+  ],
+  "usage": {
+    "calls": 36,
+    "inputTokens": 23135,
+    "outputTokens": 699,
+    "costCny": 0.019906,
+    "unsettledCny": 0.0
+  },
+  "modelAttemptedItems": 36,
+  "clarifications": [],
+  "latency": {
+    "n": 36,
+    "p50Ms": 1028.64,
+    "p95Ms": 1522.82,
+    "maxMs": 1564.37
+  },
+  "summary": {
+    "local": {
+      "count": 36,
+      "success": 36,
+      "accuracy": 1.0,
+      "failures": []
+    },
+    "qwen": {
+      "count": 36,
+      "success": 29,
+      "accuracy": 0.8055555555555556,
+      "failures": [
+        "U04",
+        "U05",
+        "U09",
+        "U12",
+        "U16",
+        "U26",
+        "U32"
+      ]
+    },
+    "combined": {
+      "count": 36,
+      "success": 36,
+      "accuracy": 1.0,
+      "failures": []
+    }
+  },
+  "fallback": []
+}

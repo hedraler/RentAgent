@@ -1,0 +1,83 @@
+name: rent-agent
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: rent_agent
+      MYSQL_USER: rent
+      MYSQL_PASSWORD: ${RENT_DB_PASSWORD:?Run deploy/manage.py init}
+      MYSQL_ROOT_PASSWORD: ${RENT_DB_ROOT_PASSWORD:?Run deploy/manage.py init}
+    command: [--ngram-token-size=2, --character-set-server=utf8mb4, --collation-server=utf8mb4_bin, --innodb-buffer-pool-size=192M, --max-connections=40]
+    volumes:
+      - mysql:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=$$MYSQL_PASSWORD mysql --protocol TCP -urent -D rent_agent -Nse 'SELECT 1' > /dev/null"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+    mem_limit: 1g
+    restart: unless-stopped
+  redis:
+    image: redis:7.4
+    command: [redis-server, --maxmemory, 96mb, --maxmemory-policy, allkeys-lru, --save, "", --appendonly, "no"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 8
+    mem_limit: 160m
+    restart: unless-stopped
+  api:
+    image: rentagent-api:${RENT_TAG:-dev}
+    build: .
+    init: true
+    volumes:
+      - state:/app/runtime
+    environment:
+      RENT_SOURCE: demo
+      RENT_PARSER: local
+      RENT_VECTORS: offline
+      RENT_RERANK: "${RENT_RERANK:-1}"
+      RENT_MILVUS: "1"
+      RENT_SECURE_COOKIE: "${RENT_SECURE_COOKIE:-0}"
+      RENT_RATE_LIMIT: "${RENT_RATE_LIMIT:-60}"
+      RENT_MCP: stdio
+      RENT_MYSQL_URL: mysql://rent:${RENT_DB_PASSWORD:?Run deploy/manage.py init}@mysql:3306/rent_agent
+      RENT_REDIS_URL: redis://redis:6379/0
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "2"
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8018/api/agent/v1/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 8
+      start_period: 30s
+    mem_limit: 2304m
+    cpus: 2.0
+    restart: unless-stopped
+  web:
+    image: rentagent-web:${RENT_TAG:-dev}
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile.web
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${RENT_PORT:-8018}:8080"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/api/agent/v1/health"]
+      interval: 10s
+      timeout: 4s
+      retries: 4
+    mem_limit: 96m
+    restart: unless-stopped
+volumes:
+  mysql:
+  state:
+

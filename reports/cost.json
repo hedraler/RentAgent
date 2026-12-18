@@ -1,0 +1,138 @@
+{
+  "note": "按本地账本估算，真实账单未核实。模型按中国内地短文本、非思考模式计价，不含折扣和免费额度。地图按单次费用上限记账，不计 Token。每次请求尝试计一次，含重试。未结算预留单列，不计入已记费用。耗时只统计记录了正数用时的请求，未计时处显示为“—”。",
+  "pricingReference": "https://help.aliyun.com/zh/model-studio/model-pricing",
+  "unitsPerCny": 10000000,
+  "ratesPerTokenUnits": {
+    "qwen-plus": {
+      "input": 8,
+      "output": 20
+    },
+    "text-embedding-v4": {
+      "input": 5,
+      "output": 0
+    },
+    "qwen3-rerank": {
+      "input": 5,
+      "output": 0
+    }
+  },
+  "total": {
+    "requests": 3073,
+    "inputTokens": 1676971,
+    "outputTokens": 47193,
+    "costUnits": 13279334,
+    "reservedUnits": 0,
+    "costCny": 1.3279334,
+    "reservedCny": 0.0,
+    "timedRequests": 3073,
+    "meanMs": 921.19,
+    "maxMs": 2500.29
+  },
+  "groups": [
+    {
+      "model": "qwen-plus",
+      "kind": "compare_skill",
+      "status": "ok",
+      "requests": 4,
+      "inputTokens": 908,
+      "outputTokens": 130,
+      "costUnits": 9864,
+      "reservedUnits": 0,
+      "costCny": 0.0009864,
+      "reservedCny": 0.0,
+      "timedRequests": 4,
+      "meanMs": 1419.52,
+      "maxMs": 1592.58
+    },
+    {
+      "model": "qwen-plus",
+      "kind": "parse",
+      "status": "ok",
+      "requests": 1996,
+      "inputTokens": 1174871,
+      "outputTokens": 35199,
+      "costUnits": 10102948,
+      "reservedUnits": 0,
+      "costCny": 1.0102948,
+      "reservedCny": 0.0,
+      "timedRequests": 1996,
+      "meanMs": 1023.36,
+      "maxMs": 2081.48
+    },
+    {
+      "model": "qwen-plus",
+      "kind": "route_specialist",
+      "status": "ok",
+      "requests": 18,
+      "inputTokens": 2536,
+      "outputTokens": 306,
+      "costUnits": 26408,
+      "reservedUnits": 0,
+      "costCny": 0.0026408,
+      "reservedCny": 0.0,
+      "timedRequests": 18,
+      "meanMs": 976.46,
+      "maxMs": 1111.87
+    },
+    {
+      "model": "qwen-plus",
+      "kind": "tool_choice",
+      "status": "ok",
+      "requests": 302,
+      "inputTokens": 138558,
+      "outputTokens": 11558,
+      "costUnits": 1339624,
+      "reservedUnits": 0,
+      "costCny": 0.1339624,
+      "reservedCny": 0.0,
+      "timedRequests": 302,
+      "meanMs": 1455.67,
+      "maxMs": 2500.29
+    },
+    {
+      "model": "qwen3-rerank",
+      "kind": "rerank",
+      "status": "ok",
+      "requests": 354,
+      "inputTokens": 343164,
+      "outputTokens": 0,
+      "costUnits": 1715820,
+      "reservedUnits": 0,
+      "costCny": 0.171582,
+      "reservedCny": 0.0,
+      "timedRequests": 354,
+      "meanMs": 434.13,
+      "maxMs": 567.02
+    },
+    {
+      "model": "text-embedding-v4",
+      "kind": "embed_document",
+      "status": "ok",
+      "requests": 20,
+      "inputTokens": 11830,
+      "outputTokens": 0,
+      "costUnits": 59150,
+      "reservedUnits": 0,
+      "costCny": 0.005915,
+      "reservedCny": 0.0,
+      "timedRequests": 20,
+      "meanMs": 615.94,
+      "maxMs": 830.54
+    },
+    {
+      "model": "text-embedding-v4",
+      "kind": "embed_query",
+      "status": "ok",
+      "requests": 379,
+      "inputTokens": 5104,
+      "outputTokens": 0,
+      "costUnits": 25520,
+      "reservedUnits": 0,
+      "costCny": 0.002552,
+      "reservedCny": 0.0,
+      "timedRequests": 379,
+      "meanMs": 420.35,
+      "maxMs": 789.65
+    }
+  ]
+}

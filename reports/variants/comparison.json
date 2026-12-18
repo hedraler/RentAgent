@@ -1,0 +1,125 @@
+{
+  "workloadSha256": "96e0a25d8d343e6c10962ee15ae5a06daf0a7a676401a2743140e68885997847",
+  "arms": {
+    "baseline": {
+      "id": "86edb84d68aa42df84fa64f60dd7a225",
+      "callBreakdown": {
+        "embed_query": 22,
+        "parse": 21,
+        "rerank": 20,
+        "tool_choice": 23
+      },
+      "tasks": 16,
+      "turns": 29,
+      "actualTurns": 29,
+      "toolCalls": 23,
+      "taskPass": 16,
+      "taskRate": 1.0,
+      "toolPolicyPass": 29,
+      "toolPolicyRate": 1.0,
+      "qwenToolCalls": 23,
+      "failed": [],
+      "turnLatency": {
+        "n": 29,
+        "p50Ms": 3758.06,
+        "p95Ms": 6492.83,
+        "maxMs": 6542.9
+      },
+      "taskLatency": {
+        "n": 16,
+        "p50Ms": 5150.51,
+        "p95Ms": 14640.99,
+        "maxMs": 14640.99
+      },
+      "usage": {
+        "calls": 86,
+        "inputTokens": 27581,
+        "outputTokens": 1330,
+        "costCny": 0.0226578,
+        "unsettledCny": 0.0
+      },
+      "meanTaskCny": 0.00141611
+    },
+    "skills": {
+      "id": "b01b5ccb701e46eba106f3b868f8a1ac",
+      "callBreakdown": {
+        "compare_skill": 2,
+        "embed_query": 22,
+        "parse": 21,
+        "rerank": 20,
+        "tool_choice": 23
+      },
+      "tasks": 16,
+      "turns": 29,
+      "actualTurns": 29,
+      "toolCalls": 23,
+      "taskPass": 16,
+      "taskRate": 1.0,
+      "toolPolicyPass": 29,
+      "toolPolicyRate": 1.0,
+      "qwenToolCalls": 23,
+      "failed": [],
+      "turnLatency": {
+        "n": 29,
+        "p50Ms": 4034.81,
+        "p95Ms": 6292.73,
+        "maxMs": 6556.8
+      },
+      "taskLatency": {
+        "n": 16,
+        "p50Ms": 5051.6,
+        "p95Ms": 15954.1,
+        "maxMs": 15954.1
+      },
+      "usage": {
+        "calls": 88,
+        "inputTokens": 28035,
+        "outputTokens": 1369,
+        "costCny": 0.023099,
+        "unsettledCny": 0.0
+      },
+      "meanTaskCny": 0.00144369
+    },
+    "multi": {
+      "id": "49527b8f04024a229418bc867ae3de8d",
+      "callBreakdown": {
+        "embed_query": 22,
+        "parse": 21,
+        "rerank": 20,
+        "route_specialist": 9,
+        "tool_choice": 23
+      },
+      "tasks": 16,
+      "turns": 29,
+      "actualTurns": 29,
+      "toolCalls": 23,
+      "taskPass": 16,
+      "taskRate": 1.0,
+      "toolPolicyPass": 29,
+      "toolPolicyRate": 1.0,
+      "qwenToolCalls": 23,
+      "failed": [],
+      "turnLatency": {
+        "n": 29,
+        "p50Ms": 3988.49,
+        "p95Ms": 6340.08,
+        "maxMs": 7642.48
+      },
+      "taskLatency": {
+        "n": 16,
+        "p50Ms": 5870.14,
+        "p95Ms": 16813.63,
+        "maxMs": 16813.63
+      },
+      "usage": {
+        "calls": 95,
+        "inputTokens": 28849,
+        "outputTokens": 1462,
+        "costCny": 0.0239362,
+        "unsettledCny": 0.0
+      },
+      "meanTaskCny": 0.00149601
+    }
+  },
+  "method": "One sequential pass per arm. Same 16 tasks, fresh route-cache namespace; no user wait or ingestion."
+}

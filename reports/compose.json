@@ -1,0 +1,48 @@
+{
+  "time": "2026-12-15T23:58:14.7597167+08:00",
+  "project": "rent-agent",
+  "platform": "Windows Docker Desktop",
+  "rebuildAndStartSec": 24.87,
+  "privateNetwork": "127.0.0.1:8018",
+  "newProjectVolumes": false,
+  "includedLocalBuildCache": true,
+  "appSha256": "065df01252039176ca2ec5eddb7f5e693c98fa3b839bbb494a107baf0d239bd1",
+  "containers": [
+    {
+      "service": "rent-agent-api-1",
+      "image": "sha256:b108c24c9009e273f71cbeb49140bea54ae715e8cf81a6ba41c46593d901be76",
+      "state": "healthy",
+      "restarts": 0,
+      "oomKilled": false,
+      "memoryLimitBytes": 2415919104,
+      "localImageBytes": 962609594
+    },
+    {
+      "service": "rent-agent-web-1",
+      "image": "sha256:b51ca5d2e1f7b80531197c8beb5244545e573de782b81b523848f0e0ad91e7b1",
+      "state": "healthy",
+      "restarts": 0,
+      "oomKilled": false,
+      "memoryLimitBytes": 100663296,
+      "localImageBytes": 92719035
+    },
+    {
+      "service": "rent-agent-mysql-1",
+      "image": "sha256:a81d043930e51745522bd5c430961cf8286f0a23f0a9a2a6e0108f7ea71b0902",
+      "state": "healthy",
+      "restarts": 0,
+      "oomKilled": false,
+      "memoryLimitBytes": 1073741824,
+      "localImageBytes": 1102620445
+    },
+    {
+      "service": "rent-agent-redis-1",
+      "image": "sha256:2e3eb11462c4e3759e6972678dd051d150ff54b1e60714b3c33b701260172a90",
+      "state": "healthy",
+      "restarts": 0,
+      "oomKilled": false,
+      "memoryLimitBytes": 167772160,
+      "localImageBytes": 167298283
+    }
+  ]
+}

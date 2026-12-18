@@ -1,0 +1,92 @@
+{
+  "startedAt": "2026-12-15T13:10:19.031587+00:00",
+  "source": "rentagent-check/mysql/rent_agent",
+  "cleanup": "REMOVED",
+  "failure": "DUMP",
+  "runId": "f8a6a146564d459a9b5828f4af270104",
+  "tables": {
+    "sessions": {
+      "columns": [
+        "id",
+        "owner",
+        "state"
+      ],
+      "sourceRows": 139
+    },
+    "turns": {
+      "columns": [
+        "sid",
+        "msgid",
+        "text",
+        "action"
+      ],
+      "sourceRows": 641
+    },
+    "bookings": {
+      "columns": [
+        "id",
+        "owner",
+        "sid",
+        "unit",
+        "slot",
+        "result"
+      ],
+      "sourceRows": 8
+    },
+    "booking_history": {
+      "columns": [
+        "id",
+        "owner",
+        "sid",
+        "unit",
+        "slot",
+        "result"
+      ],
+      "sourceRows": 8
+    },
+    "active_runs": {
+      "columns": [
+        "sid",
+        "run_id",
+        "msgid",
+        "expires_at"
+      ],
+      "sourceRows": 0
+    },
+    "preferences": {
+      "columns": [
+        "owner",
+        "pref_key",
+        "pref_value",
+        "version"
+      ],
+      "sourceRows": 13
+    },
+    "booking_ops": {
+      "columns": [
+        "id",
+        "request_id",
+        "sid",
+        "owner",
+        "token_hash",
+        "snapshot",
+        "checkpoint",
+        "status",
+        "detail"
+      ],
+      "sourceRows": 22
+    },
+    "booking_holds": {
+      "columns": [
+        "id",
+        "owner",
+        "unit",
+        "slot"
+      ],
+      "sourceRows": 0
+    }
+  },
+  "endedAt": "2026-12-15T13:10:26.861494+00:00",
+  "elapsedSeconds": 7.828,
+  "ok": false
+}

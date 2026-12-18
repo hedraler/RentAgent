@@ -1,0 +1,3408 @@
+{
+  "id": "2ad052ef3a174de589145092828bf345",
+  "started": "2026-12-15T12:54:09.500766+00:00",
+  "python": "3.11.9",
+  "platform": "Windows",
+  "sourceSha256": "ab4a375072cdaa843a8dcc3f5a23dc388d589e5e37b44165f30dddcd04461528",
+  "model": "qwen-plus",
+  "datasetSha256": "abfcc694598bbc2d37ae9d9c1eee06738b06ddd28581ee6bf1b601a9bac5a002",
+  "parserSha256": "67da7e52d9a1c3b6936afcf492fbe36e8662798a1806aac4b2d05a8a03f5b68a",
+  "promptSha256": "0e22363ba3c8ae2a7a02b8fdddfb8264ae23fa39cd7c1cfe22726d775e8acaba",
+  "method": "Exact full state after merging a patch into the previous filters. Missing or invalid replies fail.",
+  "evaluatedFields": [
+    "district",
+    "mode",
+    "budget",
+    "minimum",
+    "cat",
+    "quiet",
+    "bathroom",
+    "minutes",
+    "station",
+    "order",
+    "commuteMode",
+    "condition",
+    "preferCat",
+    "preferBath",
+    "quietRequired",
+    "budgetExclusive",
+    "minimumExclusive",
+    "rooms",
+    "halls",
+    "minArea",
+    "maxArea",
+    "balcony",
+    "facing"
+  ],
+  "split": "extended",
+  "records": [
+    {
+      "id": "X01",
+      "text": "我想在拱墅区整租，房租每个月最多三千五，按租金从低到高给我看吧。",
+      "previous": {},
+      "expected": {
+        "district": "拱墅区",
+        "mode": "WHOLE",
+        "budget": 3500,
+        "budgetExclusive": false,
+        "order": "rent"
+      },
+      "runs": {
+        "local": {
+          "ok": true,
+          "patch": {
+            "budget": 3500,
+            "district": "拱墅区",
+            "mode": "WHOLE",
+            "order": "rent"
+          },
+          "errors": []
+        },
+        "qwen": {
+          "ok": true,
+          "patch": {
+            "district": "拱墅区",
+            "mode": "WHOLE",
+            "budget": 3500,
+            "order": "rent"
+          },
+          "errors": []
+        },
+        "combined": {
+          "ok": true,
+          "patch": {
+            "district": "拱墅区",
+            "mode": "WHOLE",
+            "budget": 3500,
+            "order": "rent"
+          },
+          "errors": []
+        }
+      },
+      "ms": 1447.82,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 633,
+        "outputTokens": 23,
+        "costCny": 0.0005524,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "X02",
+      "text": "滨江区有月租不到2800元的合租单间吗？我得有自己的卫生间。",
+      "previous": {},
+      "expected": {
+        "district": "滨江区",
+        "mode": "ROOM",
+        "budget": 2800,
+        "budgetExclusive": true,
+        "bathroom": true
+      },
+      "runs": {
+        "local": {
+          "ok": true,
+          "patch": {
+            "budget": 2800,
+            "budgetExclusive": true,
+            "district": "滨江区",
+            "mode": "ROOM",
+            "bathroom": true,
+            "preferBath": false
+          },
+          "errors": []
+        },
+        "qwen": {
+          "ok": false,
+          "patch": {
+            "district": "滨江区",
+            "mode": "ROOM",
+            "budget": 2800,
+            "bathroom": true
+          },
+          "errors": [
+            "budgetExclusive"
+          ]
+        },
+        "combined": {
+          "ok": true,
+          "patch": {
+            "district": "滨江区",
+            "mode": "ROOM",
+            "budget": 2800,
+            "bathroom": true,
+            "budgetExclusive": true,
+            "preferBath": false
+          },
+          "errors": []
+        }
+      },
+      "ms": 1059.29,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 632,
+        "outputTokens": 22,
+        "costCny": 0.0005496,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "X03",
+      "text": "月租从2200到3100元都能接受，两个数都算。要能养猫的。",
+      "previous": {},
+      "expected": {
+        "minimum": 2200,
+        "minimumExclusive": false,
+        "budget": 3100,
+        "budgetExclusive": false,
+        "cat": true
+      },
+      "runs": {
+        "local": {
+          "ok": true,
+          "patch": {
+            "minimum": 2200,
+            "budget": 3100,
+            "cat": true,
+            "preferCat": false
+          },
+          "errors": []
+        },
+        "qwen": {
+          "ok": true,
+          "patch": {
+            "budget": 3100,
+            "minimum": 2200,
+            "cat": true
+          },
+          "errors": []
+        },
+        "combined": {
+          "ok": true,
+          "patch": {
+            "budget": 3100,
+            "minimum": 2200,
+            "cat": true,
+            "preferCat": false
+          },
+          "errors": []
+        }
+      },
+      "ms": 1022.51,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 636,
+        "outputTokens": 19,
+        "costCny": 0.0005468,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "X04",
+      "text": "只看西湖区的，房租得高于两千，最高可以到四千。",
+      "previous": {},
+      "expected": {
+        "district": "西湖区",
+        "minimum": 2000,
+        "minimumExclusive": true,
+        "budget": 4000,
+        "budgetExclusive": false
+      },
+      "runs": {
+        "local": {
+          "ok": false,
+          "patch": {
+            "minimum": 2000,
+            "budget": 4000,
+            "district": "西湖区"
+          },
+          "errors": [
+            "minimumExclusive"
+          ]
+        },
+        "qwen": {
+          "ok": false,
+          "patch": {
+            "district": "西湖区",
+            "budget": 4000,
+            "minimum": 2000
+          },
+          "errors": [
+            "minimumExclusive"
+          ]
+        },
+        "combined": {
+          "ok": false,
+          "patch": {
+            "district": "西湖区",
+            "budget": 4000,
+            "minimum": 2000
+          },
+          "errors": [
+            "minimumExclusive"
+          ]
+        }
+      },
+      "ms": 1167.78,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 626,
+        "outputTokens": 25,
+        "costCny": 0.0005508,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "X05",
+      "text": "我筛的是月租大于3000又小于5000的整套房，环境安静些就更好了。",
+      "previous": {},
+      "expected": {
+        "minimum": 3000,
+        "minimumExclusive": true,
+        "budget": 5000,
+        "budgetExclusive": true,
+        "mode": "WHOLE",
+        "quiet": true
+      },
+      "runs": {
+        "local": {
+          "ok": true,
+          "patch": {
+            "minimum": 3000,
+            "budget": 5000,
+            "minimumExclusive": true,
+            "budgetExclusive": true,
+            "mode": "WHOLE",
+            "quiet": true,
+            "quietRequired": false
+          },
+          "errors": []
+        },
+        "qwen": {
+          "ok": false,
+          "patch": {
+            "mode": "WHOLE",
+            "budget": 5000,
+            "minimum": 3000,
+            "quiet": true
+          },
+          "errors": [
+            "budgetExclusive",
+            "minimumExclusive"
+          ]
+        },
+        "combined": {
+          "ok": true,
+          "patch": {
+            "mode": "WHOLE",
+            "budget": 5000,
+            "minimum": 3000,
+            "quiet": true,
+            "budgetExclusive": true,
+            "minimumExclusive": true,
+            "quietRequired": false
+          },
+          "errors": []
+        }
+      },
+      "ms": 1197.6,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 636,
+        "outputTokens": 24,
+        "costCny": 0.0005568,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "X06",
+      "text": "想租合租单间，独卫是加分项，共用卫生间我也能接受。",
+      "previous": {},
+      "expected": {
+        "mode": "ROOM",
+        "preferBath": true
+      },
+      "runs": {
+        "local": {
+          "ok": false,
+          "patch": {
+            "mode": "ROOM"
+          },
+          "errors": [
+            "preferBath"
+          ]
+        },
+        "qwen": {
+          "ok": true,
+          "patch": {
+            "mode": "ROOM",
+            "bathroom": false,
+            "preferBath": true
+          },
+          "errors": []
+        },
+        "combined": {
+          "ok": true,
+          "patch": {
+            "mode": "ROOM",
+            "bathroom": false,
+            "preferBath": true
+          },
+          "errors": []
+        }
+      },
+      "ms": 945.17,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 629,
+        "outputTokens": 19,
+        "costCny": 0.0005412,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "X07",
+      "text": "想租上城区的房子，能养猫最好，不能养也可以，安静是硬要求。",
+      "previous": {},
+      "expected": {
+        "district": "上城区",
+        "preferCat": true,
+        "quiet": true,
+        "quietRequired": true
+      },
+      "runs": {
+        "local": {
+          "ok": true,
+          "patch": {
+            "district": "上城区",
+            "preferCat": true,
+            "cat": false,
+            "quiet": true,
+            "quietRequired": true
+          },
+          "errors": []
+        },
+        "qwen": {
+          "ok": true,
+          "patch": {
+            "district": "上城区",
+            "cat": false,
+            "quiet": true,
+            "preferCat": true,
+            "quietRequired": true
+          },
+          "errors": []
+        },
+        "combined": {
+          "ok": true,
+          "patch": {
+            "district": "上城区",
+            "cat": false,
+            "quiet": true,
+            "preferCat": true,
+            "quietRequired": true
+          },
+          "errors": []
+        }
+      },
+      "ms": 1071.51,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 629,
+        "outputTokens": 24,
+        "costCny": 0.0005512,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "X08",
+      "text": "找个能养猫的单间，独卫也不能少，这两条都得满足。",
+      "previous": {},
+      "expected": {
+        "mode": "ROOM",
+        "cat": true,
+        "bathroom": true
+      },
+      "runs": {
+        "local": {
+          "ok": true,
+          "patch": {
+            "mode": "ROOM",
+            "cat": true,
+            "preferCat": false,
+            "bathroom": true,
+            "preferBath": false
+          },
+          "errors": []
+        },
+        "qwen": {
+          "ok": false,
+          "patch": {
+            "cat": true,
+            "bathroom": true
+          },
+          "errors": [
+            "mode"
+          ]
+        },
+        "combined": {
+          "ok": true,
+          "patch": {
+            "cat": true,
+            "bathroom": true,
+            "mode": "ROOM",
+            "preferCat": false,
+            "preferBath": false
+          },
+          "errors": []
+        }
+      },
+      "ms": 1013.49,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 628,
+        "outputTokens": 10,
+        "costCny": 0.0005224,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "X09",
+      "text": "每天坐地铁去武林广场，单程别超过半小时，通勤时间短的放前面。",
+      "previous": {},
+      "expected": {
+        "commuteMode": "地铁",
+        "station": "武林广场",
+        "minutes": 30,
+        "order": "route"
+      },
+      "runs": {
+        "local": {
+          "ok": false,
+          "patch": {
+            "minutes": 30,
+            "commuteMode": "地铁",
+            "station": "武林广场"
+          },
+          "errors": [
+            "order"
+          ]
+        },
+        "qwen": {
+          "ok": true,
+          "patch": {
+            "minutes": 30,
+            "station": "武林广场",
+            "order": "route",
+            "commuteMode": "地铁"
+          },
+          "errors": []
+        },
+        "combined": {
+          "ok": true,
+          "patch": {
+            "minutes": 30,
+            "station": "武林广场",
+            "order": "route",
+            "commuteMode": "地铁"
+          },
+          "errors": []
+        }
+      },
+      "ms": 1213.92,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 630,
+        "outputTokens": 21,
+        "costCny": 0.000546,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "X10",
+      "text": "我工作日早上八点半前要到江陵路地铁站，坐公交最多能接受四十分钟。",
+      "previous": {},
+      "expected": {
+        "condition": "工作日08:30前到达",
+        "station": "江陵路",
+        "commuteMode": "公交",
+        "minutes": 40
+      },
+      "runs": {
+        "local": {
+          "ok": true,
+          "patch": {
+            "minutes": 40,
+            "commuteMode": "公交",
+            "condition": "工作日08:30前到达",
+            "station": "江陵路"
+          },
+          "errors": []
+        },
+        "qwen": {
+          "ok": false,
+          "patch": {
+            "minutes": 40,
+            "station": "江陵路地铁站",
+            "commuteMode": "公交",
+            "condition": "工作日08:30前到达"
+          },
+          "errors": [
+            "station"
+          ]
+        },
+        "combined": {
+          "ok": true,
+          "patch": {
+            "minutes": 40,
+            "station": "江陵路",
+            "commuteMode": "公交",
+            "condition": "工作日08:30前到达"
+          },
+          "errors": []
+        }
+      },
+      "ms": 1248.6,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 632,
+        "outputTokens": 32,
+        "costCny": 0.0005696,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "X11",
+      "text": "找从家走路到凤起路站不超过15分钟的房源，月租最多4200。",
+      "previous": {},
+      "expected": {
+        "commuteMode": "步行",
+        "station": "凤起路",
+        "minutes": 15,
+        "budget": 4200,
+        "budgetExclusive": false
+      },
+      "runs": {
+        "local": {
+          "ok": true,
+          "patch": {
+            "budget": 4200,
+            "minutes": 15,
+            "commuteMode": "步行",
+            "station": "凤起路"
+          },
+          "errors": []
+        },
+        "qwen": {
+          "ok": true,
+          "patch": {
+            "budget": 4200,
+            "minutes": 15,
+            "station": "凤起路",
+            "commuteMode": "步行"
+          },
+          "errors": []
+        },
+        "combined": {
+          "ok": true,
+          "patch": {
+            "budget": 4200,
+            "minutes": 15,
+            "station": "凤起路",
+            "commuteMode": "步行"
+          },
+          "errors": []
+        }
+      },
+      "ms": 1103.91,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 633,
+        "outputTokens": 25,
+        "costCny": 0.0005564,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "X12",
+      "text": "周末上午十点出发，骑车去金沙湖地铁站，最多骑25分钟。",
+      "previous": {},
+      "expected": {
+        "condition": "周末10:00出发",
+        "commuteMode": "骑行",
+        "station": "金沙湖",
+        "minutes": 25
+      },
+      "runs": {
+        "local": {
+          "ok": true,
+          "patch": {
+            "minutes": 25,
+            "commuteMode": "骑行",
+            "condition": "周末10:00出发",
+            "station": "金沙湖"
+          },
+          "errors": []
+        },
+        "qwen": {
+          "ok": true,
+          "patch": {
+            "minutes": 25,
+            "station": "金沙湖",
+            "commuteMode": "骑行",
+            "condition": "周末10:00出发"
+          },
+          "errors": []
+        },
+        "combined": {
+          "ok": true,
+          "patch": {
+            "minutes": 25,
+            "station": "金沙湖",
+            "commuteMode": "骑行",
+            "condition": "周末10:00出发"
+          },
+          "errors": []
+        }
+      },
+      "ms": 1141.05,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 629,
+        "outputTokens": 27,
+        "costCny": 0.0005572,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "X13",
+      "text": "我开车去奥体中心，路上最多花45分钟。只看萧山区。",
+      "previous": {},
+      "expected": {
+        "commuteMode": "驾车",
+        "station": "奥体中心",
+        "minutes": 45,
+        "district": "萧山区"
+      },
+      "runs": {
+        "local": {
+          "ok": true,
+          "patch": {
+            "minutes": 45,
+            "commuteMode": "驾车",
+            "station": "奥体中心",
+            "district": "萧山区"
+          },
+          "errors": []
+        },
+        "qwen": {
+          "ok": true,
+          "patch": {
+            "district": "萧山区",
+            "minutes": 45,
+            "station": "奥体中心",
+            "commuteMode": "驾车"
+          },
+          "errors": []
+        },
+        "combined": {
+          "ok": true,
+          "patch": {
+            "district": "萧山区",
+            "minutes": 45,
+            "station": "奥体中心",
+            "commuteMode": "驾车"
+          },
+          "errors": []
+        }
+      },
+      "ms": 1129.09,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 628,
+        "outputTokens": 23,
+        "costCny": 0.0005484,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "X14",
+      "text": "余杭区有没有租金至少1800元的合租单间？安静的优先。",
+      "previous": {},
+      "expected": {
+        "district": "余杭区",
+        "minimum": 1800,
+        "minimumExclusive": false,
+        "mode": "ROOM",
+        "quiet": true
+      },
+      "runs": {
+        "local": {
+          "ok": true,
+          "patch": {
+            "minimum": 1800,
+            "district": "余杭区",
+            "mode": "ROOM",
+            "quiet": true,
+            "quietRequired": false
+          },
+          "errors": []
+        },
+        "qwen": {
+          "ok": true,
+          "patch": {
+            "district": "余杭区",
+            "mode": "ROOM",
+            "minimum": 1800,
+            "quiet": true
+          },
+          "errors": []
+        },
+        "combined": {
+          "ok": true,
+          "patch": {
+            "district": "余杭区",
+            "mode": "ROOM",
+            "minimum": 1800,
+            "quiet": true,
+            "quietRequired": false
+          },
+          "errors": []
+        }
+      },
+      "ms": 1086.3,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 630,
+        "outputTokens": 22,
+        "costCny": 0.000548,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "X15",
+      "text": "我对独卫没要求，最好能养猫，但这条不用卡死。租金别到三千。",
+      "previous": {},
+      "expected": {
+        "bathroom": false,
+        "preferBath": false,
+        "preferCat": true,
+        "budget": 3000,
+        "budgetExclusive": true
+      },
+      "runs": {
+        "local": {
+          "ok": false,
+          "patch": {
+            "budget": 3000,
+            "preferCat": true,
+            "cat": false,
+            "bathroom": false,
+            "preferBath": false
+          },
+          "errors": [
+            "budgetExclusive"
+          ]
+        },
+        "qwen": {
+          "ok": false,
+          "patch": {
+            "budget": 3000,
+            "bathroom": false,
+            "preferCat": true,
+            "preferBath": false
+          },
+          "errors": [
+            "budgetExclusive"
+          ]
+        },
+        "combined": {
+          "ok": false,
+          "patch": {
+            "budget": 3000,
+            "bathroom": false,
+            "preferCat": true,
+            "preferBath": false,
+            "cat": false
+          },
+          "errors": [
+            "budgetExclusive"
+          ]
+        }
+      },
+      "ms": 1137.41,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 631,
+        "outputTokens": 24,
+        "costCny": 0.0005528,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "X16",
+      "text": "一家人住，想在钱塘区整租一套三室两厅。",
+      "previous": {},
+      "expected": {
+        "district": "钱塘区",
+        "mode": "WHOLE",
+        "rooms": 3,
+        "halls": 2
+      },
+      "runs": {
+        "local": {
+          "ok": true,
+          "patch": {
+            "district": "钱塘区",
+            "mode": "WHOLE",
+            "rooms": 3,
+            "halls": 2
+          },
+          "errors": []
+        },
+        "qwen": {
+          "ok": true,
+          "patch": {
+            "district": "钱塘区",
+            "mode": "WHOLE",
+            "rooms": 3,
+            "halls": 2
+          },
+          "errors": []
+        },
+        "combined": {
+          "ok": true,
+          "patch": {
+            "district": "钱塘区",
+            "mode": "WHOLE",
+            "rooms": 3,
+            "halls": 2
+          },
+          "errors": []
+        }
+      },
+      "ms": 1002.88,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 625,
+        "outputTokens": 21,
+        "costCny": 0.000542,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "X17",
+      "text": "找套两居室，面积至少65平方米，必须带阳台。",
+      "previous": {},
+      "expected": {
+        "rooms": 2,
+        "minArea": 65,
+        "balcony": true
+      },
+      "runs": {
+        "local": {
+          "ok": true,
+          "patch": {
+            "rooms": 2,
+            "minArea": 65,
+            "balcony": true
+          },
+          "errors": []
+        },
+        "qwen": {
+          "ok": true,
+          "patch": {
+            "rooms": 2,
+            "minArea": 65,
+            "balcony": true
+          },
+          "errors": []
+        },
+        "combined": {
+          "ok": true,
+          "patch": {
+            "rooms": 2,
+            "minArea": 65,
+            "balcony": true
+          },
+          "errors": []
+        }
+      },
+      "ms": 1013.13,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 624,
+        "outputTokens": 21,
+        "costCny": 0.0005412,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "X18",
+      "text": "我只租朝南的房子，面积上限是50平，房租不能超过3200。",
+      "previous": {},
+      "expected": {
+        "facing": "南",
+        "maxArea": 50,
+        "budget": 3200,
+        "budgetExclusive": false
+      },
+      "runs": {
+        "local": {
+          "ok": true,
+          "patch": {
+            "budget": 3200,
+            "facing": "南",
+            "maxArea": 50
+          },
+          "errors": []
+        },
+        "qwen": {
+          "ok": true,
+          "patch": {
+            "budget": 3200,
+            "maxArea": 50,
+            "facing": "南"
+          },
+          "errors": []
+        },
+        "combined": {
+          "ok": true,
+          "patch": {
+            "budget": 3200,
+            "maxArea": 50,
+            "facing": "南"
+          },
+          "errors": []
+        }
+      },
+      "ms": 1127.48,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 631,
+        "outputTokens": 24,
+        "costCny": 0.0005528,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "X19",
+      "text": "想找一室一厅，35到48平米都行，朝向要东南。",
+      "previous": {},
+      "expected": {
+        "rooms": 1,
+        "halls": 1,
+        "minArea": 35,
+        "maxArea": 48,
+        "facing": "东南"
+      },
+      "runs": {
+        "local": {
+          "ok": false,
+          "patch": {
+            "rooms": 1,
+            "halls": 1,
+            "facing": "东南"
+          },
+          "errors": [
+            "minArea",
+            "maxArea"
+          ]
+        },
+        "qwen": {
+          "ok": true,
+          "patch": {
+            "rooms": 1,
+            "halls": 1,
+            "minArea": 35,
+            "maxArea": 48,
+            "facing": "东南"
+          },
+          "errors": []
+        },
+        "combined": {
+          "ok": false,
+          "patch": {
+            "rooms": 1,
+            "halls": 1,
+            "facing": "东南"
+          },
+          "errors": [
+            "minArea",
+            "maxArea"
+          ]
+        }
+      },
+      "ms": 1147.94,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 629,
+        "outputTokens": 27,
+        "costCny": 0.0005572,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "X20",
+      "text": "想要一间卧室、没有客厅的户型，得有个阳台晒衣服。",
+      "previous": {},
+      "expected": {
+        "rooms": 1,
+        "halls": 0,
+        "balcony": true
+      },
+      "runs": {
+        "local": {
+          "ok": false,
+          "patch": {
+            "balcony": true
+          },
+          "errors": [
+            "rooms",
+            "halls"
+          ]
+        },
+        "qwen": {
+          "ok": true,
+          "patch": {
+            "rooms": 1,
+            "halls": 0,
+            "balcony": true
+          },
+          "errors": []
+        },
+        "combined": {
+          "ok": false,
+          "patch": {
+            "balcony": true
+          },
+          "errors": [
+            "rooms",
+            "halls"
+          ]
+        }
+      },
+      "ms": 988.46,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 624,
+        "outputTokens": 20,
+        "costCny": 0.0005392,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "X21",
+      "text": "西湖区两室一厅，月租低于四千五百元，能养猫是必须的。",
+      "previous": {},
+      "expected": {
+        "district": "西湖区",
+        "rooms": 2,
+        "halls": 1,
+        "budget": 4500,
+        "budgetExclusive": true,
+        "cat": true
+      },
+      "runs": {
+        "local": {
+          "ok": true,
+          "patch": {
+            "budget": 4500,
+            "budgetExclusive": true,
+            "district": "西湖区",
+            "rooms": 2,
+            "halls": 1,
+            "cat": true,
+            "preferCat": false
+          },
+          "errors": []
+        },
+        "qwen": {
+          "ok": false,
+          "patch": {
+            "district": "西湖区",
+            "mode": "WHOLE",
+            "budget": 4500,
+            "cat": true,
+            "rooms": 2,
+            "halls": 1
+          },
+          "errors": [
+            "mode",
+            "budgetExclusive"
+          ]
+        },
+        "combined": {
+          "ok": true,
+          "patch": {
+            "district": "西湖区",
+            "budget": 4500,
+            "cat": true,
+            "rooms": 2,
+            "halls": 1,
+            "budgetExclusive": true,
+            "preferCat": false
+          },
+          "errors": []
+        }
+      },
+      "ms": 1230.12,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 631,
+        "outputTokens": 31,
+        "costCny": 0.0005668,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "X22",
+      "text": "我只看朝东的合租单间，房间本身不能小于16平米，最好有独卫。",
+      "previous": {},
+      "expected": {
+        "facing": "东",
+        "mode": "ROOM",
+        "minArea": 16,
+        "preferBath": true
+      },
+      "runs": {
+        "local": {
+          "ok": true,
+          "patch": {
+            "mode": "ROOM",
+            "facing": "东",
+            "minArea": 16,
+            "bathroom": false,
+            "preferBath": true
+          },
+          "errors": []
+        },
+        "qwen": {
+          "ok": true,
+          "patch": {
+            "mode": "ROOM",
+            "preferBath": true,
+            "minArea": 16,
+            "facing": "东"
+          },
+          "errors": []
+        },
+        "combined": {
+          "ok": true,
+          "patch": {
+            "mode": "ROOM",
+            "preferBath": true,
+            "minArea": 16,
+            "facing": "东",
+            "bathroom": false
+          },
+          "errors": []
+        }
+      },
+      "ms": 1046.84,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 633,
+        "outputTokens": 22,
+        "costCny": 0.0005504,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "X23",
+      "text": "整租四室的，面积控制在100至130平方米之间，含两端。按月租升序排一下。",
+      "previous": {},
+      "expected": {
+        "mode": "WHOLE",
+        "rooms": 4,
+        "minArea": 100,
+        "maxArea": 130,
+        "order": "rent"
+      },
+      "runs": {
+        "local": {
+          "ok": true,
+          "patch": {
+            "mode": "WHOLE",
+            "rooms": 4,
+            "minArea": 100,
+            "maxArea": 130,
+            "order": "rent"
+          },
+          "errors": []
+        },
+        "qwen": {
+          "ok": true,
+          "patch": {
+            "mode": "WHOLE",
+            "order": "rent",
+            "rooms": 4,
+            "minArea": 100,
+            "maxArea": 130
+          },
+          "errors": []
+        },
+        "combined": {
+          "ok": true,
+          "patch": {
+            "mode": "WHOLE",
+            "order": "rent",
+            "rooms": 4,
+            "minArea": 100,
+            "maxArea": 130
+          },
+          "errors": []
+        }
+      },
+      "ms": 1175.84,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 639,
+        "outputTokens": 28,
+        "costCny": 0.0005672,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "X24",
+      "text": "有朝西南、带阳台的两居吗？坐地铁到钱江路站最多35分钟。",
+      "previous": {},
+      "expected": {
+        "facing": "西南",
+        "balcony": true,
+        "rooms": 2,
+        "commuteMode": "地铁",
+        "station": "钱江路",
+        "minutes": 35
+      },
+      "runs": {
+        "local": {
+          "ok": true,
+          "patch": {
+            "minutes": 35,
+            "commuteMode": "地铁",
+            "station": "钱江路",
+            "facing": "西南",
+            "rooms": 2,
+            "balcony": true
+          },
+          "errors": []
+        },
+        "qwen": {
+          "ok": false,
+          "patch": {
+            "minutes": 35,
+            "station": "钱江路站",
+            "commuteMode": "地铁",
+            "rooms": 2,
+            "balcony": true,
+            "facing": "西南"
+          },
+          "errors": [
+            "station"
+          ]
+        },
+        "combined": {
+          "ok": true,
+          "patch": {
+            "minutes": 35,
+            "station": "钱江路",
+            "commuteMode": "地铁",
+            "rooms": 2,
+            "balcony": true,
+            "facing": "西南"
+          },
+          "errors": []
+        }
+      },
+      "ms": 1270.63,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 632,
+        "outputTokens": 34,
+        "costCny": 0.0005736,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "X25",
+      "text": "想找90平米及以上的三居室，月租不低于3500元，也不能达到6000元。",
+      "previous": {},
+      "expected": {
+        "minArea": 90,
+        "rooms": 3,
+        "minimum": 3500,
+        "minimumExclusive": false,
+        "budget": 6000,
+        "budgetExclusive": true
+      },
+      "runs": {
+        "local": {
+          "ok": false,
+          "errors": [
+            "invalid_response"
+          ]
+        },
+        "qwen": {
+          "ok": false,
+          "errors": [
+            "invalid_response"
+          ]
+        },
+        "combined": {
+          "ok": false,
+          "errors": [
+            "invalid_response"
+          ]
+        }
+      },
+      "ms": 0.44,
+      "parser": "clarification",
+      "usage": {
+        "calls": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "costCny": 0.0,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "X26",
+      "text": "房子一定得安静，还得有阳台。通勤坐公交到三坝站，单程最多半小时。",
+      "previous": {},
+      "expected": {
+        "quiet": true,
+        "quietRequired": true,
+        "balcony": true,
+        "commuteMode": "公交",
+        "station": "三坝",
+        "minutes": 30
+      },
+      "runs": {
+        "local": {
+          "ok": true,
+          "patch": {
+            "minutes": 30,
+            "commuteMode": "公交",
+            "station": "三坝",
+            "balcony": true,
+            "quiet": true,
+            "quietRequired": true
+          },
+          "errors": []
+        },
+        "qwen": {
+          "ok": false,
+          "patch": {
+            "quiet": true,
+            "minutes": 30,
+            "station": "三坝站",
+            "commuteMode": "公交",
+            "quietRequired": true,
+            "balcony": true
+          },
+          "errors": [
+            "station"
+          ]
+        },
+        "combined": {
+          "ok": true,
+          "patch": {
+            "quiet": true,
+            "minutes": 30,
+            "station": "三坝",
+            "commuteMode": "公交",
+            "quietRequired": true,
+            "balcony": true
+          },
+          "errors": []
+        }
+      },
+      "ms": 1363.77,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 632,
+        "outputTokens": 33,
+        "costCny": 0.0005716,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "X27",
+      "text": "想整租一套朝东北的一居室，月租2500元封顶。",
+      "previous": {},
+      "expected": {
+        "mode": "WHOLE",
+        "facing": "东北",
+        "rooms": 1,
+        "budget": 2500,
+        "budgetExclusive": false
+      },
+      "runs": {
+        "local": {
+          "ok": true,
+          "patch": {
+            "budget": 2500,
+            "mode": "WHOLE",
+            "rooms": 1,
+            "facing": "东北"
+          },
+          "errors": []
+        },
+        "qwen": {
+          "ok": true,
+          "patch": {
+            "mode": "WHOLE",
+            "budget": 2500,
+            "rooms": 1,
+            "facing": "东北"
+          },
+          "errors": []
+        },
+        "combined": {
+          "ok": true,
+          "patch": {
+            "mode": "WHOLE",
+            "budget": 2500,
+            "rooms": 1,
+            "facing": "东北"
+          },
+          "errors": []
+        }
+      },
+      "ms": 1412.52,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 628,
+        "outputTokens": 22,
+        "costCny": 0.0005464,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "X28",
+      "text": "临平区的两室两厅帮我看看，面积别超过八十平，优先看安静的。",
+      "previous": {},
+      "expected": {
+        "district": "临平区",
+        "rooms": 2,
+        "halls": 2,
+        "maxArea": 80,
+        "quiet": true
+      },
+      "runs": {
+        "local": {
+          "ok": false,
+          "errors": [
+            "invalid_response"
+          ]
+        },
+        "qwen": {
+          "ok": false,
+          "errors": [
+            "invalid_response"
+          ]
+        },
+        "combined": {
+          "ok": false,
+          "errors": [
+            "invalid_response"
+          ]
+        }
+      },
+      "ms": 0.21,
+      "parser": "clarification",
+      "usage": {
+        "calls": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "costCny": 0.0,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "X29",
+      "text": "要有阳台，能养猫就更好，不是非得能养。走到近江地铁站最多二十分钟。",
+      "previous": {},
+      "expected": {
+        "balcony": true,
+        "preferCat": true,
+        "commuteMode": "步行",
+        "station": "近江",
+        "minutes": 20
+      },
+      "runs": {
+        "local": {
+          "ok": false,
+          "patch": {
+            "minutes": 20,
+            "station": "近江",
+            "balcony": true,
+            "preferCat": true,
+            "cat": false
+          },
+          "errors": [
+            "commuteMode"
+          ]
+        },
+        "qwen": {
+          "ok": false,
+          "patch": {
+            "minutes": 20,
+            "station": "近江",
+            "preferCat": true,
+            "balcony": true
+          },
+          "errors": [
+            "commuteMode"
+          ]
+        },
+        "combined": {
+          "ok": false,
+          "patch": {
+            "minutes": 20,
+            "station": "近江",
+            "preferCat": true,
+            "balcony": true,
+            "cat": false
+          },
+          "errors": [
+            "commuteMode"
+          ]
+        }
+      },
+      "ms": 1052.74,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 633,
+        "outputTokens": 22,
+        "costCny": 0.0005504,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "X30",
+      "text": "帮我找朝北的房子，至少四十平米。周末下午两点出发，去龙翔桥坐地铁最多二十五分钟。",
+      "previous": {},
+      "expected": {
+        "facing": "北",
+        "minArea": 40,
+        "condition": "周末14:00出发",
+        "station": "龙翔桥",
+        "commuteMode": "地铁",
+        "minutes": 25
+      },
+      "runs": {
+        "local": {
+          "ok": false,
+          "patch": {
+            "minutes": 25,
+            "commuteMode": "地铁",
+            "condition": "周末14:00出发",
+            "facing": "北",
+            "minArea": 40
+          },
+          "errors": [
+            "station"
+          ]
+        },
+        "qwen": {
+          "ok": true,
+          "patch": {
+            "minutes": 25,
+            "station": "龙翔桥",
+            "commuteMode": "地铁",
+            "condition": "周末14:00出发",
+            "minArea": 40,
+            "facing": "北"
+          },
+          "errors": []
+        },
+        "combined": {
+          "ok": true,
+          "patch": {
+            "minutes": 25,
+            "station": "龙翔桥",
+            "commuteMode": "地铁",
+            "condition": "周末14:00出发",
+            "minArea": 40,
+            "facing": "北"
+          },
+          "errors": []
+        }
+      },
+      "ms": 1390.4,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 634,
+        "outputTokens": 39,
+        "costCny": 0.0005852,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "X31",
+      "text": "上限还是这个数，不过刚好3500的也算进来。",
+      "previous": {
+        "district": "西湖区",
+        "budget": 3500,
+        "budgetExclusive": true,
+        "minimum": 2000,
+        "cat": true
+      },
+      "expected": {
+        "budget": 3500,
+        "budgetExclusive": false
+      },
+      "runs": {
+        "local": {
+          "ok": true,
+          "patch": {
+            "budget": 3500,
+            "budgetExclusive": false
+          },
+          "errors": []
+        },
+        "qwen": {
+          "ok": true,
+          "patch": {
+            "budgetExclusive": false
+          },
+          "errors": []
+        },
+        "combined": {
+          "ok": true,
+          "patch": {
+            "budgetExclusive": false,
+            "budget": 3500
+          },
+          "errors": []
+        }
+      },
+      "ms": 665.37,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 658,
+        "outputTokens": 6,
+        "costCny": 0.0005384,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "X32",
+      "text": "下限收紧一点，正好两千的就别推了，只看高于两千的。",
+      "previous": {
+        "minimum": 2000,
+        "budget": 3000,
+        "budgetExclusive": true,
+        "order": "rent"
+      },
+      "expected": {
+        "minimum": 2000,
+        "minimumExclusive": true
+      },
+      "runs": {
+        "local": {
+          "ok": false,
+          "patch": {
+            "budget": 2000,
+            "minimum": 2000,
+            "minimumExclusive": true,
+            "budgetExclusive": false
+          },
+          "errors": [
+            "budget",
+            "budgetExclusive"
+          ]
+        },
+        "qwen": {
+          "ok": true,
+          "patch": {
+            "minimum": 2000,
+            "minimumExclusive": true
+          },
+          "errors": []
+        },
+        "combined": {
+          "ok": false,
+          "patch": {
+            "minimum": 2000,
+            "minimumExclusive": true,
+            "budgetExclusive": false,
+            "budget": 2000
+          },
+          "errors": [
+            "budget",
+            "budgetExclusive"
+          ]
+        }
+      },
+      "ms": 963.12,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 656,
+        "outputTokens": 15,
+        "costCny": 0.0005548,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "X33",
+      "text": "最低租金取消，最高租金在原来的基础上加300元，刚好到新上限也可以。",
+      "previous": {
+        "mode": "ROOM",
+        "minimum": 1600,
+        "minimumExclusive": true,
+        "budget": 2600,
+        "station": "文三路",
+        "minutes": 20
+      },
+      "expected": {
+        "minimum": null,
+        "minimumExclusive": false,
+        "budget": 2900,
+        "budgetExclusive": false
+      },
+      "runs": {
+        "local": {
+          "ok": true,
+          "patch": {
+            "minimum": null,
+            "budget": 2900,
+            "minimumExclusive": false
+          },
+          "errors": []
+        },
+        "qwen": {
+          "ok": false,
+          "patch": {
+            "budget": 2900,
+            "minimum": null
+          },
+          "errors": [
+            "minimumExclusive"
+          ]
+        },
+        "combined": {
+          "ok": true,
+          "patch": {
+            "budget": 2900,
+            "minimum": null,
+            "minimumExclusive": false
+          },
+          "errors": []
+        }
+      },
+      "ms": 841.06,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 673,
+        "outputTokens": 14,
+        "costCny": 0.0005664,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "X34",
+      "text": "月租不设上限了，最低租金还按原来那个数。",
+      "previous": {
+        "budget": 4000,
+        "budgetExclusive": true,
+        "minimum": 2300,
+        "quiet": true
+      },
+      "expected": {
+        "budget": null,
+        "budgetExclusive": false
+      },
+      "runs": {
+        "local": {
+          "ok": true,
+          "patch": {
+            "budget": null,
+            "budgetExclusive": false
+          },
+          "errors": []
+        },
+        "qwen": {
+          "ok": false,
+          "errors": [
+            "invalid_response"
+          ]
+        },
+        "combined": {
+          "ok": true,
+          "patch": {
+            "budget": null,
+            "budgetExclusive": false
+          },
+          "errors": []
+        }
+      },
+      "ms": 1118.15,
+      "parser": "fallback",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 651,
+        "outputTokens": 11,
+        "costCny": 0.0005428,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "X35",
+      "text": "通勤时间比刚才再缩短十分钟，改坐公交，目的地不动。",
+      "previous": {
+        "station": "滨康路",
+        "minutes": 45,
+        "commuteMode": "地铁",
+        "condition": "工作日08:00前到达",
+        "order": "route"
+      },
+      "expected": {
+        "minutes": 35,
+        "commuteMode": "公交"
+      },
+      "runs": {
+        "local": {
+          "ok": true,
+          "patch": {
+            "minutes": 35,
+            "commuteMode": "公交"
+          },
+          "errors": []
+        },
+        "qwen": {
+          "ok": true,
+          "patch": {
+            "minutes": 35,
+            "commuteMode": "公交"
+          },
+          "errors": []
+        },
+        "combined": {
+          "ok": true,
+          "patch": {
+            "minutes": 35,
+            "commuteMode": "公交"
+          },
+          "errors": []
+        }
+      },
+      "ms": 984.84,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 666,
+        "outputTokens": 15,
+        "costCny": 0.0005628,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "X36",
+      "text": "换个终点，去西湖文化广场站。出行时间改成周末早上九点半出发。",
+      "previous": {
+        "station": "武林广场",
+        "minutes": 30,
+        "commuteMode": "骑行",
+        "condition": "工作日09:00前到达",
+        "budget": 3600
+      },
+      "expected": {
+        "station": "西湖文化广场",
+        "condition": "周末09:30出发"
+      },
+      "runs": {
+        "local": {
+          "ok": true,
+          "patch": {
+            "condition": "周末09:30出发",
+            "station": "西湖文化广场"
+          },
+          "errors": []
+        },
+        "qwen": {
+          "ok": false,
+          "patch": {
+            "minutes": null,
+            "station": "西湖文化广场",
+            "condition": "周末09:30出发"
+          },
+          "errors": [
+            "minutes"
+          ]
+        },
+        "combined": {
+          "ok": true,
+          "patch": {
+            "station": "西湖文化广场",
+            "condition": "周末09:30出发"
+          },
+          "errors": []
+        }
+      },
+      "ms": 1214.27,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 670,
+        "outputTokens": 25,
+        "costCny": 0.000586,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "X37",
+      "text": "地铁通勤上限可以再放宽一刻钟，帮我按通勤时间从短到长排。",
+      "previous": {
+        "minutes": 25,
+        "station": "江陵路",
+        "commuteMode": "地铁",
+        "order": "rent",
+        "bathroom": true
+      },
+      "expected": {
+        "minutes": 40,
+        "order": "route"
+      },
+      "runs": {
+        "local": {
+          "ok": true,
+          "patch": {
+            "minutes": 40,
+            "commuteMode": "地铁",
+            "order": "route"
+          },
+          "errors": []
+        },
+        "qwen": {
+          "ok": true,
+          "patch": {
+            "minutes": 40,
+            "order": "route"
+          },
+          "errors": []
+        },
+        "combined": {
+          "ok": true,
+          "patch": {
+            "minutes": 40,
+            "order": "route",
+            "commuteMode": "地铁"
+          },
+          "errors": []
+        }
+      },
+      "ms": 849.41,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 663,
+        "outputTokens": 13,
+        "costCny": 0.0005564,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "X38",
+      "text": "猫不跟我住了，能不能养猫都无所谓，也不用优先考虑。",
+      "previous": {
+        "cat": true,
+        "bathroom": true,
+        "mode": "ROOM",
+        "budget": 2350
+      },
+      "expected": {
+        "cat": false,
+        "preferCat": false
+      },
+      "runs": {
+        "local": {
+          "ok": true,
+          "patch": {
+            "cat": false,
+            "preferCat": false
+          },
+          "errors": []
+        },
+        "qwen": {
+          "ok": true,
+          "patch": {
+            "cat": false,
+            "preferCat": false
+          },
+          "errors": []
+        },
+        "combined": {
+          "ok": true,
+          "patch": {
+            "cat": false,
+            "preferCat": false
+          },
+          "errors": []
+        }
+      },
+      "ms": 803.79,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 649,
+        "outputTokens": 11,
+        "costCny": 0.0005412,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "X39",
+      "text": "独卫改成优先考虑就行，共用的也可以看。",
+      "previous": {
+        "bathroom": true,
+        "quiet": true,
+        "quietRequired": true,
+        "mode": "ROOM"
+      },
+      "expected": {
+        "bathroom": false,
+        "preferBath": true
+      },
+      "runs": {
+        "local": {
+          "ok": true,
+          "patch": {
+            "bathroom": false,
+            "preferBath": true
+          },
+          "errors": []
+        },
+        "qwen": {
+          "ok": true,
+          "patch": {
+            "bathroom": false,
+            "preferBath": true
+          },
+          "errors": []
+        },
+        "combined": {
+          "ok": true,
+          "patch": {
+            "bathroom": false,
+            "preferBath": true
+          },
+          "errors": []
+        }
+      },
+      "ms": 804.97,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 643,
+        "outputTokens": 13,
+        "costCny": 0.0005404,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "X40",
+      "text": "养猫这条从优先改成必须，独卫偏好就去掉吧。",
+      "previous": {
+        "preferCat": true,
+        "preferBath": true,
+        "mode": "ROOM",
+        "budget": 3000
+      },
+      "expected": {
+        "cat": true,
+        "preferCat": false,
+        "bathroom": false,
+        "preferBath": false
+      },
+      "runs": {
+        "local": {
+          "ok": false,
+          "patch": {
+            "preferCat": true,
+            "cat": false,
+            "bathroom": false,
+            "preferBath": true
+          },
+          "errors": [
+            "cat",
+            "preferCat",
+            "preferBath"
+          ]
+        },
+        "qwen": {
+          "ok": true,
+          "patch": {
+            "cat": true,
+            "bathroom": false,
+            "preferCat": false,
+            "preferBath": false
+          },
+          "errors": []
+        },
+        "combined": {
+          "ok": false,
+          "patch": {
+            "cat": true,
+            "bathroom": false,
+            "preferCat": false,
+            "preferBath": true
+          },
+          "errors": [
+            "preferBath"
+          ]
+        }
+      },
+      "ms": 1120.68,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 650,
+        "outputTokens": 24,
+        "costCny": 0.000568,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "X41",
+      "text": "安静不用当硬条件了，同等情况下先看安静的。",
+      "previous": {
+        "district": "滨江区",
+        "quiet": true,
+        "quietRequired": true,
+        "order": "match",
+        "cat": true
+      },
+      "expected": {
+        "quiet": true,
+        "quietRequired": false
+      },
+      "runs": {
+        "local": {
+          "ok": false,
+          "patch": {
+            "quiet": true
+          },
+          "errors": [
+            "quietRequired"
+          ]
+        },
+        "qwen": {
+          "ok": true,
+          "patch": {
+            "quiet": true,
+            "quietRequired": false
+          },
+          "errors": []
+        },
+        "combined": {
+          "ok": false,
+          "patch": {
+            "quiet": true
+          },
+          "errors": [
+            "quietRequired"
+          ]
+        }
+      },
+      "ms": 921.32,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 650,
+        "outputTokens": 11,
+        "costCny": 0.000542,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "X42",
+      "text": "这次一定得有独卫，安静与否不用考虑了。",
+      "previous": {
+        "quiet": true,
+        "preferBath": true,
+        "station": "龙翔桥",
+        "minutes": 35
+      },
+      "expected": {
+        "bathroom": true,
+        "preferBath": false,
+        "quiet": false,
+        "quietRequired": false
+      },
+      "runs": {
+        "local": {
+          "ok": false,
+          "patch": {
+            "quiet": true,
+            "bathroom": true,
+            "preferBath": false
+          },
+          "errors": [
+            "quiet"
+          ]
+        },
+        "qwen": {
+          "ok": false,
+          "patch": {
+            "quiet": false,
+            "bathroom": true
+          },
+          "errors": [
+            "preferBath"
+          ]
+        },
+        "combined": {
+          "ok": true,
+          "patch": {
+            "quiet": false,
+            "bathroom": true,
+            "quietRequired": false,
+            "preferBath": false
+          },
+          "errors": []
+        }
+      },
+      "ms": 861.54,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 647,
+        "outputTokens": 11,
+        "costCny": 0.0005396,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "X43",
+      "text": "换到上城区整租吧，排序也恢复成按匹配度排。",
+      "previous": {
+        "district": "拱墅区",
+        "mode": "ROOM",
+        "order": "route",
+        "station": "钱江路",
+        "minutes": 40,
+        "budget": 3900
+      },
+      "expected": {
+        "district": "上城区",
+        "mode": "WHOLE",
+        "order": "match"
+      },
+      "runs": {
+        "local": {
+          "ok": false,
+          "patch": {
+            "district": "上城区",
+            "mode": "WHOLE"
+          },
+          "errors": [
+            "order"
+          ]
+        },
+        "qwen": {
+          "ok": true,
+          "patch": {
+            "district": "上城区",
+            "mode": "WHOLE",
+            "order": "match"
+          },
+          "errors": []
+        },
+        "combined": {
+          "ok": true,
+          "patch": {
+            "district": "上城区",
+            "mode": "WHOLE",
+            "order": "match"
+          },
+          "errors": []
+        }
+      },
+      "ms": 989.66,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 668,
+        "outputTokens": 20,
+        "costCny": 0.0005744,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "X44",
+      "text": "改看三居，厅数不限制，预算照旧。",
+      "previous": {
+        "rooms": 2,
+        "halls": 1,
+        "budget": 4800,
+        "minArea": 70
+      },
+      "expected": {
+        "rooms": 3,
+        "halls": null
+      },
+      "runs": {
+        "local": {
+          "ok": true,
+          "patch": {
+            "rooms": 3,
+            "halls": null
+          },
+          "errors": []
+        },
+        "qwen": {
+          "ok": true,
+          "patch": {
+            "rooms": 3,
+            "halls": null
+          },
+          "errors": []
+        },
+        "combined": {
+          "ok": true,
+          "patch": {
+            "rooms": 3,
+            "halls": null
+          },
+          "errors": []
+        }
+      },
+      "ms": 846.91,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 651,
+        "outputTokens": 12,
+        "costCny": 0.0005448,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "X45",
+      "text": "户型换成两室一厅，阳台可有可无。",
+      "previous": {
+        "rooms": 1,
+        "halls": 0,
+        "balcony": true,
+        "facing": "南",
+        "budget": 4200
+      },
+      "expected": {
+        "rooms": 2,
+        "halls": 1,
+        "balcony": false
+      },
+      "runs": {
+        "local": {
+          "ok": false,
+          "patch": {
+            "rooms": 2,
+            "halls": 1
+          },
+          "errors": [
+            "balcony"
+          ]
+        },
+        "qwen": {
+          "ok": false,
+          "errors": [
+            "invalid_response"
+          ]
+        },
+        "combined": {
+          "ok": false,
+          "patch": {
+            "rooms": 2,
+            "halls": 1
+          },
+          "errors": [
+            "balcony"
+          ]
+        }
+      },
+      "ms": 1171.05,
+      "parser": "fallback",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 656,
+        "outputTokens": 20,
+        "costCny": 0.0005648,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "X46",
+      "text": "卧室数量别动，客厅只要一个，朝向改成正西。",
+      "previous": {
+        "rooms": 3,
+        "halls": 2,
+        "facing": "东",
+        "minArea": 80,
+        "mode": "WHOLE"
+      },
+      "expected": {
+        "halls": 1,
+        "facing": "西"
+      },
+      "runs": {
+        "local": {
+          "ok": false,
+          "patch": {},
+          "errors": [
+            "halls",
+            "facing"
+          ]
+        },
+        "qwen": {
+          "ok": true,
+          "patch": {
+            "halls": 1,
+            "facing": "西"
+          },
+          "errors": []
+        },
+        "combined": {
+          "ok": false,
+          "patch": {},
+          "errors": [
+            "halls",
+            "facing"
+          ]
+        }
+      },
+      "ms": 815.7,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 657,
+        "outputTokens": 14,
+        "costCny": 0.0005536,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "X47",
+      "text": "面积上限取消，最小面积比之前多十平米。",
+      "previous": {
+        "minArea": 55,
+        "maxArea": 75,
+        "rooms": 2,
+        "halls": 1,
+        "balcony": true
+      },
+      "expected": {
+        "maxArea": null,
+        "minArea": 65
+      },
+      "runs": {
+        "local": {
+          "ok": false,
+          "errors": [
+            "invalid_response"
+          ]
+        },
+        "qwen": {
+          "ok": false,
+          "errors": [
+            "invalid_response"
+          ]
+        },
+        "combined": {
+          "ok": false,
+          "errors": [
+            "invalid_response"
+          ]
+        }
+      },
+      "ms": 0.24,
+      "parser": "clarification",
+      "usage": {
+        "calls": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "costCny": 0.0,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "X48",
+      "text": "小一点的也能住，最低面积调到45平，最大面积保留。顺便只看朝南的。",
+      "previous": {
+        "minArea": 60,
+        "maxArea": 80,
+        "budget": 3700,
+        "mode": "WHOLE"
+      },
+      "expected": {
+        "minArea": 45,
+        "facing": "南"
+      },
+      "runs": {
+        "local": {
+          "ok": false,
+          "errors": [
+            "invalid_response"
+          ]
+        },
+        "qwen": {
+          "ok": false,
+          "errors": [
+            "invalid_response"
+          ]
+        },
+        "combined": {
+          "ok": false,
+          "errors": [
+            "invalid_response"
+          ]
+        }
+      },
+      "ms": 0.2,
+      "parser": "clarification",
+      "usage": {
+        "calls": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "costCny": 0.0,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "X49",
+      "text": "朝向不限了，阳台得保留，月租最多再加两百块。",
+      "previous": {
+        "facing": "东南",
+        "balcony": true,
+        "budget": 3300,
+        "rooms": 2,
+        "halls": 1
+      },
+      "expected": {
+        "facing": null,
+        "budget": 3500,
+        "budgetExclusive": false
+      },
+      "runs": {
+        "local": {
+          "ok": true,
+          "patch": {
+            "budget": 3500,
+            "facing": null
+          },
+          "errors": []
+        },
+        "qwen": {
+          "ok": true,
+          "patch": {
+            "budget": 3500,
+            "balcony": true,
+            "facing": null
+          },
+          "errors": []
+        },
+        "combined": {
+          "ok": true,
+          "patch": {
+            "budget": 3500,
+            "facing": null
+          },
+          "errors": []
+        }
+      },
+      "ms": 1054.66,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 661,
+        "outputTokens": 22,
+        "costCny": 0.0005728,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "X50",
+      "text": "现在不挑面积了，大的小的都行。改成必须有阳台。",
+      "previous": {
+        "minArea": 40,
+        "maxArea": 55,
+        "rooms": 1,
+        "cat": true
+      },
+      "expected": {
+        "minArea": null,
+        "maxArea": null,
+        "balcony": true
+      },
+      "runs": {
+        "local": {
+          "ok": false,
+          "patch": {
+            "balcony": true
+          },
+          "errors": [
+            "minArea",
+            "maxArea"
+          ]
+        },
+        "qwen": {
+          "ok": true,
+          "patch": {
+            "minArea": null,
+            "maxArea": null,
+            "balcony": true
+          },
+          "errors": []
+        },
+        "combined": {
+          "ok": false,
+          "patch": {
+            "balcony": true
+          },
+          "errors": [
+            "minArea",
+            "maxArea"
+          ]
+        }
+      },
+      "ms": 1060.21,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 651,
+        "outputTokens": 19,
+        "costCny": 0.0005588,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "X51",
+      "text": "卧室和客厅的数量都不限了，只要面积不小于七十平米就行，其他要求不动。",
+      "previous": {
+        "rooms": 3,
+        "halls": 1,
+        "minArea": 90,
+        "quiet": true,
+        "district": "萧山区"
+      },
+      "expected": {
+        "rooms": null,
+        "halls": null,
+        "minArea": 70
+      },
+      "runs": {
+        "local": {
+          "ok": false,
+          "patch": {
+            "minArea": 70
+          },
+          "errors": [
+            "rooms",
+            "halls"
+          ]
+        },
+        "qwen": {
+          "ok": true,
+          "patch": {
+            "rooms": null,
+            "halls": null,
+            "minArea": 70
+          },
+          "errors": []
+        },
+        "combined": {
+          "ok": false,
+          "patch": {
+            "minArea": 70
+          },
+          "errors": [
+            "rooms",
+            "halls"
+          ]
+        }
+      },
+      "ms": 1036.89,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 660,
+        "outputTokens": 19,
+        "costCny": 0.000566,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "X52",
+      "text": "卧室和客厅的数量都不限了，最小面积降到七十平米，其他要求不动。",
+      "previous": {
+        "facing": "东北",
+        "bathroom": true,
+        "mode": "ROOM",
+        "budget": 2200
+      },
+      "expected": {
+        "balcony": true,
+        "facing": "西北"
+      },
+      "runs": {
+        "local": {
+          "ok": false,
+          "errors": [
+            "invalid_response"
+          ]
+        },
+        "qwen": {
+          "ok": false,
+          "errors": [
+            "invalid_response"
+          ]
+        },
+        "combined": {
+          "ok": false,
+          "errors": [
+            "invalid_response"
+          ]
+        }
+      },
+      "ms": 0.19,
+      "parser": "clarification",
+      "usage": {
+        "calls": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "costCny": 0.0,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "X53",
+      "text": "帮我把面积范围改成60到85平，两个端点都可以，租金下限改成含3000元。",
+      "previous": {
+        "minArea": 50,
+        "maxArea": 70,
+        "minimum": 3000,
+        "minimumExclusive": true,
+        "budget": 4500,
+        "order": "rent"
+      },
+      "expected": {
+        "minArea": 60,
+        "maxArea": 85,
+        "minimum": 3000,
+        "minimumExclusive": false
+      },
+      "runs": {
+        "local": {
+          "ok": true,
+          "patch": {
+            "minimum": 3000,
+            "minimumExclusive": false,
+            "minArea": 60,
+            "maxArea": 85
+          },
+          "errors": []
+        },
+        "qwen": {
+          "ok": true,
+          "patch": {
+            "minimum": 3000,
+            "minimumExclusive": false,
+            "minArea": 60,
+            "maxArea": 85
+          },
+          "errors": []
+        },
+        "combined": {
+          "ok": true,
+          "patch": {
+            "minimum": 3000,
+            "minimumExclusive": false,
+            "minArea": 60,
+            "maxArea": 85
+          },
+          "errors": []
+        }
+      },
+      "ms": 1207.04,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 681,
+        "outputTokens": 31,
+        "costCny": 0.0006068,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "X54",
+      "text": "这回看一居室就够了，月租得严格低于之前那个上限。",
+      "previous": {
+        "rooms": 2,
+        "halls": 2,
+        "budget": 3200,
+        "facing": "东南",
+        "station": "文三路"
+      },
+      "expected": {
+        "rooms": 1,
+        "halls": null,
+        "budgetExclusive": true
+      },
+      "runs": {
+        "local": {
+          "ok": false,
+          "patch": {
+            "rooms": 1,
+            "halls": null
+          },
+          "errors": [
+            "budgetExclusive"
+          ]
+        },
+        "qwen": {
+          "ok": false,
+          "patch": {
+            "budgetExclusive": true,
+            "rooms": 1
+          },
+          "errors": [
+            "halls"
+          ]
+        },
+        "combined": {
+          "ok": false,
+          "patch": {
+            "rooms": 1,
+            "halls": null
+          },
+          "errors": [
+            "budgetExclusive"
+          ]
+        }
+      },
+      "ms": 901.49,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 660,
+        "outputTokens": 12,
+        "costCny": 0.000552,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "X55",
+      "text": "把面积上限下调五平米，独卫从必须有改成有就更好。",
+      "previous": {
+        "maxArea": 45,
+        "minArea": 25,
+        "bathroom": true,
+        "balcony": true
+      },
+      "expected": {
+        "rooms": 1,
+        "halls": null,
+        "budget": 3200,
+        "budgetExclusive": true
+      },
+      "runs": {
+        "local": {
+          "ok": false,
+          "patch": {
+            "bathroom": false,
+            "preferBath": true
+          },
+          "errors": [
+            "budget",
+            "bathroom",
+            "preferBath",
+            "budgetExclusive",
+            "rooms"
+          ]
+        },
+        "qwen": {
+          "ok": false,
+          "patch": {
+            "bathroom": false,
+            "preferBath": true,
+            "maxArea": 40
+          },
+          "errors": [
+            "budget",
+            "bathroom",
+            "preferBath",
+            "budgetExclusive",
+            "rooms",
+            "maxArea"
+          ]
+        },
+        "combined": {
+          "ok": false,
+          "patch": {
+            "bathroom": false,
+            "preferBath": true
+          },
+          "errors": [
+            "budget",
+            "bathroom",
+            "preferBath",
+            "budgetExclusive",
+            "rooms"
+          ]
+        }
+      },
+      "ms": 1008.0,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 653,
+        "outputTokens": 21,
+        "costCny": 0.0005644,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "X56",
+      "text": "房子要朝东南，去上班改成骑车，单程最多20分钟。",
+      "previous": {
+        "station": "凤起路",
+        "commuteMode": "步行",
+        "minutes": 30,
+        "facing": "南",
+        "order": "route"
+      },
+      "expected": {
+        "facing": "东南",
+        "commuteMode": "骑行",
+        "minutes": 20
+      },
+      "runs": {
+        "local": {
+          "ok": true,
+          "patch": {
+            "minutes": 20,
+            "commuteMode": "骑行",
+            "facing": "东南"
+          },
+          "errors": []
+        },
+        "qwen": {
+          "ok": true,
+          "patch": {
+            "minutes": 20,
+            "commuteMode": "骑行",
+            "facing": "东南"
+          },
+          "errors": []
+        },
+        "combined": {
+          "ok": true,
+          "patch": {
+            "minutes": 20,
+            "commuteMode": "骑行",
+            "facing": "东南"
+          },
+          "errors": []
+        }
+      },
+      "ms": 1095.89,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 661,
+        "outputTokens": 22,
+        "costCny": 0.0005728,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "X57",
+      "text": "面积不设下限了，上限不变。安静这条改成必须满足。",
+      "previous": {
+        "minArea": 65,
+        "maxArea": 95,
+        "quiet": true,
+        "rooms": 2,
+        "district": "余杭区"
+      },
+      "expected": {
+        "minArea": null,
+        "quiet": true,
+        "quietRequired": true
+      },
+      "runs": {
+        "local": {
+          "ok": false,
+          "patch": {
+            "minimum": null,
+            "minArea": null,
+            "maxArea": null,
+            "quiet": true,
+            "quietRequired": true
+          },
+          "errors": [
+            "maxArea"
+          ]
+        },
+        "qwen": {
+          "ok": true,
+          "patch": {
+            "quiet": true,
+            "quietRequired": true,
+            "minArea": null
+          },
+          "errors": []
+        },
+        "combined": {
+          "ok": false,
+          "patch": {
+            "quiet": true,
+            "quietRequired": true,
+            "minArea": null,
+            "maxArea": null,
+            "minimum": null
+          },
+          "errors": [
+            "maxArea"
+          ]
+        }
+      },
+      "ms": 898.13,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 658,
+        "outputTokens": 17,
+        "costCny": 0.0005604,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "X58",
+      "text": "不看两室了，改成三室一厅。工作日得赶在早上八点一刻前到。",
+      "previous": {
+        "rooms": 2,
+        "halls": 2,
+        "condition": "周末10:00出发",
+        "station": "江陵路",
+        "minutes": 45,
+        "commuteMode": "公交"
+      },
+      "expected": {
+        "rooms": 3,
+        "halls": 1,
+        "condition": "工作日08:15前到达"
+      },
+      "runs": {
+        "local": {
+          "ok": false,
+          "errors": [
+            "invalid_response"
+          ]
+        },
+        "qwen": {
+          "ok": false,
+          "errors": [
+            "invalid_response"
+          ]
+        },
+        "combined": {
+          "ok": false,
+          "errors": [
+            "invalid_response"
+          ]
+        }
+      },
+      "ms": 0.17,
+      "parser": "clarification",
+      "usage": {
+        "calls": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "costCny": 0.0,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "X59",
+      "text": "阳台和朝向都不用筛了，租金上限降到2800元，含2800元。",
+      "previous": {
+        "balcony": true,
+        "facing": "西南",
+        "budget": 3200,
+        "budgetExclusive": true,
+        "minimum": 1800,
+        "mode": "ROOM"
+      },
+      "expected": {
+        "balcony": false,
+        "facing": null,
+        "budget": 2800,
+        "budgetExclusive": false
+      },
+      "runs": {
+        "local": {
+          "ok": false,
+          "patch": {
+            "budget": 2800,
+            "budgetExclusive": false
+          },
+          "errors": [
+            "balcony",
+            "facing"
+          ]
+        },
+        "qwen": {
+          "ok": false,
+          "errors": [
+            "invalid_response"
+          ]
+        },
+        "combined": {
+          "ok": false,
+          "patch": {
+            "budget": 2800,
+            "budgetExclusive": false
+          },
+          "errors": [
+            "balcony",
+            "facing"
+          ]
+        }
+      },
+      "ms": 1072.84,
+      "parser": "fallback",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 676,
+        "outputTokens": 24,
+        "costCny": 0.0005888,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "X60",
+      "text": "改到滨江区，找两间卧室、没有客厅的，面积至少五十平，租金从低到高排。",
+      "previous": {
+        "district": "上城区",
+        "rooms": 1,
+        "halls": 1,
+        "mode": "WHOLE",
+        "minArea": 35,
+        "order": "match",
+        "budget": 4500
+      },
+      "expected": {
+        "district": "滨江区",
+        "rooms": 2,
+        "halls": 0,
+        "minArea": 50,
+        "order": "rent"
+      },
+      "runs": {
+        "local": {
+          "ok": false,
+          "patch": {
+            "district": "滨江区",
+            "minArea": 50,
+            "order": "rent"
+          },
+          "errors": [
+            "rooms",
+            "halls"
+          ]
+        },
+        "qwen": {
+          "ok": true,
+          "patch": {
+            "district": "滨江区",
+            "order": "rent",
+            "rooms": 2,
+            "halls": 0,
+            "minArea": 50
+          },
+          "errors": []
+        },
+        "combined": {
+          "ok": false,
+          "patch": {
+            "district": "滨江区",
+            "order": "rent",
+            "minArea": 50
+          },
+          "errors": [
+            "rooms",
+            "halls"
+          ]
+        }
+      },
+      "ms": 1063.25,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 683,
+        "outputTokens": 25,
+        "costCny": 0.0005964,
+        "unsettledCny": 0.0
+      }
+    }
+  ],
+  "usage": {
+    "calls": 54,
+    "inputTokens": 34809,
+    "outputTokens": 1131,
+    "costCny": 0.0301092,
+    "unsettledCny": 0.0
+  },
+  "modelAttemptedItems": 54,
+  "clarifications": [
+    "X25",
+    "X28",
+    "X47",
+    "X48",
+    "X52",
+    "X58"
+  ],
+  "latency": {
+    "n": 60,
+    "p50Ms": 1052.74,
+    "p95Ms": 1363.77,
+    "maxMs": 1447.82
+  },
+  "summary": {
+    "local": {
+      "count": 60,
+      "success": 32,
+      "accuracy": 0.5333333333333333,
+      "failures": [
+        "X04",
+        "X06",
+        "X09",
+        "X15",
+        "X19",
+        "X20",
+        "X25",
+        "X28",
+        "X29",
+        "X30",
+        "X32",
+        "X40",
+        "X41",
+        "X42",
+        "X43",
+        "X45",
+        "X46",
+        "X47",
+        "X48",
+        "X50",
+        "X51",
+        "X52",
+        "X54",
+        "X55",
+        "X57",
+        "X58",
+        "X59",
+        "X60"
+      ]
+    },
+    "qwen": {
+      "count": 60,
+      "success": 36,
+      "accuracy": 0.6,
+      "failures": [
+        "X02",
+        "X04",
+        "X05",
+        "X08",
+        "X10",
+        "X15",
+        "X21",
+        "X24",
+        "X25",
+        "X26",
+        "X28",
+        "X29",
+        "X33",
+        "X34",
+        "X36",
+        "X42",
+        "X45",
+        "X47",
+        "X48",
+        "X52",
+        "X54",
+        "X55",
+        "X58",
+        "X59"
+      ]
+    },
+    "combined": {
+      "count": 60,
+      "success": 37,
+      "accuracy": 0.6166666666666667,
+      "failures": [
+        "X04",
+        "X15",
+        "X19",
+        "X20",
+        "X25",
+        "X28",
+        "X29",
+        "X32",
+        "X40",
+        "X41",
+        "X45",
+        "X46",
+        "X47",
+        "X48",
+        "X50",
+        "X51",
+        "X52",
+        "X54",
+        "X55",
+        "X57",
+        "X58",
+        "X59",
+        "X60"
+      ]
+    }
+  },
+  "fallback": [
+    "X34",
+    "X45",
+    "X59"
+  ]
+}

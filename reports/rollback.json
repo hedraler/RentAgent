@@ -1,0 +1,44 @@
+{
+  "id": "b612478abcf5499c827fecdc1cf33839",
+  "started": "2026-12-15T15:13:29.572394+00:00",
+  "python": "3.11.9",
+  "platform": "Windows",
+  "sourceSha256": "d41b89ad2fdeff422d44fafa8f6ae9905074b088a6a9a113d91e4b6156c3d6a7",
+  "project": "rentagent-check",
+  "method": "Existing local images, no build or pull. API/Web only. No database migration.",
+  "current": {
+    "api": "sha256:873ebaf94a17fb80cf1adb00d183eae2510a757a685f3af457dca926654fcf19",
+    "web": "sha256:3fd92399e2a042fb73b2decc4986a703c27f92ae901fe04038faf140e89e4ffc"
+  },
+  "complete": true,
+  "rollback": {
+    "tag": "release",
+    "images": {
+      "api": "sha256:430b6c20768f0c7ff000fb5c11daaca67b1d35036d575e2c0ffd8f1920972200",
+      "web": "sha256:3a336ad60f9818bda4088a93126ef2984bbb394cd5c68710279c4b77522904d8"
+    },
+    "appSha256": null,
+    "switchThroughReadMs": 18303.61,
+    "healthy": 4,
+    "unchangedSession": true,
+    "unchangedDatabaseAndRedisInstances": true,
+    "matchingUnits": 3,
+    "simulatedApplicationsForNewProfile": 0,
+    "offline": true
+  },
+  "restore": {
+    "tag": "check",
+    "images": {
+      "api": "sha256:873ebaf94a17fb80cf1adb00d183eae2510a757a685f3af457dca926654fcf19",
+      "web": "sha256:3fd92399e2a042fb73b2decc4986a703c27f92ae901fe04038faf140e89e4ffc"
+    },
+    "appSha256": "065df01252039176ca2ec5eddb7f5e693c98fa3b839bbb494a107baf0d239bd1",
+    "switchThroughReadMs": 18293.66,
+    "healthy": 4,
+    "unchangedSession": true,
+    "unchangedDatabaseAndRedisInstances": true,
+    "matchingUnits": 3,
+    "simulatedApplicationsForNewProfile": 0,
+    "offline": true
+  }
+}

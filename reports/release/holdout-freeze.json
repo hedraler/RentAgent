@@ -1,0 +1,33 @@
+{
+  "appSha256": "7da543d38393293f432135f065eb55363b2026631c2eae28ec9055e6905ebdee",
+  "parserSha256": "b3172b0b40fa44a60479a29f613f9f6b87a1a97a9e64d6355f9af17add737f09",
+  "promptSha256": "0e22363ba3c8ae2a7a02b8fdddfb8264ae23fa39cd7c1cfe22726d775e8acaba",
+  "fields": [
+    "district",
+    "mode",
+    "budget",
+    "minimum",
+    "cat",
+    "quiet",
+    "bathroom",
+    "minutes",
+    "station",
+    "order",
+    "commuteMode",
+    "condition",
+    "preferCat",
+    "preferBath",
+    "quietRequired",
+    "budgetExclusive",
+    "minimumExclusive",
+    "rooms",
+    "halls",
+    "minArea",
+    "maxArea",
+    "balcony",
+    "facing"
+  ],
+  "model": "qwen-plus",
+  "frozenAt": "2026-12-15T13:19:18.059042+00:00",
+  "scope": "One prospective 100-item independently authored synthetic set. 50 requests from empty context, 50 updates. All 23 resulting fields must agree. An unanswered prompt or clarification fails. No post-exposure tuning on this group."
+}

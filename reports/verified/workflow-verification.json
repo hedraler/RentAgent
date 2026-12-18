@@ -1,0 +1,62 @@
+{
+  "id": "5dec6314e4714b80a8937e707ae72902",
+  "started": "2026-12-15T15:16:15.990020+00:00",
+  "python": "3.11.9",
+  "platform": "Windows",
+  "sourceSha256": "d41b89ad2fdeff422d44fafa8f6ae9905074b088a6a9a113d91e4b6156c3d6a7",
+  "appSha256": "065df01252039176ca2ec5eddb7f5e693c98fa3b839bbb494a107baf0d239bd1",
+  "workloadSha256": "cd4086868de82976dee575f8b6a2293d26e79774c7d7f2df063c484eb246143f",
+  "parserSha256": "15c7795960ec01131dd682db51ed3868d1082f6ac51936e5b1dedbf09c0e1a69",
+  "promptSha256": "0e22363ba3c8ae2a7a02b8fdddfb8264ae23fa39cd7c1cfe22726d775e8acaba",
+  "method": "Restored three frozen digests by applying the reverse patch to a temporary copy. Verified saved summaries and retrieval provenance, including all three variants. Verification itself makes no external calls.",
+  "reversePatchSha256": "28925e6f013af3fb4b1d58c3c3a8e7ddc3319afbd788dda20022fe6356dc381f",
+  "reconstructedFreeze": {
+    "sourceSha256": "bb98039c3c54dbfd25ee5d9bfca9620102708f6bfdb9334aaa4ddbaca891be8a",
+    "appSha256": "8fa1f27f2b0a5a77dad3401b0c4887515f9bb30c350faf5e0ae9993734859390",
+    "workloadSha256": "d0580dbf8dd27f7941860e37676fae2b9850c5008e2dc50d024c7c7e9ab18829"
+  },
+  "recheckedRuns": [
+    {
+      "source": "verified/agent-delivery-http.json",
+      "runId": "4178d20f74144754b94f898479239718",
+      "appSha256": "065df01252039176ca2ec5eddb7f5e693c98fa3b839bbb494a107baf0d239bd1",
+      "matchedRetrievalChecks": 29
+    },
+    {
+      "source": "verified/agent-delivery-local.json",
+      "runId": "c3f78869dd7c4c788b9f68af546c584e",
+      "appSha256": "065df01252039176ca2ec5eddb7f5e693c98fa3b839bbb494a107baf0d239bd1",
+      "matchedRetrievalChecks": 29
+    },
+    {
+      "source": "verified/agent-workflow-http.json",
+      "runId": "99028df84d15416fba6dd8ef10ca2083",
+      "appSha256": "2e219a912415ba79718d8b33a0a02e4fe1cec5de34dc74140092d7f950abc0b8",
+      "matchedRetrievalChecks": 29
+    },
+    {
+      "source": "verified/agent-workflow-local.json",
+      "runId": "70afa780ffee4d93ad302989cf9fbd6f",
+      "appSha256": "2e219a912415ba79718d8b33a0a02e4fe1cec5de34dc74140092d7f950abc0b8",
+      "matchedRetrievalChecks": 29
+    },
+    {
+      "source": "variants-release/agent-baseline.json",
+      "runId": "73c4abf84e334c61a5da387cfbfc2c76",
+      "appSha256": "8fa1f27f2b0a5a77dad3401b0c4887515f9bb30c350faf5e0ae9993734859390",
+      "matchedRetrievalChecks": 29
+    },
+    {
+      "source": "variants-release/agent-skills.json",
+      "runId": "5a248a6b253545c4ba073a25f583b6d6",
+      "appSha256": "8fa1f27f2b0a5a77dad3401b0c4887515f9bb30c350faf5e0ae9993734859390",
+      "matchedRetrievalChecks": 29
+    },
+    {
+      "source": "variants-release/agent-multi.json",
+      "runId": "f7aaf96ec50940e3b3886db0c892cb82",
+      "appSha256": "8fa1f27f2b0a5a77dad3401b0c4887515f9bb30c350faf5e0ae9993734859390",
+      "matchedRetrievalChecks": 29
+    }
+  ]
+}

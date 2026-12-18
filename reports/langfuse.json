@@ -1,0 +1,1354 @@
+{
+  "mode": "local SDK / in-memory spans / HTTPX MockTransport",
+  "langfuse": "4.18.0",
+  "sourceRunId": "41a8d09604774bcba310f435c1aeb632",
+  "rankingsSha256": "eabc70f4a37892bba635808d7e5c468c622687711fd2f476731ba9494434138a",
+  "labelsSha256": "ae0f5862c57b15ac3555ec705b4f5f4926d3573b64978f2caa4615f6cbe47d96",
+  "counts": {
+    "items": 120,
+    "traces": 120,
+    "spans": 480,
+    "matchedScores": 324
+  },
+  "summary": {
+    "A": {
+      "ranked": 34,
+      "empty": 6,
+      "recall10": 0.30088962,
+      "ndcg5": 0.45800813,
+      "hit3": 0.88235294,
+      "correctEmpty": 1
+    },
+    "B": {
+      "ranked": 34,
+      "empty": 6,
+      "recall10": 0.42850034,
+      "ndcg5": 0.67050402,
+      "hit3": 1,
+      "correctEmpty": 1
+    },
+    "C": {
+      "ranked": 34,
+      "empty": 6,
+      "recall10": 0.51461296,
+      "ndcg5": 0.85895669,
+      "hit3": 1,
+      "correctEmpty": 1
+    }
+  },
+  "mismatches": [],
+  "largestGain": {
+    "id": "Q44",
+    "text": "分间不要靠马路的，有隔音玻璃和地板采暖更好",
+    "deltaCminusB": 0.7051386475733228,
+    "bestGrade": 2,
+    "top5": {
+      "A": [
+        [
+          "E020",
+          0
+        ],
+        [
+          "E026",
+          0
+        ],
+        [
+          "E108",
+          0
+        ],
+        [
+          "E002",
+          1
+        ],
+        [
+          "E038",
+          1
+        ]
+      ],
+      "B": [
+        [
+          "E002",
+          1
+        ],
+        [
+          "E108",
+          0
+        ],
+        [
+          "E074",
+          0
+        ],
+        [
+          "E003",
+          1
+        ],
+        [
+          "E026",
+          0
+        ]
+      ],
+      "C": [
+        [
+          "E140",
+          2
+        ],
+        [
+          "E126",
+          1
+        ],
+        [
+          "E003",
+          1
+        ],
+        [
+          "E090",
+          2
+        ],
+        [
+          "E002",
+          1
+        ]
+      ]
+    }
+  },
+  "largestDrop": {
+    "id": "Q34",
+    "text": "整套预算三千五，偏好睡房向花园、白天明亮",
+    "deltaCminusB": -0.2045173867646265,
+    "bestGrade": 2,
+    "top5": {
+      "A": [
+        [
+          "E049",
+          1
+        ],
+        [
+          "E007",
+          2
+        ],
+        [
+          "E106",
+          0
+        ],
+        [
+          "E076",
+          0
+        ],
+        [
+          "E139",
+          2
+        ]
+      ],
+      "B": [
+        [
+          "E007",
+          2
+        ],
+        [
+          "E139",
+          2
+        ],
+        [
+          "E121",
+          1
+        ],
+        [
+          "E049",
+          1
+        ],
+        [
+          "E106",
+          0
+        ]
+      ],
+      "C": [
+        [
+          "E121",
+          1
+        ],
+        [
+          "E007",
+          2
+        ],
+        [
+          "E046",
+          1
+        ],
+        [
+          "E115",
+          0
+        ],
+        [
+          "E139",
+          2
+        ]
+      ]
+    }
+  },
+  "rows": [
+    {
+      "id": "Q21",
+      "arm": "A",
+      "traceId": "b15f6462e5b493303d842c239a335f55",
+      "scores": {
+        "recall10": 0.20408163265306123,
+        "ndcg5": 0.6469101885239719,
+        "hit3": 1
+      }
+    },
+    {
+      "id": "Q21",
+      "arm": "B",
+      "traceId": "818f337de793cb90cdcbbf6eed7bece8",
+      "scores": {
+        "recall10": 0.20408163265306123,
+        "ndcg5": 0.5890442449142237,
+        "hit3": 1
+      }
+    },
+    {
+      "id": "Q21",
+      "arm": "C",
+      "traceId": "f64bdca29a49f7590108fb7116bdbf34",
+      "scores": {
+        "recall10": 0.20408163265306123,
+        "ndcg5": 0.5594401368490773,
+        "hit3": 1
+      }
+    },
+    {
+      "id": "Q22",
+      "arm": "A",
+      "traceId": "0fa90d5378090a90704594f353ba2909",
+      "scores": {
+        "recall10": 0.20408163265306123,
+        "ndcg5": 0.6469101885239719,
+        "hit3": 1
+      }
+    },
+    {
+      "id": "Q22",
+      "arm": "B",
+      "traceId": "d93175f878205fed9145998c7b15a63d",
+      "scores": {
+        "recall10": 0.20408163265306123,
+        "ndcg5": 1.0,
+        "hit3": 1
+      }
+    },
+    {
+      "id": "Q22",
+      "arm": "C",
+      "traceId": "687ee6bc8b30d294b7caa35d0acfc13b",
+      "scores": {
+        "recall10": 0.20408163265306123,
+        "ndcg5": 1.0,
+        "hit3": 1
+      }
+    },
+    {
+      "id": "Q23",
+      "arm": "A",
+      "traceId": "4ef2dcb4e962be4900a9aec3dcd8c690",
+      "scores": {
+        "recall10": 0.4117647058823529,
+        "ndcg5": 0.7242626857711238,
+        "hit3": 1
+      }
+    },
+    {
+      "id": "Q23",
+      "arm": "B",
+      "traceId": "4f80a5ce714322814843d1511d3bc7bc",
+      "scores": {
+        "recall10": 0.5882352941176471,
+        "ndcg5": 0.8299250769438711,
+        "hit3": 1
+      }
+    },
+    {
+      "id": "Q23",
+      "arm": "C",
+      "traceId": "1013b75d27730092de9f6413d41c1580",
+      "scores": {
+        "recall10": 0.5882352941176471,
+        "ndcg5": 0.9444537180991301,
+        "hit3": 1
+      }
+    },
+    {
+      "id": "Q24",
+      "arm": "A",
+      "traceId": "9f691efc720f6c23f2dbf72198f7eadd",
+      "scores": {
+        "recall10": 0.4117647058823529,
+        "ndcg5": 0.8015792876461758,
+        "hit3": 1
+      }
+    },
+    {
+      "id": "Q24",
+      "arm": "B",
+      "traceId": "88996eb77d1fcd63714f2ec5ec15a818",
+      "scores": {
+        "recall10": 0.47058823529411764,
+        "ndcg5": 0.9807710461847231,
+        "hit3": 1
+      }
+    },
+    {
+      "id": "Q24",
+      "arm": "C",
+      "traceId": "b44b2abc009d37e058a025a9b2f97626",
+      "scores": {
+        "recall10": 0.5294117647058824,
+        "ndcg5": 1.0,
+        "hit3": 1
+      }
+    },
+    {
+      "id": "Q25",
+      "arm": "A",
+      "traceId": "ced55dcca2dca9ddaaee1946268c579d",
+      "scores": {
+        "recall10": 0.3157894736842105,
+        "ndcg5": 0.6327080164462338,
+        "hit3": 1
+      }
+    },
+    {
+      "id": "Q25",
+      "arm": "B",
+      "traceId": "65752910b4118fde469877e9d328e362",
+      "scores": {
+        "recall10": 0.47368421052631576,
+        "ndcg5": 1.0,
+        "hit3": 1
+      }
+    },
+    {
+      "id": "Q25",
+      "arm": "C",
+      "traceId": "1fdad5205f7570d8dbc1559ba3894168",
+      "scores": {
+        "recall10": 0.5263157894736842,
+        "ndcg5": 1.0,
+        "hit3": 1
+      }
+    },
+    {
+      "id": "Q26",
+      "arm": "A",
+      "traceId": "18547fc318bbc16649ad1f7d14f8bbbe",
+      "scores": {
+        "recall10": 0.3157894736842105,
+        "ndcg5": 0.4166158115319974,
+        "hit3": 1
+      }
+    },
+    {
+      "id": "Q26",
+      "arm": "B",
+      "traceId": "ac92c05820e7176fa5b43e4c0e84b10a",
+      "scores": {
+        "recall10": 0.47368421052631576,
+        "ndcg5": 0.5958337834156117,
+        "hit3": 1
+      }
+    },
+    {
+      "id": "Q26",
+      "arm": "C",
+      "traceId": "a3558f64060459c2c937778f34429bdf",
+      "scores": {
+        "recall10": 0.5263157894736842,
+        "ndcg5": 0.7979168917078058,
+        "hit3": 1
+      }
+    },
+    {
+      "id": "Q27",
+      "arm": "A",
+      "traceId": "847acc4ff26fe7b8f9f6af7624326711",
+      "scores": {
+        "recall10": 0.42105263157894735,
+        "ndcg5": 0.47476776900380596,
+        "hit3": 1
+      }
+    },
+    {
+      "id": "Q27",
+      "arm": "B",
+      "traceId": "6b2340166c5fd31f061343a3d30b7c93",
+      "scores": {
+        "recall10": 0.42105263157894735,
+        "ndcg5": 0.5993516528688179,
+        "hit3": 1
+      }
+    },
+    {
+      "id": "Q27",
+      "arm": "C",
+      "traceId": "15f7174a77e2c6da04c8d084996dcb81",
+      "scores": {
+        "recall10": 0.5263157894736842,
+        "ndcg5": 0.5993516528688179,
+        "hit3": 1
+      }
+    },
+    {
+      "id": "Q28",
+      "arm": "A",
+      "traceId": "a4a002a1a8ac1a35b6c544562b48aab1",
+      "scores": {
+        "recall10": 0.3684210526315789,
+        "ndcg5": 0.6258701109067025,
+        "hit3": 1
+      }
+    },
+    {
+      "id": "Q28",
+      "arm": "B",
+      "traceId": "1a05b893b51a7ed6693dcd5aa5535c5e",
+      "scores": {
+        "recall10": 0.3684210526315789,
+        "ndcg5": 0.727463892412172,
+        "hit3": 1
+      }
+    },
+    {
+      "id": "Q28",
+      "arm": "C",
+      "traceId": "b681d65e431818d6d3ef0f5f520285e0",
+      "scores": {
+        "recall10": 0.5263157894736842,
+        "ndcg5": 0.7968124369890611,
+        "hit3": 1
+      }
+    },
+    {
+      "id": "Q29",
+      "arm": "A",
+      "traceId": "2fc224c0f0be9918c77946378c306fc2",
+      "scores": {
+        "recall10": 0.2692307692307692,
+        "ndcg5": 1.0,
+        "hit3": 1
+      }
+    },
+    {
+      "id": "Q29",
+      "arm": "B",
+      "traceId": "f285ebac9fa8b993410bfca284042f81",
+      "scores": {
+        "recall10": 0.38461538461538464,
+        "ndcg5": 1.0,
+        "hit3": 1
+      }
+    },
+    {
+      "id": "Q29",
+      "arm": "C",
+      "traceId": "3174624dd326affde8583747dc018c70",
+      "scores": {
+        "recall10": 0.38461538461538464,
+        "ndcg5": 1.0,
+        "hit3": 1
+      }
+    },
+    {
+      "id": "Q30",
+      "arm": "A",
+      "traceId": "38434bbb59323a2e48f06fccc8982c47",
+      "scores": {
+        "recall10": 0.11538461538461539,
+        "ndcg5": 0.14606834984270645,
+        "hit3": 0
+      }
+    },
+    {
+      "id": "Q30",
+      "arm": "B",
+      "traceId": "9aec8f4757d0da0463087d851c74de33",
+      "scores": {
+        "recall10": 0.2692307692307692,
+        "ndcg5": 0.8687949224876582,
+        "hit3": 1
+      }
+    },
+    {
+      "id": "Q30",
+      "arm": "C",
+      "traceId": "3c0cd01ff90d31402b735a29d3e28b9c",
+      "scores": {
+        "recall10": 0.38461538461538464,
+        "ndcg5": 1.0,
+        "hit3": 1
+      }
+    },
+    {
+      "id": "Q31",
+      "arm": "A",
+      "traceId": "d0280a35c6604751f06d573e19c75225",
+      "scores": {
+        "recall10": 0.2702702702702703,
+        "ndcg5": 0.47476776900380596,
+        "hit3": 1
+      }
+    },
+    {
+      "id": "Q31",
+      "arm": "B",
+      "traceId": "47be87c6a3d7ea885fa2668f27eb4714",
+      "scores": {
+        "recall10": 0.2702702702702703,
+        "ndcg5": 0.47476776900380596,
+        "hit3": 1
+      }
+    },
+    {
+      "id": "Q31",
+      "arm": "C",
+      "traceId": "33e0f368084a31fe8a14a744e146cba8",
+      "scores": {
+        "recall10": 0.2702702702702703,
+        "ndcg5": 1.0,
+        "hit3": 1
+      }
+    },
+    {
+      "id": "Q32",
+      "arm": "A",
+      "traceId": "bcc98c6585ce63d1549efc44166bd1ec",
+      "scores": {
+        "recall10": 0.21621621621621623,
+        "ndcg5": 0.47476776900380596,
+        "hit3": 1
+      }
+    },
+    {
+      "id": "Q32",
+      "arm": "B",
+      "traceId": "dc0a8017cb25b4786b26d8c6fc47aca1",
+      "scores": {
+        "recall10": 0.2702702702702703,
+        "ndcg5": 0.47476776900380596,
+        "hit3": 1
+      }
+    },
+    {
+      "id": "Q32",
+      "arm": "C",
+      "traceId": "8b050a9cb2c30b7cc41352686842a9a2",
+      "scores": {
+        "recall10": 0.2702702702702703,
+        "ndcg5": 0.6134648581575844,
+        "hit3": 1
+      }
+    },
+    {
+      "id": "Q33",
+      "arm": "A",
+      "traceId": "159d7cbcbfa51075851061941fa9e4ad",
+      "scores": {
+        "recall10": 0.6666666666666666,
+        "ndcg5": 0.37193135716864295,
+        "hit3": 1
+      }
+    },
+    {
+      "id": "Q33",
+      "arm": "B",
+      "traceId": "77e5ae7515e491e0a1c7c27b42b2a8c5",
+      "scores": {
+        "recall10": 0.6666666666666666,
+        "ndcg5": 0.6469527254158582,
+        "hit3": 1
+      }
+    },
+    {
+      "id": "Q33",
+      "arm": "C",
+      "traceId": "bb38db1915b089af8be493e17ab56611",
+      "scores": {
+        "recall10": 0.6666666666666666,
+        "ndcg5": 0.7696291214304832,
+        "hit3": 1
+      }
+    },
+    {
+      "id": "Q34",
+      "arm": "A",
+      "traceId": "33e7d661ece799255dc7b7273f61ce59",
+      "scores": {
+        "recall10": 0.5555555555555556,
+        "ndcg5": 0.6526795043065537,
+        "hit3": 1
+      }
+    },
+    {
+      "id": "Q34",
+      "arm": "B",
+      "traceId": "1c36687920013e8bcbb3836afab2439a",
+      "scores": {
+        "recall10": 0.5555555555555556,
+        "ndcg5": 0.937708058067494,
+        "hit3": 1
+      }
+    },
+    {
+      "id": "Q34",
+      "arm": "C",
+      "traceId": "58df90e3c3e5d15f72aed0e37b1dbb14",
+      "scores": {
+        "recall10": 0.5555555555555556,
+        "ndcg5": 0.7331906713028675,
+        "hit3": 1
+      }
+    },
+    {
+      "id": "Q35",
+      "arm": "A",
+      "traceId": "327bd1bf91192d7e2c3ecf339c601346",
+      "scores": {
+        "recall10": 0.4444444444444444,
+        "ndcg5": 0.3295833540079424,
+        "hit3": 1
+      }
+    },
+    {
+      "id": "Q35",
+      "arm": "B",
+      "traceId": "9aa55f80cb6426718f19bb48a406aa2f",
+      "scores": {
+        "recall10": 0.8888888888888888,
+        "ndcg5": 0.5958337834156117,
+        "hit3": 1
+      }
+    },
+    {
+      "id": "Q35",
+      "arm": "C",
+      "traceId": "109d53070fdf2c39bfdc5524d2eba991",
+      "scores": {
+        "recall10": 1.0,
+        "ndcg5": 1.0,
+        "hit3": 1
+      }
+    },
+    {
+      "id": "Q36",
+      "arm": "A",
+      "traceId": "fc6e64ddedef70d24bfd07152675e4b4",
+      "scores": {
+        "recall10": 0.4444444444444444,
+        "ndcg5": 0.2145327032398032,
+        "hit3": 1
+      }
+    },
+    {
+      "id": "Q36",
+      "arm": "B",
+      "traceId": "0b2c2d997e85134897568d94579ea32b",
+      "scores": {
+        "recall10": 0.7777777777777778,
+        "ndcg5": 0.6246863731748977,
+        "hit3": 1
+      }
+    },
+    {
+      "id": "Q36",
+      "arm": "C",
+      "traceId": "7b87ac4c8d1f84945234c922f4735934",
+      "scores": {
+        "recall10": 0.8888888888888888,
+        "ndcg5": 1.0,
+        "hit3": 1
+      }
+    },
+    {
+      "id": "Q37",
+      "arm": "A",
+      "traceId": "75617407eefbf2bba31442f6299c14d9",
+      "scores": {
+        "recall10": 0.10810810810810811,
+        "ndcg5": 0.11305340175787203,
+        "hit3": 1
+      }
+    },
+    {
+      "id": "Q37",
+      "arm": "B",
+      "traceId": "6cb5c04da53836448adbe2bdfc0c2a85",
+      "scores": {
+        "recall10": 0.16216216216216217,
+        "ndcg5": 0.4625280318545906,
+        "hit3": 1
+      }
+    },
+    {
+      "id": "Q37",
+      "arm": "C",
+      "traceId": "7a1dec6098c0b70c7a904c0074883922",
+      "scores": {
+        "recall10": 0.2702702702702703,
+        "ndcg5": 0.7895676983469901,
+        "hit3": 1
+      }
+    },
+    {
+      "id": "Q38",
+      "arm": "A",
+      "traceId": "2a607bfbc60360018d2fdf65a8f5adc6",
+      "scores": {
+        "recall10": 0.10810810810810811,
+        "ndcg5": 0.05652670087893601,
+        "hit3": 1
+      }
+    },
+    {
+      "id": "Q38",
+      "arm": "B",
+      "traceId": "77a9f9798a8cc50b023d08996477f7a6",
+      "scores": {
+        "recall10": 0.1891891891891892,
+        "ndcg5": 0.6534081967245269,
+        "hit3": 1
+      }
+    },
+    {
+      "id": "Q38",
+      "arm": "C",
+      "traceId": "54c026dd117df2aa830c5423d9994219",
+      "scores": {
+        "recall10": 0.2702702702702703,
+        "ndcg5": 0.7020976466720956,
+        "hit3": 1
+      }
+    },
+    {
+      "id": "Q39",
+      "arm": "A",
+      "traceId": "0c94cf323981200769d24696d35c9f7f",
+      "scores": {
+        "recall10": 0.2777777777777778,
+        "ndcg5": 0.0781764177375172,
+        "hit3": 0
+      }
+    },
+    {
+      "id": "Q39",
+      "arm": "B",
+      "traceId": "5889d793c483aedba88f13a31aa2641b",
+      "scores": {
+        "recall10": 0.3888888888888889,
+        "ndcg5": 0.18807401167015203,
+        "hit3": 1
+      }
+    },
+    {
+      "id": "Q39",
+      "arm": "C",
+      "traceId": "924134b0299bbeee5c42679246dad3aa",
+      "scores": {
+        "recall10": 0.5,
+        "ndcg5": 0.5958337834156117,
+        "hit3": 1
+      }
+    },
+    {
+      "id": "Q40",
+      "arm": "A",
+      "traceId": "be59832b7420713336637d9e140dcbdb",
+      "scores": {
+        "recall10": 0.3333333333333333,
+        "ndcg5": 0.5176573656780945,
+        "hit3": 1
+      }
+    },
+    {
+      "id": "Q40",
+      "arm": "B",
+      "traceId": "400200e54609a8c5c751b4c70a327040",
+      "scores": {
+        "recall10": 0.5555555555555556,
+        "ndcg5": 0.5958337834156117,
+        "hit3": 1
+      }
+    },
+    {
+      "id": "Q40",
+      "arm": "C",
+      "traceId": "ffb714ca54fbd111be88fa90cdd86a45",
+      "scores": {
+        "recall10": 0.5,
+        "ndcg5": 0.5958337834156117,
+        "hit3": 1
+      }
+    },
+    {
+      "id": "Q41",
+      "arm": "A",
+      "traceId": "5fa575c7a1d6a10315499ef4a9474676",
+      "scores": {
+        "recall10": 0.375,
+        "ndcg5": 0.21398626473452756,
+        "hit3": 1
+      }
+    },
+    {
+      "id": "Q41",
+      "arm": "B",
+      "traceId": "f0a868a9c6faa6d192a34b0749a187e0",
+      "scores": {
+        "recall10": 0.625,
+        "ndcg5": 0.6548086577531307,
+        "hit3": 1
+      }
+    },
+    {
+      "id": "Q41",
+      "arm": "C",
+      "traceId": "cb480ec30f87c4340186cfa4718e9327",
+      "scores": {
+        "recall10": 1.0,
+        "ndcg5": 1.0,
+        "hit3": 1
+      }
+    },
+    {
+      "id": "Q42",
+      "arm": "A",
+      "traceId": "24c45062411147bc270f310b7b38f293",
+      "scores": {
+        "recall10": 0.25,
+        "ndcg5": 0.16958010263680806,
+        "hit3": 1
+      }
+    },
+    {
+      "id": "Q42",
+      "arm": "B",
+      "traceId": "1f07b5e327a8298e4515b3cb7bf9a06c",
+      "scores": {
+        "recall10": 0.75,
+        "ndcg5": 0.6843515475204855,
+        "hit3": 1
+      }
+    },
+    {
+      "id": "Q42",
+      "arm": "C",
+      "traceId": "16e744d64bbb7d49b09aefcf18d77f07",
+      "scores": {
+        "recall10": 1.0,
+        "ndcg5": 1.0,
+        "hit3": 1
+      }
+    },
+    {
+      "id": "Q43",
+      "arm": "A",
+      "traceId": "f2897acdbd9f969f3c351802d9c16e8e",
+      "scores": {
+        "recall10": 0.10526315789473684,
+        "ndcg5": 0.06934854457688917,
+        "hit3": 0
+      }
+    },
+    {
+      "id": "Q43",
+      "arm": "B",
+      "traceId": "305529a6afee0ea1498a0b923ef78c4b",
+      "scores": {
+        "recall10": 0.3684210526315789,
+        "ndcg5": 0.6540093280602414,
+        "hit3": 1
+      }
+    },
+    {
+      "id": "Q43",
+      "arm": "C",
+      "traceId": "2353240e437374cc5ec76c354371096e",
+      "scores": {
+        "recall10": 0.5263157894736842,
+        "ndcg5": 1.0,
+        "hit3": 1
+      }
+    },
+    {
+      "id": "Q44",
+      "arm": "A",
+      "traceId": "42288fbaa35823699af6f38855416327",
+      "scores": {
+        "recall10": 0.15789473684210525,
+        "ndcg5": 0.1316404865093951,
+        "hit3": 0
+      }
+    },
+    {
+      "id": "Q44",
+      "arm": "B",
+      "traceId": "b7eec5a097efa83d3acec18f56fb3980",
+      "scores": {
+        "recall10": 0.21052631578947367,
+        "ndcg5": 0.23037087856951677,
+        "hit3": 1
+      }
+    },
+    {
+      "id": "Q44",
+      "arm": "C",
+      "traceId": "c425aad60b19eaa04ac053d039996748",
+      "scores": {
+        "recall10": 0.5263157894736842,
+        "ndcg5": 0.9355095261428396,
+        "hit3": 1
+      }
+    },
+    {
+      "id": "Q45",
+      "arm": "A",
+      "traceId": "e543834cc0d9437345f652f34c1e346a",
+      "scores": {
+        "recall10": 0.15789473684210525,
+        "ndcg5": 0.14723431330946654,
+        "hit3": 1
+      }
+    },
+    {
+      "id": "Q45",
+      "arm": "B",
+      "traceId": "491cd63fbdb9c96f40975bc95024aaf6",
+      "scores": {
+        "recall10": 0.21052631578947367,
+        "ndcg5": 0.5283833395762048,
+        "hit3": 1
+      }
+    },
+    {
+      "id": "Q45",
+      "arm": "C",
+      "traceId": "d8292e03c9a41b7e2b6cb3f62bfd697a",
+      "scores": {
+        "recall10": 0.2631578947368421,
+        "ndcg5": 0.7936077488582781,
+        "hit3": 1
+      }
+    },
+    {
+      "id": "Q46",
+      "arm": "A",
+      "traceId": "e1f16488b09503b5c7ad5f044a77fbff",
+      "scores": {
+        "recall10": 0.18421052631578946,
+        "ndcg5": 0.8015792876461758,
+        "hit3": 1
+      }
+    },
+    {
+      "id": "Q46",
+      "arm": "B",
+      "traceId": "ac1b9faa2bd20e19e5e0028984daa8e1",
+      "scores": {
+        "recall10": 0.21052631578947367,
+        "ndcg5": 0.8057635919248217,
+        "hit3": 1
+      }
+    },
+    {
+      "id": "Q46",
+      "arm": "C",
+      "traceId": "496fc8fb819cd99d5c081cb02f903220",
+      "scores": {
+        "recall10": 0.2631578947368421,
+        "ndcg5": 0.6863024195657901,
+        "hit3": 1
+      }
+    },
+    {
+      "id": "Q47",
+      "arm": "A",
+      "traceId": "da936ffc3e7d40c8477667fa0d5df58d",
+      "scores": {
+        "recall10": 0.23809523809523808,
+        "ndcg5": 0.49479222926951455,
+        "hit3": 1
+      }
+    },
+    {
+      "id": "Q47",
+      "arm": "B",
+      "traceId": "4b5c3a6c19a9e596fc85c8a2fafd3a53",
+      "scores": {
+        "recall10": 0.38095238095238093,
+        "ndcg5": 0.5176573656780945,
+        "hit3": 1
+      }
+    },
+    {
+      "id": "Q47",
+      "arm": "C",
+      "traceId": "cc442b53a2b42ed9fa0f6fd057d3b6c5",
+      "scores": {
+        "recall10": 0.47619047619047616,
+        "ndcg5": 0.7698986984637216,
+        "hit3": 1
+      }
+    },
+    {
+      "id": "Q48",
+      "arm": "A",
+      "traceId": "461ef31f0e3e19c4d7112af3d8171482",
+      "scores": {
+        "recall10": 0.2857142857142857,
+        "ndcg5": 0.7943233365467345,
+        "hit3": 1
+      }
+    },
+    {
+      "id": "Q48",
+      "arm": "B",
+      "traceId": "651064860dc4edcda100a0e0b778c4bf",
+      "scores": {
+        "recall10": 0.38095238095238093,
+        "ndcg5": 0.850834274847108,
+        "hit3": 1
+      }
+    },
+    {
+      "id": "Q48",
+      "arm": "C",
+      "traceId": "8ded69eb06d7102ed7f299935bd20522",
+      "scores": {
+        "recall10": 0.47619047619047616,
+        "ndcg5": 1.0,
+        "hit3": 1
+      }
+    },
+    {
+      "id": "Q49",
+      "arm": "A",
+      "traceId": "4667a1ea2888e0458a1f490cfeafad54",
+      "scores": {
+        "recall10": 0.2857142857142857,
+        "ndcg5": 0.5176573656780945,
+        "hit3": 1
+      }
+    },
+    {
+      "id": "Q49",
+      "arm": "B",
+      "traceId": "3ffb7aaa64b334ef30e8b1afdffbb0b7",
+      "scores": {
+        "recall10": 0.5,
+        "ndcg5": 0.5958337834156117,
+        "hit3": 1
+      }
+    },
+    {
+      "id": "Q49",
+      "arm": "C",
+      "traceId": "c4b5e7cba812da6cf76e6896adef6062",
+      "scores": {
+        "recall10": 0.7142857142857143,
+        "ndcg5": 1.0,
+        "hit3": 1
+      }
+    },
+    {
+      "id": "Q50",
+      "arm": "A",
+      "traceId": "59d54f5f9259aeaa8b892518c4ed1211",
+      "scores": {
+        "recall10": 0.21428571428571427,
+        "ndcg5": 0.3295833540079424,
+        "hit3": 1
+      }
+    },
+    {
+      "id": "Q50",
+      "arm": "B",
+      "traceId": "7d84a6134e4644d26dc1190f85accf19",
+      "scores": {
+        "recall10": 0.5714285714285714,
+        "ndcg5": 0.5958337834156117,
+        "hit3": 1
+      }
+    },
+    {
+      "id": "Q50",
+      "arm": "C",
+      "traceId": "908603829fafbff1aed2d67c690a0dc0",
+      "scores": {
+        "recall10": 0.7142857142857143,
+        "ndcg5": 1.0,
+        "hit3": 1
+      }
+    },
+    {
+      "id": "Q51",
+      "arm": "A",
+      "traceId": "99d1df6a793114e2d240a60c489721d6",
+      "scores": {
+        "recall10": 0.5555555555555556,
+        "ndcg5": 1.0,
+        "hit3": 1
+      }
+    },
+    {
+      "id": "Q51",
+      "arm": "B",
+      "traceId": "919758fbb48321262cd1721ace41b668",
+      "scores": {
+        "recall10": 0.5555555555555556,
+        "ndcg5": 1.0,
+        "hit3": 1
+      }
+    },
+    {
+      "id": "Q51",
+      "arm": "C",
+      "traceId": "9f9d2fe23bd65e0a2829ea41fcfed23f",
+      "scores": {
+        "recall10": 0.5555555555555556,
+        "ndcg5": 1.0,
+        "hit3": 1
+      }
+    },
+    {
+      "id": "Q52",
+      "arm": "A",
+      "traceId": "f8b6f728f1af21a6fe524fca145d03bc",
+      "scores": {
+        "recall10": 0.5,
+        "ndcg5": 0.9218235822624828,
+        "hit3": 1
+      }
+    },
+    {
+      "id": "Q52",
+      "arm": "B",
+      "traceId": "b9ba4bc649ab749bc0d59fb7945c8d42",
+      "scores": {
+        "recall10": 0.5555555555555556,
+        "ndcg5": 1.0,
+        "hit3": 1
+      }
+    },
+    {
+      "id": "Q52",
+      "arm": "C",
+      "traceId": "ecef20734a56b5c2ca0c4fde1ff5f32c",
+      "scores": {
+        "recall10": 0.5555555555555556,
+        "ndcg5": 1.0,
+        "hit3": 1
+      }
+    },
+    {
+      "id": "Q53",
+      "arm": "A",
+      "traceId": "cfdb54f053774605bf88c11972d23b39",
+      "scores": {
+        "recall10": 0.20833333333333334,
+        "ndcg5": 0.3173575925123625,
+        "hit3": 1
+      }
+    },
+    {
+      "id": "Q53",
+      "arm": "B",
+      "traceId": "e569f2dec94584fcd2163033f887c170",
+      "scores": {
+        "recall10": 0.375,
+        "ndcg5": 0.3652848149752749,
+        "hit3": 1
+      }
+    },
+    {
+      "id": "Q53",
+      "arm": "C",
+      "traceId": "147dbc7a4994012ede8385c96c4e27f0",
+      "scores": {
+        "recall10": 0.4166666666666667,
+        "ndcg5": 0.521616681216879,
+        "hit3": 1
+      }
+    },
+    {
+      "id": "Q54",
+      "arm": "A",
+      "traceId": "9c902a5109bba2ea71d5bc08dee9aa16",
+      "scores": {
+        "recall10": 0.25,
+        "ndcg5": 0.26400104236632577,
+        "hit3": 1
+      }
+    },
+    {
+      "id": "Q54",
+      "arm": "B",
+      "traceId": "aa207b73bb8de04e9d657b7bbb4f9265",
+      "scores": {
+        "recall10": 0.2916666666666667,
+        "ndcg5": 0.4682601310708423,
+        "hit3": 1
+      }
+    },
+    {
+      "id": "Q54",
+      "arm": "C",
+      "traceId": "a4d6141a9204720aa4e2b6ec105e9080",
+      "scores": {
+        "recall10": 0.4166666666666667,
+        "ndcg5": 1.0,
+        "hit3": 1
+      }
+    },
+    {
+      "id": "Q55",
+      "arm": "A",
+      "traceId": "5617f1d04d0370bf9b1f0867fa058247",
+      "scores": {
+        "correctEmpty": 1
+      }
+    },
+    {
+      "id": "Q55",
+      "arm": "B",
+      "traceId": "5fe8e5e61841a38f5c9fbeddedbef680",
+      "scores": {
+        "correctEmpty": 1
+      }
+    },
+    {
+      "id": "Q55",
+      "arm": "C",
+      "traceId": "1eea85fef928be53061cba7dcac936eb",
+      "scores": {
+        "correctEmpty": 1
+      }
+    },
+    {
+      "id": "Q56",
+      "arm": "A",
+      "traceId": "64826890cda4ddf4f47d8d19b0e60fc2",
+      "scores": {
+        "correctEmpty": 1
+      }
+    },
+    {
+      "id": "Q56",
+      "arm": "B",
+      "traceId": "0398ecae02993cad0b3c13efc7ca7e18",
+      "scores": {
+        "correctEmpty": 1
+      }
+    },
+    {
+      "id": "Q56",
+      "arm": "C",
+      "traceId": "2ebd0c58d8858d4f273f4096f38c3fc2",
+      "scores": {
+        "correctEmpty": 1
+      }
+    },
+    {
+      "id": "Q57",
+      "arm": "A",
+      "traceId": "8aef8dcb09eeec9ea3e22941f8d3384e",
+      "scores": {
+        "correctEmpty": 1
+      }
+    },
+    {
+      "id": "Q57",
+      "arm": "B",
+      "traceId": "c92e4d258b7762ab1856c8563fc0b747",
+      "scores": {
+        "correctEmpty": 1
+      }
+    },
+    {
+      "id": "Q57",
+      "arm": "C",
+      "traceId": "42d6da5de3cf5ba665d4ec8e99857dee",
+      "scores": {
+        "correctEmpty": 1
+      }
+    },
+    {
+      "id": "Q58",
+      "arm": "A",
+      "traceId": "0a9999735481e59f5e1bf27247533b92",
+      "scores": {
+        "correctEmpty": 1
+      }
+    },
+    {
+      "id": "Q58",
+      "arm": "B",
+      "traceId": "10c92ffe16f44b519dc7cdfba3622553",
+      "scores": {
+        "correctEmpty": 1
+      }
+    },
+    {
+      "id": "Q58",
+      "arm": "C",
+      "traceId": "3ddfb89e5e28b8dc1dd9cbac0b860d6d",
+      "scores": {
+        "correctEmpty": 1
+      }
+    },
+    {
+      "id": "Q59",
+      "arm": "A",
+      "traceId": "3a1f3d825a032adb1c53957a3a5787eb",
+      "scores": {
+        "correctEmpty": 1
+      }
+    },
+    {
+      "id": "Q59",
+      "arm": "B",
+      "traceId": "72275b8c6bcd437f90b5798d9cbcdd0e",
+      "scores": {
+        "correctEmpty": 1
+      }
+    },
+    {
+      "id": "Q59",
+      "arm": "C",
+      "traceId": "39821e9239ce3f8a5d1876f6720f99d8",
+      "scores": {
+        "correctEmpty": 1
+      }
+    },
+    {
+      "id": "Q60",
+      "arm": "A",
+      "traceId": "569cbda61d87c740a2cb7ca5a06f9740",
+      "scores": {
+        "correctEmpty": 1
+      }
+    },
+    {
+      "id": "Q60",
+      "arm": "B",
+      "traceId": "7939928417dc1c208631ff09c9bf1f7f",
+      "scores": {
+        "correctEmpty": 1
+      }
+    },
+    {
+      "id": "Q60",
+      "arm": "C",
+      "traceId": "45b767a7a73a68af5400ebaa00bd8896",
+      "scores": {
+        "correctEmpty": 1
+      }
+    }
+  ]
+}

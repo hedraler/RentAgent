@@ -1,0 +1,170 @@
+[
+  {
+    "unitId": "U101",
+    "propertyId": "P101",
+    "revision": 1,
+    "city": "杭州市",
+    "name": "栖云里",
+    "district": "滨江区",
+    "rentalMode": "WHOLE",
+    "monthlyRentFen": 340000,
+    "availability": "AVAILABLE",
+    "petPolicy": "UNKNOWN",
+    "publicDescription": "双层窗，卧室朝内院。",
+    "area": 53,
+    "layout": "两室一厅",
+    "facing": "东南",
+    "bath": true,
+    "sourceRef": "demo-unit-U101-v1",
+    "routes": {
+      "江陵路": 23
+    }
+  },
+  {
+    "unitId": "U102",
+    "propertyId": "P102",
+    "revision": 4,
+    "city": "杭州市",
+    "name": "闻溪庭",
+    "district": "滨江区",
+    "rentalMode": "WHOLE",
+    "monthlyRentFen": 310000,
+    "availability": "AVAILABLE",
+    "petPolicy": "CAT_ALLOWED",
+    "publicDescription": "卧室向内院，远离主路。",
+    "area": 42,
+    "layout": "一室一厅",
+    "facing": "南",
+    "bath": true,
+    "sourceRef": "demo-unit-U102-v4",
+    "routes": {
+      "江陵路": 30
+    }
+  },
+  {
+    "unitId": "U103",
+    "propertyId": "P103",
+    "revision": 1,
+    "city": "杭州市",
+    "name": "清川公寓",
+    "district": "滨江区",
+    "rentalMode": "WHOLE",
+    "monthlyRentFen": 300000,
+    "availability": "AVAILABLE",
+    "petPolicy": "UNKNOWN",
+    "publicDescription": "客厅采光好，卧室临街。",
+    "area": 37,
+    "layout": "一室一厅",
+    "facing": "东",
+    "bath": true,
+    "sourceRef": "demo-unit-U103-v1",
+    "routes": {
+      "江陵路": 32
+    }
+  },
+  {
+    "unitId": "U104",
+    "propertyId": "P104",
+    "revision": 1,
+    "city": "杭州市",
+    "name": "白鹭花园",
+    "district": "滨江区",
+    "rentalMode": "WHOLE",
+    "monthlyRentFen": 305000,
+    "availability": "AVAILABLE",
+    "petPolicy": "CAT_ALLOWED",
+    "publicDescription": "小区安静，楼下有绿地。",
+    "area": 46,
+    "layout": "一室一厅",
+    "facing": "西南",
+    "bath": true,
+    "sourceRef": "demo-unit-U104-v1",
+    "routes": {
+      "江陵路": 48
+    }
+  },
+  {
+    "unitId": "U105",
+    "propertyId": "P105",
+    "revision": 1,
+    "city": "杭州市",
+    "name": "春晓苑 · 东卧",
+    "district": "滨江区",
+    "rentalMode": "ROOM",
+    "monthlyRentFen": 250000,
+    "availability": "AVAILABLE",
+    "petPolicy": "UNKNOWN",
+    "publicDescription": "东卧带独卫，客厅与厨房共用。",
+    "area": 22,
+    "layout": "东卧",
+    "facing": "东",
+    "bath": true,
+    "sourceRef": "demo-unit-U105-v1",
+    "routes": {
+      "江陵路": 20
+    }
+  },
+  {
+    "unitId": "U106",
+    "propertyId": "P105",
+    "revision": 1,
+    "city": "杭州市",
+    "name": "春晓苑 · 西卧",
+    "district": "滨江区",
+    "rentalMode": "ROOM",
+    "monthlyRentFen": 240000,
+    "availability": "AVAILABLE",
+    "petPolicy": "UNKNOWN",
+    "publicDescription": "西卧，卫生间与厨房共用。",
+    "area": 18,
+    "layout": "西卧",
+    "facing": "西",
+    "bath": false,
+    "sourceRef": "demo-unit-U106-v1",
+    "routes": {
+      "江陵路": 20
+    }
+  },
+  {
+    "unitId": "U107",
+    "propertyId": "P107",
+    "revision": 1,
+    "city": "杭州市",
+    "name": "听澜里",
+    "district": "滨江区",
+    "rentalMode": "WHOLE",
+    "monthlyRentFen": 290000,
+    "availability": "RENTED",
+    "petPolicy": "UNKNOWN",
+    "publicDescription": "临近地铁。",
+    "area": 40,
+    "layout": "一室一厅",
+    "facing": "南",
+    "bath": true,
+    "sourceRef": "demo-unit-U107-v1",
+    "routes": {
+      "江陵路": 18
+    }
+  },
+  {
+    "unitId": "U108",
+    "propertyId": "P108",
+    "revision": 1,
+    "city": "杭州市",
+    "name": "西溪晴园",
+    "district": "西湖区",
+    "rentalMode": "WHOLE",
+    "monthlyRentFen": 305000,
+    "availability": "AVAILABLE",
+    "petPolicy": "CAT_ALLOWED",
+    "publicDescription": "南向客厅带阳台。",
+    "area": 45,
+    "layout": "一室一厅",
+    "facing": "南",
+    "bath": true,
+    "sourceRef": "demo-unit-U108-v1",
+    "routes": {
+      "江陵路": 28
+    }
+  }
+]

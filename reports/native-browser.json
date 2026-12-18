@@ -1,0 +1,35 @@
+{
+  "appSha256": "065df01252039176ca2ec5eddb7f5e693c98fa3b839bbb494a107baf0d239bd1",
+  "htmlSha256": "586a2688dd63af2b8296ccfe99f1c215d56727fdcf86ac87b710a68716d0e6cc",
+  "profile": "local + SQLite + stdio",
+  "widths": [
+    1440,
+    390
+  ],
+  "sseResponses": 2,
+  "origins": 1,
+  "jsErrors": 0,
+  "cloudCalls": 0,
+  "initial": [
+    "U102",
+    "U101",
+    "U103"
+  ],
+  "comparison": [
+    "U102",
+    "U103"
+  ],
+  "booking": false,
+  "capturedAt": "2026-12-15T16:05:34.682Z",
+  "frontendBuild": {
+    "index.html": "586a2688dd63af2b8296ccfe99f1c215d56727fdcf86ac87b710a68716d0e6cc",
+    "assets/index-Bg6yC8jd.js": "4fc7c67537c29d7843ed30ad252fc4a5c0852639d74bd19e4261226f8b111306",
+    "assets/index-D6vz62ry.css": "0e6c60a06184d0be525353207307e5f9503ca4a6c089f1559b2bf27126d769f8"
+  },
+  "sameBuilds": [
+    "project",
+    "new Windows setup with vectors",
+    "unpacked Windows setup without vectors"
+  ],
+  "probe": "Headless Microsoft Edge using a separate browser context and the local native Windows starter on 8018. Verified the initial list at 1440px, checked mobile cards at 390px and compared two units with a monthly ceiling of CNY 3200. No draft or application created."
+}

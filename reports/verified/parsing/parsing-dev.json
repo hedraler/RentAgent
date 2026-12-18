@@ -1,0 +1,2023 @@
+{
+  "id": "44ead6f732934062b8280c4cde688f06",
+  "started": "2026-12-15T14:00:28.104742+00:00",
+  "python": "3.11.9",
+  "platform": "Windows",
+  "sourceSha256": "bb98039c3c54dbfd25ee5d9bfca9620102708f6bfdb9334aaa4ddbaca891be8a",
+  "model": "qwen-plus",
+  "datasetSha256": "10840349c0b780d05c839163a96433cc3f7ef2956c34980a69fa72cac3d0cb1e",
+  "parserSha256": "15c7795960ec01131dd682db51ed3868d1082f6ac51936e5b1dedbf09c0e1a69",
+  "promptSha256": "0e22363ba3c8ae2a7a02b8fdddfb8264ae23fa39cd7c1cfe22726d775e8acaba",
+  "method": "Exact full state after merging a patch into the previous filters. Missing or invalid replies fail.",
+  "evaluatedFields": [
+    "district",
+    "mode",
+    "budget",
+    "minimum",
+    "cat",
+    "quiet",
+    "bathroom",
+    "minutes",
+    "station",
+    "order",
+    "commuteMode",
+    "condition",
+    "preferCat",
+    "preferBath",
+    "quietRequired",
+    "budgetExclusive",
+    "minimumExclusive",
+    "rooms",
+    "halls",
+    "minArea",
+    "maxArea",
+    "balcony",
+    "facing"
+  ],
+  "split": "dev",
+  "records": [
+    {
+      "id": "P01",
+      "text": "杭州滨江整租，月租不超3200元",
+      "previous": {},
+      "expected": {
+        "district": "滨江区",
+        "mode": "WHOLE",
+        "budget": 3200
+      },
+      "runs": {
+        "local": {
+          "ok": true,
+          "patch": {
+            "budget": 3200,
+            "district": "滨江区",
+            "mode": "WHOLE"
+          },
+          "errors": []
+        },
+        "qwen": {
+          "ok": false,
+          "patch": {
+            "district": "滨江",
+            "mode": "WHOLE",
+            "budget": 3200
+          },
+          "errors": [
+            "district"
+          ]
+        },
+        "combined": {
+          "ok": true,
+          "patch": {
+            "district": "滨江区",
+            "mode": "WHOLE",
+            "budget": 3200
+          },
+          "errors": []
+        }
+      },
+      "ms": 1394.07,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 623,
+        "outputTokens": 22,
+        "costCny": 0.0005424,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "P02",
+      "text": "最多三千，滨江区整租",
+      "previous": {},
+      "expected": {
+        "budget": 3000,
+        "district": "滨江区",
+        "mode": "WHOLE"
+      },
+      "runs": {
+        "local": {
+          "ok": true,
+          "patch": {
+            "budget": 3000,
+            "district": "滨江区",
+            "mode": "WHOLE"
+          },
+          "errors": []
+        },
+        "qwen": {
+          "ok": true,
+          "patch": {
+            "district": "滨江区",
+            "mode": "WHOLE",
+            "budget": 3000
+          },
+          "errors": []
+        },
+        "combined": {
+          "ok": true,
+          "patch": {
+            "district": "滨江区",
+            "mode": "WHOLE",
+            "budget": 3000
+          },
+          "errors": []
+        }
+      },
+      "ms": 1005.25,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 616,
+        "outputTokens": 18,
+        "costCny": 0.0005288,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "P03",
+      "text": "滨江分间，预算 2.5k",
+      "previous": {},
+      "expected": {
+        "mode": "ROOM",
+        "district": "滨江区",
+        "budget": 2500
+      },
+      "runs": {
+        "local": {
+          "ok": true,
+          "patch": {
+            "budget": 2500,
+            "district": "滨江区",
+            "mode": "ROOM"
+          },
+          "errors": []
+        },
+        "qwen": {
+          "ok": true,
+          "patch": {
+            "district": "滨江区",
+            "mode": "ROOM",
+            "budget": 2500
+          },
+          "errors": []
+        },
+        "combined": {
+          "ok": true,
+          "patch": {
+            "district": "滨江区",
+            "mode": "ROOM",
+            "budget": 2500
+          },
+          "errors": []
+        }
+      },
+      "ms": 1027.1,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 619,
+        "outputTokens": 17,
+        "costCny": 0.0005292,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "P04",
+      "text": "租金 3050 至 3100 元之间",
+      "previous": {},
+      "expected": {
+        "minimum": 3050,
+        "budget": 3100
+      },
+      "runs": {
+        "local": {
+          "ok": true,
+          "patch": {
+            "minimum": 3050,
+            "budget": 3100
+          },
+          "errors": []
+        },
+        "qwen": {
+          "ok": true,
+          "patch": {
+            "budget": 3100,
+            "minimum": 3050
+          },
+          "errors": []
+        },
+        "combined": {
+          "ok": true,
+          "patch": {
+            "budget": 3100,
+            "minimum": 3050
+          },
+          "errors": []
+        }
+      },
+      "ms": 963.14,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 625,
+        "outputTokens": 15,
+        "costCny": 0.00053,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "P05",
+      "text": "找间合租房，最多两千四，必须独卫",
+      "previous": {},
+      "expected": {
+        "mode": "ROOM",
+        "budget": 2400,
+        "bathroom": true
+      },
+      "runs": {
+        "local": {
+          "ok": true,
+          "patch": {
+            "budget": 2400,
+            "mode": "ROOM",
+            "bathroom": true,
+            "preferBath": false
+          },
+          "errors": []
+        },
+        "qwen": {
+          "ok": true,
+          "patch": {
+            "mode": "ROOM",
+            "budget": 2400,
+            "bathroom": true
+          },
+          "errors": []
+        },
+        "combined": {
+          "ok": true,
+          "patch": {
+            "mode": "ROOM",
+            "budget": 2400,
+            "bathroom": true,
+            "preferBath": false
+          },
+          "errors": []
+        }
+      },
+      "ms": 992.28,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 621,
+        "outputTokens": 17,
+        "costCny": 0.0005308,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "P06",
+      "text": "滨江整租，3千2以内",
+      "previous": {},
+      "expected": {
+        "district": "滨江区",
+        "mode": "WHOLE",
+        "budget": 3200
+      },
+      "runs": {
+        "local": {
+          "ok": true,
+          "patch": {
+            "budget": 3200,
+            "district": "滨江区",
+            "mode": "WHOLE"
+          },
+          "errors": []
+        },
+        "qwen": {
+          "ok": true,
+          "patch": {
+            "district": "滨江区",
+            "mode": "WHOLE",
+            "budget": 3200
+          },
+          "errors": []
+        },
+        "combined": {
+          "ok": true,
+          "patch": {
+            "district": "滨江区",
+            "mode": "WHOLE",
+            "budget": 3200
+          },
+          "errors": []
+        }
+      },
+      "ms": 978.89,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 617,
+        "outputTokens": 18,
+        "costCny": 0.0005296,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "P07",
+      "text": "一月 3,000 元以内的西湖区整租房",
+      "previous": {},
+      "expected": {
+        "budget": 3000,
+        "district": "西湖区",
+        "mode": "WHOLE"
+      },
+      "runs": {
+        "local": {
+          "ok": true,
+          "patch": {
+            "budget": 3000,
+            "district": "西湖区",
+            "mode": "WHOLE"
+          },
+          "errors": []
+        },
+        "qwen": {
+          "ok": true,
+          "patch": {
+            "district": "西湖区",
+            "mode": "WHOLE",
+            "budget": 3000
+          },
+          "errors": []
+        },
+        "combined": {
+          "ok": true,
+          "patch": {
+            "district": "西湖区",
+            "mode": "WHOLE",
+            "budget": 3000
+          },
+          "errors": []
+        }
+      },
+      "ms": 1074.34,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 625,
+        "outputTokens": 18,
+        "costCny": 0.000536,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "P08",
+      "text": "房租不能比 3100 块更高",
+      "previous": {},
+      "expected": {
+        "budget": 3100
+      },
+      "runs": {
+        "local": {
+          "ok": true,
+          "patch": {
+            "budget": 3100
+          },
+          "errors": []
+        },
+        "qwen": {
+          "ok": true,
+          "patch": {
+            "budget": 3100
+          },
+          "errors": []
+        },
+        "combined": {
+          "ok": true,
+          "patch": {
+            "budget": 3100
+          },
+          "errors": []
+        }
+      },
+      "ms": 753.4,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 621,
+        "outputTokens": 8,
+        "costCny": 0.0005128,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "P09",
+      "text": "可接受的最低租金是3000元",
+      "previous": {},
+      "expected": {
+        "minimum": 3000
+      },
+      "runs": {
+        "local": {
+          "ok": true,
+          "patch": {
+            "minimum": 3000
+          },
+          "errors": []
+        },
+        "qwen": {
+          "ok": true,
+          "patch": {
+            "minimum": 3000
+          },
+          "errors": []
+        },
+        "combined": {
+          "ok": true,
+          "patch": {
+            "minimum": 3000
+          },
+          "errors": []
+        }
+      },
+      "ms": 780.45,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 620,
+        "outputTokens": 8,
+        "costCny": 0.000512,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "P10",
+      "text": "到江陵路地铁站通勤最多三十五分钟",
+      "previous": {},
+      "expected": {
+        "station": "江陵路",
+        "minutes": 35
+      },
+      "runs": {
+        "local": {
+          "ok": true,
+          "patch": {
+            "minutes": 35,
+            "station": "江陵路"
+          },
+          "errors": []
+        },
+        "qwen": {
+          "ok": true,
+          "patch": {
+            "minutes": 35,
+            "station": "江陵路"
+          },
+          "errors": []
+        },
+        "combined": {
+          "ok": true,
+          "patch": {
+            "minutes": 35,
+            "station": "江陵路"
+          },
+          "errors": []
+        }
+      },
+      "ms": 842.19,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 621,
+        "outputTokens": 12,
+        "costCny": 0.0005208,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "P11",
+      "text": "去江陵路站最多半小时",
+      "previous": {},
+      "expected": {
+        "station": "江陵路",
+        "minutes": 30
+      },
+      "runs": {
+        "local": {
+          "ok": true,
+          "patch": {
+            "minutes": 30,
+            "station": "江陵路"
+          },
+          "errors": []
+        },
+        "qwen": {
+          "ok": false,
+          "patch": {
+            "minutes": 30,
+            "station": "江陵路站"
+          },
+          "errors": [
+            "station"
+          ]
+        },
+        "combined": {
+          "ok": true,
+          "patch": {
+            "minutes": 30,
+            "station": "江陵路"
+          },
+          "errors": []
+        }
+      },
+      "ms": 896.84,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 616,
+        "outputTokens": 13,
+        "costCny": 0.0005188,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "P12",
+      "text": "必须能养猫，但安静只是偏好",
+      "previous": {},
+      "expected": {
+        "cat": true,
+        "quiet": true
+      },
+      "runs": {
+        "local": {
+          "ok": true,
+          "patch": {
+            "cat": true,
+            "preferCat": false,
+            "quiet": true,
+            "quietRequired": false
+          },
+          "errors": []
+        },
+        "qwen": {
+          "ok": true,
+          "patch": {
+            "cat": true,
+            "quiet": true
+          },
+          "errors": []
+        },
+        "combined": {
+          "ok": true,
+          "patch": {
+            "cat": true,
+            "quiet": true,
+            "quietRequired": false,
+            "preferCat": false
+          },
+          "errors": []
+        }
+      },
+      "ms": 861.64,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 618,
+        "outputTokens": 10,
+        "costCny": 0.0005144,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "P13",
+      "text": "一定要独立卫生间，能养猫更好",
+      "previous": {},
+      "expected": {
+        "bathroom": true,
+        "preferCat": true
+      },
+      "runs": {
+        "local": {
+          "ok": true,
+          "patch": {
+            "preferCat": true,
+            "cat": false,
+            "bathroom": true,
+            "preferBath": false
+          },
+          "errors": []
+        },
+        "qwen": {
+          "ok": true,
+          "patch": {
+            "bathroom": true,
+            "preferCat": true
+          },
+          "errors": []
+        },
+        "combined": {
+          "ok": true,
+          "patch": {
+            "bathroom": true,
+            "preferCat": true,
+            "cat": false,
+            "preferBath": false
+          },
+          "errors": []
+        }
+      },
+      "ms": 835.76,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 617,
+        "outputTokens": 12,
+        "costCny": 0.0005176,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "P14",
+      "text": "尽量带独卫，不考虑合租",
+      "previous": {},
+      "expected": {
+        "preferBath": true,
+        "mode": "WHOLE"
+      },
+      "runs": {
+        "local": {
+          "ok": true,
+          "patch": {
+            "mode": "WHOLE",
+            "bathroom": false,
+            "preferBath": true
+          },
+          "errors": []
+        },
+        "qwen": {
+          "ok": false,
+          "patch": {
+            "mode": "WHOLE",
+            "bathroom": true
+          },
+          "errors": [
+            "bathroom",
+            "preferBath"
+          ]
+        },
+        "combined": {
+          "ok": true,
+          "patch": {
+            "mode": "WHOLE",
+            "bathroom": false,
+            "preferBath": true
+          },
+          "errors": []
+        }
+      },
+      "ms": 841.46,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 618,
+        "outputTokens": 11,
+        "costCny": 0.0005164,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "P15",
+      "text": "滨江整租必须独卫，最好能养猫",
+      "previous": {},
+      "expected": {
+        "district": "滨江区",
+        "mode": "WHOLE",
+        "bathroom": true,
+        "preferCat": true
+      },
+      "runs": {
+        "local": {
+          "ok": true,
+          "patch": {
+            "district": "滨江区",
+            "mode": "WHOLE",
+            "preferCat": true,
+            "cat": false,
+            "bathroom": true,
+            "preferBath": false
+          },
+          "errors": []
+        },
+        "qwen": {
+          "ok": false,
+          "patch": {
+            "district": "滨江",
+            "mode": "WHOLE",
+            "cat": false,
+            "bathroom": true,
+            "preferCat": true
+          },
+          "errors": [
+            "district"
+          ]
+        },
+        "combined": {
+          "ok": true,
+          "patch": {
+            "district": "滨江区",
+            "mode": "WHOLE",
+            "cat": false,
+            "bathroom": true,
+            "preferCat": true,
+            "preferBath": false
+          },
+          "errors": []
+        }
+      },
+      "ms": 1148.47,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 620,
+        "outputTokens": 24,
+        "costCny": 0.000544,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "P16",
+      "text": "我睡眠很浅，想远离车流声",
+      "previous": {},
+      "expected": {
+        "quiet": true
+      },
+      "runs": {
+        "local": {
+          "ok": true,
+          "patch": {
+            "quiet": true
+          },
+          "errors": []
+        },
+        "qwen": {
+          "ok": false,
+          "patch": {
+            "quiet": true,
+            "quietRequired": true
+          },
+          "errors": [
+            "quietRequired"
+          ]
+        },
+        "combined": {
+          "ok": true,
+          "patch": {
+            "quiet": true
+          },
+          "errors": []
+        }
+      },
+      "ms": 831.63,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 619,
+        "outputTokens": 11,
+        "costCny": 0.0005172,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "P17",
+      "text": "别靠着大马路，晚上怕吵",
+      "previous": {},
+      "expected": {
+        "quiet": true
+      },
+      "runs": {
+        "local": {
+          "ok": true,
+          "patch": {
+            "quiet": true
+          },
+          "errors": []
+        },
+        "qwen": {
+          "ok": true,
+          "patch": {
+            "quiet": true
+          },
+          "errors": []
+        },
+        "combined": {
+          "ok": true,
+          "patch": {
+            "quiet": true
+          },
+          "errors": []
+        }
+      },
+      "ms": 827.22,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 617,
+        "outputTokens": 5,
+        "costCny": 0.0005036,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "P18",
+      "text": "跟陌生人共用房子不太能接受",
+      "previous": {},
+      "expected": {
+        "mode": "WHOLE"
+      },
+      "runs": {
+        "local": {
+          "ok": true,
+          "patch": {
+            "mode": "WHOLE"
+          },
+          "errors": []
+        },
+        "qwen": {
+          "ok": true,
+          "patch": {
+            "mode": "WHOLE"
+          },
+          "errors": []
+        },
+        "combined": {
+          "ok": true,
+          "patch": {
+            "mode": "WHOLE"
+          },
+          "errors": []
+        }
+      },
+      "ms": 840.1,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 617,
+        "outputTokens": 7,
+        "costCny": 0.0005076,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "P19",
+      "text": "房东得同意我带一只小猫入住",
+      "previous": {},
+      "expected": {
+        "cat": true
+      },
+      "runs": {
+        "local": {
+          "ok": true,
+          "patch": {
+            "cat": true,
+            "preferCat": false
+          },
+          "errors": []
+        },
+        "qwen": {
+          "ok": true,
+          "patch": {
+            "cat": true
+          },
+          "errors": []
+        },
+        "combined": {
+          "ok": true,
+          "patch": {
+            "cat": true,
+            "preferCat": false
+          },
+          "errors": []
+        }
+      },
+      "ms": 762.55,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 618,
+        "outputTokens": 5,
+        "costCny": 0.0005044,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "P20",
+      "text": "房租最多能承受三千五百块",
+      "previous": {},
+      "expected": {
+        "budget": 3500
+      },
+      "runs": {
+        "local": {
+          "ok": true,
+          "patch": {
+            "budget": 3500
+          },
+          "errors": []
+        },
+        "qwen": {
+          "ok": true,
+          "patch": {
+            "budget": 3500
+          },
+          "errors": []
+        },
+        "combined": {
+          "ok": true,
+          "patch": {
+            "budget": 3500
+          },
+          "errors": []
+        }
+      },
+      "ms": 794.76,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 616,
+        "outputTokens": 8,
+        "costCny": 0.0005088,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "P21",
+      "text": "上限改到3200元，其他不变",
+      "previous": {
+        "district": "滨江区",
+        "mode": "WHOLE",
+        "budget": 3500,
+        "quiet": true,
+        "station": "江陵路",
+        "minutes": 35
+      },
+      "expected": {
+        "budget": 3200
+      },
+      "runs": {
+        "local": {
+          "ok": true,
+          "patch": {
+            "budget": 3200
+          },
+          "errors": []
+        },
+        "qwen": {
+          "ok": true,
+          "patch": {
+            "budget": 3200
+          },
+          "errors": []
+        },
+        "combined": {
+          "ok": true,
+          "patch": {
+            "budget": 3200
+          },
+          "errors": []
+        }
+      },
+      "ms": 826.97,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 661,
+        "outputTokens": 9,
+        "costCny": 0.0005468,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "P22",
+      "text": "预算再少两百",
+      "previous": {
+        "district": "滨江区",
+        "mode": "WHOLE",
+        "budget": 3500,
+        "quiet": true,
+        "station": "江陵路",
+        "minutes": 35
+      },
+      "expected": {
+        "budget": 3300
+      },
+      "runs": {
+        "local": {
+          "ok": true,
+          "patch": {
+            "budget": 3300
+          },
+          "errors": []
+        },
+        "qwen": {
+          "ok": true,
+          "patch": {
+            "budget": 3300
+          },
+          "errors": []
+        },
+        "combined": {
+          "ok": true,
+          "patch": {
+            "budget": 3300
+          },
+          "errors": []
+        }
+      },
+      "ms": 1196.07,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 655,
+        "outputTokens": 9,
+        "costCny": 0.000542,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "P23",
+      "text": "租金上限增加300",
+      "previous": {
+        "district": "滨江区",
+        "mode": "WHOLE",
+        "budget": 3500,
+        "quiet": true,
+        "station": "江陵路",
+        "minutes": 35
+      },
+      "expected": {
+        "budget": 3800
+      },
+      "runs": {
+        "local": {
+          "ok": true,
+          "patch": {
+            "budget": 3800
+          },
+          "errors": []
+        },
+        "qwen": {
+          "ok": true,
+          "patch": {
+            "budget": 3800
+          },
+          "errors": []
+        },
+        "combined": {
+          "ok": true,
+          "patch": {
+            "budget": 3800
+          },
+          "errors": []
+        }
+      },
+      "ms": 828.62,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 656,
+        "outputTokens": 9,
+        "costCny": 0.0005428,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "P24",
+      "text": "预算至少3000元",
+      "previous": {
+        "district": "滨江区",
+        "mode": "WHOLE",
+        "budget": 3500,
+        "quiet": true,
+        "station": "江陵路",
+        "minutes": 35
+      },
+      "expected": {
+        "minimum": 3000
+      },
+      "runs": {
+        "local": {
+          "ok": true,
+          "patch": {
+            "minimum": 3000
+          },
+          "errors": []
+        },
+        "qwen": {
+          "ok": true,
+          "patch": {
+            "minimum": 3000
+          },
+          "errors": []
+        },
+        "combined": {
+          "ok": true,
+          "patch": {
+            "minimum": 3000
+          },
+          "errors": []
+        }
+      },
+      "ms": 804.64,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 657,
+        "outputTokens": 9,
+        "costCny": 0.0005436,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "P25",
+      "text": "取消通勤要求",
+      "previous": {
+        "district": "滨江区",
+        "mode": "WHOLE",
+        "budget": 3500,
+        "quiet": true,
+        "station": "江陵路",
+        "minutes": 35
+      },
+      "expected": {
+        "station": null,
+        "minutes": null
+      },
+      "runs": {
+        "local": {
+          "ok": true,
+          "patch": {
+            "minutes": null,
+            "station": null,
+            "order": "match",
+            "condition": "工作日09:00前到达",
+            "commuteMode": "地铁"
+          },
+          "errors": []
+        },
+        "qwen": {
+          "ok": true,
+          "patch": {
+            "minutes": null,
+            "station": null,
+            "order": "match"
+          },
+          "errors": []
+        },
+        "combined": {
+          "ok": true,
+          "patch": {
+            "minutes": null,
+            "station": null,
+            "order": "match",
+            "commuteMode": "地铁",
+            "condition": "工作日09:00前到达"
+          },
+          "errors": []
+        }
+      },
+      "ms": 975.21,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 654,
+        "outputTokens": 16,
+        "costCny": 0.0005552,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "P26",
+      "text": "通勤时间放宽到45分钟",
+      "previous": {
+        "district": "滨江区",
+        "mode": "WHOLE",
+        "budget": 3500,
+        "quiet": true,
+        "station": "江陵路",
+        "minutes": 35
+      },
+      "expected": {
+        "minutes": 45
+      },
+      "runs": {
+        "local": {
+          "ok": true,
+          "patch": {
+            "minutes": 45
+          },
+          "errors": []
+        },
+        "qwen": {
+          "ok": true,
+          "patch": {
+            "minutes": 45
+          },
+          "errors": []
+        },
+        "combined": {
+          "ok": true,
+          "patch": {
+            "minutes": 45
+          },
+          "errors": []
+        }
+      },
+      "ms": 801.56,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 658,
+        "outputTokens": 7,
+        "costCny": 0.0005404,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "P27",
+      "text": "改成工作日八点前到",
+      "previous": {
+        "district": "滨江区",
+        "mode": "WHOLE",
+        "budget": 3500,
+        "quiet": true,
+        "station": "江陵路",
+        "minutes": 35
+      },
+      "expected": {
+        "condition": "工作日08:00前到达"
+      },
+      "runs": {
+        "local": {
+          "ok": true,
+          "patch": {
+            "condition": "工作日08:00前到达"
+          },
+          "errors": []
+        },
+        "qwen": {
+          "ok": true,
+          "patch": {
+            "condition": "工作日08:00前到达"
+          },
+          "errors": []
+        },
+        "combined": {
+          "ok": true,
+          "patch": {
+            "condition": "工作日08:00前到达"
+          },
+          "errors": []
+        }
+      },
+      "ms": 888.34,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 657,
+        "outputTokens": 13,
+        "costCny": 0.0005516,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "P28",
+      "text": "周六早上九点前到江陵路地铁站，通勤35分钟",
+      "previous": {
+        "district": "滨江区",
+        "mode": "WHOLE",
+        "budget": 3500,
+        "quiet": true,
+        "station": "江陵路",
+        "minutes": 35
+      },
+      "expected": {
+        "condition": "周末09:00前到达"
+      },
+      "runs": {
+        "local": {
+          "ok": true,
+          "patch": {
+            "minutes": 35,
+            "condition": "周末09:00前到达",
+            "station": "江陵路"
+          },
+          "errors": []
+        },
+        "qwen": {
+          "ok": true,
+          "patch": {
+            "minutes": 35,
+            "station": "江陵路",
+            "condition": "周末09:00前到达"
+          },
+          "errors": []
+        },
+        "combined": {
+          "ok": true,
+          "patch": {
+            "minutes": 35,
+            "station": "江陵路",
+            "condition": "周末09:00前到达"
+          },
+          "errors": []
+        }
+      },
+      "ms": 1250.81,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 667,
+        "outputTokens": 28,
+        "costCny": 0.0005896,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "P29",
+      "text": "改成公交去江陵路站",
+      "previous": {
+        "district": "滨江区",
+        "mode": "WHOLE",
+        "budget": 3500,
+        "quiet": true,
+        "station": "江陵路",
+        "minutes": 35
+      },
+      "expected": {
+        "commuteMode": "公交"
+      },
+      "runs": {
+        "local": {
+          "ok": true,
+          "patch": {
+            "commuteMode": "公交",
+            "station": "江陵路"
+          },
+          "errors": []
+        },
+        "qwen": {
+          "ok": false,
+          "patch": {
+            "minutes": null,
+            "station": "江陵路",
+            "commuteMode": "公交"
+          },
+          "errors": [
+            "minutes"
+          ]
+        },
+        "combined": {
+          "ok": true,
+          "patch": {
+            "station": "江陵路",
+            "commuteMode": "公交"
+          },
+          "errors": []
+        }
+      },
+      "ms": 1106.86,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 657,
+        "outputTokens": 21,
+        "costCny": 0.0005676,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "P30",
+      "text": "换到凤起路地铁站",
+      "previous": {
+        "district": "滨江区",
+        "mode": "WHOLE",
+        "budget": 3500,
+        "quiet": true,
+        "station": "江陵路",
+        "minutes": 35
+      },
+      "expected": {
+        "station": "凤起路"
+      },
+      "runs": {
+        "local": {
+          "ok": true,
+          "patch": {
+            "station": "凤起路"
+          },
+          "errors": []
+        },
+        "qwen": {
+          "ok": false,
+          "patch": {
+            "minutes": null,
+            "station": "凤起路"
+          },
+          "errors": [
+            "minutes"
+          ]
+        },
+        "combined": {
+          "ok": true,
+          "patch": {
+            "station": "凤起路"
+          },
+          "errors": []
+        }
+      },
+      "ms": 933.42,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 657,
+        "outputTokens": 13,
+        "costCny": 0.0005516,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "P31",
+      "text": "不限区域，其他条件不动",
+      "previous": {
+        "district": "滨江区",
+        "mode": "WHOLE",
+        "budget": 3500,
+        "quiet": true,
+        "station": "江陵路",
+        "minutes": 35
+      },
+      "expected": {
+        "district": null
+      },
+      "runs": {
+        "local": {
+          "ok": true,
+          "patch": {
+            "district": null
+          },
+          "errors": []
+        },
+        "qwen": {
+          "ok": true,
+          "patch": {
+            "district": null
+          },
+          "errors": []
+        },
+        "combined": {
+          "ok": true,
+          "patch": {
+            "district": null
+          },
+          "errors": []
+        }
+      },
+      "ms": 725.6,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 656,
+        "outputTokens": 5,
+        "costCny": 0.0005348,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "P32",
+      "text": "改成西湖区，先看便宜的",
+      "previous": {
+        "district": "滨江区",
+        "mode": "WHOLE",
+        "budget": 3500,
+        "quiet": true,
+        "station": "江陵路",
+        "minutes": 35
+      },
+      "expected": {
+        "district": "西湖区",
+        "order": "rent"
+      },
+      "runs": {
+        "local": {
+          "ok": true,
+          "patch": {
+            "district": "西湖区",
+            "order": "rent"
+          },
+          "errors": []
+        },
+        "qwen": {
+          "ok": true,
+          "patch": {
+            "district": "西湖区",
+            "order": "rent"
+          },
+          "errors": []
+        },
+        "combined": {
+          "ok": true,
+          "patch": {
+            "district": "西湖区",
+            "order": "rent"
+          },
+          "errors": []
+        }
+      },
+      "ms": 958.15,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 658,
+        "outputTokens": 13,
+        "costCny": 0.0005524,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "P33",
+      "text": "按通勤最短排序",
+      "previous": {
+        "district": "滨江区",
+        "mode": "WHOLE",
+        "budget": 3500,
+        "quiet": true,
+        "station": "江陵路",
+        "minutes": 35
+      },
+      "expected": {
+        "order": "route"
+      },
+      "runs": {
+        "local": {
+          "ok": true,
+          "patch": {
+            "order": "route"
+          },
+          "errors": []
+        },
+        "qwen": {
+          "ok": true,
+          "patch": {
+            "order": "route"
+          },
+          "errors": []
+        },
+        "combined": {
+          "ok": true,
+          "patch": {
+            "order": "route"
+          },
+          "errors": []
+        }
+      },
+      "ms": 753.21,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 656,
+        "outputTokens": 5,
+        "costCny": 0.0005348,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "P34",
+      "text": "整租合租都行",
+      "previous": {
+        "district": "滨江区",
+        "mode": "WHOLE",
+        "budget": 3500,
+        "quiet": true,
+        "station": "江陵路",
+        "minutes": 35
+      },
+      "expected": {
+        "mode": null
+      },
+      "runs": {
+        "local": {
+          "ok": true,
+          "patch": {
+            "mode": null
+          },
+          "errors": []
+        },
+        "qwen": {
+          "ok": true,
+          "patch": {
+            "mode": null
+          },
+          "errors": []
+        },
+        "combined": {
+          "ok": true,
+          "patch": {
+            "mode": null
+          },
+          "errors": []
+        }
+      },
+      "ms": 723.67,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 656,
+        "outputTokens": 5,
+        "costCny": 0.0005348,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "P35",
+      "text": "不要求安静了",
+      "previous": {
+        "district": "滨江区",
+        "mode": "WHOLE",
+        "budget": 3500,
+        "quiet": true,
+        "station": "江陵路",
+        "minutes": 35
+      },
+      "expected": {
+        "quiet": false
+      },
+      "runs": {
+        "local": {
+          "ok": true,
+          "patch": {
+            "quiet": false,
+            "quietRequired": false
+          },
+          "errors": []
+        },
+        "qwen": {
+          "ok": true,
+          "patch": {
+            "quiet": false
+          },
+          "errors": []
+        },
+        "combined": {
+          "ok": true,
+          "patch": {
+            "quiet": false,
+            "quietRequired": false
+          },
+          "errors": []
+        }
+      },
+      "ms": 723.19,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 654,
+        "outputTokens": 5,
+        "costCny": 0.0005332,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "P36",
+      "text": "仅这次不限",
+      "previous": {
+        "quiet": true
+      },
+      "expected": {
+        "quiet": false
+      },
+      "runs": {
+        "local": {
+          "ok": true,
+          "patch": {
+            "district": null,
+            "mode": null,
+            "budget": null,
+            "minimum": null,
+            "cat": false,
+            "quiet": false,
+            "bathroom": false,
+            "minutes": null,
+            "station": null,
+            "order": "match",
+            "commuteMode": "地铁",
+            "condition": "工作日09:00前到达",
+            "preferCat": false,
+            "preferBath": false,
+            "quietRequired": false,
+            "budgetExclusive": false,
+            "minimumExclusive": false,
+            "rooms": null,
+            "halls": null,
+            "minArea": null,
+            "maxArea": null,
+            "balcony": false,
+            "facing": null
+          },
+          "errors": []
+        },
+        "qwen": {
+          "ok": true,
+          "patch": {
+            "quiet": false
+          },
+          "errors": []
+        },
+        "combined": {
+          "ok": true,
+          "patch": {
+            "district": null,
+            "mode": null,
+            "budget": null,
+            "minimum": null,
+            "cat": false,
+            "quiet": false,
+            "bathroom": false,
+            "minutes": null,
+            "station": null,
+            "order": "match",
+            "commuteMode": "地铁",
+            "condition": "工作日09:00前到达",
+            "preferCat": false,
+            "preferBath": false,
+            "quietRequired": false,
+            "budgetExclusive": false,
+            "minimumExclusive": false,
+            "rooms": null,
+            "halls": null,
+            "minArea": null,
+            "maxArea": null,
+            "balcony": false,
+            "facing": null
+          },
+          "errors": []
+        }
+      },
+      "ms": 682.05,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 615,
+        "outputTokens": 5,
+        "costCny": 0.000502,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "P37",
+      "text": "预算不限，其他不变",
+      "previous": {
+        "minimum": 2000,
+        "district": "滨江区",
+        "mode": "WHOLE",
+        "budget": 3500,
+        "quiet": true,
+        "station": "江陵路",
+        "minutes": 35
+      },
+      "expected": {
+        "budget": null,
+        "minimum": null
+      },
+      "runs": {
+        "local": {
+          "ok": true,
+          "patch": {
+            "budget": null,
+            "minimum": null
+          },
+          "errors": []
+        },
+        "qwen": {
+          "ok": true,
+          "patch": {
+            "budget": null,
+            "minimum": null
+          },
+          "errors": []
+        },
+        "combined": {
+          "ok": true,
+          "patch": {
+            "budget": null,
+            "minimum": null
+          },
+          "errors": []
+        }
+      },
+      "ms": 830.41,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 664,
+        "outputTokens": 10,
+        "costCny": 0.0005512,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "P38",
+      "text": "我不养猫了",
+      "previous": {
+        "cat": true,
+        "district": "滨江区",
+        "mode": "WHOLE",
+        "budget": 3500,
+        "quiet": true,
+        "station": "江陵路",
+        "minutes": 35
+      },
+      "expected": {
+        "cat": false
+      },
+      "runs": {
+        "local": {
+          "ok": true,
+          "patch": {
+            "cat": false,
+            "preferCat": false
+          },
+          "errors": []
+        },
+        "qwen": {
+          "ok": true,
+          "patch": {
+            "cat": false,
+            "preferCat": false
+          },
+          "errors": []
+        },
+        "combined": {
+          "ok": true,
+          "patch": {
+            "cat": false,
+            "preferCat": false
+          },
+          "errors": []
+        }
+      },
+      "ms": 869.07,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 659,
+        "outputTokens": 11,
+        "costCny": 0.0005492,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "P39",
+      "text": "不用独卫，共用也可以",
+      "previous": {
+        "bathroom": true,
+        "district": "滨江区",
+        "mode": "WHOLE",
+        "budget": 3500,
+        "quiet": true,
+        "station": "江陵路",
+        "minutes": 35
+      },
+      "expected": {
+        "bathroom": false
+      },
+      "runs": {
+        "local": {
+          "ok": true,
+          "patch": {
+            "bathroom": false,
+            "preferBath": false
+          },
+          "errors": []
+        },
+        "qwen": {
+          "ok": true,
+          "patch": {
+            "bathroom": false,
+            "preferBath": false
+          },
+          "errors": []
+        },
+        "combined": {
+          "ok": true,
+          "patch": {
+            "bathroom": false,
+            "preferBath": false
+          },
+          "errors": []
+        }
+      },
+      "ms": 899.76,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 663,
+        "outputTokens": 13,
+        "costCny": 0.0005564,
+        "unsettledCny": 0.0
+      }
+    },
+    {
+      "id": "P40",
+      "text": "希望这次月租能控制在原来九折以内",
+      "previous": {
+        "district": "滨江区",
+        "mode": "WHOLE",
+        "budget": 3500,
+        "quiet": true,
+        "station": "江陵路",
+        "minutes": 35
+      },
+      "expected": {
+        "budget": 3150
+      },
+      "runs": {
+        "local": {
+          "ok": true,
+          "patch": {
+            "budget": 3150
+          },
+          "errors": []
+        },
+        "qwen": {
+          "ok": true,
+          "patch": {
+            "budget": 3150
+          },
+          "errors": []
+        },
+        "combined": {
+          "ok": true,
+          "patch": {
+            "budget": 3150
+          },
+          "errors": []
+        }
+      },
+      "ms": 957.3,
+      "parser": "qwen",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 661,
+        "outputTokens": 9,
+        "costCny": 0.0005468,
+        "unsettledCny": 0.0
+      }
+    }
+  ],
+  "usage": {
+    "calls": 40,
+    "inputTokens": 25505,
+    "outputTokens": 474,
+    "costCny": 0.021352,
+    "unsettledCny": 0.0
+  },
+  "modelAttemptedItems": 40,
+  "clarifications": [],
+  "latency": {
+    "n": 40,
+    "p50Ms": 842.19,
+    "p95Ms": 1196.07,
+    "maxMs": 1394.07
+  },
+  "summary": {
+    "local": {
+      "count": 40,
+      "success": 40,
+      "accuracy": 1.0,
+      "failures": []
+    },
+    "qwen": {
+      "count": 40,
+      "success": 33,
+      "accuracy": 0.825,
+      "failures": [
+        "P01",
+        "P11",
+        "P14",
+        "P15",
+        "P16",
+        "P29",
+        "P30"
+      ]
+    },
+    "combined": {
+      "count": 40,
+      "success": 40,
+      "accuracy": 1.0,
+      "failures": []
+    }
+  },
+  "fallback": []
+}

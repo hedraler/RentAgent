@@ -1,0 +1,124 @@
+{
+  "startedAt": "2026-12-15T14:22:03.898015+00:00",
+  "source": "rentagent-check/mysql/rent_agent",
+  "cleanup": "REMOVED",
+  "failure": null,
+  "runId": "e3f5974590f74395b3273b9a1f4f07c1",
+  "tables": {
+    "sessions": {
+      "columns": [
+        "id",
+        "owner",
+        "state"
+      ],
+      "sourceRows": 249,
+      "restoredRows": 249,
+      "schemaMatches": true,
+      "countMatches": true,
+      "contentMatches": true
+    },
+    "turns": {
+      "columns": [
+        "sid",
+        "msgid",
+        "text",
+        "action"
+      ],
+      "sourceRows": 828,
+      "restoredRows": 828,
+      "schemaMatches": true,
+      "countMatches": true,
+      "contentMatches": true
+    },
+    "bookings": {
+      "columns": [
+        "id",
+        "owner",
+        "sid",
+        "unit",
+        "slot",
+        "result"
+      ],
+      "sourceRows": 12,
+      "restoredRows": 12,
+      "schemaMatches": true,
+      "countMatches": true,
+      "contentMatches": true
+    },
+    "booking_history": {
+      "columns": [
+        "id",
+        "owner",
+        "sid",
+        "unit",
+        "slot",
+        "result"
+      ],
+      "sourceRows": 13,
+      "restoredRows": 13,
+      "schemaMatches": true,
+      "countMatches": true,
+      "contentMatches": true
+    },
+    "active_runs": {
+      "columns": [
+        "sid",
+        "run_id",
+        "msgid",
+        "expires_at"
+      ],
+      "sourceRows": 0,
+      "restoredRows": 0,
+      "schemaMatches": true,
+      "countMatches": true,
+      "contentMatches": null
+    },
+    "preferences": {
+      "columns": [
+        "owner",
+        "pref_key",
+        "pref_value",
+        "version"
+      ],
+      "sourceRows": 23,
+      "restoredRows": 23,
+      "schemaMatches": true,
+      "countMatches": true,
+      "contentMatches": true
+    },
+    "booking_ops": {
+      "columns": [
+        "id",
+        "request_id",
+        "sid",
+        "owner",
+        "token_hash",
+        "snapshot",
+        "checkpoint",
+        "status",
+        "detail"
+      ],
+      "sourceRows": 35,
+      "restoredRows": 35,
+      "schemaMatches": true,
+      "countMatches": true,
+      "contentMatches": true
+    },
+    "booking_holds": {
+      "columns": [
+        "id",
+        "owner",
+        "unit",
+        "slot"
+      ],
+      "sourceRows": 0,
+      "restoredRows": 0,
+      "schemaMatches": true,
+      "countMatches": true,
+      "contentMatches": null
+    }
+  },
+  "endedAt": "2026-12-15T14:22:12.460952+00:00",
+  "elapsedSeconds": 8.563,
+  "ok": true
+}

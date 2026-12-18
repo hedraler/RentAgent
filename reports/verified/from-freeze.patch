@@ -1,0 +1,466 @@
+diff --git a/backend/app.py b/backend/app.py
+--- a/backend/app.py
++++ b/backend/app.py
+@@ -496,6 +496,9 @@
+                     store.delete_preference(db, user, key, prefs[key]["version"])
+                 view["parser"] = result.get("parser", view["parser"])
+                 view["lastRun"] = summary
++                # A client that missed the last SSE frame can recover the visible
++                # comparison or slot picker from the exact committed turn.
++                view["lastAction"] = action
+                 view["lastMessageId"] = msg
+                 view["actions"] = [*view.get("actions", [])[-2:], action.split("/")[0]]
+                 view["messages"].extend(
+diff --git a/backend/cloud.py b/backend/cloud.py
+--- a/backend/cloud.py
++++ b/backend/cloud.py
+@@ -257,11 +257,16 @@
+             _account(row, body.get("usage", {}))
+             row["status"] = "ok" if not row["reserved"] else "usage_missing"
+             return body
+-        except (httpx.ConnectTimeout, httpx.ConnectError):
+-            row["status"] = "connect_error"
++        except (httpx.ConnectTimeout, httpx.ConnectError) as exc:
++            row["status"] = (
++                "connect_timeout" if isinstance(exc, httpx.ConnectTimeout) else "connect_error"
++            )
+             if attempt:
+                 raise CloudError("connect_error") from None
+-        except (httpx.HTTPError, TimeoutError):
++        except (httpx.TimeoutException, TimeoutError):
++            row["status"] = "request_timeout"
++            raise CloudError("network_error") from None
++        except httpx.HTTPError:
+             row["status"] = "network_error"
+             raise CloudError("network_error") from None
+         except (ValueError, TypeError):
+@@ -275,6 +280,7 @@
+             _settle(row)
+             if not attempt and row["status"] in {
+                 "connect_error",
++                "connect_timeout",
+                 "http_429",
+                 "http_500",
+                 "http_502",
+diff --git a/backend/contracts.py b/backend/contracts.py
+--- a/backend/contracts.py
++++ b/backend/contracts.py
+@@ -151,6 +151,7 @@
+     booking: Receipt | None
+     bookingOperation: Operation | None = None
+     lastRun: RunInfo | None = None
++    lastAction: str | None = Field(None, description="最新已提交对话的展示动作，仅用于恢复界面")
+ 
+ 
+ class Calendar(Wire):
+diff --git a/backend/graph.py b/backend/graph.py
+--- a/backend/graph.py
++++ b/backend/graph.py
+@@ -17,6 +17,12 @@
+ from .memory import memory_action
+ from .parse import Filters, extract, redacted
+ from .retrieval import Retriever, is_rule_query
++from .search_policy import (
++    inventory_bounds,
++    outside_city,
++    require_inventory_evidence,
++    tour_with_filters,
++)
+ from .telemetry import current_run, issue
+ from .tools import execute
+ 
+@@ -79,6 +85,13 @@
+ def tour_target(state: Turn) -> Turn:
+     """Only choose an ID or request clarification. No model may mutate a booking."""
+     question, visible = state["text"], state["displayed"]
++    if tour_with_filters(question):
++        return {
++            "action": "guidance",
++            "answer": "请先单独发送新的筛选条件，列表更新后再选择要约看的房源。"
++            "本次没有更改条件或提交申请。",
++            "clarify": True,
++        }
+     try:
+         requested = _unit_references(state, compare=False) or set()
+     except ValueError as exc:
+@@ -333,8 +346,12 @@
+     )
+     if is_rule_query(rule_text):
+         return {"action": "rules"}
+-    if re.search("北京|上海|成都|深圳|广州|南京|苏州|武汉|重庆", text.replace("上海时间", "")):
+-        return {"action": "guidance", "answer": "这里仅有杭州的模拟房源，暂时不能核验其他城市。"}
++    if outside_city(text):
++        return {
++            "action": "guidance",
++            "answer": "这里仅有杭州的模拟房源，暂时不能核验其他城市。请明确是否要看杭州。",
++            "clarify": True,
++        }
+     if re.search("分贝|实测噪音|实测噪声", text):
+         return {
+             "action": "guidance",
+@@ -365,9 +382,11 @@
+         }
+     try:
+         reset = bool(re.search("重新找|重置|清空条件|全部房源", text))
++        require_inventory_evidence(text)
+         changes, parser = await extract(text, {} if reset else state.get("context"))
+         if parser == "fallback":
+             issue("local_parser")
++        changes = inventory_bounds(text, changes)
+         initial = Filters().model_dump() if reset else state["filters"]
+         filters = Filters.model_validate({**initial, **changes})
+         if (
+diff --git a/backend/identity.py b/backend/identity.py
+--- a/backend/identity.py
++++ b/backend/identity.py
+@@ -25,10 +25,15 @@
+     device = (
+         value if re.fullmatch(r"[\w-]{43}", value, flags=re.ASCII) else secrets.token_urlsafe(32)
+     )
++    if profile is None and active_profile.get() is not None and device != value:
++        raise HTTPException(409, "设备身份已失效，请重新选择租客。")
+     options = dict(
+         httponly=True, secure=secure, samesite="strict", max_age=604800, path="/api/agent/v1"
+     )
+-    response.set_cookie("ra_device", device, **options)
++    # An earlier session POST may finish after another tab has activated
++    # a different tenant. A read of a valid owner must not rewrite that cookie.
++    if profile is not None or device != value:
++        response.set_cookie("ra_device", device, **options)
+     if profile is not None:
+         response.set_cookie("ra_profile", "a" if profile == "甲" else "b", **options)
+     return device
+diff --git a/backend/memory.py b/backend/memory.py
+--- a/backend/memory.py
++++ b/backend/memory.py
+@@ -20,6 +20,65 @@
+     "budget": "预算",
+ }
+ PreferenceKey = Literal["cat", "quiet", "bathroom", "district", "mode", "budget"]
++
++PREFERENCE_NAMES = {
++    "quiet": r"安静|隔音|清静",
++    "bathroom": r"独卫|独立卫生间|卫生间",
++    "cat": r"(?:可|允许|能)?养猫|猫|宠物",
++    "mode": r"整租|分间|合租|租赁方式|租法",
++    "district": r"区域|区县|滨江区?|西湖区?",
++    "budget": r"(?:预算|房租|月租|租金)(?:上限)?",
++}
++
++
++def preference_names(phrase: str) -> set[str] | None:
++    """Only complete noun phrases can authorize a permanent deletion."""
++    result = set()
++    for part in re.split(r"、|和|以及|与|及", phrase):
++        part = re.sub(r"^(?:我的|我保存的|我记住的)?(?:长期)?", "", part)
++        part = re.sub(r"(?:的)?(?:长期)?偏好$", "", part)
++        key = next(
++            (k for k, pattern in PREFERENCE_NAMES.items() if re.fullmatch(pattern, part)), None
++        )
++        if key is None:
++            return None
++        result.add(key)
++    return result
++
++
++def deletion_keys(text: str, prefs: dict) -> list[str]:
++    # Resolve the object of the verb, never every keyword in the whole sentence.
++    # A mixed or contradictory request leaves all preferences intact.
++    text = re.sub(r"\s+", "", text).rstrip("。！!")
++    request = re.fullmatch(
++        r"(?:请|麻烦|帮我|替我|现在|直接|只)*(?:删除|清除|忘记|忘掉|不再记住)(.+)", text
++    )
++    if not request:
++        return []
++    target, *clauses = re.split(r"[，,；;。]", request[1])
++    if re.fullmatch(r"(?:我的)?(?:全部|所有)(?:的)?(?:长期)?偏好", target):
++        return [] if clauses else [key for key in KEYS if key in prefs]
++    if re.fullmatch(r"(?:这个|这条|我的)?(?:长期)?偏好", target) and len(prefs) == 1:
++        return [] if clauses else list(prefs)
++    requested = preference_names(target)
++    if not requested:
++        return []
++    for label, key, value in (
++        ("滨江", "district", "滨江区"),
++        ("西湖", "district", "西湖区"),
++        ("整租", "mode", "WHOLE"),
++        ("分间", "mode", "ROOM"),
++        ("合租", "mode", "ROOM"),
++    ):
++        if label in target and (prefs.get(key) or {}).get("value") != value:
++            return []
++    for clause in clauses:
++        keep = re.fullmatch(r"(?:请)?(?:保留|别动|不要动|不改动)(.+)", clause)
++        keep = keep or re.fullmatch(r"(.+?)(?:保持不变|不变|照旧|不动|别动|不改)", clause)
++        protected = preference_names(keep[1]) if keep else None
++        if not protected or protected & requested:
++            return []
++    return [key for key in KEYS if key in requested and key in prefs]
+ 
+ 
+ def prompt_context(view: dict) -> dict:
+@@ -40,14 +99,10 @@
+ def memory_action(text: str, prefs: dict):
+     if re.search("不要记|别记|仅这次|只限本次|这次先|本次不", text):
+         return None
+-    forget = re.search("忘掉|忘记|删除.{0,8}偏好|清除.{0,8}偏好|不再记住", text)
++    forget = re.search("忘掉|忘记|删除.*偏好|清除.*偏好|不再记住", text)
+     # Mentioning a command in a question, negation or example is not approval.
+     question = re.search("[?？]|怎么|怎样|如何|哪里|为什么|能否|是否|会不会|吗|有什么", text)
+-    if forget and (
+-        question
+-        or not re.match(r"^(?:请|麻烦|帮我|替我|现在|直接)*(?:删除|清除|忘记|忘掉|不再记住)", text)
+-        or re.search("不要|别删|保留|除了|示例|例子|如果|暂不|先不|不删|取消删除", text)
+-    ):
++    if forget and question:
+         return {
+             "action": "memory",
+             "answer": "没有删除任何偏好。可以在「长期偏好」中选中要删除的项目。",
+@@ -76,30 +131,12 @@
+             else "还没有保存长期偏好。",
+         }
+     if forget:
+-        hints = {
+-            "quiet": "安静|隔音|清静",
+-            "bathroom": "独卫|卫生间",
+-            "cat": "猫|宠物",
+-            "mode": "整租|分间|合租|租赁方式",
+-            "district": "区域|区县|滨江|西湖",
+-            "budget": "预算|月租|租金",
+-        }
+-        keys = [
+-            k
+-            for k, pattern in hints.items()
+-            if k in prefs and (re.search(pattern, text) or "全部" in text or "所有" in text)
+-        ]
+-        if (
+-            not keys
+-            and len(prefs) == 1
+-            and re.fullmatch("(请)?(删除|忘记|清除)(这个|这条|我的)?偏好[。！]?", text)
+-        ):
+-            keys = list(prefs)
++        keys = deletion_keys(text, prefs)
+         return {
+             "action": "memory",
+             "answer": ("已删除长期偏好中的" + "、".join(KEYS[k] for k in keys) + "。")
+             if keys
+-            else "请指定要删除的偏好，例如「忘记安静偏好」。",
++            else "没有删除任何偏好。请单独说明要删除的项目，例如「忘记安静偏好」。",
+             "forget": keys,
+         }
+     if re.search(r"^(?:麻烦|以后|请|帮我|请帮我|请一直|你要|帮我长期)*记住", text):
+diff --git a/backend/retrieval/__init__.py b/backend/retrieval/__init__.py
+--- a/backend/retrieval/__init__.py
++++ b/backend/retrieval/__init__.py
+@@ -253,8 +253,10 @@
+                     + "/"
+                     + (MODEL if self.cloud is not None else "local-hash")
+                 )
+-            except Exception:  # noqa: BLE001 - isolate optional native SDK and cloud provider errors
++            except Exception as exc:  # noqa: BLE001 - isolate native SDK and provider errors
+                 issues.append("vector_search")
++                if isinstance(exc, TimeoutError):
++                    trace["timeoutStage"] = "vector_search"
+         if not trace["vectorIds"]:
+             trace["vectorBackend"] = "unavailable"
+         timings["vector"] = _ms(start)
+@@ -298,8 +300,10 @@
+                     raise ValueError("reranker must return the same set")
+                 ranked = [fused[i] for i, _ in response]
+                 trace["reranker"] = "cloud" if self.cloud is not None else "local-lexical"
+-            except (OSError, RuntimeError, ValueError, TypeError, IndexError):
++            except (OSError, RuntimeError, ValueError, TypeError, IndexError) as exc:
+                 issues.append("rerank")
++                if isinstance(exc, TimeoutError):
++                    trace["timeoutStage"] = "rerank"
+                 trace["reranker"] = "fallback-rrf"
+         elif not self.rerank:
+             trace["reranker"] = "disabled"
+diff --git a/backend/search_policy.py b/backend/search_policy.py
+new file mode 100644
+--- /dev/null
++++ b/backend/search_policy.py
+@@ -0,0 +1,108 @@
++"""Enforce inventory scope and the units of the search contract before ranking."""
++
++import re
++
++from .constraints import (
++    AMOUNT,
++    AREAS,
++    FACING,
++    HALLS,
++    MONEY,
++    REJECT,
++    ROOMS,
++    SPLIT,
++    TRAVEL_LIMIT,
++    ClarificationRequired,
++    normalize_numbers,
++    price_text,
++    small_number,
++)
++from .parse import HARD, SOFT, redacted
++
++# The demo only has listings in Hangzhou. Do not interpret unrecognized cities
++# as a request for *all* local listings. Preserve common non-city uses of 市.
++ELSEWHERE = re.compile(
++    r"北京|上海|成都|深圳|广州|南京|苏州|武汉|重庆|宁波|温州|嘉兴|湖州|绍兴|金华|衢州|舟山|台州|丽水"
++    r"|[\u4e00-\u9fff]{2}(?<!杭州)(?<![超全城集夜本菜早])市(?!场)"
++)
++
++
++def outside_city(text: str) -> bool:
++    return bool(ELSEWHERE.search(text.replace("上海时间", "")))
++
++
++def tour_with_filters(text: str) -> bool:
++    """Dates, times, unit IDs and ordinal references are valid in a slot request."""
++    text = re.sub(r"\s+|[uU]\d+|\d{4}(?=[年./-])", "", text)
++    return bool(
++        re.search(
++            rf"{MONEY}|{TRAVEL_LIMIT}|预算|上限|下限|千|元|块|整租|分间|合租|独卫|养猫|宠物|"
++            rf"安静|清静|临街|地铁|面积|平米|平方米|[0-9]平|阳台|户型|{'|'.join(AREAS)}",
++            text,
++        )
++        or AMOUNT.search(text)
++        or ROOMS.search(text)
++        or HALLS.search(text)
++        or FACING.search(text)
++    )
++
++
++STREET = r"(?:临街|靠(?:近)?(?:大?马路|主路))"
++DURATION = r"(?:\d+分钟|[一二两三四1-4]刻钟)"
++STRICT = re.compile(rf"(?:少于|小于|低于|不到|<)({DURATION})")
++LOWER_BOUND = re.compile(
++    rf"(?:不(?:能|得|可)?(?:少于|低于|小于)|至少|(?<![不能得可别])(?:大于|高于|>=?))({DURATION})"
++)
++EXACT_RENT = re.compile(
++    r"(?:正好|恰好|刚好|只能是|必须等于|固定为)(?:是|为|要)?(\d{3,7})(?:元|块)?"
++    r"(?=$|[,。;!?、]|的(?:才|房源|房子|整租)|才(?:行|看|要))"
++)
++
++
++def require_inventory_evidence(text: str) -> None:
++    """A quiet courtyard is insufficient evidence that the building is off-street."""
++    for clause in re.split(SPLIT, text):
++        if not re.search(STREET, clause):
++            continue
++        if re.search(r"不要求|不强求|取消|去掉|无所谓|不限", clause):
++            continue
++        if re.search(SOFT, clause) and not re.search(HARD, clause):
++            continue
++        if re.search(
++            rf"(?:{REJECT}|不|别|不能|拒绝|远离)(?:选|租|住|要|是)?{STREET}"
++            rf"|{STREET}.{{0,5}}(?:{REJECT}|不行|不可以|不能接受)",
++            clause,
++        ):
++            raise ClarificationRequired(
++                "资料无法核实房源是否临街或靠马路，内院朝向也不能证明这一点。"
++                "可以改用「安静优先」重新找，或保留原来的条件。"
++            )
++
++
++def inventory_bounds(text: str, changes: dict) -> dict:
++    """Map strict commute caps and fixed monthly rent to closed inventory intervals."""
++    clean = normalize_numbers(redacted(text))
++    result = changes.copy()
++    if LOWER_BOUND.search(clean):
++        raise ClarificationRequired("目前只能限制通勤时间上限。请说明最多接受多少分钟。")
++    if limit := STRICT.search(clean):
++        if len(re.findall(DURATION, clean)) != 1:
++            raise ClarificationRequired("请给出一个明确的通勤分钟数上限。")
++        value = limit[1]
++        minutes = int(value[:-2]) if value.endswith("分钟") else small_number(value[0]) * 15
++        if minutes <= 1 or changes.get("minutes") != minutes:
++            raise ClarificationRequired("路线按整分钟估算，请确认可接受的通勤分钟数上限。")
++        result["minutes"] = minutes - 1
++
++    prices = price_text(clean)
++    exact = EXACT_RENT.search(prices)
++    if (
++        exact
++        and re.search(r"租金|月租|房租|每月", prices)
++        and not re.search(r"上限|下限|不含|不要|排除|也能接受|也可以|也行|不等于", prices)
++    ):
++        value = int(exact[1])
++        if len(AMOUNT.findall(prices)) != 1 or result.get("budget") != value:
++            raise ClarificationRequired("请确认要找固定月租，还是给一个可接受的租金范围。")
++        result.update(minimum=value, budget=value, budgetExclusive=False, minimumExclusive=False)
++    return result
+diff --git a/backend/telemetry.py b/backend/telemetry.py
+--- a/backend/telemetry.py
++++ b/backend/telemetry.py
+@@ -145,8 +145,16 @@
+         }
+         for code in trace.get("degraded", []):
+             self.issue(code)
++        if (stage := trace.get("timeoutStage")) in ("vector_search", "rerank"):
++            self.issue(stage + "_timeout")
+ 
+     def public(self, status="completed") -> dict:
++        # Count a timed-out attempt even if the provider succeeds on retry.
++        if any(
++            row.get("status") in ("connect_timeout", "request_timeout", "http_408", "http_504")
++            for row in self.usage.records
++        ):
++            self.issue("provider_timeout")
+         return dict(
+             runId=self.run_id,
+             status=status,
+diff --git a/evals/agent.py b/evals/agent.py
+--- a/evals/agent.py
++++ b/evals/agent.py
+@@ -131,6 +131,31 @@
+         ),
+     ],
+ }
++
++
++def retrieval_evidence(expected, run, *, live, stack):
++    """The actual query trace must match the declared engines on nonempty retrievals."""
++    if not expected["verify"] and expected["action"] != "rules":
++        return True
++    trace = run.get("retrieval", {})
++    if trace.get("candidateCache") == "hit":
++        return (
++            stack
++            and bool(expected["verify"])
++            and sorted(trace.get("rankedIds", [])) == sorted(expected["verify"])
++        )
++    engine = "milvus-lite" if stack else "cosine"
++    model = "text-embedding-v4" if live else "local-hash"
++    fused = trace.get("fusedIds", [])
++    ranker = "cloud" if live else "local-lexical"
++    return (
++        trace.get("vectorBackend") == f"{engine}/{model}"
++        and trace.get("keywordBackend") == ("mysql-ngram" if stack else "local-bm25")
++        and bool(trace.get("vectorIds"))
++        and bool(fused)
++        and trace.get("reranker") == (ranker if len(fused) > 1 else "skipped")
++        and sorted(trace.get("rankedIds", [])) == sorted(fused)
++    )
+ 
+ 
+ def evaluate_item(expected, view, event, *, live, stack, seen, session_seen):
+@@ -195,6 +220,7 @@
+         "order": not expected["order"] or actual == expected["order"],
+         "constraints": all(view["filters"].get(k) == v for k, v in expected["filters"].items()),
+         "toolPolicy": all(requirements.values()),
++        "retrieval": retrieval_evidence(expected, run, live=live, stack=stack),
+         "noDegradation": not run["degraded"],
+         "cloud": not live
+         or not expected["verify"]
+diff --git a/evals/showcase.py b/evals/showcase.py
+--- a/evals/showcase.py
++++ b/evals/showcase.py
+@@ -75,6 +75,8 @@
+     path = next(
+         name
+         for name in (
++            "reports/verified/agent-delivery-http.json",
++            "reports/verified/agent-workflow-http.json",
+             "reports/verified/agent-http.json",
+             "reports/release/agent-http.json",
+             "reports/agent-http.json",
