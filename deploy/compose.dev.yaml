@@ -1,0 +1,9 @@
+# Optional loopback ports for a Windows backend + containerized MySQL/Redis.
+services:
+  mysql:
+    ports:
+      - "127.0.0.1:${RENT_DB_PORT:-33318}:3306"
+  redis:
+    ports:
+      - "127.0.0.1:${RENT_REDIS_PORT:-36318}:6379"
+

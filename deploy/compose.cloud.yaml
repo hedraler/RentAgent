@@ -1,0 +1,14 @@
+# Future opt-in deployment only. The normal local stack never references this file.
+services:
+  api:
+    environment:
+      RENT_PARSER: qwen
+      RENT_VECTORS: cloud
+      RENT_MODEL_SECRET: /run/secrets/rentagent_model
+      QWEN_MODEL: qwen-plus
+      RENT_BUDGET_CNY: "${RENT_BUDGET_CNY:?Set the authorized remaining budget first}"
+    secrets:
+      - rentagent_model
+secrets:
+  rentagent_model:
+    file: "${RENT_MODEL_ENV:?Specify the path of a dedicated single-key dotenv file}"

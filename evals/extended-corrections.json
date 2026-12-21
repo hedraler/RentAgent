@@ -1,0 +1,10 @@
+{
+  "X52": {
+    "expected": {"rooms": null, "halls": null, "minArea": 70},
+    "reason": "原文解除卧室和客厅数量限制，给出新的最小面积。前文没有旧下限。原标签的朝向和阳台在原文中均未出现。"
+  },
+  "X55": {
+    "expected": {"maxArea": 40, "bathroom": false, "preferBath": true},
+    "reason": "原面积上限 45 平下调五平，独卫从硬要求转为偏好。原标签中的室数和租金条件没有原文依据。"
+  }
+}
