@@ -1,0 +1,97 @@
+{
+  "tools": [
+    {
+      "name": "check_units",
+      "description": "核验 1 至 5 个公开单元的最新租金、资料和可租状态。",
+      "inputSchema": {
+        "properties": {
+          "ids": {
+            "items": {
+              "pattern": "^U\\d{3,6}$",
+              "type": "string"
+            },
+            "maxItems": 5,
+            "minItems": 1,
+            "title": "Ids",
+            "type": "array"
+          }
+        },
+        "required": [
+          "ids"
+        ],
+        "title": "check_unitsArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "estimate_routes",
+      "description": "按公开小区、终点、交通方式和时间条件批量查询路线。来源由服务端指定。",
+      "inputSchema": {
+        "properties": {
+          "ids": {
+            "items": {
+              "pattern": "^U\\d{3,6}$",
+              "type": "string"
+            },
+            "maxItems": 5,
+            "minItems": 1,
+            "title": "Ids",
+            "type": "array"
+          },
+          "station": {
+            "maxLength": 32,
+            "minLength": 1,
+            "title": "Station",
+            "type": "string"
+          },
+          "condition": {
+            "default": "工作日09:00前到达",
+            "title": "Condition",
+            "type": "string"
+          },
+          "mode": {
+            "default": "地铁",
+            "title": "Mode",
+            "type": "string"
+          }
+        },
+        "required": [
+          "ids",
+          "station"
+        ],
+        "title": "estimate_routesArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "list_viewing_slots",
+      "description": "列出房东发布的周六可选时段。此调用不会创建申请。",
+      "inputSchema": {
+        "properties": {
+          "unit_id": {
+            "pattern": "^U\\d{3,6}$",
+            "title": "Unit Id",
+            "type": "string"
+          },
+          "now_iso": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Now Iso"
+          }
+        },
+        "required": [
+          "unit_id"
+        ],
+        "title": "list_viewing_slotsArguments",
+        "type": "object"
+      }
+    }
+  ]
+}
