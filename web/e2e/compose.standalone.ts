@@ -1,5 +1,6 @@
 import {test,expect} from '@playwright/test'
-import {writeFileSync} from 'node:fs'
+import {mkdirSync,writeFileSync} from 'node:fs'
+import {resolve} from 'node:path'
 import type {View} from '../src/api'
 
 import {start,cards,button,receipt,slots} from './chat'
@@ -7,7 +8,13 @@ import {start,cards,button,receipt,slots} from './chat'
 const prefix='/api/agent/v1'
 test('Docker • real browser, Nginx SSE, live evidence, draft recovery and withdrawal',async({page,baseURL})=>{
   test.setTimeout(60000)
-  expect(baseURL).toBe('http://127.0.0.1:8018')
+  const port = process.env.RENT_DEMO_TEST_PORT ?? '8018'
+  expect(['8018','24618']).toContain(port)
+  expect(baseURL).toBe('http://127.0.0.1:' + port)
+  const tag = process.env.RENT_DEMO_RUN ?? ('run-' + Date.now().toString())
+  expect(tag).toMatch(/^(?:run-[0-9]{13}|demo-[a-f0-9]{12})$/)
+  const output = resolve('..','runtime','compose-checks',tag)
+  mkdirSync(output,{recursive:true})
   const health=await (await page.request.get(prefix+'/health',{maxRedirects:0})).json()
   expect(health).toMatchObject({
     service:'RentAgent', mode:'demo', storage:'mysql', cache:'redis', vectors:'offline',
@@ -26,15 +33,17 @@ test('Docker • real browser, Nginx SSE, live evidence, draft recovery and with
   const response=await runResponse
   expect(response.headers()['content-type']).toContain('text/event-stream')
   const url=response.url().slice(0,-5)
-  expect(url).toMatch(/^http:\/\/127\.0\.0\.1:8018\/api\/agent\/v1\/sessions\/[a-f0-9]+$/)
+  expect(new URL(url).origin).toBe(baseURL)
+  expect(new URL(url).pathname).toMatch(/^\/api\/agent\/v1\/sessions\/[a-f0-9]+$/)
+  expect(new URL(url).search + new URL(url).hash).toBe('')
   const snapshot=async()=>await (await page.request.get(url)).json() as View
   const view=await snapshot()
   const run=view.lastRun!
   expect(run.degraded).toEqual([])
   expect(run.usage.calls).toBe(0)
-  expect(run.retrieval).toMatchObject({keywordBackend:'mysql-ngram',vectorBackend:'milvus-lite/local-hash'})
+  expect(run.retrieval).toMatchObject({keywordBackend:'mysql-ngram',vectorBackend:'cosine/local-hash'})
   expect(run.tools.some(t=>t.name==='check_units')).toBe(true)
-  await page.screenshot({path:'../runtime/compose-desktop.png'})
+  await page.screenshot({path:resolve(output,'compose-desktop.png')})
   const input=page.getByRole('textbox',{name:'找房条件'})
   await input.fill('上限改为3200，比较前两套')
   await input.press('Enter')
@@ -66,6 +75,5 @@ test('Docker • real browser, Nginx SSE, live evidence, draft recovery and with
     units:view.units.map(u=>u.unitId),retrieval:run.retrieval, cloudCalls:run.usage.calls,
     bookingSteps:['empty calendar','reloaded draft','REQUESTED','WITHDRAWN'], originCount:paths.size,
     jsErrors:errors.length}
-  writeFileSync('../reports/compose-browser.json',JSON.stringify(result,null,2)+'\n')
+  writeFileSync(resolve(output,'compose-browser.json'),JSON.stringify(result,null,2)+'\n')
 })
-

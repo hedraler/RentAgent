@@ -32,7 +32,7 @@ def worker_file(port):
 def can_reuse(args):
     """Only an offline worker launched from this checkout with the same options."""
     if args.cloud:
-        # Keys, budget, map and telemetry settings can change between launches.
+        # Keys, map and telemetry settings can change between launches.
         return False
     from backend.revision import app_fingerprint
 
@@ -71,7 +71,7 @@ def configure(args):
     from dotenv import dotenv_values
 
     # Allowlist only project settings. In particular the start script never reads
-    # a remote database URL from .env and the offline profile cannot bill a user.
+    # a remote database URL from .env and the offline profile never loads a model key.
     os.environ.update(
         PYTHON_DOTENV_DISABLED="1",
         RENT_SOURCE="demo",
@@ -89,7 +89,6 @@ def configure(args):
         OPENBLAS_NUM_THREADS="1",
         OMP_NUM_THREADS="2",
         RENT_RUNTIME=str(ROOT / "runtime" / ("windows-stack" if args.stack else "")),
-        RENT_LEDGER=str(ROOT / "runtime" / "api-usage.sqlite3"),
         RENT_MODEL_SECRET="",
         RENT_AMAP_ACTIVE="0",
         AMAP_WEB_SERVICE_KEY="",
@@ -106,7 +105,6 @@ def configure(args):
         for key in (
             "DASHSCOPE_API_KEY",
             "QWEN_MODEL",
-            "RENT_BUDGET_CNY",
             "RENT_LANGFUSE",
             "LANGFUSE_BASE_URL",
             "LANGFUSE_PUBLIC_KEY",
@@ -115,25 +113,21 @@ def configure(args):
             if config.get(key):
                 os.environ[key] = config[key]
         from backend import route_provider
-        from backend.cloud import ledger_summary
 
         if args.amap:
             try:
                 route_provider.activate(config)
             except (OSError, ValueError):
                 raise SystemExit(
-                    "Review the map key, public places and cost ceiling in docs/amap.md."
+                    "Check the map key and reviewed public places."
                 ) from None
 
-        usage = ledger_summary()
-        if usage["costCny"] + usage["unsettledCny"] >= usage["limitCny"]:
-            raise SystemExit("Budget exhausted. Use the offline starter.")
-        print("Cloud mode. API calls are metered in runtime/api-usage.sqlite3.", flush=True)
+        print("Cloud mode enabled.", flush=True)
     if args.stack:
         from importlib.util import find_spec
         from urllib.parse import urlsplit
 
-        if not all(find_spec(name) for name in ("pymilvus", "milvus_lite")):
+        if not find_spec("pymilvus"):
             raise SystemExit("Run setup.cmd --vectors first.")
         subprocess.run([sys.executable, "deploy/manage.py", "db", "--dev"], cwd=ROOT, check=True)
         config = dotenv_values(ROOT / "runtime" / "compose.env")
@@ -145,7 +139,12 @@ def configure(args):
             ):
                 raise SystemExit("This profile requires the local RentAgent test services.")
             os.environ[key] = value
-        os.environ["RENT_MILVUS"] = "1"
+        if os.getenv("RENT_MILVUS_URI"):
+            from backend.retrieval.standalone import Connection
+
+            if Connection.load().namespace != "demo":
+                raise SystemExit("A separate demo vector service is required for the demo stack.")
+            os.environ["RENT_MILVUS"] = "1"
 
 
 async def start(args, home, listener, initial, worker_id):
@@ -184,14 +183,14 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--open", action="store_true", help="Open the browser on startup")
     parser.add_argument(
-        "--cloud", action="store_true", help="Use metered Qwen, Embedding and Rerank from .env"
+        "--cloud", action="store_true", help="Enable demo cloud calls using the configured model key"
     )
     parser.add_argument(
-        "--stack", action="store_true", help="Start local MySQL/Redis and use Milvus Lite"
+        "--stack", action="store_true", help="Use local demo MySQL/Redis and optional dedicated Milvus Standalone"
     )
     parser.add_argument("--no-rerank", action="store_true")
     parser.add_argument(
-        "--amap", action="store_true", help="Enable budgeted public transit lookups in cloud mode"
+        "--amap", action="store_true", help="Enable public transit lookups in cloud mode"
     )
     parser.add_argument("--port", type=int, default=8018)
     args = parser.parse_args(argv)

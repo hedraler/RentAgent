@@ -28,7 +28,7 @@ class Health(Wire):
     appSha256: str = Field(pattern=r"^[a-f0-9]{64}$", description="启动时的后端与演示语料摘要")
     mode: Literal["demo", "enjoyrent"]
     parser: Literal["qwen", "local"]
-    storage: Literal["mysql", "sqlite"]
+    storage: Literal["mysql", "sqlite", "postgresql"]
     cache: Literal["redis", "local"]
     mcp: Literal["stdio", "inprocess", "reconnecting", "platform"]
     routes: Literal["sample", "amap", "unavailable"]

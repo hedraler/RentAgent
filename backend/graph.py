@@ -15,11 +15,12 @@ from .cache import TransientCache
 from .catalog import SHANGHAI, UNITS, read_tool
 from .constraints import ClarificationRequired, layout_counts
 from .contracts import InventoryFilters
-from .enjoy import PROFILE, live, region_changes
+from .enjoy import live, region_changes
 from .memory import memory_action
 from .messages import yuan
 from .parse import Filters, extract, redacted
 from .retrieval import Retriever, is_rule_query
+from .retrieval.platform import PlatformRetriever
 from .search_policy import (
     inventory_bounds,
     outside_city,
@@ -29,7 +30,7 @@ from .search_policy import (
 from .telemetry import current_run, issue
 from .tools import execute
 
-retriever: ContextVar[Retriever] = ContextVar("retriever")
+retriever: ContextVar[Retriever | PlatformRetriever] = ContextVar("retriever")
 cache: ContextVar[TransientCache] = ContextVar("cache")
 
 
@@ -60,6 +61,7 @@ class Turn(TypedDict, total=False):
     booking_status: str
     replan: bool
     partial: bool
+    limited_empty: bool
     clarify: bool
     query: str
     route_cache_key: str
@@ -504,7 +506,11 @@ async def interpret(state: Turn) -> Turn:
         if platform:
             changes.update(
                 region_changes(
-                    text, await platform.inventory(), changes, {} if reset else state["filters"]
+                    text,
+                    await platform.current_regions(text, await retriever.get().regions_for(platform), changes)
+                    if platform.delegated else await platform.inventory(),
+                    changes,
+                    {} if reset else state["filters"],
                 )
             )
         initial = Filters().model_dump() if reset else state["filters"]
@@ -666,11 +672,19 @@ def matches(u: dict, f: Filters) -> bool:
 async def retrieve(state: Turn) -> Turn:
     f = InventoryFilters(**state["filters"])
     platform = live.get()
-    inventory = await platform.inventory() if platform else UNITS
     skip = set(state.get("seen_ids", [])) if state["action"] == "search_more" else set()
+    run = current_run.get()
+    if platform and platform.delegated:
+        result = await retriever.get().candidates(
+            platform, state["text"], f, skip, state.get("target"), matches
+        )
+        run.index(result["trace"])
+        return dict(candidates=result["ids"], remaining=result["ids"], units=[], verified=[],
+                    note=result["note"], partial=bool(result["note"]),
+                    limited_empty=result.get("limited_empty", False))
+    inventory = await platform.inventory() if platform else UNITS
     eligible = [
-        uid
-        for uid, u in inventory.items()
+        uid for uid, u in inventory.items()
         if uid not in skip and matches(u, f) and (not state.get("target") or uid == state["target"])
     ]
     prefs = " ".join(
@@ -683,15 +697,9 @@ async def retrieve(state: Turn) -> Turn:
         if flag
     )
     query = (redacted(state["text"]) + " " + prefs).strip()
-    run = current_run.get()
     if platform:
-        # No persistent demo manifest. Index only this caller's current eligible public units.
-        index = Retriever(scope=PROFILE)
-        try:
-            await index.start([inventory[uid] for uid in eligible])
-            result = await index.search(query, eligible)
-        finally:
-            await index.close()
+        # Explicit MockTransport harness only. Isolated from the live platform and the demo data.
+        result = await retriever.get().contract_search(query, eligible, inventory)
     else:
         result = await retriever.get().cached_units(query, eligible, cache.get(), run.cache_scope)
     run.index(result["trace"])
@@ -879,14 +887,17 @@ def rank(state: Turn) -> Turn:
             if f.order == "route"
             else -boost
         )
-        return primary, positions[u["unitId"]] if semantic else 0, u["monthlyRentFen"], u["unitId"]
+        return primary, positions[u["unitId"]] if semantic or (live.get() and live.get().delegated) else 0, u["monthlyRentFen"], u["unitId"]
 
     units = sorted(state["units"], key=key)
     answer = state.get("note", "")
+    scope = ""
+    if state.get("limited_empty") and not units:
+        scope, answer = answer, ""
     if state["action"] == "search_more" and not units and not state["remaining"] and not answer:
         return {
             "action": "guidance",
-            "answer": "符合当前条件的房源都看过了。可以放宽预算或换个区域，也可以继续问上一组。",
+            "answer": scope + "符合当前条件的房源都看过了。可以放宽预算或换个区域，也可以继续问上一组。",
         }
     if live.get() and units:
         shown = units[:3]
@@ -935,7 +946,7 @@ def rank(state: Turn) -> Turn:
                 if f.mode
                 else "全部房源"
             )
-            answer = f"暂时没有同时符合条件的可租房源。可以说「{change}」再找一次。"
+            answer = scope + f"暂时没有同时符合条件的可租房源。可以说「{change}」再找一次。"
             if f.cat:
                 answer += "宠物政策未注明的房源没有计入，建议先向房东确认。"
     if state["remaining"]:

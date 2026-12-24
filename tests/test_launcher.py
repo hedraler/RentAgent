@@ -28,7 +28,7 @@ def checkout(tmp_path, monkeypatch):
 
 
 @pytest.mark.parametrize("args", [[], ["--stack"], ["--cloud"], ["--cloud", "--no-rerank"]])
-def test_busy_port_cannot_start_or_bill_another_worker(checkout, monkeypatch, args):
+def test_busy_port_cannot_start_another_worker(checkout, monkeypatch, args):
     configure = Mock(side_effect=AssertionError("must not initialize"))
     monkeypatch.setattr(run_local, "configure", configure)
     with socket.socket() as busy:
@@ -128,3 +128,25 @@ def test_setup_rejects_bad_explicit_interpreter_before_venv(checkout):
     assert proc.returncode != 0
     assert not (checkout / ".venv").exists()
     assert b"RENT_PYTHON" in proc.stdout
+
+
+@pytest.mark.parametrize("name", ["start.cmd", "start-cloud.cmd", "start-docker.cmd"])
+def test_launchers_do_not_depend_on_old_meter(name):
+    code = (PROJECT / name).read_text(encoding="utf8")
+    assert "api-usage" not in code and "BUDGET_STOP" not in code
+
+
+def test_offline_launch_does_not_reuse_model_credentials(checkout, monkeypatch):
+    monkeypatch.setattr(os, "environ", os.environ.copy())
+    monkeypatch.setenv("DASHSCOPE_API_KEY", "synthetic-provider")
+    args = SimpleNamespace(stack=False, cloud=False, no_rerank=False)
+    run_local.configure(args)
+    assert os.environ["RENT_VECTORS"] == "offline"
+    assert not os.environ["DASHSCOPE_API_KEY"] and not os.environ["RENT_MODEL_SECRET"]
+
+
+def test_cloud_launch_still_needs_credentials(checkout, monkeypatch):
+    monkeypatch.setattr(os, "environ", os.environ.copy())
+    args = SimpleNamespace(stack=False, cloud=True, no_rerank=False, amap=False)
+    with pytest.raises(SystemExit, match="Missing DASHSCOPE_API_KEY"):
+        run_local.configure(args)

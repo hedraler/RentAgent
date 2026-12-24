@@ -1,7 +1,5 @@
 """Offline report integrity checks, including deliberately inconsistent copies."""
 
-from copy import deepcopy
-
 import pytest
 
 from deploy import audit_reports as audit
@@ -16,7 +14,7 @@ def test_reference_live_turns_have_reproducible_counts():
 
 @pytest.mark.parametrize(
     "defect",
-    ["duration", "identity", "tool", "engine", "partial", "cost", "attribution", "task_time"],
+    ["duration", "identity", "tool", "engine", "partial", "tokens", "attribution", "task_time"],
 )
 def test_changes_to_stored_turns_are_detected(defect):
     report = audit.read("verified/agent-delivery-http.json")
@@ -31,7 +29,7 @@ def test_changes_to_stored_turns_are_detected(defect):
         row["run"]["retrieval"]["keywordBackend"] = "local-bm25"
     if defect == "partial":
         report["tasks"].pop()
-    if defect == "cost":
+    if defect == "tokens":
         row["run"]["usage"]["inputTokens"] += 1
     if defect == "attribution":
         row["run"]["tools"][0]["source"] = "policy"
@@ -41,16 +39,15 @@ def test_changes_to_stored_turns_are_detected(defect):
         audit.check_turns(report)
 
 
-def test_ledger_arithmetic_and_reservations_are_verified():
-    data = audit.read("cost.json")
-    assert audit.cost(data)["requests"] == sum(g["requests"] for g in data["groups"])
-    corrupt = deepcopy(data)
-    corrupt["groups"][0]["inputTokens"] += 1
-    with pytest.raises(ValueError):
-        audit.cost(corrupt)
-    data["total"]["reservedCny"] += 1
-    with pytest.raises(ValueError):
-        audit.cost(data)
+@pytest.mark.parametrize("key", ["calls", "inputTokens", "outputTokens"])
+def test_usage_validation_detects_mismatched_counts(key):
+    single = dict(calls=2, inputTokens=5, outputTokens=0)
+    rows = [{"run": {"usage": single}} for _ in range(2)]
+    total = dict(calls=4, inputTokens=10, outputTokens=0)
+    audit.check_usage(rows, total)
+    for value in (total[key] + 1, True, -1, float(total[key])):
+        with pytest.raises(ValueError, match="Run receipts disagree"):
+            audit.check_usage(rows, {**total, key: value})
 
 
 def test_business_trace_score_must_count_version_conflict_as_failed():

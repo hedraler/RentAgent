@@ -33,7 +33,7 @@ if(recording || process.env.RENT_VIDEO==='rehearse'||process.env.RENT_VIDEO==='c
       expect(r.degraded).toHaveLength(0)
       expect(r.transport).toBe('stdio')
       if(r.retrieval?.rankedIds?.length) {
-        expect(r.retrieval.vectorBackend).toContain('milvus-lite/text-embedding-v4')
+        expect(r.retrieval.vectorBackend).toContain('milvus-standalone/text-embedding-v4')
         expect(r.retrieval.keywordBackend).toBe('mysql-ngram')
       }
       runs.push({runId:r.runId,usage:r.usage,transport:r.transport,ms:r.ms,degraded:r.degraded})

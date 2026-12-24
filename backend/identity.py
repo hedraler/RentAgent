@@ -13,7 +13,7 @@ PROFILES = {"a": "甲", "b": "乙"}
 
 
 def request_owner(request: Request) -> str:
-    """In platform mode only a subject verified by /api/me is trusted."""
+    """In platform mode only a gateway-verified subject is trusted."""
     if request.app.state.source == "enjoyrent":
         return request.state.platform_owner
     return request.cookies.get("ra_device", "")

@@ -15,8 +15,9 @@ from .documents import (
     rule_matches,
     sha,
 )
-from .index import DIM, MODEL, Manifest, Milvus, Ngram
+from .index import DIM, MODEL, Manifest, Ngram
 from .rank import cosine_search, keyword_search, local_rerank, local_vector, rrf
+from .standalone import Connection, Standalone
 
 __all__ = ["Retriever", "active_rules", "is_rule_query", "rrf"]
 
@@ -54,18 +55,29 @@ class Retriever:
         self.meter = meter
         self.path = path
         self._lock = asyncio.Lock()
+        self._fixture_lock = asyncio.Lock()
         self._sql = (
             Ngram(mysql_url, str(path.resolve() if path else "memory")) if mysql_url else None
         )
-        if milvus and not path:
-            raise ValueError("Milvus Lite requires a persistent directory")
         self._milvus = (
-            Milvus(path, MODEL if cloud is not None else "local-hash") if milvus else None
+            Standalone(Connection.load(), MODEL if cloud is not None else "local-hash", DIM)
+            if milvus else None
         )
         self._source = None
         self._rules = {}
         self._issues = []
         self._vectors = {}
+
+    async def contract_search(self, query, eligible, inventory):
+        """Only used with the offline, in-memory legacy HTTP contract fixtures."""
+        if self.path is not None or self.cloud is not None or self.scope != "enjoyrent":
+            raise RuntimeError("Invalid legacy fixture adapter")
+        async with self._fixture_lock:
+            try:
+                await self.start([inventory[uid] for uid in eligible])
+                return await self.search(query, eligible)
+            finally:
+                await self.close()
 
     async def start(self, units):
         if self._source is not None:
@@ -249,7 +261,7 @@ class Retriever:
                 if not trace["vectorIds"]:
                     raise ValueError("missing vector hits")
                 trace["vectorBackend"] = (
-                    ("milvus-lite" if self._milvus else "cosine")
+                    ("milvus-standalone" if self._milvus else "cosine")
                     + "/"
                     + (MODEL if self.cloud is not None else "local-hash")
                 )

@@ -1,39 +1,42 @@
-"""Local entry point for authenticated EnjoyRent. Never loads demo credentials or cloud clients."""
-
+"""Start the authenticated Agent against the matching microservice gateway."""
 import argparse
-import os
+import sys
 from pathlib import Path
-
-import uvicorn
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--test", action="store_true", help="use isolated EnjoyRent port 18088")
-    parser.add_argument("--port", type=int, help="local agent port (default 8019, test 18019)")
+    parser.add_argument("--test", action="store_true", help="Use the isolated test services")
+    parser.add_argument("--with-frontend", action="store_true")
+    actions = parser.add_mutually_exclusive_group()
+    actions.add_argument("--restart", action="store_true")
+    actions.add_argument("--stop", action="store_true")
+    actions.add_argument("--status", action="store_true")
     args = parser.parse_args()
-    backend = 18088 if args.test else 8088
-    os.environ.update(
-        PYTHON_DOTENV_DISABLED="1",
-        RENT_SOURCE="enjoyrent",
-        RENT_PARSER="local",
-        RENT_VECTORS="offline",
-        RENT_AMAP_ACTIVE="0",
-        RENT_LANGFUSE="0",
-        RENT_REDIS_URL="",
-        RENT_MYSQL_URL="",
-        RENT_MILVUS="0",
-        DASHSCOPE_API_KEY="",
-        ENJOY_RENT_URL=f"http://127.0.0.1:{backend}",
-        RENT_RUNTIME=str(Path(__file__).resolve().parent / "runtime"),
-    )
-    uvicorn.run(
-        "backend.app:app",
-        host="127.0.0.1",
-        port=args.port or (18019 if args.test else 8019),
-        access_log=False,
-        proxy_headers=False,
-    )
+    here = Path(__file__).resolve().parent
+    deployment = here.parent / "enjoy-rent" / "infra" / "micro"
+    if not (deployment / "runner.py").is_file():
+        raise SystemExit("Expected the matching enjoy-rent/infra/micro deployment next to rent-agent.")
+    sys.path.insert(0, str(deployment))
+    import protected_state
+    import runner
+
+    from deploy import operation_lock
+
+    env = "test" if args.test else "dev"
+    action = "stop" if args.stop else "restart" if args.restart else "status" if args.status else "start"
+    names = ["agent"] + (["web"] if args.with_frontend else [])
+    with operation_lock():
+        if action in {"start", "restart"}:
+            runner.check()
+            protected_state.verify(env)
+            if not runner.owned(runner.path(env, "gateway")) or not runner.ready(env, "gateway"):
+                raise SystemExit("Start the matching local microservice gateway first.")
+        runner.main([action, env, *names])
+    if action in {"start", "restart"}:
+        print(runner.url(env, "gateway") + "/api/agent/v1/health")
+        if args.with_frontend:
+            print(runner.url(env, "web") + "/agent")
 
 
 if __name__ == "__main__":

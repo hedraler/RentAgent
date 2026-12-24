@@ -38,7 +38,8 @@ services:
       RENT_PARSER: local
       RENT_VECTORS: offline
       RENT_RERANK: "${RENT_RERANK:-1}"
-      RENT_MILVUS: "1"
+      RENT_MILVUS: "0"
+      RENT_ENV: demo
       RENT_SECURE_COOKIE: "${RENT_SECURE_COOKIE:-0}"
       RENT_RATE_LIMIT: "${RENT_RATE_LIMIT:-60}"
       RENT_MCP: stdio
@@ -80,4 +81,3 @@ services:
 volumes:
   mysql:
   state:
-

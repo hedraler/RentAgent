@@ -30,8 +30,12 @@ from backend.app import create_app
 
 if __name__ == "__main__":
     with TemporaryDirectory(prefix="rentagent-ui-") as scratch:
+        build = os.getenv("RENT_UI_TEST_BUILD")
+        static_dir = Path(build) if build else None
+        if static_dir is not None and not (static_dir / "index.html").is_file():
+            raise RuntimeError("Missing isolated UI build")
         uvicorn.run(
-            create_app(Path(scratch) / "ui.sqlite3"),
+            create_app(Path(scratch) / "ui.sqlite3", static_dir=static_dir),
             host="127.0.0.1",
             port=18018,
             log_level="warning",

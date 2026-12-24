@@ -5,6 +5,7 @@ set "PYTHONUTF8=1"
 call deploy\find-python.cmd
 if errorlevel 1 exit /b 1
 "%RENT_BOOT_PY%" %RENT_BOOT_VERSION% deploy\manage.py rebuild %*
+if "%errorlevel%"=="86" exit /b 86
 if errorlevel 1 (
   echo Start Docker Desktop with Linux containers and check README.md.
   pause

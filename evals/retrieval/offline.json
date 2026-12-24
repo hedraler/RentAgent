@@ -13,7 +13,7 @@
   "reranker": "local-lexical",
   "mysql": true,
   "milvus": true,
-  "method": "A vector top20, B RRF(60, A+keyword top20) top30, C reorder B. Cumulative elapsed and CNY.",
+  "method": "A vector top20, B RRF(60, A+keyword top20) top30, C reorder B. Cumulative elapsed time.",
   "records": [
     {
       "id": "Q01",
@@ -31,9 +31,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "B": {
@@ -45,9 +43,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "C": {
@@ -59,9 +55,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         }
       },
@@ -197,9 +191,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "B": {
@@ -211,9 +203,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "C": {
@@ -225,9 +215,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         }
       },
@@ -363,9 +351,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "B": {
@@ -377,9 +363,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "C": {
@@ -391,9 +375,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         }
       },
@@ -523,9 +505,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "B": {
@@ -537,9 +517,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "C": {
@@ -551,9 +529,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         }
       },
@@ -695,9 +671,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "B": {
@@ -709,9 +683,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "C": {
@@ -723,9 +695,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         }
       },
@@ -857,9 +827,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "B": {
@@ -871,9 +839,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "C": {
@@ -885,9 +851,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         }
       },
@@ -1023,9 +987,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "B": {
@@ -1037,9 +999,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "C": {
@@ -1051,9 +1011,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         }
       },
@@ -1195,9 +1153,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "B": {
@@ -1209,9 +1165,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "C": {
@@ -1223,9 +1177,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         }
       },
@@ -1363,9 +1315,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "B": {
@@ -1377,9 +1327,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "C": {
@@ -1391,9 +1339,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         }
       },
@@ -1525,9 +1471,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "B": {
@@ -1539,9 +1483,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "C": {
@@ -1553,9 +1495,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         }
       },
@@ -1687,9 +1627,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "B": {
@@ -1701,9 +1639,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "C": {
@@ -1715,9 +1651,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         }
       },
@@ -1851,9 +1785,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "B": {
@@ -1865,9 +1797,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "C": {
@@ -1879,9 +1809,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         }
       },
@@ -1998,9 +1926,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "B": {
@@ -2012,9 +1938,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "C": {
@@ -2026,9 +1950,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         }
       },
@@ -2166,9 +2088,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "B": {
@@ -2180,9 +2100,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "C": {
@@ -2194,9 +2112,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         }
       },
@@ -2332,9 +2248,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "B": {
@@ -2346,9 +2260,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "C": {
@@ -2360,9 +2272,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         }
       },
@@ -2506,9 +2416,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "B": {
@@ -2520,9 +2428,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "C": {
@@ -2534,9 +2440,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         }
       },
@@ -2672,9 +2576,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "B": {
@@ -2686,9 +2588,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "C": {
@@ -2700,9 +2600,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         }
       },
@@ -2836,9 +2734,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "B": {
@@ -2850,9 +2746,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "C": {
@@ -2864,9 +2758,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         }
       },
@@ -2998,9 +2890,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "B": {
@@ -3010,9 +2900,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "C": {
@@ -3022,9 +2910,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         }
       },
@@ -3057,9 +2943,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "B": {
@@ -3069,9 +2953,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "C": {
@@ -3081,9 +2963,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         }
       },
@@ -3118,9 +2998,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "B": {
@@ -3132,9 +3010,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "C": {
@@ -3146,9 +3022,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         }
       },
@@ -3288,9 +3162,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "B": {
@@ -3302,9 +3174,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "C": {
@@ -3316,9 +3186,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         }
       },
@@ -3458,9 +3326,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "B": {
@@ -3472,9 +3338,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "C": {
@@ -3486,9 +3350,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         }
       },
@@ -3620,9 +3482,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "B": {
@@ -3634,9 +3494,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "C": {
@@ -3648,9 +3506,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         }
       },
@@ -3762,9 +3618,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "B": {
@@ -3776,9 +3630,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "C": {
@@ -3790,9 +3642,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         }
       },
@@ -3928,9 +3778,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "B": {
@@ -3942,9 +3790,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "C": {
@@ -3956,9 +3802,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         }
       },
@@ -4092,9 +3936,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "B": {
@@ -4106,9 +3948,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "C": {
@@ -4120,9 +3960,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         }
       },
@@ -4260,9 +4098,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "B": {
@@ -4274,9 +4110,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "C": {
@@ -4288,9 +4122,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         }
       },
@@ -4428,9 +4260,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "B": {
@@ -4442,9 +4272,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "C": {
@@ -4456,9 +4284,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         }
       },
@@ -4594,9 +4420,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "B": {
@@ -4608,9 +4432,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "C": {
@@ -4622,9 +4444,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         }
       },
@@ -4754,9 +4574,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "B": {
@@ -4768,9 +4586,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "C": {
@@ -4782,9 +4598,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         }
       },
@@ -4922,9 +4736,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "B": {
@@ -4936,9 +4748,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "C": {
@@ -4950,9 +4760,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         }
       },
@@ -5086,9 +4894,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "B": {
@@ -5100,9 +4906,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "C": {
@@ -5114,9 +4918,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         }
       },
@@ -5246,9 +5048,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "B": {
@@ -5260,9 +5060,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "C": {
@@ -5274,9 +5072,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         }
       },
@@ -5383,9 +5179,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "B": {
@@ -5397,9 +5191,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "C": {
@@ -5411,9 +5203,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         }
       },
@@ -5553,9 +5343,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "B": {
@@ -5567,9 +5355,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "C": {
@@ -5581,9 +5367,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         }
       },
@@ -5723,9 +5507,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "B": {
@@ -5737,9 +5519,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "C": {
@@ -5751,9 +5531,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         }
       },
@@ -5895,9 +5673,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "B": {
@@ -5909,9 +5685,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "C": {
@@ -5923,9 +5697,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         }
       },
@@ -6069,9 +5841,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "B": {
@@ -6083,9 +5853,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "C": {
@@ -6097,9 +5865,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         }
       },
@@ -6229,9 +5995,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "B": {
@@ -6243,9 +6007,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "C": {
@@ -6257,9 +6019,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         }
       },
@@ -6389,9 +6149,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "B": {
@@ -6403,9 +6161,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "C": {
@@ -6417,9 +6173,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         }
       },
@@ -6557,9 +6311,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "B": {
@@ -6571,9 +6323,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "C": {
@@ -6585,9 +6335,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         }
       },
@@ -6719,9 +6467,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "B": {
@@ -6733,9 +6479,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "C": {
@@ -6747,9 +6491,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         }
       },
@@ -6885,9 +6627,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "B": {
@@ -6899,9 +6639,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "C": {
@@ -6913,9 +6651,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         }
       },
@@ -7059,9 +6795,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "B": {
@@ -7073,9 +6807,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "C": {
@@ -7087,9 +6819,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         }
       },
@@ -7224,9 +6954,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "B": {
@@ -7238,9 +6966,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "C": {
@@ -7252,9 +6978,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         }
       },
@@ -7394,9 +7118,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "B": {
@@ -7408,9 +7130,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "C": {
@@ -7422,9 +7142,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         }
       },
@@ -7556,9 +7274,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "B": {
@@ -7570,9 +7286,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "C": {
@@ -7584,9 +7298,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         }
       },
@@ -7720,9 +7432,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "B": {
@@ -7734,9 +7444,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "C": {
@@ -7748,9 +7456,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         }
       },
@@ -7884,9 +7590,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "B": {
@@ -7898,9 +7602,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "C": {
@@ -7912,9 +7614,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         }
       },
@@ -8048,9 +7748,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "B": {
@@ -8062,9 +7760,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "C": {
@@ -8076,9 +7772,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         }
       },
@@ -8216,9 +7910,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "B": {
@@ -8230,9 +7922,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "C": {
@@ -8244,9 +7934,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         }
       },
@@ -8374,9 +8062,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "B": {
@@ -8388,9 +8074,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "C": {
@@ -8402,9 +8086,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         }
       },
@@ -8540,9 +8222,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "B": {
@@ -8554,9 +8234,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "C": {
@@ -8568,9 +8246,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         }
       },
@@ -8706,9 +8382,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "B": {
@@ -8718,9 +8392,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "C": {
@@ -8730,9 +8402,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         }
       },
@@ -8765,9 +8435,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "B": {
@@ -8777,9 +8445,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "C": {
@@ -8789,9 +8455,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         }
       },
@@ -8824,9 +8488,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "B": {
@@ -8836,9 +8498,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "C": {
@@ -8848,9 +8508,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         }
       },
@@ -8883,9 +8541,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "B": {
@@ -8895,9 +8551,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "C": {
@@ -8907,9 +8561,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         }
       },
@@ -8942,9 +8594,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "B": {
@@ -8954,9 +8604,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "C": {
@@ -8966,9 +8614,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         }
       },
@@ -9001,9 +8647,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "B": {
@@ -9013,9 +8657,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         },
         "C": {
@@ -9025,9 +8667,7 @@
           "usage": {
             "calls": 0,
             "inputTokens": 0,
-            "outputTokens": 0,
-            "costCny": 0.0,
-            "unsettledCny": 0.0
+            "outputTokens": 0
           }
         }
       },
@@ -9054,9 +8694,7 @@
     "usage": {
       "calls": 0,
       "inputTokens": 0,
-      "outputTokens": 0,
-      "costCny": 0.0,
-      "unsettledCny": 0.0
+      "outputTokens": 0
     },
     "ms": 2978.183
   },
@@ -9074,8 +8712,6 @@
         "hit3": 1.0,
         "correctEmpty": 1.0,
         "p95Ms": 7.3757,
-        "averageCny": 0.0,
-        "unsettledCny": 0.0,
         "failures": {
           "Q01": "best_below_5",
           "Q10": "best_not_recalled"
@@ -9090,8 +8726,6 @@
         "hit3": 0.94444444,
         "correctEmpty": 1.0,
         "p95Ms": 278.4135,
-        "averageCny": 0.0,
-        "unsettledCny": 0.0,
         "failures": {
           "Q01": "best_below_5",
           "Q10": "top3_miss"
@@ -9106,8 +8740,6 @@
         "hit3": 0.94444444,
         "correctEmpty": 1.0,
         "p95Ms": 279.0153,
-        "averageCny": 0.0,
-        "unsettledCny": 0.0,
         "failures": {
           "Q01": "best_below_5",
           "Q10": "top3_miss"
@@ -9124,8 +8756,6 @@
         "hit3": 1.0,
         "correctEmpty": 1.0,
         "p95Ms": 6.5178,
-        "averageCny": 0.0,
-        "unsettledCny": 0.0,
         "failures": {
           "Q26": "best_below_5",
           "Q27": "best_below_5",
@@ -9146,8 +8776,6 @@
         "hit3": 1.0,
         "correctEmpty": 1.0,
         "p95Ms": 283.7095,
-        "averageCny": 0.0,
-        "unsettledCny": 0.0,
         "failures": {
           "Q26": "best_below_5",
           "Q27": "best_below_5",
@@ -9168,8 +8796,6 @@
         "hit3": 1.0,
         "correctEmpty": 1.0,
         "p95Ms": 284.4144,
-        "averageCny": 0.0,
-        "unsettledCny": 0.0,
         "failures": {
           "Q26": "best_below_5",
           "Q27": "best_below_5",
@@ -9185,8 +8811,6 @@
   "totalUsage": {
     "calls": 0,
     "inputTokens": 0,
-    "outputTokens": 0,
-    "costCny": 0.0,
-    "unsettledCny": 0.0
+    "outputTokens": 0
   }
 }

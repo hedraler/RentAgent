@@ -1817,7 +1817,8 @@
             "type": "string",
             "enum": [
               "mysql",
-              "sqlite"
+              "sqlite",
+              "postgresql"
             ],
             "title": "Storage"
           },

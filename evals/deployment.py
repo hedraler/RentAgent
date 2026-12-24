@@ -142,7 +142,7 @@ def run(output: Path):
         ensure(
             trace["reranker"] == "local-lexical"
             and trace["keywordBackend"] == "mysql-ngram"
-            and trace["vectorBackend"] == "milvus-lite/local-hash"
+            and trace["vectorBackend"] == "cosine/local-hash"
         )
         mark(
             "live_http_sse_and_mcp",

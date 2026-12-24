@@ -1,4 +1,4 @@
-"""Check packaged evidence without a server, private ledger, model key or new experiment."""
+"""Check packaged evidence without a server, model key or new experiment."""
 
 import hashlib
 import json
@@ -7,7 +7,7 @@ from statistics import mean
 
 from backend.parse import SYSTEM, Filters
 from backend.revision import app_fingerprint
-from deploy.evidence import RATES, SCALE, SUITES
+from deploy.evidence import SUITES
 from evals import acceptance, agent, compare, load
 from evals.common import ROOT, latencies
 from evals.diagnostics import diagnostics
@@ -143,7 +143,27 @@ def ranking():
     }
 
 
+def _frozen_lite(sha):
+    # Only the two archived releases used Lite. Never count one as a new Standalone run.
+    return sha in {
+        read("verified/agent-delivery-http.json")["appSha256"],
+        read("verified/freeze.json")["appSha256"],
+    }
+
+
+def check_usage(rows, expected):
+    """Validate exact per-run counts even without archived online reports."""
+    for key in ("calls", "inputTokens", "outputTokens"):
+        values = [row["run"]["usage"][key] for row in rows]
+        require(
+            all(type(n) is int and n >= 0 for n in [*values, expected[key]])
+            and sum(values) == expected[key],
+            "Run receipts disagree with aggregate",
+        )
+
+
 def check_turns(data):
+    frozen = _frozen_lite(data.get("appSha256") or data.get("environment", {}).get("appSha256"))
     tasks = data["tasks"]
     require([t["name"] for t in tasks] == list(agent.CASES), "Task set mismatch")
     rows = []
@@ -157,7 +177,9 @@ def check_turns(data):
                 and all(row["checks"].values())
                 and bool(row["toolChecks"])
                 and all(row["toolChecks"].values())
-                and agent.retrieval_evidence(step, run, live=data["live"], stack=data["stack"]),
+                and agent.retrieval_evidence(
+                    step, run, live=data["live"], stack=data["stack"], frozen_lite=frozen
+                ),
                 "Missing checks or retrieval provenance",
             )
             rows.append(row)
@@ -171,9 +193,8 @@ def check_turns(data):
         and not any(r["run"]["degraded"] for r in rows)
         and summary["taskLatency"]
         == latencies([sum(r["ms"] for r in task["turns"]) for task in tasks])
-        and summary["turnLatency"] == latencies([r["ms"] for r in rows])
-        and summary["meanTaskCny"] == round(summary["usage"]["costCny"] / len(tasks), 8),
-        "Inconsistent tools, timing or mean task cost",
+        and summary["turnLatency"] == latencies([r["ms"] for r in rows]),
+        "Inconsistent tools or timing",
     )
     for k, v in agent.turn_metrics(rows, [], len(rows)).items():
         require(summary[k] == v, "Turn metrics mismatch")
@@ -183,13 +204,7 @@ def check_turns(data):
         and sum(len(r["run"]["tools"]) for r in rows) == summary["toolCalls"],
         "Task, trace or tool counts disagree",
     )
-    for key in ("calls", "inputTokens", "outputTokens", "costCny", "unsettledCny"):
-        require(
-            math.isclose(
-                sum(r["run"]["usage"][key] for r in rows), summary["usage"][key], abs_tol=1e-8
-            ),
-            "Run receipts disagree with aggregate",
-        )
+    check_usage(rows, summary["usage"])
     if data["transport"] == "loopback-http":
         for event, field in [
             ("firstProgress", "firstEventMs"),
@@ -267,36 +282,6 @@ def business(sha):
         )
         result[profile] = check_turns(report)
     return result
-
-
-def cost(report):
-    require(
-        report["unitsPerCny"] == SCALE
-        and report["ratesPerTokenUnits"]
-        == {k: {"input": i, "output": o} for k, (i, o) in RATES.items()},
-        "Rate table mismatch",
-    )
-    for g in report["groups"]:
-        if g["model"] == "amap-transit":
-            continue
-        rates = report["ratesPerTokenUnits"][g["model"]]
-        require(
-            rates["input"] * g["inputTokens"] + rates["output"] * g["outputTokens"]
-            == g["costUnits"],
-            "Inconsistent token cost",
-        )
-    total = report["total"]
-    for key in ("requests", "inputTokens", "outputTokens", "costUnits", "reservedUnits"):
-        require(sum(g[key] for g in report["groups"]) == total[key], "Inconsistent ledger total")
-    require(
-        (total["costUnits"] + total["reservedUnits"]) <= 10 * report["unitsPerCny"]
-        and total["costCny"] == total["costUnits"] / report["unitsPerCny"]
-        and total["reservedCny"] == total["reservedUnits"] / report["unitsPerCny"],
-        "Invalid budget total",
-    )
-    return {
-        k: total[k] for k in ("requests", "inputTokens", "outputTokens", "costCny", "reservedCny")
-    }
 
 
 def traces(report, sha):
@@ -433,7 +418,8 @@ def integration(sha):
         and browser["health"]["appSha256"] == sha
         and browser["entry"] == "Nginx"
         and browser["contentType"].startswith("text/event-stream")
-        and browser["retrieval"]["vectorBackend"] == "milvus-lite/local-hash"
+        and browser["retrieval"]["vectorBackend"]
+        == ("milvus-lite/local-hash" if _frozen_lite(sha) else "cosine/local-hash")
         and browser["retrieval"]["keywordBackend"] == "mysql-ngram"
         and browser["bookingSteps"]
         == ["empty calendar", "reloaded draft", "REQUESTED", "WITHDRAWN"]
@@ -453,7 +439,6 @@ def main():
         "ranking": ranking,
         "diagnostics": check_diagnostics,
         "traces": lambda: traces(read("langfuse-business.json"), sha),
-        "cost": lambda: cost(read("cost.json")),
         "integration": lambda: integration(sha),
     }
     for label, check in checks.items():

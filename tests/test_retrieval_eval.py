@@ -85,7 +85,13 @@ def test_saved_report_replays_against_frozen_corpus():
         assert sorted(t["fusedIds"]) == sorted(t["rankedIds"])
         for arm, field in zip("ABC", ["vectorIds", "fusedIds", "rankedIds"], strict=True):
             expected = scores(q["grades"], t[field])
-            assert observation["arms"][arm].items() >= expected.items()
+            # Windows and Linux libm differ by a few ULPs on log2; keep labels and all other fields exact.
+            for key, value in expected.items():
+                actual = observation["arms"][arm][key]
+                if key == "ndcg5" and value is not None:
+                    assert abs(actual - value) <= 1e-14
+                else:
+                    assert actual == value
     for split in ("dev", "final"):
         rows = [r for r in records if r["split"] == split]
         assert report["summary"][split] == {arm: summary(rows, arm) for arm in "ABC"}

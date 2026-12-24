@@ -3,12 +3,13 @@
 from __future__ import annotations
 
 import json
+import os
 import sqlite3
 import time
 from contextlib import closing, contextmanager
 from hashlib import sha256
 from pathlib import Path
-from urllib.parse import unquote, urlsplit
+from urllib.parse import parse_qsl, unquote, urlsplit
 from uuid import uuid4
 
 from fastapi import HTTPException
@@ -46,17 +47,55 @@ _TABLES = {
 }
 
 
+def postgres_options(dsn: str, *, owner=False):
+    env = os.getenv("RENT_ENV")
+    if env not in {"dev", "test", "exercise", "bench", "prod"}:
+        raise ValueError("请指定助手数据库所属环境。")
+    db = f"ms_{env}_agent"
+    user = db + ("_owner" if owner else "")
+    url = urlsplit(dsn)
+    options = parse_qsl(url.query, keep_blank_values=True, strict_parsing=True)
+    if (
+        url.scheme != "postgresql" or not url.hostname or "," in url.hostname
+        or url.hostname.startswith("/") or url.fragment or not url.password
+        or url.username != user or url.path != "/" + db
+        or options not in ([], [("sslmode", "verify-full")], [("sslmode", "disable")])
+    ):
+        raise ValueError("请配置当前环境独立的 RentAgent PostgreSQL 库、角色和凭证。")
+    mode = dict(options).get("sslmode", "verify-full")
+    if mode != "verify-full" and (env == "prod" or url.hostname != "127.0.0.1"):
+        raise ValueError("远端连接需要验证 PostgreSQL 服务端证书。")
+    return dict(
+        host=url.hostname, port=url.port or 5432, dbname=db, user=user,
+        password=unquote(url.password), sslmode=mode, connect_timeout=5,
+        options="-c search_path=public -c timezone=UTC -c lock_timeout=5000 -c statement_timeout=15000",
+        application_name="rent-agent-migrate" if owner else "rent-agent",
+    )
+
+
 class Database:
     """Queries use positional ? placeholders. All rows are dictionaries."""
 
     def __init__(self, connection, dialect):
         self.connection = connection
         self.dialect = dialect
-        self.lock = " FOR UPDATE" if dialect == "mysql" else ""
+        self.lock = " FOR UPDATE" if dialect != "sqlite" else ""
 
     def execute(self, sql, params=()):
         if self.dialect == "sqlite":
             return self.connection.execute(sql, params)
+        if self.dialect == "postgresql":
+            import psycopg
+
+            statement = sql.replace("%", "%%").replace("?", "%s")
+            if sql.startswith(("INSERT INTO bookings ", "INSERT INTO booking_holds ")):
+                # A conflict is followed by a receipt lookup or a rejection in the same transaction.
+                try:
+                    with self.connection.transaction():
+                        return self.connection.execute(statement, params)
+                except psycopg.errors.UniqueViolation as exc:
+                    raise sqlite3.IntegrityError("数据库唯一约束冲突") from exc
+            return self.connection.execute(statement, params)
         import pymysql
 
         cursor = self.connection.cursor()
@@ -70,10 +109,14 @@ class Database:
 
 class DemoStore:
     def __init__(self, path: Path | str):
+        self._pool = None
         self.dialect = (
             "mysql" if str(path).startswith(("mysql://", "mysql+pymysql://")) else "sqlite"
         )
-        if self.dialect == "mysql":
+        if str(path).startswith("postgresql://"):
+            self.dialect = "postgresql"
+            self._options = postgres_options(str(path))
+        elif self.dialect == "mysql":
             url = urlsplit(str(path))
             if (
                 not url.hostname
@@ -96,8 +139,44 @@ class DemoStore:
             }
         else:
             if "://" in str(path):
-                raise ValueError("仅支持 SQLite 文件或 MySQL。")
+                raise ValueError("仅支持 SQLite 文件、MySQL 或 PostgreSQL。")
             self.path = Path(path)
+
+    def open_pool(self):
+        """Called once per serving process. Offline imports use direct, short-lived connections."""
+        if self.dialect != "postgresql":
+            return
+        from psycopg.rows import dict_row
+        from psycopg_pool import ConnectionPool
+
+        if self._pool is not None and not self._pool.closed:
+            raise RuntimeError("助手数据库连接池已启动。")
+        limit = int(os.getenv("RENT_AGENT_PG_POOL_SIZE", "6"))
+        if not 1 <= limit <= 64:
+            raise ValueError("助手 PG 连接池大小必须为 1 到 64。")
+        pool = ConnectionPool(
+            kwargs={**self._options, "row_factory": dict_row},
+            min_size=1,
+            max_size=limit,
+            max_waiting=2 * limit,
+            timeout=2,
+            max_idle=90,
+            num_workers=min(3, limit),
+            check=ConnectionPool.check_connection,
+            name="rent-agent",
+            open=False,
+        )
+        try:
+            pool.open(wait=True, timeout=8)
+        except BaseException:
+            pool.close()
+            raise
+        self._pool = pool
+
+    def close_pool(self):
+        if self._pool is not None:
+            # Keep the closed handle so a late task cannot silently open a direct connection.
+            self._pool.close()
 
     def _connect(self):
         if self.dialect == "sqlite":
@@ -106,6 +185,11 @@ class DemoStore:
                 zip((c[0] for c in cur.description), row, strict=True)
             )
             return connection
+        if self.dialect == "postgresql":
+            import psycopg
+            from psycopg.rows import dict_row
+
+            return psycopg.connect(**self._options, row_factory=dict_row)
         import pymysql
 
         return pymysql.connect(
@@ -114,6 +198,13 @@ class DemoStore:
 
     @contextmanager
     def transaction(self):
+        if self._pool is not None:
+            # The pool context commits or rolls back before the connection becomes available again.
+            with self._pool.connection() as connection:
+                db = Database(connection, self.dialect)
+                db.execute("SET TRANSACTION ISOLATION LEVEL READ COMMITTED")
+                yield db
+            return
         with closing(self._connect()) as connection:
             db = Database(connection, self.dialect)
             if self.dialect == "mysql":
@@ -121,6 +212,8 @@ class DemoStore:
                 # After waiting for that lock, see the last committed operation.
                 db.execute("SET TRANSACTION ISOLATION LEVEL READ COMMITTED")
                 connection.begin()
+            elif self.dialect == "postgresql":
+                db.execute("SET TRANSACTION ISOLATION LEVEL READ COMMITTED")
             else:
                 db.execute("BEGIN IMMEDIATE")
             try:
@@ -131,6 +224,19 @@ class DemoStore:
                 raise
 
     def initialize(self):
+        if self.dialect == "postgresql":
+            # DDL and imports run once under the separate migration role.
+            with self.transaction() as db:
+                info = db.execute(
+                    "SELECT current_database() AS db,current_user AS role,environment,version "
+                    "FROM agent_schema WHERE singleton"
+                ).fetchone()
+                if not info or info != {
+                    "db": self._options["dbname"], "role": self._options["user"],
+                    "environment": os.environ["RENT_ENV"], "version": 1,
+                }:
+                    raise RuntimeError("助手数据库身份或版本不匹配。")
+            return
         if self.dialect == "sqlite":
             self.path.parent.mkdir(exist_ok=True, parents=True)
         suffix = (
@@ -174,10 +280,11 @@ class DemoStore:
         )
 
     def history(self, owner, profile, query, offset, limit):
+        locate = "strpos" if self.dialect == "postgresql" else "INSTR"
         with self.transaction() as db:
             items = db.execute(
                 "SELECT sid,title,touched FROM session_history WHERE owner=? AND profile=? "
-                "AND title<>'' AND INSTR(body,?)>0 ORDER BY touched DESC,sid DESC LIMIT ? OFFSET ?",
+                f"AND title<>'' AND {locate}(body,?)>0 ORDER BY touched DESC,sid DESC LIMIT ? OFFSET ?",
                 (owner, profile, query.strip().casefold(), limit + 1, offset),
             ).fetchall()
         return {

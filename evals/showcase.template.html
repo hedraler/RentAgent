@@ -226,7 +226,7 @@ footer p{margin-top:12px}
   </section>
   <section id="checks" class="panel">
     <div class="heading"><h2>模拟业务验收</h2><a href="../reports/acceptance.json">逐轮记录 ↗</a></div>
-    <p class="help">固定业务时钟，每项独立建库。使用本地解析、离线检索、SQLite 和进程内 MCP，不产生模型费用。</p>
+    <p class="help">固定业务时钟，每项独立建库。使用本地解析、离线检索、SQLite 和进程内 MCP。</p>
     <details><summary id="status"></summary><ul id="cases"></ul></details>
   </section>
   <noscript>请在浏览器中允许本地脚本，或直接阅读同目录下的 Markdown 报告。</noscript>
@@ -257,15 +257,14 @@ const metrics={
   ndcg5:['NDCG@5','前五名越靠前、相关性越高，分数越高。仅计算有相关房源的查询。'],
   recall10:['Recall@10','前十名覆盖的相关单元数，除以该查询的全部相关单元数。相关房源超过十套时，最高分会小于 1。'],
   p95Ms:['P95 耗时','所有保留查询从检索开始到该步骤的累计耗时，含空答。两个分位数之差不等于重排本身的 P95。'],
-  averageCny:['平均费用','每条保留查询的累计模型费用估算，包含空答。三组复用同一查询向量，费用不能相加。']
 };
 txt('unitCount',rag.n);txt('questionCount',rag.questions.length);
 function changeMetric(metric){
   selectButton('metrics',metric);
   const chart=byId('chart');chart.replaceChildren();
   const vals=arms.map(key=>rag.summary[key][metric]);
-  const peak=metric==='p95Ms'||metric==='averageCny'?Math.max(...vals):1;
-  const fmt=x=>metric==='p95Ms'?Math.round(x)+' ms':metric==='averageCny'?'¥'+x.toFixed(8):x.toFixed(4);
+  const peak=metric==='p95Ms'?Math.max(...vals):1;
+  const fmt=x=>metric==='p95Ms'?Math.round(x)+' ms':x.toFixed(4);
   arms.forEach((letter,i)=>{
     const label=el('div',undefined,'label');label.append(el('span',letter,'code'),captions[i]);
     const track=el('div',undefined,'track'),fill=el('div',undefined,'fill '+letter);
@@ -342,7 +341,7 @@ function showQuestion(id){
 drill.addEventListener('change',()=>showQuestion(drill.value));showQuestion('Q44');
 const stats=agent.summary;
 byId('agentLink').href=agent.source;
-[['任务完成',stats.taskPass+' / '+stats.tasks],['工具策略通过',stats.toolPolicyPass+' / '+stats.turns],['整轮 P95',(stats.turnLatency.p95Ms/1000).toFixed(2)+' s'],['平均任务费用','¥'+stats.meanTaskCny.toFixed(6)]].forEach(([label,value])=>{
+[['任务完成',stats.taskPass+' / '+stats.tasks],['工具策略通过',stats.toolPolicyPass+' / '+stats.turns],['整轮 P95',(stats.turnLatency.p95Ms/1000).toFixed(2)+' s'],['模型调用',stats.usage.calls+' 次']].forEach(([label,value])=>{
   const pair=el('div');pair.append(el('dt',label),el('dd',value));byId('agentStats').append(pair);
 });
 function showTurn(index){
@@ -357,7 +356,7 @@ function showTurn(index){
   const over=Object.keys(r.rejected).filter(k=>r.rejected[k]==='over_time');
   if(over.length)trace.append(el('p','超出通勤上限　'+over.join('、')));
   trace.append(el('p','首进度 '+(r.progress/1000).toFixed(2)+' s　首回答 '+(r.answerMs/1000).toFixed(2)+' s　整轮 '+(r.ms/1000).toFixed(2)+' s'),
-    el('p',u.calls+' 次云调用，输入 '+u.inputTokens+'、输出 '+u.outputTokens+' Token，约 ¥'+u.costCny.toFixed(7)),el('code','run '+r.id));
+    el('p',u.calls+' 次云调用，输入 '+u.inputTokens+'、输出 '+u.outputTokens+' Token'),el('code','run '+r.id));
 }
 ['追问终点','核对路线','收紧预算','引用规则','选定房源'].forEach((label,i)=>{
   const b=button((i+1)+'　'+label,()=>showTurn(i));b.dataset.key=String(i);byId('turns').append(b);

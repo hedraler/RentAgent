@@ -43,7 +43,6 @@ OFFLINE = {
     "RENT_MYSQL_URL": "",
     "RENT_REDIS_URL": "",
     "RENT_SECURE_COOKIE": "0",
-    "RENT_BUDGET_CNY": "0",
     "RENT_RATE_LIMIT": "60",
     "PYTHON_DOTENV_DISABLED": "1",
     "LANGCHAIN_TRACING_V2": "false",
@@ -1044,7 +1043,6 @@ def run_case(key):
                     os.environ,
                     **OFFLINE,
                     RENT_RUNTIME=folder,
-                    RENT_LEDGER=str(Path(folder) / "unused.sqlite3"),
                 )
             )
             stack.enter_context(patch("dotenv.load_dotenv", return_value=False))

@@ -36,7 +36,7 @@ def test_allowlist_and_repeatable_from_extracted_copy(project, tmp_path, monkeyp
     tests/test_package_release.py fixtures/units.json docs/workflow.svg docs/demo/desktop.png
     docs/resources.md docs/interview.md docs/resume.md docs/delivery.md docs/openapi.json
     evals/release_holdout.json evals/retrieval/queries.jsonl evals/retrieval/review.html
-    evals/showcase.template.html evals/skills/compare-rentals/SKILL.md reports/cost.md
+    evals/showcase.template.html evals/skills/compare-rentals/SKILL.md reports/usage.md
     reports/release/parsing/summary.json reports/variants-release/comparison.json
     reports/verified/parsing/parsing-dev.json reports/verified/tests.md reports/verified/from-freeze.patch
     """.split()
@@ -90,9 +90,9 @@ def test_url_password_and_template_are_protected(project, capsys):
     value = secrets.token_hex(16).encode()
     url = b"mysql" + b"://user:" + value + b"%21@db/db"
     put(project, ".env", b"RENT_MYSQL_URL=" + url)
-    put(project, "reports/cost.md", value + b"!")
+    put(project, "reports/usage.md", value + b"!")
     assert release.main([]) == 1
-    put(project, "reports/cost.md")
+    put(project, "reports/usage.md")
     put(project, ".env.example", b"DASHSCOPE_API_KEY=populated")
     assert release.main([]) == 1
     assert value.decode() not in str(capsys.readouterr())

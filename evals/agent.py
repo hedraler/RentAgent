@@ -9,6 +9,7 @@ from pathlib import Path
 
 import httpx
 
+
 from .common import PREFIX, ask, configure, latencies, metadata, new_session, save
 
 # Unordered sets define eligible units; explicit order is scored separately where requested.
@@ -133,7 +134,7 @@ CASES = {
 }
 
 
-def retrieval_evidence(expected, run, *, live, stack):
+def retrieval_evidence(expected, run, *, live, stack, frozen_lite=False):
     """The actual query trace must match the declared engines on nonempty retrievals."""
     if not expected["verify"] and expected["action"] != "rules":
         return True
@@ -144,7 +145,7 @@ def retrieval_evidence(expected, run, *, live, stack):
             and bool(expected["verify"])
             and sorted(trace.get("rankedIds", [])) == sorted(expected["verify"])
         )
-    engine = "milvus-lite" if stack else "cosine"
+    engine = ("milvus-lite" if frozen_lite else "milvus-standalone") if stack else "cosine"
     model = "text-embedding-v4" if live else "local-hash"
     fused = trace.get("fusedIds", [])
     ranker = "cloud" if live else "local-lexical"
@@ -240,23 +241,6 @@ def evaluate_item(expected, view, event, *, live, stack, seen, session_seen):
     }
 
 
-def failed_usage(run_id):
-    """A failed SSE may have incurred charges. Count only attributable local receipts."""
-    if not run_id:
-        return None
-    import sqlite3
-    from contextlib import closing
-
-    from backend.cloud import Usage, ledger_path
-
-    if not ledger_path().is_file():
-        return None
-    with closing(sqlite3.connect(ledger_path())) as db:
-        db.row_factory = sqlite3.Row
-        rows = [dict(r) for r in db.execute("SELECT * FROM usage WHERE run_id=?", (run_id,))]
-    return Usage(run_id, rows).summary()
-
-
 def check_http_source(health):
     """Bind loopback measurements to the application that was actually loaded."""
     from backend.revision import app_fingerprint
@@ -313,6 +297,8 @@ def run_suite(args):
     configure(live=args.live, stack=args.stack, experiment=args.variant)
     from fastapi.testclient import TestClient
 
+    from collections import Counter
+
     from backend import cloud
     from backend.app import create_app
 
@@ -362,7 +348,8 @@ def run_suite(args):
                 details = {}
                 request_start = time.perf_counter()
                 try:
-                    v, result = ask(client, v, step["text"], diagnostics=details)
+                    with cloud.collect_usage() as attempt:
+                        v, result = ask(client, v, step["text"], diagnostics=details)
                     item = evaluate_item(
                         step,
                         v,
@@ -372,6 +359,8 @@ def run_suite(args):
                         seen=seen,
                         session_seen=session_seen,
                     )
+                    if not args.http:
+                        item["callBreakdown"] = dict(Counter(r["kind"] for r in attempt.records))
                     task["turns"].append(item)
                 except Exception as exc:  # noqa: BLE001 - keep every independent task, never persist exception text
                     task["error"] = type(exc).__name__
@@ -379,7 +368,7 @@ def run_suite(args):
                         **details,
                         "ms": round((time.perf_counter() - request_start) * 1000, 2),
                         **timeout_flags(exc, details),
-                        "usage": failed_usage(details.get("runId")) if args.live else None,
+                        "usage": attempt.summary() if not args.http else None,
                     }
                     break
             path = PREFIX + "/sessions/" + v["sessionId"]
@@ -397,7 +386,7 @@ def run_suite(args):
     n = sum(len(CASES[t["name"]]) for t in tasks)
     usage = {
         k: round(sum(r[k] for r in receipts), 7)
-        for k in ("calls", "inputTokens", "outputTokens", "costCny", "unsettledCny")
+        for k in ("calls", "inputTokens", "outputTokens")
     }
     calls = [item for t in rows for item in t["run"]["tools"]]
     report["summary"] = {
@@ -423,9 +412,7 @@ def run_suite(args):
             [sum(t["ms"] for t in task["turns"]) for task in tasks if task["ok"]]
         ),
         "usage": usage,
-        "meanTaskCny": round(usage["costCny"] / len(tasks), 8),
     }
-    report["ledgerAfter"] = cloud.ledger_summary()
     if args.http:
         report["summary"]["firstProgress"] = latencies([t["firstEventMs"] for t in rows if t["ok"]])
         report["summary"]["firstAnswer"] = latencies(

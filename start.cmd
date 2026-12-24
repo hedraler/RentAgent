@@ -12,6 +12,7 @@ call setup.cmd
 if errorlevel 1 goto fail
 :launch
 ".venv\Scripts\python.exe" -X utf8 run_local.py --open %*
+if "%errorlevel%"=="86" exit /b 86
 if errorlevel 1 goto fail
 exit /b 0
 :fail

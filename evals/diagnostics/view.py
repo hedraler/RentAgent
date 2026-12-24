@@ -70,7 +70,6 @@ def comparison(report: dict, labels: list[dict]) -> dict:
                 "path": row["parser"],
                 "ms": row["ms"],
                 "calls": row["usage"]["calls"],
-                "cost": row["usage"]["costCny"],
             }
         )
     if not rows or len(rows) != len({r["id"] for r in rows}):

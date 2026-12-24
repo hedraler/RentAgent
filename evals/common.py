@@ -58,9 +58,7 @@ def configure(*, live=False, stack=False, transport="stdio", experiment="baselin
             raise ValueError("Missing DASHSCOPE_API_KEY in project .env")
         os.environ.update(
             DASHSCOPE_API_KEY=cfg["DASHSCOPE_API_KEY"],
-            RENT_LEDGER=str(ROOT / "runtime" / "api-usage.sqlite3"),
             QWEN_MODEL=cfg.get("QWEN_MODEL") or "qwen-plus",
-            RENT_BUDGET_CNY=cfg.get("RENT_BUDGET_CNY") or "10",
         )
     else:
         os.environ.update(DASHSCOPE_API_KEY="", RENT_LANGFUSE="0")

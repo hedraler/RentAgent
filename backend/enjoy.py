@@ -2,8 +2,11 @@
 
 from __future__ import annotations
 
+import hashlib
+import math
 import os
 import re
+import time
 from contextvars import ContextVar
 from datetime import datetime
 from typing import Literal
@@ -13,6 +16,7 @@ import httpx
 from fastapi import HTTPException
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
+from . import delegation
 from .constraints import ClarificationRequired
 from .contracts import PublicUnit
 from .parse import redacted
@@ -23,14 +27,19 @@ live: ContextVar[EnjoyRent | None] = ContextVar("live", default=None)
 UNAVAILABLE = "暂时无法核验享租客数据，请稍后重试。也可以返回享租客继续找房。"
 
 
-def region_changes(text, inventory, changes, prior=None):
-    """Resolve published cities/districts without silently turning an unknown location into a global search."""
-    text = text.replace(changes.get("station") or "\0", "")
-    patch = {}
+def _published_cities(inventory):
     cities = {u["city"].removesuffix("市") for u in inventory.values()}
     cities.update(
         "北京 上海 杭州 苏州 成都 深圳 广州 南京 武汉 重庆 宁波 温州 嘉兴 湖州 绍兴 金华 衢州 舟山 台州 丽水 长沙 西安 南昌 厦门 天津".split()
     )
+    return cities
+
+
+def region_changes(text, inventory, changes, prior=None):
+    """Resolve published cities/districts without silently turning an unknown location into a global search."""
+    text = text.replace(changes.get("station") or "\0", "")
+    patch = {}
+    cities = _published_cities(inventory)
     mentioned = {city for city in cities if city and city in text.replace("上海时间", "")}
     if len(mentioned) > 1:
         raise ClarificationRequired("想先看哪个城市？请一次指定一个。")
@@ -86,6 +95,7 @@ def platform_url():
     target = urlsplit(url)
     if (
         target.scheme not in {"https", "http"}
+        or (os.getenv("RENT_ENV") == "prod" and target.scheme != "https")
         or not target.hostname
         or target.username is not None
         or target.password is not None
@@ -161,19 +171,46 @@ class Published(BaseModel):
 class EnjoyRent:
     """One verified bearer per HTTP request, kept apart from query text, traces and receipts."""
 
-    def __init__(self, client: httpx.AsyncClient, authorization: str):
+    def __init__(self, client: httpx.AsyncClient, authorization: str, *, delegated=False, verified_owner=None):
+        self.delegated = delegated
+        # Only the gateway-verified account participates. Never use a token, request ID, cookie or header.
+        self.vector_bucket = None
+        if delegated and verified_owner is not None:
+            env = os.environ["RENT_ENV"]
+            digest = hashlib.sha256(f"rent-vector-v1:{env}:{verified_owner}".encode()).digest()
+            self.vector_bucket = int.from_bytes(digest[:8], "big") % 100
+        self.calls = 0
         self.client = client
         self._authorization = authorization
         self._inventory = None
 
     async def request(self, path, body=None):
+        if self.delegated and not path.startswith(BASE + "/"):
+            raise HTTPException(403, "不在助手委托范围内。")
+        self.calls += 1
+        trace = delegation.request_id.get()
+        start = time.perf_counter()
+        headers = {"X-Er-Agent-Callback" if self.delegated else "Authorization": self._authorization}
+        if self.delegated:
+            headers["X-Request-ID"] = trace
         try:
             response = await self.client.request(
                 "GET" if body is None else "POST",
                 path,
-                headers={"Authorization": self._authorization},
+                headers=headers,
                 json=body,
             )
+            if self.delegated:
+                delegation.logger.info(
+                    "request=%s child=%s callback=%s ms=%.2f status=%d",
+                    trace,
+                    response.headers.get("X-Request-ID")
+                    if re.fullmatch("[0-9a-f-]{36}", response.headers.get("X-Request-ID", "")) else "-",
+                    path.split("?", 1)[0].split("/")[-1] if path in (
+                        BASE + "/candidates", BASE + "/units/check", BASE + "/window", BASE + "/preview",
+                        BASE + "/vector-context", BASE + "/vector-candidates"
+                    ) else "booking", 1000 * (time.perf_counter() - start), response.status_code
+                )
             if response.status_code == 401:
                 raise HTTPException(401, "登录已过期，请重新登录。")
             if response.status_code == 403:
@@ -215,8 +252,57 @@ class EnjoyRent:
         except (TypeError, KeyError, ValueError):
             raise HTTPException(503, UNAVAILABLE) from None
 
+    async def current_regions(self, text, regions, changes):
+        """Validate an explicit new city/district via ES before its first vector refresh."""
+        if not self.delegated or "district" in changes or changes.get("station"):
+            return regions
+        cities = [city for city in _published_cities(regions) if city and city in text]
+        if len(cities) != 1 or re.search("排除|不考虑|不要|避开|别看|不想住", text):
+            return regions
+        city = cities[0]
+        typed = re.findall(re.escape(city) + r"市?\s*([\u4e00-\u9fff]{2,8}?[区县])(?!域|间|别)", text)
+        if len(typed) != 1 or typed[0].endswith(("小区", "社区", "地区")):
+            return regions
+        district = typed[0]
+        if any(row["district"] == district for row in regions.values()):
+            return regions
+        # No user text, credentials or model request. Repeated calls do not grant visibility.
+        if await self.candidates("", {"city": city, "district": district}, limit=1):
+            return {**regions, "current": {"city": city, "district": district}}
+        return regions
+
+    async def vector_context(self):
+        if not self.delegated:
+            raise HTTPException(403, "需要助手查询委托。")
+        return await self.request(BASE + "/vector-context")
+
+    async def vector_candidates(self, body):
+        if not self.delegated:
+            raise HTTPException(403, "需要助手查询委托。")
+        return await self.request(BASE + "/vector-candidates", body)
+
+    async def candidates(self, query, hard, *, limit=200):
+        rows = await self.request(BASE + "/candidates", dict(hard, text=query, limit=limit))
+        if not isinstance(rows, list) or len(rows) > limit:
+            raise HTTPException(503, UNAVAILABLE)
+        seen = set()
+        for row in rows:
+            if (
+                not isinstance(row, dict)
+                or set(row) != {"unitId", "propertyId", "version", "monthlyRentFen", "score"}
+                or any(type(row[k]) is not int or row[k] <= 0 for k in ("unitId", "propertyId", "monthlyRentFen"))
+                or type(row["version"]) is not int or row["version"] < 0
+                or type(row["score"]) not in (int, float) or not 0 <= row["score"] < math.inf
+                or row["unitId"] in seen
+            ):
+                raise HTTPException(503, UNAVAILABLE)
+            seen.add(row["unitId"])
+        return rows
+
     async def inventory(self):
-        # Scan by increasing unit ID. No shared candidate cache can resurface a withdrawn listing.
+        # Only the in-memory legacy HTTP contract harness implements this endpoint.
+        if self.delegated:
+            raise HTTPException(403, "平台搜索不允许扫描房源快照。")
         if self._inventory is not None:
             return self._inventory
         items = {}

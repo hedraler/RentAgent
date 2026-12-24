@@ -25,13 +25,17 @@ def test_mysql_storage_booking_and_competing_sessions():
     parsed = urlsplit(url)
     if parsed.hostname not in ("127.0.0.1", "localhost", "::1") or parsed.path != "/rent_agent":
         pytest.fail("仅允许本机独立的 rent_agent 库。")
+    exercise_booking_store(url, "mysql")
+
+
+def exercise_booking_store(url, dialect):
     rig = Rig(url)
     rig.device = "booking-it-" + uuid4().hex
     rig.client.cookies.set("ra_device", rig.device)
     # Test-only future dates isolate inventory from normal local demonstrations.
     rig.now = datetime(2100, 1, 1, 10, tzinfo=SHANGHAI) + timedelta(weeks=secrets.randbelow(300000))
     store = rig.store
-    assert store.dialect == "mysql"
+    assert store.dialect == dialect
     owner = rig.device + "甲"
     with store.transaction() as db:
         store.put_preference(db, owner, "quiet", True, 0)

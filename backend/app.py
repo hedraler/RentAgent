@@ -9,7 +9,7 @@ import os
 import re
 import sqlite3
 import time
-from contextlib import asynccontextmanager
+from contextlib import AsyncExitStack, asynccontextmanager
 from pathlib import Path
 from typing import Literal
 from urllib.parse import urlsplit
@@ -25,7 +25,7 @@ from fastapi.responses import JSONResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
-from . import cloud, contracts, graph, route_provider
+from . import cloud, contracts, delegation, graph, route_provider
 from .booking import install_booking
 from .booking.calendar_time import CalendarTime, calendar_time
 from .booking.recovery import recovery_worker
@@ -37,6 +37,9 @@ from .memory import install_preferences, prompt_context
 from .messages import append_turn, card
 from .parse import redacted
 from .retrieval import Retriever, active_rules
+from .retrieval.platform import PlatformRetriever
+from .retrieval.projection import Projection
+from .retrieval.standalone import Connection
 from .revision import app_fingerprint
 from .storage import DemoStore
 from .telemetry import (
@@ -226,10 +229,20 @@ class ScopeMiddleware:
         profile = request.cookies.get("ra_profile")
         subject = PROFILES.get(profile, "无效") if profile is not None else None
         client = None
+        trace_id = "-"
+        started = time.monotonic()
         if self.source == PROFILE and scope["path"] != PREFIX + "/health":
-            client = EnjoyRent(request.app.state.http, request.headers.get("authorization", ""))
             try:
-                request.state.platform_owner = await client.authenticate()
+                if request.app.state.contract_transport:
+                    # Historical upstream contract tests have an injected in-memory HTTP stub.
+                    client = EnjoyRent(request.app.state.http, request.headers.get("authorization", ""))
+                    request.state.platform_owner = await client.authenticate()
+                else:
+                    owner, assertion, trace_id = delegation.verify(request)
+                    client = EnjoyRent(
+                        request.app.state.http, assertion, delegated=True, verified_owner=owner
+                    )
+                    request.state.platform_owner = owner
             except HTTPException as exc:
                 return await JSONResponse(
                     {"detail": exc.detail},
@@ -237,6 +250,7 @@ class ScopeMiddleware:
                     headers={"Cache-Control": "no-store"},
                 )(scope, receive, send)
             subject = PROFILE
+        trace_context = delegation.request_id.set(trace_id)
         platform_context = live.set(client)
         token = active_profile.set(subject)
         transport = client_session.set(self.pool)
@@ -262,6 +276,12 @@ class ScopeMiddleware:
         try:
             await self.app(scope, receive, safe_send)
         finally:
+            if trace_id != "-":
+                delegation.logger.info(
+                    "request=%s agentMs=%.2f status=%s callbacks=%d meCalls=0",
+                    trace_id, 1000 * (time.monotonic() - started), http_status, client.calls,
+                )
+            delegation.request_id.reset(trace_context)
             live.reset(platform_context)
             client_session.reset(transport)
             active_profile.reset(token)
@@ -282,6 +302,7 @@ def create_app(
     provider=None,
     workflow=None,
     platform_transport: httpx.AsyncBaseTransport | None = None,
+    static_dir: Path | None = None,
 ) -> FastAPI:
     source = os.getenv("RENT_SOURCE", "demo")
     integrated = source == PROFILE
@@ -289,10 +310,13 @@ def create_app(
     db_path = path or os.getenv("RENT_MYSQL_URL") or (root / "demo.sqlite3")
     if integrated:
         url = platform_url()
-        if os.getenv("RENT_PARSER", "local") != "local" or os.getenv("RENT_LANGFUSE") == "1":
-            raise ValueError("享租客接入模式只使用本地解析和本地追踪")
+        if os.getenv("RENT_PARSER", "local") != "local" or os.getenv("RENT_AMAP_ACTIVE") == "1":
+            raise ValueError("享租客接入模式仅启用本地解析，不使用地图服务")
         root = root / ("enjoyrent-" + hashlib.sha256(url.encode()).hexdigest()[:12])
-        db_path = path or (root / "assistant.sqlite3")
+        postgres = os.getenv("RENT_AGENT_POSTGRES_URL")
+        if postgres is not None and not postgres.startswith("postgresql://"):
+            raise ValueError("RENT_AGENT_POSTGRES_URL 必须为 PostgreSQL 连接。")
+        db_path = path or postgres or (root / "assistant.sqlite3")
     if path is not None and "://" not in str(path):
         root = Path(path).parent
     mysql = str(db_path) if str(db_path).startswith("mysql") else None
@@ -308,37 +332,80 @@ def create_app(
         raise ValueError("Invalid RENT_MCP transport")
     pool = StdioPool() if mode == "stdio" else None
     redis = TransientCache(None if integrated else os.getenv("RENT_REDIS_URL"))
-    use_cloud = not integrated and os.getenv("RENT_VECTORS") == "cloud"
-    index = Retriever(
-        path=root / "index",
-        cloud=cloud if use_cloud else None,
-        mysql_url=mysql,
-        milvus=not integrated and os.getenv("RENT_MILVUS") == "1",
-        rerank=os.getenv("RENT_RERANK", "1") == "1",
-    )
+    contract = isinstance(platform_transport, httpx.MockTransport) and path is not None
+    use_cloud = not contract and os.getenv("RENT_VECTORS", "offline") == "cloud"
+    # The standalone demo also has a local lexical reranker.
+    rerank = (not integrated or use_cloud) and os.getenv(
+        "RENT_RERANK", "0" if integrated else "1"
+    ) == "1"
+    if integrated:
+        index = Retriever(scope=PROFILE) if contract else None
+    else:
+        index = Retriever(
+            path=root / "index",
+            cloud=cloud if use_cloud else None,
+            mysql_url=mysql,
+            milvus=os.getenv("RENT_MILVUS") == "1",
+            rerank=rerank,
+        )
     sink = TraceSink(root / "traces.jsonl", trace_client)
     slots = asyncio.Semaphore(2)
     secure = os.getenv("RENT_SECURE_COOKIE") == "1"
 
     @asynccontextmanager
     async def lifespan(app):
+        if store.dialect == "postgresql":
+            await asyncio.to_thread(store.open_pool)
+        try:
+            async with services(app):
+                yield
+        finally:
+            if store.dialect == "postgresql":
+                await asyncio.to_thread(store.close_pool)
+
+    @asynccontextmanager
+    async def services(app):
+        nonlocal index
         if integrated:
-            await asyncio.to_thread(store.initialize)
-            await sink.start()
-            async with httpx.AsyncClient(
-                base_url=url,
-                trust_env=False,
-                timeout=6,
-                follow_redirects=False,
-                transport=platform_transport,
-            ) as client:
-                app.state.http = client
-                app.state.index_info = {"source": PROFILE, "refresh": "per-search"}
-                try:
+            async with AsyncExitStack() as cleanup:
+                cleanup.push_async_callback(redis.close)
+                provider = None
+                if not contract:
+                    backend = os.getenv("RENT_PLATFORM_VECTORS", "milvus")
+                    if os.getenv("RENT_ENV") not in ("dev", "test", "exercise", "bench", "prod"):
+                        raise ValueError("正式接入需要明确环境")
+                    percent = int(os.getenv("RENT_PGVECTOR_PERCENT", "100"))
+                    if percent not in (5, 25, 100) or (percent != 100 and backend != "pgvector"):
+                        raise ValueError("仅 pgvector 支持灰度比例 5、25、100。")
+                    projection = None
+                    if backend in {"milvus", "shadow"} or percent < 100:
+                        if os.getenv("RENT_MILVUS", "1") != "1":
+                            raise ValueError("所选检索模式需要 Milvus Standalone")
+                        projection = Projection(os.getenv("RENT_INDEX_DIR", root / "index"), Connection.load())
+                    if use_cloud:
+                        provider = cloud.SearchClient()
+                        cleanup.push_async_callback(provider.close)
+                    index = PlatformRetriever(
+                        projection, backend=backend, pgvector_percent=percent,
+                        embedder=provider,
+                        ranker=provider if rerank else None,
+                        concurrency=int(os.getenv("RENT_VECTOR_CONCURRENCY", "4")),
+                    )
+                    app.state.index = index
+                cleanup.push_async_callback(index.close)
+                await asyncio.to_thread(store.initialize)
+                cleanup.push_async_callback(sink.close)
+                await sink.start()
+                async with httpx.AsyncClient(
+                    base_url=url,
+                    trust_env=False,
+                    timeout=6,
+                    follow_redirects=False,
+                    transport=platform_transport,
+                ) as client:
+                    app.state.http = client
+                    app.state.index_info = {"source": PROFILE, "refresh": "contract-fixture"} if contract else index.info()
                     yield
-                finally:
-                    await sink.close()
-                    await redis.close()
             return
         if source != "demo":
             yield
@@ -380,6 +447,7 @@ def create_app(
     app.state.store, app.state.index, app.state.pool = store, index, pool
     app.state.cache, app.state.traces = redis, sink
     app.state.source = source
+    app.state.contract_transport = contract
     app.add_middleware(ScopeMiddleware, pool=pool, source=source, sink=sink)
 
     @app.exception_handler(RequestValidationError)
@@ -391,6 +459,11 @@ def create_app(
     @app.exception_handler(pymysql.MySQLError)
     async def database_unavailable(request, exc):
         return JSONResponse({"detail": "暂时无法核验持久化状态，请稍后重试。"}, status_code=503)
+
+    if store.dialect == "postgresql":
+        import psycopg
+
+        app.add_exception_handler(psycopg.Error, database_unavailable)
 
     @app.get(PREFIX + "/health", responses=contracts.responses(contracts.Health))
     async def health():
@@ -435,7 +508,8 @@ def create_app(
             if route_provider.enabled()
             else "sample",
             "vectors": "cloud" if use_cloud else "offline",
-            "index": getattr(app.state, "index_info", {}),
+            "index": dict(index.info(), environment=os.getenv("RENT_ENV"))
+            if integrated and not contract else getattr(app.state, "index_info", {}),
             "appSha256": APP_SHA256,
             "langfuse": bool(sink.client),
         }
@@ -526,6 +600,8 @@ def create_app(
     async def run(sid: str, body: Run, ra_device: str = Depends(request_owner)):
         msg = str(body.clientMessageId)
         run_id = uuid4().hex
+        if integrated:
+            delegation.logger.info("request=%s runId=%s", delegation.request_id.get(), run_id)
 
         def begin():
             with store.transaction() as db:
@@ -818,7 +894,7 @@ def create_app(
                     }
     else:
         install_booking(app, store, PREFIX, clock=clock, provider=provider)
-    dist = ROOT / "web" / "dist"
+    dist = static_dir if static_dir is not None else ROOT / "web" / "dist"
     if not integrated and dist.is_dir():
         app.mount("/", StaticFiles(directory=dist, html=True), name="web")
     return app

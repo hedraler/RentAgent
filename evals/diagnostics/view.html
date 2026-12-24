@@ -149,7 +149,7 @@ footer{gap:10px 22px;border-top:1px solid var(--line);margin-top:26px!important;
   </section>
   <h2>为什么模型和组合总分相同，答对的题却不同？</h2>
   <p class="help" id="paired"></p>
-  <p class="help">这些请求由独立智能体编写和复核，题目是合成的。三列共享一次提取流程。模型列记录本地纠偏前的有效提议，遇到前置追问时没有调用模型。费用与耗时按整道题计算。这里播放首次结果，切换题目不访问外部接口。</p>
+  <p class="help">这些请求由独立智能体编写和复核，题目是合成的。三列共享一次提取流程。模型列记录本地纠偏前的有效提议，遇到前置追问时没有调用模型。调用次数和耗时按整道题统计。这里播放首次结果，切换题目不访问外部接口。</p>
   <noscript>请启用本地脚本，或直接阅读同目录下的 agent-evaluation.md。</noscript>
 </main>
 <footer class="wrap"><a href="../reports/verified/parsing-prospective.json">原始首测记录</a><a href="../reports/diagnostics.json">字段错误统计</a><a href="parsing-dataset.md">题库与评分</a><a href="agent-evaluation.md">任务评测</a><a href="interview.md">面试问答</a></footer>
@@ -222,7 +222,7 @@ function selectCase(id){
   const note=r.passed.combined?'最终组合正确':states[4]===null?'最终组合未输出变更':'最终组合有 '+count+' 处差异';
   get('outcome').classList.toggle('bad',!r.passed.combined);
   get('outcome').textContent=id+'　'+note;
-  get('usage').textContent=pathNames[r.path]+'　'+r.ms.toFixed(2)+' 毫秒　'+r.calls+' 次调用　约 ¥'+r.cost.toFixed(7);
+  get('usage').textContent=pathNames[r.path]+'　'+r.ms.toFixed(2)+' 毫秒　'+r.calls+' 次调用';
 }
 function showGroup(key,selected){
   const subset=rows.filter(cohorts[get('cohort').value]);

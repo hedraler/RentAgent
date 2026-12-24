@@ -59,7 +59,6 @@ REQUIRED = {
     "docs/interview.md",
     "reports/acceptance.json",
     "reports/load.json",
-    "reports/cost.json",
     "reports/tests.json",
     "reports/diagnostics.json",
     "reports/verified/agent-delivery-http.json",

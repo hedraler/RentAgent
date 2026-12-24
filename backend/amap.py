@@ -4,7 +4,6 @@ import asyncio
 import json
 import logging
 import re
-from collections.abc import Callable
 from contextlib import contextmanager
 from contextvars import ContextVar
 from datetime import datetime, timedelta, timezone
@@ -12,6 +11,7 @@ from pathlib import Path
 from types import MappingProxyType
 
 import httpx
+
 
 SHANGHAI = timezone(timedelta(hours=8))
 ENDPOINT = "https://restapi.amap.com/v5/direction/transit/integrated"
@@ -135,9 +135,8 @@ def _private_transport():
         private.reset(token)
 
 
-async def _query(client, params, mode, before_call):
+async def _query(client, params, mode):
     request = httpx.Request("GET", ENDPOINT, params=params, headers={"Accept-Encoding": "identity"})
-    before_call()
     response = await client.handle_async_request(request)
     try:
         if response.status_code != 200:
@@ -160,7 +159,6 @@ async def estimate(
     *,
     places,
     key: str,
-    before_call: Callable[[], None],
     now: datetime | None = None,
     transport=None,
 ) -> dict[str, int | None]:
@@ -194,11 +192,11 @@ async def estimate(
                         continue
                     if origin not in cache:
                         cache[origin] = await _query(
-                            client, {**params, "origin": origin}, mode, before_call
+                            client, {**params, "origin": origin}, mode
                         )
                     result[uid] = cache[origin]
         return result
-    except Exception:  # noqa: BLE001 - discard transport, billing and payload details
+    except Exception:  # noqa: BLE001 - discard transport and payload details
         pass
     # Raise outside the handler so even exception context cannot reveal the request.
     raise ConnectionError

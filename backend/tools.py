@@ -104,9 +104,6 @@ class StdioPool:
             self.ready.clear()
             self.restart.set()
             raise ConnectionError("MCP transport unavailable") from None
-        finally:
-            if meta:
-                cloud.collect_map_receipts(meta["rentagentRun"])
         if result.isError:
             raise ConnectionError("MCP tool error")
         return result.content

@@ -99,6 +99,8 @@ def test_cache_needs_evidence_and_session_memo_cannot_be_shared():
         ("keywordBackend", "local-bm25"),
         ("vectorBackend", "cosine/text-embedding-v4"),
         ("vectorBackend", "milvus-lite/local-hash"),
+        ("vectorBackend", "milvus-lite/text-embedding-v4"),
+        ("vectorBackend", "milvus-standalone/local-hash"),
         ("reranker", "disabled"),
         ("reranker", "skipped"),
         ("reranker", "local-lexical"),
@@ -111,7 +113,7 @@ def test_live_evidence_requires_real_query_engines(field, bad):
     from evals.agent import retrieval_evidence
 
     trace = {
-        "vectorBackend": "milvus-lite/text-embedding-v4",
+        "vectorBackend": "milvus-standalone/text-embedding-v4",
         "keywordBackend": "mysql-ngram",
         "reranker": "cloud",
         "vectorIds": ["U102", "U103"],
