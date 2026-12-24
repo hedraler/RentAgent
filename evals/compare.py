@@ -70,25 +70,14 @@ def compare(folder):
             and not env["index"]["degraded"]
         ):
             raise RuntimeError("Incomplete stack")
-        import sqlite3
-        from contextlib import closing
+        from collections import Counter
 
-        from backend.cloud import ledger_path
-
-        run_ids = [row["run"]["runId"] for task in data["tasks"] for row in task["turns"]]
-        with closing(sqlite3.connect(ledger_path())) as db:
-            placeholders = ",".join("?" for _ in run_ids)
-            counts = dict(
-                db.execute(
-                    "SELECT kind,count(*) FROM usage WHERE run_id IN ("
-                    + placeholders
-                    + ") GROUP BY kind",
-                    run_ids,
-                )
-            )
-        observed = sum(counts.values())
-        if observed != data["summary"]["usage"]["calls"]:
-            raise RuntimeError("Ledger count mismatch")
+        counts = Counter()
+        for task in data["tasks"]:
+            for row in task["turns"]:
+                counts.update(row["callBreakdown"])
+        if sum(counts.values()) != data["summary"]["usage"]["calls"]:
+            raise RuntimeError("Per-turn call count mismatch")
         results[arm] = {"id": data["id"], "callBreakdown": counts, **data["summary"]}
         if arm == "skills" and not counts.get("compare_skill"):
             raise RuntimeError("No skill execution")

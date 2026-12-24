@@ -1,10 +1,7 @@
-"""Exercise cost, tool and cache boundaries with isolated transports."""
+"""Exercise provider, tool and cache boundaries with isolated transports."""
 
 import asyncio
 import json
-import sqlite3
-from concurrent.futures import ThreadPoolExecutor
-from contextlib import closing
 from unittest.mock import AsyncMock
 
 import httpx
@@ -36,33 +33,19 @@ def test_compose_secret_is_opt_in_and_does_not_load_extra_fields(monkeypatch, tm
     assert cloud.os.environ["RENT_SOURCE"] == "demo"
 
 
-def test_budget_across_threads(monkeypatch):
-    monkeypatch.setenv("RENT_BUDGET_CNY", "0.0001")
-
-    def reserve(_):
-        try:
-            return cloud._reserve("qwen-plus", "unit", 250)["reserved"]
-        except cloud.BudgetExceeded:
-            return 0
-
-    with ThreadPoolExecutor(max_workers=12) as pool:
-        result = list(pool.map(reserve, range(30)))
-    assert result.count(250) == 4
-    assert cloud.ledger_summary()["unsettledCny"] == 0.0001
-    monkeypatch.setenv("RENT_BUDGET_CNY", "999")
-    assert cloud.budget_limit() == 9 * cloud.SCALE
-
-
-def test_missing_key_and_unknown_model_are_free(monkeypatch):
-    with pytest.raises(cloud.CloudError, match="key_missing"):
-        asyncio.run(cloud.chat([]))
-    monkeypatch.setenv("QWEN_MODEL", "other")
-    with pytest.raises(cloud.CloudError, match="unpriced_model"):
-        asyncio.run(cloud.chat([]))
-    assert cloud.ledger_summary()["calls"] == 0
+def test_missing_key_and_unknown_model_never_send(monkeypatch):
+    monkeypatch.setenv("RENT_PARSER", "qwen")
+    with cloud.collect_usage() as usage:
+        with pytest.raises(cloud.CloudError, match="key_missing"):
+            asyncio.run(cloud.chat([]))
+        monkeypatch.setenv("QWEN_MODEL", "other")
+        with pytest.raises(cloud.CloudError, match="unsupported_model"):
+            asyncio.run(cloud.chat([]))
+        assert usage.summary() == {"calls": 0, "inputTokens": 0, "outputTokens": 0}
 
 
 def stub_provider(monkeypatch, *responses):
+    monkeypatch.setenv("RENT_PARSER", "qwen")
     replies = iter(responses)
     real = httpx.AsyncClient
 
@@ -77,26 +60,25 @@ def stub_provider(monkeypatch, *responses):
     )
 
 
-def test_retry_and_receipts(monkeypatch):
+def test_nested_usage_is_metadata_only(monkeypatch):
     good = {
         "usage": {"prompt_tokens": 31, "completion_tokens": 6},
         "choices": [{"message": {"content": "{}"}}],
     }
-    stub_provider(
-        monkeypatch,
-        httpx.Response(503, json={"error": "synthetic-canary"}),
-        httpx.Response(200, json=good),
-    )
+    stub_provider(monkeypatch, httpx.Response(200, json=good))
     with cloud.collect_usage("test") as parent, cloud.collect_usage("child") as usage:
         reply = asyncio.run(cloud.chat([{"role": "user", "content": "synthetic-text"}]))
     assert reply["content"] == "{}"
-    assert [r["status"] for r in usage.records] == ["http_503", "ok"]
-    summary = usage.summary()
-    assert summary == parent.summary()
-    assert summary["calls"] == 2 and summary["unsettledCny"] > 0
-    assert summary["costCny"] == (31 * 8 + 6 * 20) / cloud.SCALE
-    with closing(sqlite3.connect(cloud.ledger_path())) as db:
-        assert "synthetic" not in str(db.execute("SELECT * FROM usage").fetchall())
+    assert usage.summary() == parent.summary() == {"calls": 1, "inputTokens": 31, "outputTokens": 6}
+    assert set(usage.records[0]) == {
+        "kind",
+        "model",
+        "input_tokens",
+        "output_tokens",
+        "ms",
+        "status",
+    }
+    assert "synthetic" not in str(usage.records)
 
 
 @pytest.mark.parametrize(
@@ -104,20 +86,19 @@ def test_retry_and_receipts(monkeypatch):
     [
         (200, {"usage": {"prompt_tokens": 1}, "choices": []}),
         (401, {"message": "synthetic-canary"}),
+        (429, {"message": "synthetic-canary"}),
+        (503, {"message": "synthetic-canary"}),
         (200, ["do not expose synthetic-canary"]),
     ],
 )
-def test_no_usage_remains_reserved_after_error(monkeypatch, status, body):
+def test_provider_error_is_redacted_and_not_retried(monkeypatch, status, body):
     stub_provider(monkeypatch, httpx.Response(status, json=body))
-    with pytest.raises(cloud.CloudError) as err:
+    with cloud.collect_usage() as usage, pytest.raises(cloud.CloudError) as err:
         asyncio.run(cloud.chat([]))
-    assert "synthetic" not in str(err.value)
-    saved = cloud.ledger_summary()
-    assert saved["calls"] == 1 and saved["costCny"] == 0 and saved["unsettledCny"] > 0
-    monkeypatch.setenv("RENT_BUDGET_CNY", str(saved["unsettledCny"]))
-    with pytest.raises(cloud.BudgetExceeded):
-        asyncio.run(cloud.chat([]))
-    assert cloud.ledger_summary()["calls"] == 1
+    assert "synthetic" not in str(err.value) + str(usage.records)
+    # The provider can report tokens even when its chat answer is invalid.
+    tokens = 1 if isinstance(body, dict) and "usage" in body else 0
+    assert usage.summary() == {"calls": 1, "inputTokens": tokens, "outputTokens": 0}
 
 
 @pytest.mark.parametrize(
@@ -212,14 +193,15 @@ def test_real_stdio_session_restart_and_readonly_registry(monkeypatch):
 
 @pytest.mark.parametrize(
     "error, expected, calls",
-    [(httpx.ConnectTimeout, "connect_timeout", 2), (httpx.ReadTimeout, "request_timeout", 1)],
+    [(httpx.ConnectTimeout, "connect_timeout", 1), (httpx.ReadTimeout, "request_timeout", 1)],
 )
-def test_precise_timeout_telemetry_and_ledger(monkeypatch, error, expected, calls):
+def test_precise_timeout_telemetry(monkeypatch, error, expected, calls):
     original = httpx.AsyncClient
 
     def fail(request):
         raise error("synthetic-sensitive-provider-text", request=request)
 
+    monkeypatch.setenv("RENT_PARSER", "qwen")
     monkeypatch.setenv("DASHSCOPE_API_KEY", "dummy")
     monkeypatch.setattr(
         httpx, "AsyncClient", lambda **kw: original(transport=httpx.MockTransport(fail))
@@ -227,7 +209,6 @@ def test_precise_timeout_telemetry_and_ledger(monkeypatch, error, expected, call
     with cloud.collect_usage("timeouts") as usage, pytest.raises(cloud.CloudError):
         asyncio.run(cloud.chat([]))
     assert [r["status"] for r in usage.records] == [expected] * calls
-    assert usage.summary()["unsettledCny"] > 0
     trace = RunTrace("timeouts", usage)
     for _ in range(2):
         assert trace.public()["degraded"] == ["provider_timeout"]

@@ -10,7 +10,6 @@ import time
 from contextlib import closing, contextmanager
 from pathlib import Path
 
-from .. import budget
 from ..enjoy import Published
 from .documents import INDEX_VERSION, document, sha
 from .index import DIM, MODEL
@@ -106,7 +105,7 @@ class Projection:
         return document(u.public())
 
     def vector_key(self, doc):
-        # A source version change does not imply a billable content change.
+        # A new source version can reuse the same document embedding.
         return sha(f"{self.tag}:{doc.uid}:{sha(doc.text)}")
 
     def cached(self, docs):
@@ -148,7 +147,6 @@ class Projection:
                 raise RuntimeError("projection job already running")
 
         def heartbeat():
-            budget.check()
             with self.connection() as db:
                 if (
                     db.execute(

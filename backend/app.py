@@ -9,7 +9,7 @@ import os
 import re
 import sqlite3
 import time
-from contextlib import asynccontextmanager
+from contextlib import AsyncExitStack, asynccontextmanager
 from pathlib import Path
 from typing import Literal
 from urllib.parse import urlsplit
@@ -205,17 +205,6 @@ class ScopeMiddleware:
                 status_code=503,
                 headers={"Cache-Control": "no-store"},
             )(scope, receive, send)
-        if os.getenv("RENT_BUDGET_ID"):
-            try:
-                cloud.budget.check()
-            except cloud.BudgetExceeded:
-                return await JSONResponse({"code": "BUDGET_STOP"}, status_code=503)(
-                    scope, receive, send
-                )
-            except cloud.CloudError:
-                return await JSONResponse({"code": "LEDGER_UNAVAILABLE"}, status_code=503)(
-                    scope, receive, send
-                )
         request = Request(scope)
         if request.headers.get("x-rent-source", self.source) != self.source:
             return await JSONResponse(
@@ -286,13 +275,6 @@ class ScopeMiddleware:
 
         try:
             await self.app(scope, receive, safe_send)
-        except cloud.BudgetExceeded:
-            if http_status == 200:
-                # Stream already started. The terminal event is sent by the generator.
-                raise
-            return await JSONResponse({"code": "BUDGET_STOP"}, status_code=503)(
-                scope, receive, send
-            )
         finally:
             if trace_id != "-":
                 delegation.logger.info(
@@ -351,8 +333,11 @@ def create_app(
     pool = StdioPool() if mode == "stdio" else None
     redis = TransientCache(None if integrated else os.getenv("RENT_REDIS_URL"))
     contract = isinstance(platform_transport, httpx.MockTransport) and path is not None
-    use_cloud = not contract and os.getenv("RENT_VECTORS", "cloud" if integrated else "offline") == "cloud"
-    rerank = not contract and os.getenv("RENT_RERANK", "1") == "1"
+    use_cloud = not contract and os.getenv("RENT_VECTORS", "offline") == "cloud"
+    # The standalone demo also has a local lexical reranker.
+    rerank = (not integrated or use_cloud) and os.getenv(
+        "RENT_RERANK", "0" if integrated else "1"
+    ) == "1"
     if integrated:
         index = Retriever(scope=PROFILE) if contract else None
     else:
@@ -382,44 +367,45 @@ def create_app(
     async def services(app):
         nonlocal index
         if integrated:
-            if not contract:
-                backend = os.getenv("RENT_PLATFORM_VECTORS", "milvus")
-                if os.getenv("RENT_ENV") not in ("dev", "test", "exercise", "bench", "prod"):
-                    raise ValueError("正式接入需要明确环境")
-                percent = int(os.getenv("RENT_PGVECTOR_PERCENT", "100"))
-                if percent not in (5, 25, 100) or (percent != 100 and backend != "pgvector"):
-                    raise ValueError("仅 pgvector 支持灰度比例 5、25、100。")
-                projection = None
-                if backend in {"milvus", "shadow"} or percent < 100:
-                    if os.getenv("RENT_MILVUS", "1") != "1":
-                        raise ValueError("所选检索模式需要 Milvus Standalone")
-                    projection = Projection(os.getenv("RENT_INDEX_DIR", root / "index"), Connection.load())
-                if use_cloud or rerank:
-                    cloud.budget.check()
-                index = PlatformRetriever(
-                    projection, backend=backend, pgvector_percent=percent,
-                    embedder=cloud if use_cloud else None,
-                    ranker=cloud if rerank else None,
-                    concurrency=int(os.getenv("RENT_VECTOR_CONCURRENCY", "4")),
-                )
-                app.state.index = index
-            await asyncio.to_thread(store.initialize)
-            await sink.start()
-            async with httpx.AsyncClient(
-                base_url=url,
-                trust_env=False,
-                timeout=6,
-                follow_redirects=False,
-                transport=platform_transport,
-            ) as client:
-                app.state.http = client
-                app.state.index_info = {"source": PROFILE, "refresh": "contract-fixture"} if contract else index.info()
-                try:
+            async with AsyncExitStack() as cleanup:
+                cleanup.push_async_callback(redis.close)
+                provider = None
+                if not contract:
+                    backend = os.getenv("RENT_PLATFORM_VECTORS", "milvus")
+                    if os.getenv("RENT_ENV") not in ("dev", "test", "exercise", "bench", "prod"):
+                        raise ValueError("正式接入需要明确环境")
+                    percent = int(os.getenv("RENT_PGVECTOR_PERCENT", "100"))
+                    if percent not in (5, 25, 100) or (percent != 100 and backend != "pgvector"):
+                        raise ValueError("仅 pgvector 支持灰度比例 5、25、100。")
+                    projection = None
+                    if backend in {"milvus", "shadow"} or percent < 100:
+                        if os.getenv("RENT_MILVUS", "1") != "1":
+                            raise ValueError("所选检索模式需要 Milvus Standalone")
+                        projection = Projection(os.getenv("RENT_INDEX_DIR", root / "index"), Connection.load())
+                    if use_cloud:
+                        provider = cloud.SearchClient()
+                        cleanup.push_async_callback(provider.close)
+                    index = PlatformRetriever(
+                        projection, backend=backend, pgvector_percent=percent,
+                        embedder=provider,
+                        ranker=provider if rerank else None,
+                        concurrency=int(os.getenv("RENT_VECTOR_CONCURRENCY", "4")),
+                    )
+                    app.state.index = index
+                cleanup.push_async_callback(index.close)
+                await asyncio.to_thread(store.initialize)
+                cleanup.push_async_callback(sink.close)
+                await sink.start()
+                async with httpx.AsyncClient(
+                    base_url=url,
+                    trust_env=False,
+                    timeout=6,
+                    follow_redirects=False,
+                    transport=platform_transport,
+                ) as client:
+                    app.state.http = client
+                    app.state.index_info = {"source": PROFILE, "refresh": "contract-fixture"} if contract else index.info()
                     yield
-                finally:
-                    await index.close()
-                    await sink.close()
-                    await redis.close()
             return
         if source != "demo":
             yield
@@ -522,7 +508,7 @@ def create_app(
             if route_provider.enabled()
             else "sample",
             "vectors": "cloud" if use_cloud else "offline",
-            "index": dict(index.info(), environment=os.getenv("RENT_ENV"), grant=cloud.grant_status())
+            "index": dict(index.info(), environment=os.getenv("RENT_ENV"))
             if integrated and not contract else getattr(app.state, "index_info", {}),
             "appSha256": APP_SHA256,
             "langfuse": bool(sink.client),
@@ -856,10 +842,6 @@ def create_app(
                     for i in range(0, len(result["answer"]), 18):
                         yield events.make("answer_delta", text=result["answer"][i : i + 18])
                     yield events.make("completed", view=view, action=action, status=status)
-                except cloud.BudgetExceeded:
-                    trace.issue("budget_stop")
-                    yield events.make("failed", message="本次执行已因费用保护停止。", reason="BUDGET_STOP")
-                    raise
                 except HTTPException as exc:
                     trace.issue(
                         "rate_limit"

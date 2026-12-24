@@ -1,10 +1,6 @@
 @echo off
 setlocal
 cd /d "%~dp0"
-if exist "runtime\api-usage.STOP.json" (
-  echo BUDGET_STOP. Execution is locked. Do not retry.
-  exit /b 86
-)
 set "PYTHONUTF8=1"
 call deploy\find-python.cmd
 if errorlevel 1 exit /b 1

@@ -1,4 +1,4 @@
-"""Public projection job. Cache-only unless explicitly given reviewed-input authorization."""
+"""Public projection job. Cache-only unless explicitly enabled for public documents."""
 
 from __future__ import annotations
 
@@ -22,7 +22,7 @@ import jwt
 from cryptography.hazmat.primitives.asymmetric.rsa import RSAPrivateKey
 from cryptography.hazmat.primitives.serialization import load_pem_private_key
 
-from .. import budget, cloud
+from .. import cloud
 from .documents import INDEX_VERSION, sha
 from .index import DIM, MODEL, VECTOR
 from .pg_documents import DocumentJournal, check_authorization
@@ -226,14 +226,11 @@ if __name__ == "__main__":
     parser.add_argument(
         "--approved-documents",
         action="store_true",
-        help="Use existing reviewed public input authorization only for missing documents",
+        help="Generate missing public documents with RENT_INDEX_DOCUMENTS=1",
     )
     args = parser.parse_args()
     try:
         print(json.dumps(asyncio.run(run(args.generation, args.batches, args.approved_documents))))
-    except budget.BudgetExceeded as exc:
-        print(json.dumps(exc.notice, ensure_ascii=False))
-        raise SystemExit(budget.STOP_STATUS) from None
     except (
         KeyError,
         TypeError,

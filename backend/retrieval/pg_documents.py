@@ -9,24 +9,14 @@ import sqlite3
 from contextlib import closing, contextmanager
 from pathlib import Path
 
-from .. import budget, cloud
+from .. import cloud
 from .documents import INDEX_VERSION, sha
 from .index import DIM, MODEL, VECTOR
 
 
 def check_authorization(env):
-    if (
-        env not in {"dev", "test"}
-        or env != os.getenv("RENT_ENV")
-        or os.getenv("RENT_SOURCE") != "enjoyrent"
-        or os.getenv("RENT_VECTORS") != "cloud"
-        or os.getenv("RENT_PHASE") not in {"5", "6"}
-        or os.getenv("RENT_BUDGET_ID") != budget.BUDGET_ID
-        or budget.ledger_path() != budget.LIVE.resolve()
-        or cloud.grant_status() != "reviewed-inputs-only"
-    ):
-        raise budget.CloudError("document_grant_required")
-    budget.check()
+    if env != os.getenv("RENT_ENV") or not cloud.documents_enabled():
+        raise cloud.CloudError("document_grant_required")
 
 
 class DocumentJournal:
@@ -65,7 +55,7 @@ class DocumentJournal:
                 if row:
                     if row[0] is None:
                         if approved:
-                            raise budget.CloudError("uncertain_document_receipt")
+                            raise cloud.CloudError("uncertain_document_receipt")
                         continue
                     values = list(VECTOR.unpack(row[0]))
                     self.validate(values)
@@ -100,27 +90,25 @@ class DocumentJournal:
                 ):
                     raise RuntimeError("Unexpected document receipt")
 
-    def unreserved(self, run_id):
+    def discard_unsent(self, run_id):
         with self.connection() as db:
             db.execute("DELETE FROM embeddings WHERE run_id=? AND result IS NULL", (run_id,))
 
     async def obtain(self, docs, *, approved):
         if approved:
             check_authorization(self.env)
-        # One ledger correlation ID per batch, including a durable intention before dispatch.
+        # One correlation ID per batch, including a durable intention before dispatch.
         from uuid import uuid4
 
         with cloud.collect_usage(uuid4().hex) as usage:
             found, pending = await asyncio.to_thread(self.reserve, docs, usage.run_id, approved)
             if pending:
                 try:
-                    # The existing client also enforces the exact reviewed input hashes,
-                    # the shared durable grant and budget before dispatching a request.
                     vectors = await cloud.embed([d.text for d in pending], kind="document")
-                except budget.CloudError:
+                except cloud.CloudError:
                     if not usage.records:
-                        # No reservation was ever granted. An uncertain send must not be replayed.
-                        await asyncio.to_thread(self.unreserved, usage.run_id)
+                        # Nothing was dispatched. An uncertain send must not be replayed.
+                        await asyncio.to_thread(self.discard_unsent, usage.run_id)
                     raise
                 await asyncio.to_thread(self.record, usage.run_id, pending, vectors)
                 found.update((self.key(d), v) for d, v in zip(pending, vectors, strict=True))

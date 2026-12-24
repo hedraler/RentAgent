@@ -1,13 +1,13 @@
-"""Explicit, short metered connectivity checks. Only synthetic data leaves this host."""
+"""Explicit, short connectivity checks. Only synthetic data leaves this host."""
 
 import argparse
+import os
 import asyncio
 import json
 
 from dotenv import load_dotenv
 
 from backend import cloud
-from backend.budget import BudgetExceeded
 
 
 async def probe(name):
@@ -36,8 +36,6 @@ async def probe(name):
             else:
                 raise ValueError("unknown check")
             result = "passed" if valid else "unexpected"
-        except BudgetExceeded:
-            raise
         except cloud.CloudError as exc:
             result = str(exc)
         except (KeyError, TypeError, ValueError):
@@ -51,20 +49,19 @@ async def main():
     parser.add_argument("probes", nargs="+", choices=("chat", "embedding", "rerank"))
     args = parser.parse_args()
     load_dotenv(cloud.ROOT / ".env", override=False)
+    if os.getenv("RENT_SOURCE", "demo") != "demo":
+        raise SystemExit("Run the synthetic probe in the demo environment")
+    os.environ.update(RENT_VECTORS="cloud", RENT_PARSER="qwen", RENT_RERANK="1")
     failed = False
     for name in args.probes:
         result = await probe(name)
         print(json.dumps(result), flush=True)
         if result["result"] != "passed":
             failed = True
-            if result["result"] in {"http_401", "http_403", "connect_error", "budget_exhausted"}:
+            if result["result"] in {"http_401", "http_403", "connect_error"}:
                 break
-    print(json.dumps(cloud.ledger_summary()))
     return int(failed)
 
 
 if __name__ == "__main__":
-    from backend.budget import cli_guard
-
-    with cli_guard():
-        raise SystemExit(asyncio.run(main()))
+    raise SystemExit(asyncio.run(main()))

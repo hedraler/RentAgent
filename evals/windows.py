@@ -124,7 +124,4 @@ def check():
 
 
 if __name__ == "__main__":
-    from backend.budget import cli_guard
-
-    with cli_guard():
-        check()
+    check()

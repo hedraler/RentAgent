@@ -7,7 +7,6 @@ import math
 from pathlib import Path
 from time import perf_counter
 
-from ..budget import BudgetExceeded
 from .documents import (
     INDEX_VERSION,
     active_rules,
@@ -132,14 +131,10 @@ class Retriever:
             if self._sql:
                 try:
                     await asyncio.to_thread(self._sql.sync, docs)
-                except BudgetExceeded:
-                    raise
                 except Exception:  # noqa: BLE001 - optional DB driver errors may contain credentials
                     issues.append("mysql_sync")
             try:
                 await self._prepare_vectors(docs)
-            except BudgetExceeded:
-                raise
             except (OSError, RuntimeError, ValueError, TypeError, OverflowError):
                 self._vectors = {}
                 issues.append("embedding_sync")
@@ -152,8 +147,6 @@ class Retriever:
                             if d.kind == kind and d.key in self._vectors
                         }
                         await asyncio.to_thread(self._milvus.sync, kind, vectors)
-                except BudgetExceeded:
-                    raise
                 except Exception:  # noqa: BLE001 - optional native SDK has its own exception hierarchy
                     issues.append("milvus_sync")
             self._issues = issues
@@ -272,8 +265,6 @@ class Retriever:
                     + "/"
                     + (MODEL if self.cloud is not None else "local-hash")
                 )
-            except BudgetExceeded:
-                raise
             except Exception as exc:  # noqa: BLE001 - isolate native SDK and provider errors
                 issues.append("vector_search")
                 if isinstance(exc, TimeoutError):
@@ -286,8 +277,6 @@ class Retriever:
             try:
                 trace["keywordIds"] = unpack(await asyncio.to_thread(self._sql.search, query, keys))
                 trace["keywordBackend"] = "mysql-ngram"
-            except BudgetExceeded:
-                raise
             except Exception:  # noqa: BLE001 - do not expose DB diagnostics
                 issues.append("mysql_search")
         if trace["keywordBackend"] == "skipped":
@@ -323,8 +312,6 @@ class Retriever:
                     raise ValueError("reranker must return the same set")
                 ranked = [fused[i] for i, _ in response]
                 trace["reranker"] = "cloud" if self.cloud is not None else "local-lexical"
-            except BudgetExceeded:
-                raise
             except (OSError, RuntimeError, ValueError, TypeError, IndexError) as exc:
                 issues.append("rerank")
                 if isinstance(exc, TimeoutError):

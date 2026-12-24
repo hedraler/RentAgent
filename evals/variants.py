@@ -11,7 +11,6 @@ from langgraph.graph import END, START, StateGraph
 from pydantic import BaseModel, ConfigDict
 
 from backend import cloud, graph
-from backend.budget import BudgetExceeded
 from backend.telemetry import issue
 
 SKILL = Path(__file__).parent / "skills" / "compare-rentals" / "SKILL.md"
@@ -73,8 +72,6 @@ async def comparison_skill(state: graph.Turn):
         value = Comparison.model_validate_json(reply["content"])
         if value != truth:
             raise ValueError("unsupported comparison")
-    except BudgetExceeded:
-        raise
     except (cloud.CloudError, TypeError, ValueError, KeyError):
         issue("skill_rejected")
         return {}
@@ -126,8 +123,6 @@ async def assess_routes(state: RouteTask):
         choice = CommuteChoice.model_validate_json(reply["content"])
         if choice.fastest != fastest["unitId"] or choice.minutesSaved != gap:
             raise ValueError("unsupported route")
-    except BudgetExceeded:
-        raise
     except (cloud.CloudError, ValueError, KeyError, TypeError):
         issue("specialist_rejected")
         return {}

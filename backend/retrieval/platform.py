@@ -9,7 +9,7 @@ from time import perf_counter
 
 from fastapi import HTTPException
 
-from ..budget import BudgetExceeded, CloudError
+from ..cloud import CloudError
 from .documents import INDEX_VERSION, document
 from .index import DIM, MODEL
 from .rank import rrf
@@ -161,7 +161,7 @@ class PlatformRetriever:
                         await asyncio.to_thread(prior.close)
                 ix = self._backend
                 self._active_readers[id(ix)] = self._active_readers.get(id(ix), 0) + 1
-        except (BudgetExceeded, CloudError):
+        except CloudError:
             raise
         except _vector_errors():
             raise CloudError("milvus_unavailable") from None
@@ -181,7 +181,7 @@ class PlatformRetriever:
 
     async def _embed(self, query, trace):
         if not self.embedder:
-            raise CloudError("cloud_gate_closed")
+            raise CloudError("cloud_disabled")
         start = perf_counter()
         vectors = await asyncio.wait_for(self.embedder.embed([query], kind="query"), self.timeout)
         trace["timingsMs"]["queryEmbedding"] = ms(start)
@@ -191,7 +191,7 @@ class PlatformRetriever:
 
     async def _recall(self, query, hard, target, skip, trace, platform, keyword_ids):
         if self.backend == "off":
-            raise CloudError("cloud_gate_closed")
+            raise CloudError("cloud_disabled")
         try:
             await asyncio.wait_for(self._slots.acquire(), 0.3)
         except TimeoutError:
@@ -218,8 +218,6 @@ class PlatformRetriever:
                     hits = await asyncio.wait_for(
                         asyncio.to_thread(ix.recall, vector, hard, target, skip), 9
                     )
-                except BudgetExceeded:
-                    raise
                 except _vector_errors():
                     raise CloudError("milvus_unavailable") from None
                 trace["timingsMs"]["milvus"] = ms(start)
@@ -239,8 +237,6 @@ class PlatformRetriever:
                         generation=generation, reference=len(reference), observed=len(observed),
                         intersection=len(reference & observed),
                     )
-                except BudgetExceeded:
-                    raise
                 except (CloudError, ValueError, TimeoutError, OSError):
                     trace["shadow"] = {"unavailable": True}
                 trace["timingsMs"]["pgvectorShadow"] = ms(start)
@@ -288,8 +284,6 @@ class PlatformRetriever:
         hits, known = [], {}
         try:
             hits, known = await self._recall(query, hard, target, skip, trace, platform, list(by_id))
-        except BudgetExceeded:
-            raise
         except (CloudError, TimeoutError, ValueError, OSError) as exc:
             trace["vectorBackend"] = "unavailable"
             why = str(exc) if isinstance(exc, CloudError) else ""
@@ -298,9 +292,9 @@ class PlatformRetriever:
                 notes.append("向量索引暂不可用，本次仅按平台搜索结果筛选。")
             else:
                 issues.append("query_embedding")
-                if why in {"unreviewed_input", "cloud_gate_closed", "grant_already_used"}:
+                if why == "cloud_disabled":
                     planned_restriction = True
-                    notes.append("本次未启用计费检索，仅依据平台关键词与筛选条件展示。")
+                    notes.append("本次未启用云端检索，仅依据平台关键词与筛选条件展示。")
                 else:
                     notes.append("云端向量检索未完成，本次仅按平台搜索结果筛选。")
         timings["vector"] = ms(stamp)
@@ -378,7 +372,7 @@ class PlatformRetriever:
                 trace["reranker"] = "price_order"
             elif len(current) > 1 and self.ranker:
                 try:
-                    # A deterministic provider input can be reviewed by exact hash before retrieval.
+                    # Sort by public ID for reproducible tie handling.
                     ordered = sorted(current, key=int)
                     order = await asyncio.wait_for(
                         self.ranker.rerank(query, [document(units[uid]).text for uid in ordered]),
@@ -393,8 +387,6 @@ class PlatformRetriever:
                         uid for uid in fused if uid not in current
                     ]
                     trace["reranker"] = "cloud/qwen3-rerank"
-                except BudgetExceeded:
-                    raise
                 except (OSError, TimeoutError, ValueError, RuntimeError, TypeError, IndexError):
                     trace["reranker"] = "unavailable"
                     issues.append("rerank")
@@ -408,7 +400,7 @@ class PlatformRetriever:
         trace["rankedIds"] = ranked
         timings["rerank"] = ms(stamp)
         timings["total"] = ms(start)
-        # A planned no-charge search can report an empty page only after ES completed
+        # An offline search can report an empty page only after ES completed
         # and every candidate was checked. Outages and truncated results remain errors.
         limited_empty = not ranked and planned_restriction and len(es) < 200
         if not ranked and notes and not limited_empty:

@@ -23,7 +23,6 @@ from fastapi.testclient import TestClient
 
 from backend import catalog, graph, retrieval
 from backend.booking.provider import DemoBookings
-from backend.budget import BudgetExceeded
 from backend.retrieval import documents
 
 FIXED = datetime(2026, 12, 15, 10, tzinfo=catalog.SHANGHAI)
@@ -44,7 +43,6 @@ OFFLINE = {
     "RENT_MYSQL_URL": "",
     "RENT_REDIS_URL": "",
     "RENT_SECURE_COOKIE": "0",
-    "RENT_BUDGET_CNY": "0",
     "RENT_RATE_LIMIT": "60",
     "PYTHON_DOTENV_DISABLED": "1",
     "LANGCHAIN_TRACING_V2": "false",
@@ -1045,7 +1043,6 @@ def run_case(key):
                     os.environ,
                     **OFFLINE,
                     RENT_RUNTIME=folder,
-                    RENT_LEDGER=str(Path(folder) / "unused.sqlite3"),
                 )
             )
             stack.enter_context(patch("dotenv.load_dotenv", return_value=False))
@@ -1093,8 +1090,6 @@ def run_case(key):
                 "追踪工具调用或降级记录不符",
             )
         result["status"] = "passed"
-    except BudgetExceeded:
-        raise
     except Exception as exc:  # noqa: BLE001 - continue independent cases without recording provider payloads
         result["status"] = "failed"
         result["error"] = str(exc) if isinstance(exc, Failure) else type(exc).__name__
@@ -1185,7 +1180,4 @@ def main():
 
 
 if __name__ == "__main__":
-    from backend.budget import cli_guard
-
-    with cli_guard():
-        raise SystemExit(main())
+    raise SystemExit(main())

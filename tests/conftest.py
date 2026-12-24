@@ -2,7 +2,6 @@
 
 import os
 
-import pytest
 
 for key in (
     "DASHSCOPE_API_KEY",
@@ -25,12 +24,9 @@ os.environ.update(
     RENT_AMAP_ACTIVE="0",
     RENT_MCP="inprocess",
     RENT_VECTORS="offline",
+    RENT_INDEX_DOCUMENTS="0",
+    RENT_RERANK="1",
     RENT_MILVUS="0",
     RENT_SOURCE="demo",
     RENT_LANGFUSE="0",
 )
-
-
-@pytest.fixture(autouse=True)
-def _sandbox_billing(tmp_path, monkeypatch):
-    monkeypatch.setenv("RENT_LEDGER", str(tmp_path / "test-usage.sqlite3"))

@@ -244,7 +244,4 @@ if __name__ == "__main__":
         default="dev",
     )
     args = parser.parse_args()
-    from backend.budget import cli_guard
-
-    with cli_guard():
-        asyncio.run(run(args.live, args.output, args.split))
+    asyncio.run(run(args.live, args.output, args.split))

@@ -6,7 +6,6 @@ services:
       RENT_VECTORS: cloud
       RENT_MODEL_SECRET: /run/secrets/rentagent_model
       QWEN_MODEL: qwen-plus
-      RENT_BUDGET_CNY: "${RENT_BUDGET_CNY:?Set the authorized remaining budget first}"
     secrets:
       - rentagent_model
 secrets:

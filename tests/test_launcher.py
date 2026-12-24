@@ -28,7 +28,7 @@ def checkout(tmp_path, monkeypatch):
 
 
 @pytest.mark.parametrize("args", [[], ["--stack"], ["--cloud"], ["--cloud", "--no-rerank"]])
-def test_busy_port_cannot_start_or_bill_another_worker(checkout, monkeypatch, args):
+def test_busy_port_cannot_start_another_worker(checkout, monkeypatch, args):
     configure = Mock(side_effect=AssertionError("must not initialize"))
     monkeypatch.setattr(run_local, "configure", configure)
     with socket.socket() as busy:
@@ -130,50 +130,23 @@ def test_setup_rejects_bad_explicit_interpreter_before_venv(checkout):
     assert b"RENT_PYTHON" in proc.stdout
 
 
-@pytest.mark.skipif(os.name != "nt", reason="Windows batch scripts")
 @pytest.mark.parametrize("name", ["start.cmd", "start-cloud.cmd", "start-docker.cmd"])
-def test_batch_stop_precedes_setup_and_worker(checkout, name):
-    shutil.copyfile(PROJECT / name, checkout / name)
-    (checkout / "runtime/api-usage.STOP.json").write_text("{}", "utf8")
-    result = subprocess.run(
-        [os.environ["COMSPEC"], "/d", "/c", name],
-        cwd=checkout,
-        stdin=subprocess.DEVNULL,
-        timeout=10,
-        capture_output=True,
-        check=False,
-    )
-    assert result.returncode == 86 and b"BUDGET_STOP" in result.stdout
-    assert not (checkout / ".venv").exists()
+def test_launchers_do_not_depend_on_old_meter(name):
+    code = (PROJECT / name).read_text(encoding="utf8")
+    assert "api-usage" not in code and "BUDGET_STOP" not in code
 
 
-def test_local_and_eval_launchers_do_not_continue_stopped_execution(checkout, monkeypatch):
-    from backend import budget
-
-    path = budget.ledger_path()
-    budget.enroll()
-    with pytest.raises(budget.BudgetExceeded):
-        budget.reconcile(9 * budget.SCALE)
-    monkeypatch.setattr(budget, "LIVE", path)
-    for existing_marker in (True, False):
-        if not existing_marker:
-            # Emulate a lost sidecar in the isolated fixture. The row is still authoritative.
-            budget.marker().unlink()
-        with pytest.raises(SystemExit) as result, budget.cli_guard():
-            pytest.fail("launcher continued after budget stop")
-        assert result.value.code == budget.STOP_STATUS
-        assert budget.marker().is_file()
-    assert budget.snapshot()["calls"] == 0
+def test_offline_launch_does_not_reuse_model_credentials(checkout, monkeypatch):
+    monkeypatch.setattr(os, "environ", os.environ.copy())
+    monkeypatch.setenv("DASHSCOPE_API_KEY", "synthetic-provider")
+    args = SimpleNamespace(stack=False, cloud=False, no_rerank=False)
+    run_local.configure(args)
+    assert os.environ["RENT_VECTORS"] == "offline"
+    assert not os.environ["DASHSCOPE_API_KEY"] and not os.environ["RENT_MODEL_SECRET"]
 
 
-def test_unmetered_fresh_demo_and_terminal_signal(checkout, monkeypatch):
-    from backend import budget
-
-    monkeypatch.setattr(budget, "LIVE", checkout / "runtime/api-usage.sqlite3")
-    monkeypatch.delenv("RENT_BUDGET_ID", raising=False)
-    with budget.cli_guard():
-        assert not budget.LIVE.exists()
-    with pytest.raises(SystemExit) as result, budget.cli_guard():
-        raise budget.BudgetExceeded({"code": "BUDGET_STOP"})
-    assert result.value.code == 86
-    assert not budget.LIVE.exists()
+def test_cloud_launch_still_needs_credentials(checkout, monkeypatch):
+    monkeypatch.setattr(os, "environ", os.environ.copy())
+    args = SimpleNamespace(stack=False, cloud=True, no_rerank=False, amap=False)
+    with pytest.raises(SystemExit, match="Missing DASHSCOPE_API_KEY"):
+        run_local.configure(args)

@@ -1,210 +1,187 @@
-"""B1–B3. No real credentials, HTTP calls or writes to the live ledger."""
+"""External quota and offline safety regressions. No real network or credentials."""
+
 import asyncio
-import json
 import multiprocessing
 import os
 import socket
-import subprocess
-import sys
 from uuid import uuid4
 
 import httpx
 import pytest
 from fastapi.testclient import TestClient
 
-from backend import budget, cloud
-from backend.app import PREFIX, create_app
-from backend.retrieval import Retriever
-
-CENT = 100_000
+from backend import cloud
 
 
 @pytest.fixture(autouse=True)
 def offline(monkeypatch):
     connect = socket.socket.connect
+
     def deny(sock, address):
         # asyncio creates a loopback socket pair on Windows.
         if isinstance(address, tuple) and address[0] in {"127.0.0.1", "::1"}:
             return connect(sock, address)
         raise AssertionError("socket connection in budget drill")
-    assert budget.ledger_path() != budget.LIVE.resolve()
+
     monkeypatch.setattr(socket.socket, "connect", deny)
     monkeypatch.setenv("RENT_ENV", "dev")
-    monkeypatch.setenv("RENT_BUDGET_CNY", "9")
-    monkeypatch.setenv("RENT_PHASE", "0")
-    monkeypatch.setenv("DASHSCOPE_API_KEY", "synthetic-budget")
-    budget.enroll()
+    monkeypatch.setenv("DASHSCOPE_API_KEY", "synthetic-provider")
+    monkeypatch.setenv("RENT_SOURCE", "enjoyrent")
+    monkeypatch.setenv("RENT_VECTORS", "cloud")
+    monkeypatch.setenv("RENT_RERANK", "1")
 
 
-def hold(cents):
-    return cloud._reserve("text-embedding-v4", "embed_document", cents * CENT)
-
-
-def settle(row, cents, receipt=None):
-    row.update(cost=cents * CENT, reserved=0, status="ok", receipt=receipt or uuid4().hex)
-    cloud._settle(row)
-
-
-def paid(cents):
-    row = hold(cents)
-    budget.dispatch(row["id"])
-    settle(row, cents)
-
-
-def child(ledger, env, ready, result):
-    os.environ.update(RENT_ENV=env, RENT_LEDGER=ledger, RENT_BUDGET_CNY="9")
+def isolated_worker(env, ready, result):
+    os.environ.update(
+        RENT_ENV=env,
+        RENT_VECTORS="offline",
+        RENT_SOURCE="enjoyrent",
+        DASHSCOPE_API_KEY="synthetic",
+        RENT_MODEL_SECRET="",
+    )
     ready.wait(timeout=30)
-    try:
-        hold(2)
-        result.put("held")
-    except cloud.BudgetExceeded:
-        result.put("stopped")
+    with cloud.collect_usage() as usage:
+        try:
+            asyncio.run(cloud.embed(["整租"], kind="query"))
+        except cloud.CloudError as exc:
+            result.put((env, str(exc), len(usage.records)))
 
 
-def test_stop_cross_process_atomic():
-    paid(898)
+def test_cross_process_offline_isolation():
     ctx = multiprocessing.get_context("spawn")
     ready, result = ctx.Barrier(2), ctx.Queue()
-    workers = [ctx.Process(target=child, args=(str(budget.ledger_path()), env, ready, result))
-               for env in ("test", "dev")]
-    for p in workers:
-        p.start()
-    for p in workers:
-        p.join(45)
-        assert p.exitcode == 0
-    assert sorted([result.get(timeout=3), result.get(timeout=3)]) == ["held", "stopped"]
-    assert budget.snapshot()["reserved"] == 2 * CENT
-    with pytest.raises(budget.BudgetExceeded):
-        hold(1)
+    workers = [
+        ctx.Process(target=isolated_worker, args=(env, ready, result)) for env in ("test", "dev")
+    ]
+    for worker in workers:
+        worker.start()
+    for worker in workers:
+        worker.join(45)
+        assert worker.exitcode == 0
+    assert sorted(result.get(timeout=3) for _ in workers) == [
+        ("dev", "cloud_disabled", 0),
+        ("test", "cloud_disabled", 0),
+    ]
 
 
-def test_901_zero_sends_both_environments(monkeypatch):
-    paid(890)
-    hold(8)
-    sends = []
-    def fake(*args, **kwargs):
-        sends.append(1)
-        raise AssertionError
-    monkeypatch.setattr(httpx.AsyncClient, "post", fake)
-    monkeypatch.setattr(cloud, "_estimate", lambda _: 3 * CENT)
-    with pytest.raises(budget.BudgetExceeded) as stopped:
-        asyncio.run(cloud.embed(["synthetic"]))
-    assert not sends
-    note = json.loads(budget.marker().read_text("utf8"))
-    assert stopped.value.notice == note
-    assert note["spent"] + note["reserved"] + note["nextUpper"] == 901 * CENT
-    assert note["lastRequestSent"] is False and note["reason"] == "projected_overrun"
-    monkeypatch.setenv("RENT_ENV","test")
-    with pytest.raises(budget.BudgetExceeded):
-        budget.check()
-    assert budget.snapshot()["calls"] == 2
+@pytest.mark.parametrize("env", ["dev", "test"])
+def test_offline_zero_sends_both_environments(monkeypatch, env):
+    monkeypatch.setenv("RENT_ENV", env)
+    monkeypatch.setenv("RENT_VECTORS", "offline")
+    with cloud.collect_usage() as usage:
+        with pytest.raises(cloud.CloudError, match="cloud_disabled"):
+            asyncio.run(cloud.embed(["整租"], kind="query"))
+        assert not usage.records
 
 
-@pytest.mark.parametrize("mode", ("exact", "provider", "over_upper"))
-def test_stop_checkpoint_and_cold_restart(mode):
-    with pytest.raises(budget.BudgetExceeded):
-        if mode == "exact":
-            paid(900)
-        elif mode == "provider":
-            budget.reconcile(901 * CENT)
-        else:
-            paid_row = hold(1)
-            budget.dispatch(paid_row["id"])
-            settle(paid_row, 2)
-    p = subprocess.run([sys.executable,"-X","utf8","-m","backend.budget"], capture_output=True,
-                       env={**os.environ,"RENT_ENV":"test"}, timeout=20)
-    assert p.returncode == budget.STOP_STATUS
-    assert json.loads(p.stdout)["code"] == "BUDGET_STOP"
-    with pytest.raises(budget.BudgetExceeded):
-        budget.enroll()
+@pytest.mark.parametrize("status", [401, 403, 429, 503])
+def test_provider_rejection_never_persists_or_retries(status, tmp_path, monkeypatch):
+    calls = []
+
+    def respond(request):
+        calls.append(request.url.host)
+        return httpx.Response(status, json={"message": "hidden"})
+
+    monkeypatch.setattr(
+        cloud, "_client", lambda: httpx.AsyncClient(transport=httpx.MockTransport(respond))
+    )
+    monkeypatch.setenv("RENT_RUNTIME", str(tmp_path))
+    for env in ["dev", "test"]:
+        monkeypatch.setenv("RENT_ENV", env)
+        with (
+            cloud.collect_usage() as usage,
+            pytest.raises(cloud.CloudError, match=f"^http_{status}$"),
+        ):
+            asyncio.run(cloud.embed(["整租"], kind="query"))
+        assert len(usage.records) == 1 and "hidden" not in str(usage.records)
+    assert calls == ["dashscope.aliyuncs.com"] * 2 and not list(tmp_path.iterdir())
 
 
-def test_unsettled_retry_and_duplicate_receipts(monkeypatch):
-    for _ in range(2):
-        async def timeout(*args, **kw):
-            raise httpx.ReadTimeout("synthetic")
-        monkeypatch.setattr(httpx.AsyncClient, "post", timeout)
-        with pytest.raises(cloud.CloudError):
-            asyncio.run(cloud.embed(["synthetic"]))
-    a, b = hold(1), hold(1)
-    budget.dispatch(a["id"])
-    budget.dispatch(b["id"])
-    settle(a, 1, "one-receipt")
-    settle(a, 1, "one-receipt")
-    settle(b, 1, "one-receipt")
-    assert budget.snapshot()["spent"] == CENT
-    assert budget.snapshot()["reserved"] == CENT * 3
-    assert budget.snapshot()["calls"] == 4
-    budget.reconcile(CENT)
-    assert budget.snapshot()["spent"] == CENT
-    assert budget.snapshot()["provider"] == CENT
+def test_no_replay_after_timeout_or_cancel(monkeypatch):
+    async def run(error, status):
+        async def fail(*args, **kw):
+            raise error("synthetic")
+
+        monkeypatch.setattr(httpx.AsyncClient, "post", fail)
+        with (
+            cloud.collect_usage() as usage,
+            pytest.raises((cloud.CloudError, asyncio.CancelledError)),
+        ):
+            await cloud.embed(["整租"], kind="query")
+        assert [row["status"] for row in usage.records] == [status]
+
+    asyncio.run(run(httpx.ReadTimeout, "request_timeout"))
+    asyncio.run(run(asyncio.CancelledError, "cancelled"))
 
 
-def test_abandoned_worker_and_missing_usage(monkeypatch):
-    row = hold(3)
-    budget.dispatch(row["id"])
-    second = hold(2)
-    budget.dispatch(second["id"])
-    cloud._account(second,{})
-    cloud._settle(second)
-    monkeypatch.setenv("RENT_ENV","test")
-    budget.enroll()
-    assert budget.snapshot()["reserved"] == 5 * CENT
-    assert budget.snapshot()["calls"] == 2
+def test_missing_usage_does_not_fabricate_tokens(monkeypatch):
+    async def response(*args, **kw):
+        return httpx.Response(200, json={"data": [{"index": 0, "embedding": [0.5] * 1024}]})
+
+    monkeypatch.setattr(httpx.AsyncClient, "post", response)
+    with cloud.collect_usage() as usage:
+        assert asyncio.run(cloud.embed(["地铁"], kind="query"))[0][0] == 0.5
+    assert usage.records[0]["status"] == "usage_missing"
+    assert usage.summary() == {"calls": 1, "inputTokens": 0, "outputTokens": 0}
 
 
-def test_legacy_ceiling_and_shared_storage(monkeypatch):
-    monkeypatch.setenv("RENT_BUDGET_CNY","0.02")
-    hold(1)
-    monkeypatch.setenv("RENT_BUDGET_CNY","99")
-    assert budget.snapshot()["remaining"] == CENT
-    with pytest.raises(budget.BudgetExceeded):
-        hold(2)
+def test_old_settings_cannot_enable_offline_requests(monkeypatch, tmp_path):
+    monkeypatch.setenv("RENT_VECTORS", "offline")
+    monkeypatch.setenv("RENT_BUDGET_CNY", "99")
+    monkeypatch.setenv("RENT_LEDGER", str(tmp_path / "old.db"))
+    with pytest.raises(cloud.CloudError, match="cloud_disabled"):
+        asyncio.run(cloud.embed(["整租"], kind="query"))
+    assert not list(tmp_path.iterdir())
 
 
-def test_no_fake_key_scope_or_controlled_input_no_send(monkeypatch):
-    monkeypatch.setenv("DASHSCOPE_API_KEY","not-a-provider-secret")
-    with pytest.raises(cloud.CloudError, match="ledger_scope"):
-        asyncio.run(cloud.embed(["synthetic"]))
-    assert budget.snapshot()["calls"] == 0
+def test_missing_key_or_wrong_scope_no_send(monkeypatch):
+    monkeypatch.delenv("DASHSCOPE_API_KEY")
+    with cloud.collect_usage() as usage:
+        with pytest.raises(cloud.CloudError, match="key_missing"):
+            asyncio.run(cloud.embed(["整租"], kind="query"))
+        with pytest.raises(cloud.CloudError, match="unsupported_api"):
+            asyncio.run(cloud.chat([]))
+        assert not usage.records
 
 
-def test_rate_ceiling_all_rows_and_repeated_query():
-    assert cloud._estimate({"model":"qwen3-rerank","input":{"query":"x","documents":["a"]*30}}) == 6 * CENT
-    assert cloud._estimate({"model":"text-embedding-v4","dimensions":1024,"input":["x"]*10}) == 5 * CENT
-    with pytest.raises(cloud.CloudError):
-        cloud._estimate({"model":"text-embedding-v4","dimensions":1024,"input":["x"]*11})
+def test_payload_ceiling_all_rows_and_repeated_query():
+    cloud._validate(cloud.RERANK, cloud.rerank_payload("地铁", ["a"] * 30), "rerank")
+    with pytest.raises(cloud.CloudError, match="payload_limit"):
+        cloud._validate(cloud.RERANK, cloud.rerank_payload("地铁", ["a"] * 31), "rerank")
+    with pytest.raises(cloud.CloudError, match="payload_limit"):
+        cloud._validate(cloud.EMBED, cloud.embedding_payload(["a"] * 11), "embed_query")
+    with pytest.raises(cloud.CloudError, match="payload_limit"):
+        asyncio.run(cloud.embed(["房" * 801], kind="query"))
 
 
-def test_background_embedding_stop_not_degraded(tmp_path):
-    class Stop:
-        async def embed(self, texts, **kwargs):
-            hold(901)
-
-    async def run():
-        obj=Retriever(tmp_path/"index",cloud=Stop())
-        try:
-            with pytest.raises(budget.BudgetExceeded):
-                await obj.start([])
-        finally:
-            await obj.close()
-    asyncio.run(run())
-    assert budget.snapshot()["stopped"]
+def test_background_embedding_requires_explicit_worker_scope(monkeypatch):
+    with pytest.raises(cloud.CloudError, match="document_grant_required"):
+        asyncio.run(cloud.embed(["公开房源"]))
+    monkeypatch.setenv("RENT_INDEX_DOCUMENTS", "1")
+    assert cloud.documents_enabled()
+    monkeypatch.setenv("RENT_ENV", "bench")
+    assert not cloud.documents_enabled()
 
 
-def test_http_and_sse_stop_are_terminal(tmp_path,monkeypatch):
-    monkeypatch.setenv("RENT_BUDGET_ID",budget.BUDGET_ID)
+def test_http_and_sse_failure_does_not_disable_session_or_health(tmp_path, monkeypatch):
+    monkeypatch.setenv("RENT_SOURCE", "demo")
+    monkeypatch.setenv("RENT_VECTORS", "offline")
+    from backend.app import PREFIX, create_app
 
-    class Stop:
+    class Unavailable:
         async def astream(self, *args, **kwargs):
-            hold(901)
+            raise cloud.CloudError("http_429")
             yield {}
-    with TestClient(create_app(tmp_path/"sse.sqlite3",workflow=Stop())) as client:
-        session=client.post(PREFIX+"/sessions",json={"profile":"甲"}).json()
-        path=PREFIX+"/sessions/"+session["sessionId"]
-        version=client.get(path).json()["version"]
-        with pytest.raises(budget.BudgetExceeded):
-            client.post(path+"/runs",json={"version":version,"text":"杭州找房","clientMessageId":str(uuid4())})
-        response=client.get(path)
-        assert response.status_code == 503 and response.json()["code"] == "BUDGET_STOP"
-        assert budget.snapshot()["calls"] == 0
+
+    with TestClient(create_app(tmp_path / "sse.sqlite3", workflow=Unavailable())) as client:
+        session = client.post(PREFIX + "/sessions", json={"profile": "甲"}).json()
+        path = PREFIX + "/sessions/" + session["sessionId"]
+        version = client.get(path).json()["version"]
+        response = client.post(
+            path + "/runs",
+            json={"version": version, "text": "杭州找房", "clientMessageId": str(uuid4())},
+        )
+        assert response.status_code == 200 and "failed" in response.text
+        assert "http_429" not in response.text
+        assert client.get(path).json()["version"] == version
+        assert client.get(PREFIX + "/health").status_code == 200

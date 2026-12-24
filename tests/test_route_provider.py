@@ -1,4 +1,4 @@
-"""Map mode uses an actual MCP client/server pair, a stubbed HTTP transport and a private ledger."""
+"""Map mode uses an actual MCP client/server pair, a stubbed HTTP transport."""
 
 import asyncio
 import json
@@ -36,14 +36,10 @@ def enabled(monkeypatch, tmp_path):
         "RENT_AMAP_ACTIVE",
         "RENT_AMAP_PLACESET",
         "AMAP_WEB_SERVICE_KEY",
-        "RENT_AMAP_MAX_CNY_PER_CALL",
     ):
         monkeypatch.setenv(key, "")
     monkeypatch.setenv("DASHSCOPE_API_KEY", "not-passed")
-    monkeypatch.setenv("RENT_BUDGET_CNY", "0.025")
-    route_provider.activate(
-        {"AMAP_WEB_SERVICE_KEY": "test-map-placeholder", "RENT_AMAP_MAX_CNY_PER_CALL": "0.025"}
-    )
+    route_provider.activate({"AMAP_WEB_SERVICE_KEY": "test-map-placeholder"})
     requests = []
 
     def response(request):
@@ -56,11 +52,9 @@ def enabled(monkeypatch, tmp_path):
     return path, requests
 
 
-@pytest.mark.parametrize("price", ["", "0", "-0.1", "Infinity", "nan", "invalid", "1.01"])
-def test_unpriced_map_never_sends(price):
-    with pytest.raises(ValueError):
-        route_provider.charge_units(price)
-    assert route_provider.charge_units("0.00000001") == 1
+def test_missing_key_fails_before_transport():
+    with pytest.raises(ValueError, match="Missing map key"):
+        route_provider.activate({})
     assert not route_provider.child_environment()
 
 
@@ -70,10 +64,7 @@ def test_obeys_service_scope_and_date(enabled):
     assert set(env) == {
         "AMAP_WEB_SERVICE_KEY",
         "RENT_AMAP_PLACESET",
-        "RENT_BUDGET_CNY",
-        "RENT_LEDGER",
         "RENT_AMAP_ACTIVE",
-        "RENT_AMAP_MAX_CNY_PER_CALL",
     }
     before = datetime(2026, 12, 15, 7, 30, tzinfo=catalog.SHANGHAI)
     after = before.replace(hour=9)
@@ -82,7 +73,7 @@ def test_obeys_service_scope_and_date(enabled):
     )
 
 
-def test_join_usage_from_mcp_and_recheck_budget(enabled):
+def test_route_memo_reused_for_matching_departure_only(enabled):
     async def run():
         async with create_connected_server_and_client_session(catalog.mcp) as session:
             pool = StdioPool()
@@ -110,14 +101,13 @@ def test_join_usage_from_mcp_and_recheck_budget(enabled):
                                 "route_memo": memo or {},
                             }
                         )
-                        cloud.collect_map_receipts(run_id)
                         return result, trace.public()
                     finally:
                         current_run.reset(token)
 
             try:
                 first, trace = await turn("工作日08:30出发")
-                assert trace["usage"]["costCny"] == 0.025 and trace["usage"]["calls"] == 1
+                assert trace["usage"]["calls"] == 0
                 assert len(first["verified"]) == 2
                 assert {u["minutes"] for u in first["verified"]} == {30}
                 assert all("高德公交估算" in u["route"]["source"] for u in first["verified"])
@@ -129,16 +119,14 @@ def test_join_usage_from_mcp_and_recheck_budget(enabled):
                 arrival, unknown = await turn("工作日09:00前到达", first["route_memo"])
                 assert not arrival["verified"] and "高德" in arrival["note"]
                 assert not unknown["degraded"] and not unknown["tools"][0]["knownIds"]
-                blocked, failure = await turn("工作日08:45出发", first["route_memo"])
-                assert not blocked["verified"] and failure["degraded"] == ["route_unavailable"]
-                assert enabled[1] == ["restapi.amap.com"]
+                updated, traced = await turn("工作日08:45出发", first["route_memo"])
+                assert len(updated["verified"]) == 2 and not traced["degraded"]
+                assert enabled[1] == ["restapi.amap.com"] * 2
             finally:
                 graph.cache.reset(temp)
                 catalog.client_session.reset(ct)
 
     asyncio.run(run())
-    assert cloud.ledger_summary()["calls"] == 1
-    assert cloud.ledger_summary()["byModel"]["amap-transit"]["costCny"] == 0.025
 
 
 def test_rejects_unbound_and_mutated_input(enabled):
@@ -164,4 +152,4 @@ def test_rejects_unbound_and_mutated_input(enabled):
                 meta=SimpleNamespace(rentagentRun=uuid4().hex, rentagentClock=time.time()),
             )
         )
-    assert enabled[1] == [] and cloud.ledger_summary()["calls"] == 0
+    assert enabled[1] == []

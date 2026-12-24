@@ -16,7 +16,9 @@ RentAgent 使用 **FastAPI、LangGraph 和 Vue 3**，支持多轮筛选、房间
 
 从[找房页](http://127.0.0.1:24131/find)进入 [AI 找房](http://127.0.0.1:24131/agent)，使用平台登录。试试「杭州，两居，按租金从低到高」，然后比较已展示的房间。确认前会重新核对可见性、房间、版本和价格。预约与订单使用同一业务入口，资金均为模拟资金。
 
-平台以 Elasticsearch 召回关键词，公开单元向量可使用原 Milvus 或由 search 管理的 pgvector，百炼提供 `text-embedding-v4` 与 `qwen3-rerank`。解析、向量、重排、地图和链路追踪分别配置。开发和测试共用一次执行的持久费用账本，硬上限人民币 **9 元**。本轮仅授权过审的合成小样本，**当前授权已关闭**。正常服务不会自动付费重建，缺少授权时明确提示检索受限。普通平台搜索仍然可用。
+平台由 Elasticsearch 召回关键词，search 管理 pgvector，另支持原 Milvus。HK 用 `er cloud status` 核对状态，用 `er cloud on` 或 `er cloud off` 切换百炼查询向量与重排。启用后，`text-embedding-v4` 处理检索条件，`qwen3-rerank` 对通过核验的公开候选排序。云服务不可用时保留可核验的关键词结果。网站高德定位单独使用 `er map status`、`er map on` 和 `er map off` 管理。
+
+站内意图解析在本地完成。正常服务不重建全库向量，不调用聊天模型或演示路线。调用次数、Token 与耗时用于排障，配额和费用由服务商管理。
 
 - [联调、关键接口与恢复](docs/integration.md)
 - [部署、依赖与切换](../enjoy-rent/docs/micro/部署与恢复.md)
@@ -33,4 +35,4 @@ Windows 需要 Python 3.11 或 3.12、Node 22.18 及以上版本和 npm。独立
 
 - 站内模式首次安装依赖用 `.\setup.cmd --vectors`。已有工作环境无需重新安装。独立演示支持 `.\start-docker.cmd --tag release`，其 [Compose](compose.yaml) 只提供离线样本、专用 MySQL、Redis 与 Nginx。请在没有现存同名资源冲突的演示环境使用。
 - 默认演示向量使用本地哈希和余弦检索。平台强制校验 Standalone 环境、账号与集合。历史 Lite 文件留存供恢复，启动不读取旧 `rent.db`。
-- 历史 `start-cloud.cmd` 和评测中的计费选项没有本轮演示授权。仅配置密钥不会开放付费调用。历史报告和演示视频的旧引擎、价格与端口保留用于对照。
+- 独立演示的 `start-cloud.cmd` 和带 `--live` 或 `--cloud` 的评测会使用外部接口。运行前核对目标和密钥。它们与 HK 的站内服务独立。

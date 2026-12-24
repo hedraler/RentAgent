@@ -9,7 +9,7 @@ from unittest.mock import AsyncMock, Mock
 import pytest
 from fastapi import HTTPException
 
-from backend.budget import CloudError
+from backend.cloud import CloudError
 from backend.contracts import InventoryFilters
 from backend.enjoy import EnjoyRent
 from backend.retrieval.documents import INDEX_VERSION, document, sha

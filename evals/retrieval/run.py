@@ -68,8 +68,6 @@ def summary(records, arm):
         **{key: mean(ranked, key) for key in ("recall10", "ndcg5", "hit3")},
         "correctEmpty": mean(empty, "correctEmpty"),
         "p95Ms": sorted(t["ms"] for t in trials)[math.ceil(0.95 * len(trials)) - 1],
-        "averageCny": mean([t["usage"] for t in trials], "costCny"),
-        "unsettledCny": round(sum(t["usage"]["unsettledCny"] for t in trials), 8),
         "failures": {
             r["id"]: r["arms"][arm]["failure"] for r in records if r["arms"][arm]["failure"]
         },
@@ -124,7 +122,7 @@ async def evaluate(
         "reranker": "qwen3-rerank" if use_cloud else "local-lexical",
         "mysql": bool(mysql_url),
         "milvus": milvus,
-        "method": "A vector top20, B RRF(60, A+keyword top20) top30, C reorder B. Cumulative elapsed and CNY.",
+        "method": "A vector top20, B RRF(60, A+keyword top20) top30, C reorder B. Cumulative elapsed time.",
         "records": [],
     }
     retriever = Retriever(
@@ -184,10 +182,10 @@ async def evaluate(
         rows = [r for r in records if r["split"] == part]
         if rows:
             report["summary"][part] = {arm: summary(rows, arm) for arm in "ABC"}
-    query_costs = [r["arms"]["C"]["usage"] for r in records]
+    query_usage = [r["arms"]["C"]["usage"] for r in records]
     # The other two measurements are checkpoints in this pass. Do not bill them twice.
     report["totalUsage"] = {
-        key: round(sum(r[key] for r in [*query_costs, report["index"]["usage"]]), 8)
+        key: round(sum(r[key] for r in [*query_usage, report["index"]["usage"]]), 8)
         for key in report["index"]["usage"]
     }
     return report
@@ -246,7 +244,4 @@ def main():
 
 
 if __name__ == "__main__":
-    from backend.budget import cli_guard
-
-    with cli_guard():
-        main()
+    main()

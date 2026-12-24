@@ -125,8 +125,6 @@ export interface Run {
     calls: number
     inputTokens: number
     outputTokens: number
-    costCny: number | null
-    unsettledCny: number | null
   }
 }
 export interface View {

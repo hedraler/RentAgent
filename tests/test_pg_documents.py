@@ -1,4 +1,4 @@
-"""All embedding and job responses here are synthetic. No ledger access or network I/O."""
+"""All embedding and job responses here are synthetic. No network I/O."""
 
 import asyncio
 import sqlite3
@@ -8,7 +8,7 @@ from uuid import uuid4
 
 import pytest
 
-from backend import budget, cloud
+from backend import cloud
 from backend.retrieval import pg_documents, pg_job
 from backend.retrieval.documents import INDEX_VERSION, document
 from backend.retrieval.index import DIM, MODEL
@@ -72,29 +72,29 @@ def test_offline_and_closed_grant_never_dispatch(tmp_path, monkeypatch):
     monkeypatch.setattr(cloud, "embed", embed)
     job = pg_documents.DocumentJournal(tmp_path, "exercise")
     assert asyncio.run(job.obtain([sample()], approved=False)) == [None]
-    with pytest.raises(budget.CloudError, match="document_grant_required"):
+    with pytest.raises(cloud.CloudError, match="document_grant_required"):
         asyncio.run(job.obtain([sample()], approved=True))
     embed.assert_not_awaited()
 
 
-def test_known_rejection_frees_only_unbilled_requests(journal):
-    cloud.embed.side_effect = budget.CloudError("unreviewed_input")
-    with pytest.raises(budget.CloudError):
+def test_known_rejection_clears_only_unsent_requests(journal):
+    cloud.embed.side_effect = cloud.CloudError("payload_limit")
+    with pytest.raises(cloud.CloudError):
         asyncio.run(journal.obtain([sample()], approved=True))
     with closing(sqlite3.connect(journal.path)) as db:
         assert db.execute("SELECT count(*) FROM embeddings").fetchone() == (0,)
 
 
-def test_uncertain_charge_stays_blocked_on_restart(journal):
+def test_uncertain_dispatch_stays_blocked_on_restart(journal):
     async def failure(*args, **kwargs):
         cloud._scopes.get()[-1].records.append({"status": "unknown"})
-        raise budget.CloudError("connection_error")
+        raise cloud.CloudError("connection_error")
 
     cloud.embed.side_effect = failure
-    with pytest.raises(budget.CloudError, match="connection_error"):
+    with pytest.raises(cloud.CloudError, match="connection_error"):
         asyncio.run(journal.obtain([sample()], approved=True))
     restarted = pg_documents.DocumentJournal(journal.path.parent, journal.env)
-    with pytest.raises(budget.CloudError, match="uncertain_document_receipt"):
+    with pytest.raises(cloud.CloudError, match="uncertain_document_receipt"):
         asyncio.run(restarted.obtain([sample()], approved=True))
     cloud.embed.assert_awaited_once()
     assert asyncio.run(restarted.obtain([sample()], approved=False)) == [None]

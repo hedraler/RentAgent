@@ -12,7 +12,7 @@ from contextvars import ContextVar
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from .cloud import SCALE, Usage
+from .cloud import Usage
 from .delegation import request_id
 
 NODE_LABELS = {
@@ -150,7 +150,7 @@ class RunTrace:
         self.retrieval["timingsMs"] = {
             k: float(v)
             for k, v in trace.get("timingsMs", {}).items()
-            if k in {"total", "rerank", "fusion", "hybrid", "vector", "keyword", "queryEmbedding", "milvus", "beforeRerankCheck"}
+            if k in {"total", "rerank", "fusion", "hybrid", "vector", "keyword", "queryEmbedding", "milvus", "pgvector", "pgvectorShadow", "beforeRerankCheck"}
         }
         for code in trace.get("degraded", []):
             self.issue(code)
@@ -158,7 +158,7 @@ class RunTrace:
             self.issue(stage + "_timeout")
 
     def public(self, status="completed") -> dict:
-        # Count a timed-out attempt even if the provider succeeds on retry.
+        # Keep the timeout visible even if keyword fallback succeeds.
         if any(
             row.get("status") in ("connect_timeout", "request_timeout", "http_408", "http_504")
             for row in self.usage.records
@@ -233,7 +233,6 @@ class TraceSink:
                         "status",
                         "input_tokens",
                         "output_tokens",
-                        "cost",
                         "ms",
                     )
                 }
@@ -297,13 +296,6 @@ class TraceSink:
                     name="retrieval", as_type="retriever", metadata=record["retrieval"]
                 ).end()
             for model in record["models"]:
-                if model["kind"] == "route_map":
-                    root.start_observation(
-                        name="amap_transit",
-                        as_type="tool",
-                        metadata={"maxCny": model["cost"] / SCALE},
-                    ).end()
-                    continue
                 root.start_observation(
                     name=model["kind"],
                     model=model["model"],
@@ -314,7 +306,6 @@ class TraceSink:
                     },
                     metadata={
                         "elapsedMs": model["ms"],
-                        "estimatedCny": model["cost"] / SCALE,
                         "result": model["status"],
                     },
                 ).end()

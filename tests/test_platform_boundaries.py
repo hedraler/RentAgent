@@ -1,11 +1,11 @@
-"""Public, non-billable boundary checks for the delegated retrieval path."""
+"""Offline boundary checks for the delegated retrieval path."""
 import asyncio
 from unittest.mock import AsyncMock
 
 import pytest
 from fastapi import HTTPException
 
-from backend.budget import BudgetExceeded, CloudError
+from backend.cloud import CloudError
 from backend.contracts import InventoryFilters
 from backend.enjoy import EnjoyRent, live, region_changes
 from backend.graph import rank
@@ -28,7 +28,7 @@ def query(exception, size=0):
 
 @pytest.mark.parametrize("size", [0, 1, 21, 199])
 def test_only_complete_restricted_candidate_set_can_report_empty(size):
-    result = query(CloudError("cloud_gate_closed"), size)
+    result = query(CloudError("cloud_disabled"), size)
     assert result["limited_empty"] and result["ids"] == []
     assert result["trace"]["removed"] == size
     assert result["trace"]["degraded"] == ["query_embedding"]
@@ -37,15 +37,15 @@ def test_only_complete_restricted_candidate_set_can_report_empty(size):
         state = dict(text="整租", filters={"budget": 500}, candidates=[], remaining=[],
                      units=[], action="search", note=result["note"], limited_empty=True)
         answer = rank(state)["answer"]
-        assert "未启用计费" in answer and "没有同时符合" in answer and "不限预算" in answer
-        assert "未启用计费" in rank(dict(state, action="search_more"))["answer"]
+        assert "未启用云端" in answer and "没有同时符合" in answer and "不限预算" in answer
+        assert "未启用云端" in rank(dict(state, action="search_more"))["answer"]
         assert "取消养猫" in rank(dict(state, filters={"cat": True}))["answer"]
     finally:
         live.reset(context)
 
 
 @pytest.mark.parametrize("reason,size", [
-    ("http_503", 0), ("milvus_unavailable", 1), ("cloud_gate_closed", 200),
+    ("http_503", 0), ("milvus_unavailable", 1), ("cloud_disabled", 200),
 ])
 def test_indeterminate_results_are_not_described_as_no_match(reason, size):
     with pytest.raises(HTTPException) as error:
@@ -53,9 +53,9 @@ def test_indeterminate_results_are_not_described_as_no_match(reason, size):
     assert error.value.status_code == 503
 
 
-def test_stop_propagates_before_any_restricted_response():
-    error = BudgetExceeded({"test": True})
-    with pytest.raises(BudgetExceeded) as raised:
+def test_unexpected_errors_propagate_before_any_restricted_response():
+    error = RuntimeError("unexpected")
+    with pytest.raises(RuntimeError) as raised:
         query(error)
     assert raised.value is error
 

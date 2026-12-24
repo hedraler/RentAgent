@@ -1,10 +1,6 @@
 @echo off
 setlocal
 cd /d "%~dp0"
-if exist "runtime\api-usage.STOP.json" (
-  echo BUDGET_STOP. Execution is locked. Do not retry.
-  exit /b 86
-)
 chcp 65001 >nul
 set "PYTHONUTF8=1"
 if not exist ".venv\Scripts\python.exe" goto setup

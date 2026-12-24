@@ -18,7 +18,6 @@ from mcp.client.stdio import stdio_client
 from pydantic import BaseModel, ConfigDict, Field
 
 from . import cloud, route_provider
-from .budget import BudgetExceeded
 from .catalog import ROOT, Batch
 from .contracts import PublicUnit
 from .telemetry import TOOL_NAMES, current_run, issue
@@ -74,8 +73,6 @@ class StdioPool:
                     self.starts += 1
                     self.ready.set()
                     await self.restart.wait()
-            except BudgetExceeded:
-                raise
             except Exception:  # noqa: BLE001 - MCP child and AnyIO groups may wrap distinct transport errors
                 self.names.clear()
             finally:
@@ -103,15 +100,10 @@ class StdioPool:
             meta = {"rentagentRun": run.run_id, "rentagentClock": run.route_clock}
         try:
             result = await self.session.call_tool(name, arguments, meta=meta)
-        except BudgetExceeded:
-            raise
         except Exception:  # noqa: BLE001 - restart on protocol and connection exceptions; never forward payloads
             self.ready.clear()
             self.restart.set()
             raise ConnectionError("MCP transport unavailable") from None
-        finally:
-            if meta:
-                cloud.collect_map_receipts(meta["rentagentRun"])
         if result.isError:
             raise ConnectionError("MCP tool error")
         return result.content
@@ -175,8 +167,6 @@ async def execute(name: str, args: dict, *, dispatch, use_model=False):
             if fn["name"] != name or candidate != checked:
                 raise ValueError("plan mismatch")
             tool, args, source = tools[fn["name"]], candidate.model_dump(), "qwen"
-        except BudgetExceeded:
-            raise
         except (cloud.CloudError, KeyError, TypeError, ValueError):
             issue("tool_policy_fallback")
     t0 = time.perf_counter()

@@ -4,4 +4,10 @@ _INTERNAL_FIELDS = frozenset({"routeMemo", "actions", "lastMessageId", "focus", 
 
 
 def public_view(view: dict) -> dict:
-    return {key: value for key, value in view.items() if key not in _INTERNAL_FIELDS}
+    result = {key: value for key, value in view.items() if key not in _INTERNAL_FIELDS}
+    # Project old session snapshots onto the same usage fields as newly completed turns.
+    run = result.get("lastRun")
+    if isinstance(run, dict) and isinstance(run.get("usage"), dict):
+        usage = {k: run["usage"].get(k, 0) for k in ("calls", "inputTokens", "outputTokens")}
+        result["lastRun"] = {**run, "usage": usage}
+    return result

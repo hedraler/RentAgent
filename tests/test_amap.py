@@ -94,7 +94,6 @@ def run(places, handler, **overrides):
         "condition": "工作日08:30出发",
         "mode": "地铁",
         "places": places,
-        "before_call": lambda: None,
         "key": FAKE,
         "now": NOW,
         "transport": httpx.MockTransport(handler),
@@ -115,15 +114,15 @@ def run(places, handler, **overrides):
         {"ids": ["U103", "U999"]},
     ],
 )
-def test_unsupported_queries_do_not_spend_budget(places, override):
+def test_unsupported_queries_do_not_call_provider(places, override):
     def fail(*_args):
-        pytest.fail("unsupported query reached billing or transport")
+        pytest.fail("unsupported query reached transport")
 
-    result = run(places, fail, before_call=fail, **override)
+    result = run(places, fail, **override)
     assert result == dict.fromkeys(override.get("ids", ["U101"]))
 
 
-def test_public_endpoints_only_and_one_reservation_per_distinct_origin(places, caplog):
+def test_public_endpoints_only_and_one_request_per_distinct_origin(places, caplog):
     events = []
     caplog.set_level(logging.DEBUG)
 
@@ -149,10 +148,9 @@ def test_public_endpoints_only_and_one_reservation_per_distinct_origin(places, c
         places,
         handle,
         ids=["U105", "U106", "U101", "U102"],
-        before_call=lambda: events.append("budget"),
     )
     assert result == {"U105": 31, "U106": 31, "U101": 31, "U102": None}
-    assert events == ["budget", "sent"] * 2
+    assert events == ["sent"] * 2
     assert FAKE not in caplog.text and "120.220000" not in caplog.text
 
 
@@ -175,17 +173,10 @@ def test_invalid_durations_are_never_treated_as_verified(places, duration):
         run(places, lambda _: reply(plan(duration)))
 
 
-@pytest.mark.parametrize(
-    "failure", ["timeout", "redirect", "service", "malformed", "http", "budget"]
-)
+@pytest.mark.parametrize("failure", ["timeout", "redirect", "service", "malformed", "http"])
 def test_failure_stops_without_retry_or_leaking_details(places, caplog, failure):
     events = []
     caplog.set_level(logging.DEBUG)
-
-    def reserve():
-        events.append("budget")
-        if failure == "budget":
-            raise ValueError(FAKE)
 
     def handle(request):
         events.append("sent")
@@ -201,7 +192,7 @@ def test_failure_stops_without_retry_or_leaking_details(places, caplog, failure)
         return httpx.Response(503, text=FAKE)
 
     with pytest.raises(ConnectionError, match="^$") as caught:
-        run(places, handle, ids=["U101", "U105"], before_call=reserve)
+        run(places, handle, ids=["U101", "U105"])
     assert caught.value.__context__ is None
-    assert events == (["budget"] if failure == "budget" else ["budget", "sent"])
+    assert events == ["sent"]
     assert FAKE not in caplog.text and "120.220000" not in caplog.text

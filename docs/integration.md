@@ -8,9 +8,9 @@
 
 每个 FastAPI 进程启动一个 [Psycopg 连接池](https://www.psycopg.org/psycopg3/docs/api/pool.html)。`RENT_AGENT_PG_POOL_SIZE` 默认为 6，可取 1 到 64。池最少维持 1 条连接，最多允许两倍于池上限的请求等待，借用最多等待 2 秒。耗尽时返回 503，先检查事务和数据库负载。多进程部署按进程数累加上限，预留发布与维护连接。导入和核验进程使用独立短连接。
 
-`RENT_PLATFORM_VECTORS` 支持 `milvus`、`shadow`、`pgvector`、`off`。影子模式复用查询向量，记录两路结果的交集，展示仍采用 Milvus。pgvector 由 search 查询，助手不直接访问 search 数据库。向量模式与模型计费开关独立。新文档由受限 [pg_job](../backend/retrieval/pg_job.py) 处理，默认仅复用已有缓存，未授权时不会补发模型请求。
+`RENT_PLATFORM_VECTORS` 支持 `milvus`、`shadow`、`pgvector`、`off`。影子模式复用查询向量，记录两路结果的交集，展示仍采用 Milvus。pgvector 由 search 查询，助手不直接访问 search 数据库。向量后端与模型开关独立。新文档由受限 [pg_job](../backend/retrieval/pg_job.py) 处理，默认仅复用已有缓存，未授权时不会补发模型请求。
 
-启用 `pgvector` 后可用 `RENT_PGVECTOR_PERCENT` 指定 5、25 或 100，缺省为 100。5 和 25 需要同时配置已追平的 Milvus 对照组。Agent 只用网关已验证的账号和当前环境做稳定分组，跨会话和扩副本时保持一致。区域与向量召回共用分组，不接受客户端指定分组。PG 组查询异常时只保留 ES 及权威核验，禁止在另一后端再次调用模型。授权失效直接终止请求。百分比只控制展示流量，费用限制继续独立生效。
+启用 `pgvector` 后可用 `RENT_PGVECTOR_PERCENT` 指定 5、25 或 100，缺省为 100。5 和 25 需要同时配置已追平的 Milvus 对照组。Agent 只用网关已验证的账号和当前环境做稳定分组，跨会话和扩副本时保持一致。区域与向量召回共用分组，不接受客户端指定分组。PG 组查询异常时只保留 ES 及权威核验，禁止在另一后端再次调用模型。平台委托失效时停止访问受限接口。百分比只控制展示流量。
 
 ## 运行位置
 
@@ -35,7 +35,7 @@
 
 1. 浏览器同源访问 `/api/agent/v1`。网关校验访问令牌、用途、签发者、受众和时效，用户服务核验 Redis 会话与最新账号角色。外部提供的内部身份头被清除。刷新令牌仅在平台刷新和退出时使用。
 2. 网关签发短时、限定目标和操作的委托。Agent [本地验签](../backend/delegation.py)，以核验出的平台用户编号读取自己的会话、偏好和操作。不会为重复认证调用 `/api/me`。前端主动取资料仍使用该接口。访问令牌和委托均不得进入日志、图节点输入、历史或模型输入。
-3. [平台检索器](../backend/retrieval/platform.py)从显式条件构造搜索，向网关请求 ES 关键词候选。允许计费时对合成查询向量化，通过配置好的向量后端召回，按稳定单元号合并去重，批量核对权威可租状态、租金、版本、产权与硬条件，重排后保留明确排序。换一批排除已看过的候选。查询不会写浏览或推广触达。遇到权限、库存或平台故障会说明原因。
+3. [平台检索器](../backend/retrieval/platform.py)从显式条件构造搜索，向网关请求 ES 关键词候选。启用云服务时对由找房条件生成的检索词做向量化，通过配置好的向量后端召回，按稳定单元号合并去重，批量核对权威可租状态、租金、版本、产权与硬条件，重排后保留明确排序。换一批排除已看过的候选。查询不会写浏览或推广触达。遇到权限、库存或平台故障会说明原因。
 4. SSE 按帧送达。每轮最多三套，历史按该轮快照和原顺序展示。比较或预约使用 `messageId + unitId`，不会通过卡片序号猜测对象。详情使用平台单元路径，回到对话时保留会话。旧消息缺少可靠快照时保留原文。
 5. 预览核验原单元、价格、版本、时段与已有预约。按服务器窗口选择 15 分钟后至 60 天内的时间，10 分钟有效的确认卡仅保存在本人草稿中。本人确认后，[操作记录](../backend/booking/platform.py)先持久化意图与原号，再调用交易服务。超时、202 或断流时先按原号查单，查询不会补发写入。确认无记录且草稿仍有效时才可按原号重试。房东接受后有 15 分钟支付 50 元模拟预约款。改约、支付和取消沿用平台订单。
 6. 每个客户端请求有网关 `X-Request-ID`，流式回答有 `runId`。Agent 日志以 `request`、`child`、`callback` 连接独立回调。回调重新核验登录状态与权限，只有确认草稿的作用域可以提交订单。详见[排障与复验](../../enjoy-rent/docs/micro/排障与复验.md)。
@@ -56,20 +56,20 @@
 | `POST /bookings` | 房源服务版本裁决，平台与 AI 复用交易预约业务键。约看本身不会独占出租单元。 |
 | `GET /bookings/{requestId}` | 只查本人原请求号，区分暂无记录、已有订单和暂时无法核验。 |
 
-## 存储、向量和费用边界
+## 存储、向量和外部接口
 
 - 原 SQLite 配置下，[启动器](../run_enjoy.py)使用 `enjoy-rent/.local/ms-261218/<环境>/agent`。账号历史、操作和确认状态在 `enjoyrent-<网关地址摘要>/assistant.sqlite3`，共享公开向量进度在 `public-index/public-vectors.sqlite3`。账号库与索引库都要备份。Agent 无平台业务库账号。不要把其他环境的数据库、确认材料或历史复制到当前身份空间。
-- 原 Milvus 模式使用 PyMilvus 3.0.4 与 Docker Milvus Standalone 3.0.7。`RENT_SOURCE=enjoyrent`，`RENT_PARSER=local`，`RENT_VECTORS=cloud`，`RENT_RERANK=1`，`RENT_MILVUS=1`。地图和外部追踪默认关。独立演示为 `demo`，可离线运行，未加载 Lite。旧文件只用于归档。
+- HK 使用 `RENT_SOURCE=enjoyrent`、`RENT_PARSER=local`、`RENT_PLATFORM_VECTORS=pgvector`、`RENT_PGVECTOR_PERCENT=100`。`er cloud on` 使 `RENT_VECTORS=cloud` 和 `RENT_RERANK=1` 生效。`er cloud off` 关闭这两项。两种模式都关闭站内通勤地图和外部追踪。独立演示可离线使用本地词法重排。
 - [投影实现](../backend/retrieval/projection.py)对环境、模型、维度、模板、单元与内容摘要做区分。按主键游标分批同步，未改正文复用已核实向量。恢复时先检查已完成页、写入租约、目标集合与缓存，模型或维度变更时生成新集合，核对完整性再切换。公开索引不包含个人偏好、对话或凭证。
-- 索引任务 `backend.retrieval.job` 需要受控的短时管理员授权，写入和重建均走同一个预算。日常启动和用户检索都不自动全库建索引。禁止在命令行参数或报告中写令牌。**本轮没有开放新的计费输入**。`vectors=cloud` 描述装配方式，`index.grant=closed` 表示当前不可发付费请求。此时助手会明确提示受限，仍可使用经过权威核验的关键词结果。不能把受限、回放或演示结果计为云端成功。
-- [账本](../backend/budget.py)固定使用 `runtime/api-usage.sqlite3` 与本次执行编号。预留、结算和停止标志跨环境保留。停机标记、超限或退出码 86 出现时整轮停止，不更换账本、不补发、不重启。不要通过覆盖运行目录回退费用。账单核对与价格依据见[本轮报告](../../EnjoyRent微服务改造/改造说明与验收结果.md)。
+- 查询只发送由显式找房条件构造的检索词和公开房源摘要。启用模型后，查询向量为 1024 维。明确租金排序时跳过重排。供应商拒绝、超时或不可用时检查该轮的降级标志和平台核验结果。不要把离线或回放结果计为云端成功。
+- `backend.retrieval.job` 与 `pg_job` 是独立索引任务。只有明确配置 `RENT_INDEX_DOCUMENTS=1` 并满足相应任务的权限要求，才可请求生成公开文档向量。日常服务与查询均不自动重建。不要把令牌写入参数和报告。
+- `er cloud status`、`er map status` 和 `er check` 用于 HK 核验。`GET /api/agent/v1/health` 中 `vectors`、`index.engine` 和 `index.rerank` 表示运行配置。pgvector 的 `index.ready` 取决于最近获取的上下文，空闲时可能为假。实际调用还需核对本轮的 `retrieval`、`usage` 和 `degraded`。API 配额和费用由服务商管理。
 
-## 零新增计费复验
+## 隔离环境复验
 
-从两仓父目录执行。验证使用隔离样本，测试环境操作会保留业务审计记录。当前常驻应用不会自动启动真实模型评测。
+以下为 Windows 隔离测试流程，从两仓父目录执行。在目标环境先确认 `vectors=offline`，确保测试不访问真实模型。测试会保留业务审计记录。
 
 ```powershell
-.\enjoy-rent\infra\scripts\EnjoyRent.ps1 Budget
 .\enjoy-rent\infra\scripts\EnjoyRent.ps1 Verify -Environment dev -Suite agent,live,contracts
 .\enjoy-rent\infra\scripts\EnjoyRent.ps1 Switch -Environment test -SkipBuild
 .\enjoy-rent\infra\scripts\EnjoyRent.ps1 Verify -Environment test -Suite journeys

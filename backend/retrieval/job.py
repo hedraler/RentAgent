@@ -9,7 +9,7 @@ from pathlib import Path
 
 import httpx
 
-from .. import budget, cloud
+from .. import cloud
 from ..enjoy import BASE, platform_url
 from .projection import Projection
 from .standalone import Connection
@@ -22,7 +22,6 @@ class Snapshot:
         self.requests = []
 
     async def __call__(self, after):
-        budget.check()
         response = await self.client.get(
             BASE + "/public-index", params={"after": after}, headers=self._headers
         )
@@ -36,14 +35,14 @@ class Snapshot:
 
 def configured():
     if (os.getenv("RENT_SOURCE") != "enjoyrent" or os.getenv("RENT_ENV") not in ("dev", "test")
-        or os.getenv("RENT_VECTORS", "cloud") != "cloud" or os.getenv("RENT_MILVUS", "1") != "1"
-        or budget.ledger_path() != budget.LIVE.resolve() or os.getenv("RENT_BUDGET_ID") != budget.BUDGET_ID):
-        raise ValueError("an isolated environment and the shared budget are required")
-    budget.check()
+        or os.getenv("RENT_MILVUS", "1") != "1"):
+        raise ValueError("Expected an isolated Milvus environment")
     return Projection(Path(os.environ["RENT_INDEX_DIR"]), Connection.load())
 
 
 async def run(generation, resume):
+    if not cloud.documents_enabled():
+        raise ValueError("Enable the isolated public-document worker explicitly")
     projection = configured()
     bearer = os.environ.pop("RENT_INDEX_ADMIN_TOKEN", "")
     if not bearer:
@@ -62,8 +61,5 @@ if __name__ == "__main__":
     args = parser.parse_args()
     try:
         print(json.dumps(asyncio.run(run(args.generation, not args.from_start))))
-    except budget.BudgetExceeded as exc:
-        print(json.dumps(exc.notice, ensure_ascii=False))
-        raise SystemExit(budget.STOP_STATUS) from None
     except (httpx.HTTPError, OSError, ValueError, RuntimeError) as exc:
         raise SystemExit("Public index job blocked: " + type(exc).__name__) from None

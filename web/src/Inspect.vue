@@ -188,7 +188,6 @@ onMounted(()=>{if(props.panel==='calendar') calendar()})
         <template v-if="usage">
           <h3>模型用量</h3>
           <p>{{usage.calls}} 次调用　输入 {{usage.inputTokens}} / 输出 {{usage.outputTokens}} Token</p>
-          <p class="muted">估算费用 {{usage.costCny==null?'未提供':'¥'+usage.costCny}}<template v-if="usage.unsettledCny">　待结算 ¥{{usage.unsettledCny}}</template></p>
         </template>
       </template>
     </template>

@@ -19,7 +19,6 @@ async def exercise(marker, received):
     started = datetime.now(UTC).isoformat()
     os.environ.update(
         RENT_RUNTIME=str(Path.cwd()),
-        RENT_LEDGER=str(Path.cwd() / "unused.sqlite3"),
         RENT_PARSER="local",
         RENT_VECTORS="offline",
         RENT_MCP="inprocess",

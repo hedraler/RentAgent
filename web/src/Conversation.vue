@@ -173,7 +173,7 @@ onBeforeUnmount(() => {
           <PencilLine :size="20" :stroke-width="1.8" />
         </button>
         <span v-if="!integrated" class="ra-demo-label"
-          >模拟房源与预约 · 租客{{ profile }}<span v-if="online"> · 云模型按次计费</span></span
+          >模拟房源与预约 · 租客{{ profile }}<span v-if="online"> · 已启用云模型</span></span
         >
         <button
           v-if="!home && !follow"

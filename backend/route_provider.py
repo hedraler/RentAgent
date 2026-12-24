@@ -5,10 +5,9 @@ import os
 import re
 from collections.abc import Mapping
 from datetime import datetime
-from decimal import ROUND_CEILING, Decimal, InvalidOperation
 from pathlib import Path
 
-from . import amap, cloud
+from . import amap
 
 PLACES = Path(__file__).resolve().parents[1] / "runtime" / "public-places.json"
 
@@ -17,29 +16,16 @@ def enabled() -> bool:
     return os.getenv("RENT_AMAP_ACTIVE") == "1"
 
 
-def charge_units(value: str) -> int:
-    try:
-        amount = Decimal(value)
-        if amount.is_finite() and 0 < amount <= 1:
-            return int((amount * cloud.SCALE).to_integral_value(rounding=ROUND_CEILING))
-    except (InvalidOperation, TypeError, ValueError):
-        pass
-    raise ValueError("Map request cost must be positive and at most 1 CNY")
-
-
 def activate(config: Mapping[str, str | None]) -> None:
     key = config.get("AMAP_WEB_SERVICE_KEY") or ""
-    cost = config.get("RENT_AMAP_MAX_CNY_PER_CALL") or ""
     if not key.strip():
         raise ValueError("Missing map key")
-    charge_units(cost)
     places_hash = hashlib.sha256(PLACES.read_bytes()).hexdigest()
     amap.load_places(PLACES)
     os.environ.update(
         RENT_AMAP_ACTIVE="1",
         RENT_AMAP_PLACESET=places_hash,
         AMAP_WEB_SERVICE_KEY=key,
-        RENT_AMAP_MAX_CNY_PER_CALL=cost,
     )
 
 
@@ -53,11 +39,8 @@ def child_environment() -> dict[str, str]:
             "RENT_AMAP_ACTIVE",
             "RENT_AMAP_PLACESET",
             "AMAP_WEB_SERVICE_KEY",
-            "RENT_AMAP_MAX_CNY_PER_CALL",
         )
     }
-    passed["RENT_BUDGET_CNY"] = str(Decimal(cloud.budget_limit()) / cloud.SCALE)
-    passed["RENT_LEDGER"] = str(cloud.ledger_path().resolve())
     return passed
 
 
@@ -79,7 +62,7 @@ def description(mode: str, condition: str, now: datetime) -> str:
 
 
 async def from_mcp(ids, station, condition, mode, *, meta):
-    """The caller, not the model, supplies the ledger correlation ID and clock."""
+    """The caller, not the model, supplies the correlation ID and clock."""
     run_id = getattr(meta, "rentagentRun", None)
     clock = getattr(meta, "rentagentClock", None)
     if not isinstance(run_id, str) or not re.fullmatch(r"[a-f0-9]{32}", run_id):
@@ -93,15 +76,12 @@ async def from_mcp(ids, station, condition, mode, *, meta):
     if hashlib.sha256(PLACES.read_bytes()).hexdigest() != places_hash:
         raise ConnectionError("Restart after changing places")
     places = amap.load_places(PLACES)
-    upper = charge_units(os.environ["RENT_AMAP_MAX_CNY_PER_CALL"])
-    with cloud.collect_usage(run_id):
-        return await amap.estimate(
-            ids,
-            station,
-            condition,
-            mode,
-            places=places,
-            now=now,
-            key=os.environ["AMAP_WEB_SERVICE_KEY"],
-            before_call=lambda: cloud.charge_map(upper),
-        )
+    return await amap.estimate(
+        ids,
+        station,
+        condition,
+        mode,
+        places=places,
+        now=now,
+        key=os.environ["AMAP_WEB_SERVICE_KEY"],
+    )

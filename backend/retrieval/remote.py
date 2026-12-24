@@ -9,7 +9,7 @@ import time
 
 from fastapi import HTTPException
 
-from ..budget import CloudError
+from ..cloud import CloudError
 from .documents import INDEX_VERSION
 from .index import DIM, MODEL
 
