@@ -1,0 +1,3889 @@
+{
+  "id": "e952e87758cf487191ea43fc94bb1434",
+  "started": "2026-12-15T11:41:54.674028+00:00",
+  "python": "3.11.9",
+  "platform": "Windows",
+  "sourceSha256": "1a1eaf5a824f0a399f1edf321dba688f52b8163f5e8e2bbaa440ee9f018c41a2",
+  "live": true,
+  "stack": true,
+  "variant": "baseline",
+  "transport": "loopback-http",
+  "tasks": [
+    {
+      "name": "search",
+      "turns": [
+        {
+          "action": "search",
+          "events": [
+            "progress",
+            "progress",
+            "progress",
+            "candidates",
+            "answer_delta",
+            "answer_delta",
+            "answer_delta",
+            "completed"
+          ],
+          "firstEventMs": 291.97,
+          "firstAnswerMs": 4296.25,
+          "ms": 4296.52,
+          "text": "杭州滨江整租，不超3200元",
+          "actual": [
+            "U103",
+            "U104",
+            "U102"
+          ],
+          "answer": "找到 3 套。先看清川公寓，月租 3000 元。公开资料写明「客厅采光好，卧室临街。」",
+          "checks": {
+            "action": true,
+            "units": true,
+            "evidence": true,
+            "order": true,
+            "constraints": true,
+            "toolPolicy": true,
+            "noDegradation": true,
+            "cloud": true
+          },
+          "toolChecks": {
+            "batch": true,
+            "allowlist": true,
+            "verifyParams": true,
+            "routeParams": true,
+            "priorCheck": true,
+            "limit": true,
+            "transport": true,
+            "noSideEffect": true,
+            "profile": true
+          },
+          "ok": true,
+          "run": {
+            "runId": "62f8a30164da4a62af69b43e7fd20676",
+            "status": "completed",
+            "steps": [
+              {
+                "name": "解析本轮需求",
+                "ms": 1141.51
+              },
+              {
+                "name": "制定查询计划",
+                "ms": 1.51
+              },
+              {
+                "name": "检索候选",
+                "ms": 1202.71
+              },
+              {
+                "name": "核验可租状态",
+                "ms": 1377.85
+              },
+              {
+                "name": "整理推荐依据",
+                "ms": 0.79
+              }
+            ],
+            "tools": [
+              {
+                "name": "check_units",
+                "ids": [
+                  "U102",
+                  "U104",
+                  "U103"
+                ],
+                "source": "qwen",
+                "status": "ok",
+                "ms": 3.08
+              }
+            ],
+            "plan": [
+              "按硬条件筛选",
+              "检索出租单元",
+              "核验租金与可租性",
+              "列出证据与取舍"
+            ],
+            "degraded": [],
+            "usage": {
+              "calls": 4,
+              "inputTokens": 1298,
+              "outputTokens": 58,
+              "costCny": 0.0010794,
+              "unsettledCny": 0.0
+            },
+            "ms": 3728.85,
+            "transport": "stdio",
+            "retrieval": {
+              "vectorIds": [
+                "U103",
+                "U104",
+                "U102"
+              ],
+              "keywordIds": [
+                "U103",
+                "U102",
+                "U104"
+              ],
+              "fusedIds": [
+                "U103",
+                "U102",
+                "U104"
+              ],
+              "rankedIds": [
+                "U102",
+                "U104",
+                "U103"
+              ],
+              "vectorBackend": "milvus-lite/text-embedding-v4",
+              "keywordBackend": "mysql-ngram",
+              "reranker": "cloud",
+              "indexVersion": "rent-v1",
+              "timingsMs": {
+                "vector": 504.4581,
+                "keyword": 250.9288,
+                "fusion": 0.0238,
+                "hybrid": 755.4262,
+                "rerank": 446.1302,
+                "total": 1201.5726
+              }
+            },
+            "rejected": {},
+            "replans": 0
+          }
+        }
+      ],
+      "noBookings": true,
+      "ok": true
+    },
+    {
+      "name": "boundary",
+      "turns": [
+        {
+          "action": "search",
+          "events": [
+            "progress",
+            "progress",
+            "progress",
+            "candidates",
+            "answer_delta",
+            "answer_delta",
+            "answer_delta",
+            "completed"
+          ],
+          "firstEventMs": 269.11,
+          "firstAnswerMs": 3587.93,
+          "ms": 3588.15,
+          "text": "杭州滨江整租最多3000",
+          "actual": [
+            "U103"
+          ],
+          "answer": "找到 1 套。先看清川公寓，月租 3000 元。公开资料写明「客厅采光好，卧室临街。」",
+          "checks": {
+            "action": true,
+            "units": true,
+            "evidence": true,
+            "order": true,
+            "constraints": true,
+            "toolPolicy": true,
+            "noDegradation": true,
+            "cloud": true
+          },
+          "toolChecks": {
+            "batch": true,
+            "allowlist": true,
+            "verifyParams": true,
+            "routeParams": true,
+            "priorCheck": true,
+            "limit": true,
+            "transport": true,
+            "noSideEffect": true,
+            "profile": true
+          },
+          "ok": true,
+          "run": {
+            "runId": "836c68469a754274a8e59b1f05199053",
+            "status": "completed",
+            "steps": [
+              {
+                "name": "解析本轮需求",
+                "ms": 1215.96
+              },
+              {
+                "name": "制定查询计划",
+                "ms": 0.99
+              },
+              {
+                "name": "检索候选",
+                "ms": 707.54
+              },
+              {
+                "name": "核验可租状态",
+                "ms": 1126.54
+              },
+              {
+                "name": "整理推荐依据",
+                "ms": 0.33
+              }
+            ],
+            "tools": [
+              {
+                "name": "check_units",
+                "ids": [
+                  "U103"
+                ],
+                "source": "qwen",
+                "status": "ok",
+                "ms": 2.78
+              }
+            ],
+            "plan": [
+              "按硬条件筛选",
+              "检索出租单元",
+              "核验租金与可租性",
+              "列出证据与取舍"
+            ],
+            "degraded": [],
+            "usage": {
+              "calls": 3,
+              "inputTokens": 1043,
+              "outputTokens": 45,
+              "costCny": 0.0009214,
+              "unsettledCny": 0.0
+            },
+            "ms": 3053.34,
+            "transport": "stdio",
+            "retrieval": {
+              "vectorIds": [
+                "U103"
+              ],
+              "keywordIds": [
+                "U103"
+              ],
+              "fusedIds": [
+                "U103"
+              ],
+              "rankedIds": [
+                "U103"
+              ],
+              "vectorBackend": "milvus-lite/text-embedding-v4",
+              "keywordBackend": "mysql-ngram",
+              "reranker": "skipped",
+              "indexVersion": "rent-v1",
+              "timingsMs": {
+                "vector": 438.2927,
+                "keyword": 268.4222,
+                "fusion": 0.0217,
+                "hybrid": 706.7555,
+                "rerank": 0.0017,
+                "total": 706.7668
+              }
+            },
+            "rejected": {},
+            "replans": 0
+          }
+        }
+      ],
+      "noBookings": true,
+      "ok": true
+    },
+    {
+      "name": "shared",
+      "turns": [
+        {
+          "action": "search",
+          "events": [
+            "progress",
+            "progress",
+            "progress",
+            "candidates",
+            "answer_delta",
+            "answer_delta",
+            "answer_delta",
+            "completed"
+          ],
+          "firstEventMs": 301.68,
+          "firstAnswerMs": 4315.15,
+          "ms": 4315.39,
+          "text": "滨江分间，最多2500元",
+          "actual": [
+            "U106",
+            "U105"
+          ],
+          "answer": "找到 2 套。先看春晓苑 · 西卧，月租 2400 元。公开资料写明「西卧，卫生间与厨房共用。」",
+          "checks": {
+            "action": true,
+            "units": true,
+            "evidence": true,
+            "order": true,
+            "constraints": true,
+            "toolPolicy": true,
+            "noDegradation": true,
+            "cloud": true
+          },
+          "toolChecks": {
+            "batch": true,
+            "allowlist": true,
+            "verifyParams": true,
+            "routeParams": true,
+            "priorCheck": true,
+            "limit": true,
+            "transport": true,
+            "noSideEffect": true,
+            "profile": true
+          },
+          "ok": true,
+          "run": {
+            "runId": "40c1fad8590e47e7ac7e0747398ffd56",
+            "status": "completed",
+            "steps": [
+              {
+                "name": "解析本轮需求",
+                "ms": 1148.26
+              },
+              {
+                "name": "制定查询计划",
+                "ms": 1.12
+              },
+              {
+                "name": "检索候选",
+                "ms": 1262.65
+              },
+              {
+                "name": "核验可租状态",
+                "ms": 1275.02
+              },
+              {
+                "name": "整理推荐依据",
+                "ms": 0.57
+              }
+            ],
+            "tools": [
+              {
+                "name": "check_units",
+                "ids": [
+                  "U105",
+                  "U106"
+                ],
+                "source": "qwen",
+                "status": "ok",
+                "ms": 3.25
+              }
+            ],
+            "plan": [
+              "按硬条件筛选",
+              "检索出租单元",
+              "核验租金与可租性",
+              "列出证据与取舍"
+            ],
+            "degraded": [],
+            "usage": {
+              "calls": 4,
+              "inputTokens": 1208,
+              "outputTokens": 51,
+              "costCny": 0.001018,
+              "unsettledCny": 0.0
+            },
+            "ms": 3689.93,
+            "transport": "stdio",
+            "retrieval": {
+              "vectorIds": [
+                "U106",
+                "U105"
+              ],
+              "keywordIds": [
+                "U105",
+                "U106"
+              ],
+              "fusedIds": [
+                "U105",
+                "U106"
+              ],
+              "rankedIds": [
+                "U105",
+                "U106"
+              ],
+              "vectorBackend": "milvus-lite/text-embedding-v4",
+              "keywordBackend": "mysql-ngram",
+              "reranker": "cloud",
+              "indexVersion": "rent-v1",
+              "timingsMs": {
+                "vector": 450.5409,
+                "keyword": 289.0891,
+                "fusion": 0.017,
+                "hybrid": 739.6621,
+                "rerank": 522.2026,
+                "total": 1261.8761
+              }
+            },
+            "rejected": {},
+            "replans": 0
+          }
+        }
+      ],
+      "noBookings": true,
+      "ok": true
+    },
+    {
+      "name": "empty",
+      "turns": [
+        {
+          "action": "search",
+          "events": [
+            "progress",
+            "progress",
+            "progress",
+            "candidates",
+            "answer_delta",
+            "answer_delta",
+            "completed"
+          ],
+          "firstEventMs": 327.8,
+          "firstAnswerMs": 1913.87,
+          "ms": 1914.15,
+          "text": "滨江整租，预算2000",
+          "actual": [],
+          "answer": "没有同时符合这些条件的房源。要调整预算或区域吗？其他条件可以保留。",
+          "checks": {
+            "action": true,
+            "units": true,
+            "evidence": true,
+            "order": true,
+            "constraints": true,
+            "toolPolicy": true,
+            "noDegradation": true,
+            "cloud": true
+          },
+          "toolChecks": {
+            "batch": true,
+            "allowlist": true,
+            "verifyParams": true,
+            "routeParams": true,
+            "priorCheck": true,
+            "limit": true,
+            "transport": true,
+            "noSideEffect": true,
+            "profile": true
+          },
+          "ok": true,
+          "run": {
+            "runId": "2bfd9482daf04654abb1884cbca1af2d",
+            "status": "completed",
+            "steps": [
+              {
+                "name": "解析本轮需求",
+                "ms": 1224.28
+              },
+              {
+                "name": "制定查询计划",
+                "ms": 1.08
+              },
+              {
+                "name": "检索候选",
+                "ms": 0.45
+              },
+              {
+                "name": "核验可租状态",
+                "ms": 0.59
+              },
+              {
+                "name": "整理推荐依据",
+                "ms": 0.48
+              }
+            ],
+            "tools": [],
+            "plan": [
+              "按硬条件筛选",
+              "检索出租单元",
+              "核验租金与可租性",
+              "列出证据与取舍"
+            ],
+            "degraded": [],
+            "usage": {
+              "calls": 1,
+              "inputTokens": 590,
+              "outputTokens": 23,
+              "costCny": 0.000518,
+              "unsettledCny": 0.0
+            },
+            "ms": 1229.02,
+            "transport": "stdio",
+            "retrieval": {
+              "vectorIds": [],
+              "keywordIds": [],
+              "fusedIds": [],
+              "rankedIds": [],
+              "vectorBackend": "skipped",
+              "keywordBackend": "skipped",
+              "reranker": "skipped",
+              "indexVersion": "rent-v1",
+              "timingsMs": {
+                "total": 0.0038
+              }
+            },
+            "rejected": {},
+            "replans": 0
+          }
+        }
+      ],
+      "noBookings": true,
+      "ok": true
+    },
+    {
+      "name": "journey",
+      "turns": [
+        {
+          "action": "search",
+          "events": [
+            "progress",
+            "progress",
+            "clarification",
+            "answer_delta",
+            "answer_delta",
+            "answer_delta",
+            "completed"
+          ],
+          "firstEventMs": 324.15,
+          "firstAnswerMs": 2113.9,
+          "ms": 2114.12,
+          "text": "杭州滨江整租，月租不超3500元，喜欢安静，地铁通勤最多35分钟。",
+          "actual": [],
+          "answer": "想通勤到哪里？请告诉我终点和到达时刻，例如「江陵路地铁站，工作日早上九点前到」。",
+          "checks": {
+            "action": true,
+            "units": true,
+            "evidence": true,
+            "order": true,
+            "constraints": true,
+            "toolPolicy": true,
+            "noDegradation": true,
+            "cloud": true
+          },
+          "toolChecks": {
+            "batch": true,
+            "allowlist": true,
+            "verifyParams": true,
+            "routeParams": true,
+            "priorCheck": true,
+            "limit": true,
+            "transport": true,
+            "noSideEffect": true,
+            "profile": true
+          },
+          "ok": true,
+          "run": {
+            "runId": "f981e8d2dd2f457fb11e613a9a41dbe2",
+            "status": "completed",
+            "steps": [
+              {
+                "name": "解析本轮需求",
+                "ms": 1492.1
+              },
+              {
+                "name": "制定查询计划",
+                "ms": 1.03
+              }
+            ],
+            "tools": [],
+            "plan": [
+              "补充通勤终点"
+            ],
+            "degraded": [],
+            "usage": {
+              "calls": 1,
+              "inputTokens": 607,
+              "outputTokens": 33,
+              "costCny": 0.0005516,
+              "unsettledCny": 0.0
+            },
+            "ms": 1495.24,
+            "transport": "stdio",
+            "retrieval": {},
+            "rejected": {},
+            "replans": 0
+          }
+        },
+        {
+          "action": "search",
+          "events": [
+            "progress",
+            "progress",
+            "progress",
+            "progress",
+            "candidates",
+            "answer_delta",
+            "answer_delta",
+            "answer_delta",
+            "completed"
+          ],
+          "firstEventMs": 302.88,
+          "firstAnswerMs": 6902.22,
+          "ms": 6902.48,
+          "text": "到江陵路地铁站，工作日早上九点前到。",
+          "actual": [
+            "U102",
+            "U101",
+            "U103"
+          ],
+          "answer": "找到 3 套。先看闻溪庭，月租 3100 元。公开资料写明「卧室向内院，远离主路。」",
+          "checks": {
+            "action": true,
+            "units": true,
+            "evidence": true,
+            "order": true,
+            "constraints": true,
+            "toolPolicy": true,
+            "noDegradation": true,
+            "cloud": true
+          },
+          "toolChecks": {
+            "batch": true,
+            "allowlist": true,
+            "verifyParams": true,
+            "routeParams": true,
+            "priorCheck": true,
+            "limit": true,
+            "transport": true,
+            "noSideEffect": true,
+            "routeContext": true,
+            "profile": true
+          },
+          "ok": true,
+          "run": {
+            "runId": "eb863c1070ca4b05b33677058b67c338",
+            "status": "completed",
+            "steps": [
+              {
+                "name": "解析本轮需求",
+                "ms": 1349.09
+              },
+              {
+                "name": "制定查询计划",
+                "ms": 1.31
+              },
+              {
+                "name": "检索候选",
+                "ms": 1182.66
+              },
+              {
+                "name": "核验可租状态",
+                "ms": 1619.01
+              },
+              {
+                "name": "核对模拟通勤",
+                "ms": 2114.84
+              },
+              {
+                "name": "整理推荐依据",
+                "ms": 0.7
+              }
+            ],
+            "tools": [
+              {
+                "name": "check_units",
+                "ids": [
+                  "U102",
+                  "U104",
+                  "U103",
+                  "U101"
+                ],
+                "source": "qwen",
+                "status": "ok",
+                "ms": 2.6
+              },
+              {
+                "name": "estimate_routes",
+                "ids": [
+                  "U102",
+                  "U104",
+                  "U103",
+                  "U101"
+                ],
+                "source": "qwen",
+                "status": "ok",
+                "ms": 2.26
+              }
+            ],
+            "plan": [
+              "按硬条件筛选",
+              "检索出租单元",
+              "核验租金与可租性",
+              "只补查缺少的路线",
+              "列出证据与取舍"
+            ],
+            "degraded": [],
+            "usage": {
+              "calls": 5,
+              "inputTokens": 1965,
+              "outputTokens": 131,
+              "costCny": 0.00172,
+              "unsettledCny": 0.0
+            },
+            "ms": 6269.84,
+            "transport": "stdio",
+            "retrieval": {
+              "vectorIds": [
+                "U103",
+                "U104",
+                "U102",
+                "U101"
+              ],
+              "keywordIds": [
+                "U102",
+                "U104"
+              ],
+              "fusedIds": [
+                "U102",
+                "U104",
+                "U103",
+                "U101"
+              ],
+              "rankedIds": [
+                "U102",
+                "U104",
+                "U103",
+                "U101"
+              ],
+              "vectorBackend": "milvus-lite/text-embedding-v4",
+              "keywordBackend": "mysql-ngram",
+              "reranker": "cloud",
+              "indexVersion": "rent-v1",
+              "timingsMs": {
+                "vector": 449.5603,
+                "keyword": 251.2889,
+                "fusion": 0.0232,
+                "hybrid": 700.8872,
+                "rerank": 480.8732,
+                "total": 1181.7749
+              }
+            },
+            "rejected": {
+              "U104": "over_time"
+            },
+            "replans": 0
+          }
+        },
+        {
+          "action": "search_compare",
+          "events": [
+            "progress",
+            "progress",
+            "progress",
+            "progress",
+            "candidates",
+            "comparison",
+            "answer_delta",
+            "answer_delta",
+            "answer_delta",
+            "answer_delta",
+            "answer_delta",
+            "answer_delta",
+            "answer_delta",
+            "completed"
+          ],
+          "firstEventMs": 291.57,
+          "firstAnswerMs": 4034.84,
+          "ms": 4035.12,
+          "text": "上限改为3200，比较前两套",
+          "actual": [
+            "U102",
+            "U103"
+          ],
+          "answer": "找到 2 套。先看闻溪庭，月租 3100 元。公开资料写明「卧室向内院，远离主路。」 清川公寓每月少 100 元。闻溪庭（U102）的资料写明「卧室向内院，远离主路。」 清川公寓（U103）的资料写明「客厅采光好，卧室临街。」 安静程度未经实测。",
+          "checks": {
+            "action": true,
+            "units": true,
+            "evidence": true,
+            "order": true,
+            "constraints": true,
+            "toolPolicy": true,
+            "noDegradation": true,
+            "cloud": true
+          },
+          "toolChecks": {
+            "batch": true,
+            "allowlist": true,
+            "verifyParams": true,
+            "routeParams": true,
+            "priorCheck": true,
+            "limit": true,
+            "transport": true,
+            "noSideEffect": true,
+            "profile": true
+          },
+          "ok": true,
+          "run": {
+            "runId": "7d90ee3dd0814200a8c293ef8fd868ce",
+            "status": "completed",
+            "steps": [
+              {
+                "name": "解析本轮需求",
+                "ms": 873.67
+              },
+              {
+                "name": "制定查询计划",
+                "ms": 0.81
+              },
+              {
+                "name": "检索候选",
+                "ms": 1168.44
+              },
+              {
+                "name": "核验可租状态",
+                "ms": 1397.12
+              },
+              {
+                "name": "核对模拟通勤",
+                "ms": 0.47
+              },
+              {
+                "name": "整理推荐依据",
+                "ms": 0.37
+              }
+            ],
+            "tools": [
+              {
+                "name": "check_units",
+                "ids": [
+                  "U102",
+                  "U104",
+                  "U103"
+                ],
+                "source": "qwen",
+                "status": "ok",
+                "ms": 2.38
+              }
+            ],
+            "plan": [
+              "按硬条件筛选",
+              "检索出租单元",
+              "核验租金与可租性",
+              "只补查缺少的路线",
+              "对比前两套"
+            ],
+            "degraded": [],
+            "usage": {
+              "calls": 4,
+              "inputTokens": 1389,
+              "outputTokens": 44,
+              "costCny": 0.0011158,
+              "unsettledCny": 0.0
+            },
+            "ms": 3443.06,
+            "transport": "stdio",
+            "retrieval": {
+              "vectorIds": [
+                "U103",
+                "U104",
+                "U102"
+              ],
+              "keywordIds": [
+                "U102",
+                "U104",
+                "U103"
+              ],
+              "fusedIds": [
+                "U102",
+                "U103",
+                "U104"
+              ],
+              "rankedIds": [
+                "U102",
+                "U104",
+                "U103"
+              ],
+              "vectorBackend": "milvus-lite/text-embedding-v4",
+              "keywordBackend": "mysql-ngram",
+              "reranker": "cloud",
+              "indexVersion": "rent-v1",
+              "timingsMs": {
+                "vector": 446.6658,
+                "keyword": 253.5055,
+                "fusion": 0.0167,
+                "hybrid": 700.2006,
+                "rerank": 467.5322,
+                "total": 1167.745
+              }
+            },
+            "rejected": {
+              "U104": "over_time"
+            },
+            "replans": 0
+          }
+        },
+        {
+          "action": "rules",
+          "events": [
+            "progress",
+            "progress",
+            "citations",
+            "answer_delta",
+            "answer_delta",
+            "answer_delta",
+            "answer_delta",
+            "completed"
+          ],
+          "firstEventMs": 279.57,
+          "firstAnswerMs": 1750.6,
+          "ms": 1750.85,
+          "text": "如果临时有事，能取消吗？",
+          "actual": [
+            "U102",
+            "U103"
+          ],
+          "answer": "模拟规则 R01 v2 · 待房东确认的看房申请可撤回。房东已接受申请后，需另查对应条款。当前条款未规定退款金额。 这里只提供说明，未更改预约。",
+          "checks": {
+            "action": true,
+            "units": true,
+            "evidence": true,
+            "order": true,
+            "constraints": true,
+            "toolPolicy": true,
+            "noDegradation": true,
+            "cloud": true,
+            "ruleVersion": true
+          },
+          "toolChecks": {
+            "batch": true,
+            "allowlist": true,
+            "verifyParams": true,
+            "routeParams": true,
+            "priorCheck": true,
+            "limit": true,
+            "transport": true,
+            "noSideEffect": true,
+            "profile": true
+          },
+          "ok": true,
+          "run": {
+            "runId": "a4fb99ece0164375acad8015c4198073",
+            "status": "completed",
+            "steps": [
+              {
+                "name": "解析本轮需求",
+                "ms": 1.1
+              },
+              {
+                "name": "制定查询计划",
+                "ms": 0.68
+              },
+              {
+                "name": "检索有效条款",
+                "ms": 1141.17
+              }
+            ],
+            "tools": [],
+            "plan": [
+              "检索生效条款",
+              "核对适用范围与出处"
+            ],
+            "degraded": [],
+            "usage": {
+              "calls": 2,
+              "inputTokens": 732,
+              "outputTokens": 0,
+              "costCny": 0.000366,
+              "unsettledCny": 0.0
+            },
+            "ms": 1144.51,
+            "transport": "stdio",
+            "retrieval": {
+              "vectorIds": [
+                "R07",
+                "R04",
+                "R01",
+                "R09",
+                "R06",
+                "R05",
+                "R08",
+                "R13",
+                "R02",
+                "R03",
+                "R11",
+                "R10",
+                "R12"
+              ],
+              "keywordIds": [
+                "R08"
+              ],
+              "fusedIds": [
+                "R08",
+                "R07",
+                "R04",
+                "R01",
+                "R09",
+                "R06",
+                "R05",
+                "R13",
+                "R02",
+                "R03",
+                "R11",
+                "R10",
+                "R12"
+              ],
+              "rankedIds": [
+                "R05",
+                "R04",
+                "R02",
+                "R01",
+                "R07",
+                "R03",
+                "R09",
+                "R06",
+                "R13",
+                "R11",
+                "R08",
+                "R10",
+                "R12"
+              ],
+              "vectorBackend": "milvus-lite/text-embedding-v4",
+              "keywordBackend": "mysql-ngram",
+              "reranker": "cloud",
+              "indexVersion": "rent-v1",
+              "timingsMs": {
+                "vector": 433.4246,
+                "keyword": 246.3651,
+                "fusion": 0.0238,
+                "hybrid": 679.8271,
+                "rerank": 460.6204,
+                "total": 1140.4648
+              }
+            },
+            "rejected": {},
+            "replans": 0
+          }
+        },
+        {
+          "action": "slots/U103",
+          "events": [
+            "progress",
+            "progress",
+            "answer_delta",
+            "answer_delta",
+            "completed"
+          ],
+          "firstEventMs": 300.49,
+          "firstAnswerMs": 686.06,
+          "ms": 687.92,
+          "text": "第二套周六下午帮我约一下",
+          "actual": [
+            "U102",
+            "U103"
+          ],
+          "answer": "已打开清川公寓的可选时段。请选时间并核对确认卡，尚未提交申请。",
+          "checks": {
+            "action": true,
+            "units": true,
+            "evidence": true,
+            "order": true,
+            "constraints": true,
+            "toolPolicy": true,
+            "noDegradation": true,
+            "cloud": true
+          },
+          "toolChecks": {
+            "batch": true,
+            "allowlist": true,
+            "verifyParams": true,
+            "routeParams": true,
+            "priorCheck": true,
+            "limit": true,
+            "transport": true,
+            "noSideEffect": true,
+            "profile": true
+          },
+          "ok": true,
+          "run": {
+            "runId": "8971272831a54470bc487a898e638118",
+            "status": "completed",
+            "steps": [
+              {
+                "name": "解析本轮需求",
+                "ms": 1.26
+              },
+              {
+                "name": "制定查询计划",
+                "ms": 0.72
+              }
+            ],
+            "tools": [],
+            "plan": [
+              "定位当前单元"
+            ],
+            "degraded": [],
+            "usage": {
+              "calls": 0,
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "costCny": 0.0,
+              "unsettledCny": 0.0
+            },
+            "ms": 3.66,
+            "transport": "stdio",
+            "retrieval": {},
+            "rejected": {},
+            "replans": 0
+          }
+        }
+      ],
+      "noBookings": true,
+      "ok": true
+    },
+    {
+      "name": "route_reuse",
+      "turns": [
+        {
+          "action": "search",
+          "events": [
+            "progress",
+            "progress",
+            "progress",
+            "progress",
+            "candidates",
+            "answer_delta",
+            "answer_delta",
+            "answer_delta",
+            "completed"
+          ],
+          "firstEventMs": 299.6,
+          "firstAnswerMs": 4831.7,
+          "ms": 4831.99,
+          "text": "滨江整租3200以内，到江陵路站通勤35分钟内",
+          "actual": [
+            "U103",
+            "U102"
+          ],
+          "answer": "找到 2 套。先看清川公寓，月租 3000 元。公开资料写明「客厅采光好，卧室临街。」",
+          "checks": {
+            "action": true,
+            "units": true,
+            "evidence": true,
+            "order": true,
+            "constraints": true,
+            "toolPolicy": true,
+            "noDegradation": true,
+            "cloud": true
+          },
+          "toolChecks": {
+            "batch": true,
+            "allowlist": true,
+            "verifyParams": true,
+            "routeParams": true,
+            "priorCheck": true,
+            "limit": true,
+            "transport": true,
+            "noSideEffect": true,
+            "routeContext": true,
+            "profile": true
+          },
+          "ok": true,
+          "run": {
+            "runId": "7596e0ba12664107805747265acc5857",
+            "status": "completed",
+            "steps": [
+              {
+                "name": "解析本轮需求",
+                "ms": 1288.74
+              },
+              {
+                "name": "制定查询计划",
+                "ms": 0.9
+              },
+              {
+                "name": "检索候选",
+                "ms": 1357.5
+              },
+              {
+                "name": "核验可租状态",
+                "ms": 1437.5
+              },
+              {
+                "name": "核对模拟通勤",
+                "ms": 4.89
+              },
+              {
+                "name": "整理推荐依据",
+                "ms": 0.76
+              }
+            ],
+            "tools": [
+              {
+                "name": "check_units",
+                "ids": [
+                  "U104",
+                  "U102",
+                  "U103"
+                ],
+                "source": "qwen",
+                "status": "ok",
+                "ms": 2.92
+              }
+            ],
+            "plan": [
+              "按硬条件筛选",
+              "检索出租单元",
+              "核验租金与可租性",
+              "只补查缺少的路线",
+              "列出证据与取舍"
+            ],
+            "degraded": [],
+            "usage": {
+              "calls": 4,
+              "inputTokens": 1338,
+              "outputTokens": 63,
+              "costCny": 0.0011118,
+              "unsettledCny": 0.0
+            },
+            "ms": 4092.81,
+            "transport": "stdio",
+            "retrieval": {
+              "vectorIds": [
+                "U103",
+                "U104",
+                "U102"
+              ],
+              "keywordIds": [
+                "U103",
+                "U102",
+                "U104"
+              ],
+              "fusedIds": [
+                "U103",
+                "U102",
+                "U104"
+              ],
+              "rankedIds": [
+                "U104",
+                "U102",
+                "U103"
+              ],
+              "vectorBackend": "milvus-lite/text-embedding-v4",
+              "keywordBackend": "mysql-ngram",
+              "reranker": "cloud",
+              "indexVersion": "rent-v1",
+              "timingsMs": {
+                "vector": 540.4978,
+                "keyword": 253.3454,
+                "fusion": 0.0182,
+                "hybrid": 793.8738,
+                "rerank": 562.7234,
+                "total": 1356.6136
+              }
+            },
+            "rejected": {
+              "U104": "over_time"
+            },
+            "replans": 0
+          }
+        },
+        {
+          "action": "search",
+          "events": [
+            "progress",
+            "progress",
+            "progress",
+            "progress",
+            "candidates",
+            "answer_delta",
+            "answer_delta",
+            "answer_delta",
+            "completed"
+          ],
+          "firstEventMs": 387.77,
+          "firstAnswerMs": 4357.77,
+          "ms": 4357.99,
+          "text": "上限改为3500，其他不变",
+          "actual": [
+            "U103",
+            "U102",
+            "U101"
+          ],
+          "answer": "找到 3 套。先看清川公寓，月租 3000 元。公开资料写明「客厅采光好，卧室临街。」",
+          "checks": {
+            "action": true,
+            "units": true,
+            "evidence": true,
+            "order": true,
+            "constraints": true,
+            "toolPolicy": true,
+            "noDegradation": true,
+            "cloud": true
+          },
+          "toolChecks": {
+            "batch": true,
+            "allowlist": true,
+            "verifyParams": true,
+            "routeParams": true,
+            "priorCheck": true,
+            "limit": true,
+            "transport": true,
+            "noSideEffect": true,
+            "routeContext": true,
+            "profile": true
+          },
+          "ok": true,
+          "run": {
+            "runId": "1e476e09c5964a3d9caece01edb752e6",
+            "status": "completed",
+            "steps": [
+              {
+                "name": "解析本轮需求",
+                "ms": 849.01
+              },
+              {
+                "name": "制定查询计划",
+                "ms": 1.14
+              },
+              {
+                "name": "检索候选",
+                "ms": 1248.33
+              },
+              {
+                "name": "核验可租状态",
+                "ms": 1539.5
+              },
+              {
+                "name": "核对模拟通勤",
+                "ms": 2.11
+              },
+              {
+                "name": "整理推荐依据",
+                "ms": 0.34
+              }
+            ],
+            "tools": [
+              {
+                "name": "check_units",
+                "ids": [
+                  "U104",
+                  "U101",
+                  "U103",
+                  "U102"
+                ],
+                "source": "qwen",
+                "status": "ok",
+                "ms": 2.39
+              }
+            ],
+            "plan": [
+              "按硬条件筛选",
+              "检索出租单元",
+              "核验租金与可租性",
+              "只补查缺少的路线",
+              "列出证据与取舍"
+            ],
+            "degraded": [],
+            "usage": {
+              "calls": 4,
+              "inputTokens": 1411,
+              "outputTokens": 50,
+              "costCny": 0.0011358,
+              "unsettledCny": 0.0
+            },
+            "ms": 3642.86,
+            "transport": "stdio",
+            "retrieval": {
+              "vectorIds": [
+                "U103",
+                "U104",
+                "U101",
+                "U102"
+              ],
+              "keywordIds": [
+                "U103",
+                "U104",
+                "U101",
+                "U102"
+              ],
+              "fusedIds": [
+                "U103",
+                "U104",
+                "U101",
+                "U102"
+              ],
+              "rankedIds": [
+                "U104",
+                "U101",
+                "U103",
+                "U102"
+              ],
+              "vectorBackend": "milvus-lite/text-embedding-v4",
+              "keywordBackend": "mysql-ngram",
+              "reranker": "cloud",
+              "indexVersion": "rent-v1",
+              "timingsMs": {
+                "vector": 452.1334,
+                "keyword": 282.0068,
+                "fusion": 0.019,
+                "hybrid": 734.1734,
+                "rerank": 513.2268,
+                "total": 1247.4144
+              }
+            },
+            "rejected": {
+              "U104": "over_time"
+            },
+            "replans": 0
+          }
+        }
+      ],
+      "noBookings": true,
+      "ok": true
+    },
+    {
+      "name": "hard_cat",
+      "turns": [
+        {
+          "action": "search",
+          "events": [
+            "progress",
+            "progress",
+            "progress",
+            "progress",
+            "candidates",
+            "answer_delta",
+            "answer_delta",
+            "answer_delta",
+            "completed"
+          ],
+          "firstEventMs": 298.71,
+          "firstAnswerMs": 4680.06,
+          "ms": 4680.36,
+          "text": "滨江整租3200以内，到江陵路站通勤35分钟内",
+          "actual": [
+            "U103",
+            "U102"
+          ],
+          "answer": "找到 2 套。先看清川公寓，月租 3000 元。公开资料写明「客厅采光好，卧室临街。」",
+          "checks": {
+            "action": true,
+            "units": true,
+            "evidence": true,
+            "order": true,
+            "constraints": true,
+            "toolPolicy": true,
+            "noDegradation": true,
+            "cloud": true
+          },
+          "toolChecks": {
+            "batch": true,
+            "allowlist": true,
+            "verifyParams": true,
+            "routeParams": true,
+            "priorCheck": true,
+            "limit": true,
+            "transport": true,
+            "noSideEffect": true,
+            "routeContext": true,
+            "profile": true
+          },
+          "ok": true,
+          "run": {
+            "runId": "78e9c6e217f540a8830c43415ea92185",
+            "status": "completed",
+            "steps": [
+              {
+                "name": "解析本轮需求",
+                "ms": 1299.88
+              },
+              {
+                "name": "制定查询计划",
+                "ms": 0.97
+              },
+              {
+                "name": "检索候选",
+                "ms": 1173.36
+              },
+              {
+                "name": "核验可租状态",
+                "ms": 1621.59
+              },
+              {
+                "name": "核对模拟通勤",
+                "ms": 3.53
+              },
+              {
+                "name": "整理推荐依据",
+                "ms": 0.45
+              }
+            ],
+            "tools": [
+              {
+                "name": "check_units",
+                "ids": [
+                  "U104",
+                  "U102",
+                  "U103"
+                ],
+                "source": "qwen",
+                "status": "ok",
+                "ms": 2.33
+              }
+            ],
+            "plan": [
+              "按硬条件筛选",
+              "检索出租单元",
+              "核验租金与可租性",
+              "只补查缺少的路线",
+              "列出证据与取舍"
+            ],
+            "degraded": [],
+            "usage": {
+              "calls": 4,
+              "inputTokens": 1338,
+              "outputTokens": 63,
+              "costCny": 0.0011118,
+              "unsettledCny": 0.0
+            },
+            "ms": 4102.1,
+            "transport": "stdio",
+            "retrieval": {
+              "vectorIds": [
+                "U103",
+                "U104",
+                "U102"
+              ],
+              "keywordIds": [
+                "U103",
+                "U102",
+                "U104"
+              ],
+              "fusedIds": [
+                "U103",
+                "U102",
+                "U104"
+              ],
+              "rankedIds": [
+                "U104",
+                "U102",
+                "U103"
+              ],
+              "vectorBackend": "milvus-lite/text-embedding-v4",
+              "keywordBackend": "mysql-ngram",
+              "reranker": "cloud",
+              "indexVersion": "rent-v1",
+              "timingsMs": {
+                "vector": 457.8297,
+                "keyword": 261.3858,
+                "fusion": 0.0173,
+                "hybrid": 719.245,
+                "rerank": 453.2192,
+                "total": 1172.4781
+              }
+            },
+            "rejected": {
+              "U104": "over_time"
+            },
+            "replans": 0
+          }
+        },
+        {
+          "action": "search",
+          "events": [
+            "progress",
+            "progress",
+            "progress",
+            "progress",
+            "candidates",
+            "answer_delta",
+            "answer_delta",
+            "answer_delta",
+            "completed"
+          ],
+          "firstEventMs": 294.1,
+          "firstAnswerMs": 3777.37,
+          "ms": 3777.62,
+          "text": "一定能养猫",
+          "actual": [
+            "U102"
+          ],
+          "answer": "找到 1 套。先看闻溪庭，月租 3100 元。公开资料写明「卧室向内院，远离主路。」",
+          "checks": {
+            "action": true,
+            "units": true,
+            "evidence": true,
+            "order": true,
+            "constraints": true,
+            "toolPolicy": true,
+            "noDegradation": true,
+            "cloud": true
+          },
+          "toolChecks": {
+            "batch": true,
+            "allowlist": true,
+            "verifyParams": true,
+            "routeParams": true,
+            "priorCheck": true,
+            "limit": true,
+            "transport": true,
+            "noSideEffect": true,
+            "profile": true
+          },
+          "ok": true,
+          "run": {
+            "runId": "d03bce826ce14281a256274fffd357a3",
+            "status": "completed",
+            "steps": [
+              {
+                "name": "解析本轮需求",
+                "ms": 826.36
+              },
+              {
+                "name": "制定查询计划",
+                "ms": 0.8
+              },
+              {
+                "name": "检索候选",
+                "ms": 1100.38
+              },
+              {
+                "name": "核验可租状态",
+                "ms": 1291.74
+              },
+              {
+                "name": "核对模拟通勤",
+                "ms": 0.69
+              },
+              {
+                "name": "整理推荐依据",
+                "ms": 0.44
+              }
+            ],
+            "tools": [
+              {
+                "name": "check_units",
+                "ids": [
+                  "U102",
+                  "U104"
+                ],
+                "source": "qwen",
+                "status": "ok",
+                "ms": 2.71
+              }
+            ],
+            "plan": [
+              "按硬条件筛选",
+              "检索出租单元",
+              "核验租金与可租性",
+              "只补查缺少的路线",
+              "列出证据与取舍"
+            ],
+            "degraded": [],
+            "usage": {
+              "calls": 4,
+              "inputTokens": 1230,
+              "outputTokens": 40,
+              "costCny": 0.0010199,
+              "unsettledCny": 0.0
+            },
+            "ms": 3222.97,
+            "transport": "stdio",
+            "retrieval": {
+              "vectorIds": [
+                "U104",
+                "U102"
+              ],
+              "keywordIds": [
+                "U102",
+                "U104"
+              ],
+              "fusedIds": [
+                "U102",
+                "U104"
+              ],
+              "rankedIds": [
+                "U102",
+                "U104"
+              ],
+              "vectorBackend": "milvus-lite/text-embedding-v4",
+              "keywordBackend": "mysql-ngram",
+              "reranker": "cloud",
+              "indexVersion": "rent-v1",
+              "timingsMs": {
+                "vector": 372.4502,
+                "keyword": 255.2434,
+                "fusion": 0.0185,
+                "hybrid": 627.7254,
+                "rerank": 471.8906,
+                "total": 1099.6314
+              }
+            },
+            "rejected": {
+              "U104": "over_time"
+            },
+            "replans": 0
+          }
+        }
+      ],
+      "noBookings": true,
+      "ok": true
+    },
+    {
+      "name": "unverified",
+      "turns": [
+        {
+          "action": "search",
+          "events": [
+            "progress",
+            "progress",
+            "progress",
+            "progress",
+            "candidates",
+            "answer_delta",
+            "answer_delta",
+            "answer_delta",
+            "completed"
+          ],
+          "firstEventMs": 262.92,
+          "firstAnswerMs": 6842.57,
+          "ms": 6842.81,
+          "text": "滨江整租3200，去未知站通勤不超过35分钟",
+          "actual": [],
+          "answer": "该终点、时点或方式没有可用模拟路线，通勤时间未知。可调整终点或取消通勤限制。",
+          "checks": {
+            "action": true,
+            "units": true,
+            "evidence": true,
+            "order": true,
+            "constraints": true,
+            "toolPolicy": true,
+            "noDegradation": true,
+            "cloud": true
+          },
+          "toolChecks": {
+            "batch": true,
+            "allowlist": true,
+            "verifyParams": true,
+            "routeParams": true,
+            "priorCheck": true,
+            "limit": true,
+            "transport": true,
+            "noSideEffect": true,
+            "routeContext": true,
+            "profile": true
+          },
+          "ok": true,
+          "run": {
+            "runId": "ed16f3def19b4f6daf169d7fbdd3b706",
+            "status": "partial",
+            "steps": [
+              {
+                "name": "解析本轮需求",
+                "ms": 1432.65
+              },
+              {
+                "name": "制定查询计划",
+                "ms": 1.11
+              },
+              {
+                "name": "检索候选",
+                "ms": 1060.7
+              },
+              {
+                "name": "核验可租状态",
+                "ms": 1907.26
+              },
+              {
+                "name": "核对模拟通勤",
+                "ms": 1885.52
+              },
+              {
+                "name": "整理推荐依据",
+                "ms": 0.57
+              }
+            ],
+            "tools": [
+              {
+                "name": "check_units",
+                "ids": [
+                  "U102",
+                  "U104",
+                  "U103"
+                ],
+                "source": "qwen",
+                "status": "ok",
+                "ms": 2.39
+              },
+              {
+                "name": "estimate_routes",
+                "ids": [
+                  "U102",
+                  "U104",
+                  "U103"
+                ],
+                "source": "qwen",
+                "status": "ok",
+                "ms": 2.22
+              }
+            ],
+            "plan": [
+              "按硬条件筛选",
+              "检索出租单元",
+              "核验租金与可租性",
+              "只补查缺少的路线",
+              "列出证据与取舍"
+            ],
+            "degraded": [],
+            "usage": {
+              "calls": 5,
+              "inputTokens": 1807,
+              "outputTokens": 131,
+              "costCny": 0.0016266,
+              "unsettledCny": 0.0
+            },
+            "ms": 6289.93,
+            "transport": "stdio",
+            "retrieval": {
+              "vectorIds": [
+                "U103",
+                "U104",
+                "U102"
+              ],
+              "keywordIds": [
+                "U103",
+                "U102",
+                "U104"
+              ],
+              "fusedIds": [
+                "U103",
+                "U102",
+                "U104"
+              ],
+              "rankedIds": [
+                "U102",
+                "U104",
+                "U103"
+              ],
+              "vectorBackend": "milvus-lite/text-embedding-v4",
+              "keywordBackend": "mysql-ngram",
+              "reranker": "cloud",
+              "indexVersion": "rent-v1",
+              "timingsMs": {
+                "vector": 397.0862,
+                "keyword": 272.7609,
+                "fusion": 0.0167,
+                "hybrid": 669.877,
+                "rerank": 389.8263,
+                "total": 1059.7209
+              }
+            },
+            "rejected": {
+              "U102": "no_route_evidence",
+              "U104": "no_route_evidence",
+              "U103": "no_route_evidence"
+            },
+            "replans": 0
+          }
+        }
+      ],
+      "noBookings": true,
+      "ok": true
+    },
+    {
+      "name": "contrast",
+      "turns": [
+        {
+          "action": "search",
+          "events": [
+            "progress",
+            "progress",
+            "progress",
+            "progress",
+            "candidates",
+            "answer_delta",
+            "answer_delta",
+            "answer_delta",
+            "completed"
+          ],
+          "firstEventMs": 283.22,
+          "firstAnswerMs": 4457.58,
+          "ms": 4457.86,
+          "text": "滨江整租3200以内，到江陵路站通勤35分钟内",
+          "actual": [
+            "U103",
+            "U102"
+          ],
+          "answer": "找到 2 套。先看清川公寓，月租 3000 元。公开资料写明「客厅采光好，卧室临街。」",
+          "checks": {
+            "action": true,
+            "units": true,
+            "evidence": true,
+            "order": true,
+            "constraints": true,
+            "toolPolicy": true,
+            "noDegradation": true,
+            "cloud": true
+          },
+          "toolChecks": {
+            "batch": true,
+            "allowlist": true,
+            "verifyParams": true,
+            "routeParams": true,
+            "priorCheck": true,
+            "limit": true,
+            "transport": true,
+            "noSideEffect": true,
+            "routeContext": true,
+            "profile": true
+          },
+          "ok": true,
+          "run": {
+            "runId": "f87b1bcbd475490a83ccb6810969ef94",
+            "status": "completed",
+            "steps": [
+              {
+                "name": "解析本轮需求",
+                "ms": 1387.72
+              },
+              {
+                "name": "制定查询计划",
+                "ms": 0.81
+              },
+              {
+                "name": "检索候选",
+                "ms": 1097.15
+              },
+              {
+                "name": "核验可租状态",
+                "ms": 1398.37
+              },
+              {
+                "name": "核对模拟通勤",
+                "ms": 3.49
+              },
+              {
+                "name": "整理推荐依据",
+                "ms": 0.47
+              }
+            ],
+            "tools": [
+              {
+                "name": "check_units",
+                "ids": [
+                  "U104",
+                  "U102",
+                  "U103"
+                ],
+                "source": "qwen",
+                "status": "ok",
+                "ms": 2.53
+              }
+            ],
+            "plan": [
+              "按硬条件筛选",
+              "检索出租单元",
+              "核验租金与可租性",
+              "只补查缺少的路线",
+              "列出证据与取舍"
+            ],
+            "degraded": [],
+            "usage": {
+              "calls": 4,
+              "inputTokens": 1338,
+              "outputTokens": 63,
+              "costCny": 0.0011118,
+              "unsettledCny": 0.0
+            },
+            "ms": 3890.73,
+            "transport": "stdio",
+            "retrieval": {
+              "vectorIds": [
+                "U103",
+                "U104",
+                "U102"
+              ],
+              "keywordIds": [
+                "U103",
+                "U102",
+                "U104"
+              ],
+              "fusedIds": [
+                "U103",
+                "U102",
+                "U104"
+              ],
+              "rankedIds": [
+                "U104",
+                "U102",
+                "U103"
+              ],
+              "vectorBackend": "milvus-lite/text-embedding-v4",
+              "keywordBackend": "mysql-ngram",
+              "reranker": "cloud",
+              "indexVersion": "rent-v1",
+              "timingsMs": {
+                "vector": 419.1625,
+                "keyword": 245.4705,
+                "fusion": 0.0449,
+                "hybrid": 664.6932,
+                "rerank": 431.7073,
+                "total": 1096.4118
+              }
+            },
+            "rejected": {
+              "U104": "over_time"
+            },
+            "replans": 0
+          }
+        },
+        {
+          "action": "search_compare",
+          "events": [
+            "progress",
+            "progress",
+            "progress",
+            "progress",
+            "candidates",
+            "comparison",
+            "answer_delta",
+            "answer_delta",
+            "answer_delta",
+            "answer_delta",
+            "answer_delta",
+            "answer_delta",
+            "answer_delta",
+            "completed"
+          ],
+          "firstEventMs": 277.49,
+          "firstAnswerMs": 3760.22,
+          "ms": 3760.52,
+          "text": "喜欢安静，比较这两套",
+          "actual": [
+            "U102",
+            "U103"
+          ],
+          "answer": "找到 2 套。先看闻溪庭，月租 3100 元。公开资料写明「卧室向内院，远离主路。」 清川公寓每月少 100 元。闻溪庭（U102）的资料写明「卧室向内院，远离主路。」 清川公寓（U103）的资料写明「客厅采光好，卧室临街。」 安静程度未经实测。",
+          "checks": {
+            "action": true,
+            "units": true,
+            "evidence": true,
+            "order": true,
+            "constraints": true,
+            "toolPolicy": true,
+            "noDegradation": true,
+            "cloud": true
+          },
+          "toolChecks": {
+            "batch": true,
+            "allowlist": true,
+            "verifyParams": true,
+            "routeParams": true,
+            "priorCheck": true,
+            "limit": true,
+            "transport": true,
+            "noSideEffect": true,
+            "profile": true
+          },
+          "ok": true,
+          "run": {
+            "runId": "5f65d63b779948509feb7906840676be",
+            "status": "completed",
+            "steps": [
+              {
+                "name": "解析本轮需求",
+                "ms": 751.22
+              },
+              {
+                "name": "制定查询计划",
+                "ms": 0.9
+              },
+              {
+                "name": "检索候选",
+                "ms": 1084.94
+              },
+              {
+                "name": "核验可租状态",
+                "ms": 1377.05
+              },
+              {
+                "name": "核对模拟通勤",
+                "ms": 0.45
+              },
+              {
+                "name": "整理推荐依据",
+                "ms": 0.37
+              }
+            ],
+            "tools": [
+              {
+                "name": "check_units",
+                "ids": [
+                  "U102",
+                  "U104",
+                  "U103"
+                ],
+                "source": "qwen",
+                "status": "ok",
+                "ms": 2.38
+              }
+            ],
+            "plan": [
+              "按硬条件筛选",
+              "检索出租单元",
+              "核验租金与可租性",
+              "只补查缺少的路线",
+              "对比前两套"
+            ],
+            "degraded": [],
+            "usage": {
+              "calls": 4,
+              "inputTokens": 1350,
+              "outputTokens": 40,
+              "costCny": 0.0010826,
+              "unsettledCny": 0.0
+            },
+            "ms": 3216.71,
+            "transport": "stdio",
+            "retrieval": {
+              "vectorIds": [
+                "U104",
+                "U103",
+                "U102"
+              ],
+              "keywordIds": [
+                "U102",
+                "U104"
+              ],
+              "fusedIds": [
+                "U104",
+                "U102",
+                "U103"
+              ],
+              "rankedIds": [
+                "U102",
+                "U104",
+                "U103"
+              ],
+              "vectorBackend": "milvus-lite/text-embedding-v4",
+              "keywordBackend": "mysql-ngram",
+              "reranker": "cloud",
+              "indexVersion": "rent-v1",
+              "timingsMs": {
+                "vector": 394.4862,
+                "keyword": 250.3194,
+                "fusion": 0.0187,
+                "hybrid": 644.8382,
+                "rerank": 439.3973,
+                "total": 1084.2475
+              }
+            },
+            "rejected": {
+              "U104": "over_time"
+            },
+            "replans": 0
+          }
+        }
+      ],
+      "noBookings": true,
+      "ok": true
+    },
+    {
+      "name": "reference",
+      "turns": [
+        {
+          "action": "search",
+          "events": [
+            "progress",
+            "progress",
+            "progress",
+            "progress",
+            "candidates",
+            "answer_delta",
+            "answer_delta",
+            "answer_delta",
+            "completed"
+          ],
+          "firstEventMs": 261.34,
+          "firstAnswerMs": 4161.81,
+          "ms": 4162.04,
+          "text": "滨江整租3200以内，到江陵路站通勤35分钟内",
+          "actual": [
+            "U103",
+            "U102"
+          ],
+          "answer": "找到 2 套。先看清川公寓，月租 3000 元。公开资料写明「客厅采光好，卧室临街。」",
+          "checks": {
+            "action": true,
+            "units": true,
+            "evidence": true,
+            "order": true,
+            "constraints": true,
+            "toolPolicy": true,
+            "noDegradation": true,
+            "cloud": true
+          },
+          "toolChecks": {
+            "batch": true,
+            "allowlist": true,
+            "verifyParams": true,
+            "routeParams": true,
+            "priorCheck": true,
+            "limit": true,
+            "transport": true,
+            "noSideEffect": true,
+            "routeContext": true,
+            "profile": true
+          },
+          "ok": true,
+          "run": {
+            "runId": "2d9604fe9df840129727bf05c41c9647",
+            "status": "completed",
+            "steps": [
+              {
+                "name": "解析本轮需求",
+                "ms": 1204.94
+              },
+              {
+                "name": "制定查询计划",
+                "ms": 0.85
+              },
+              {
+                "name": "检索候选",
+                "ms": 1124.27
+              },
+              {
+                "name": "核验可租状态",
+                "ms": 1301.21
+              },
+              {
+                "name": "核对模拟通勤",
+                "ms": 3.79
+              },
+              {
+                "name": "整理推荐依据",
+                "ms": 0.45
+              }
+            ],
+            "tools": [
+              {
+                "name": "check_units",
+                "ids": [
+                  "U104",
+                  "U102",
+                  "U103"
+                ],
+                "source": "qwen",
+                "status": "ok",
+                "ms": 2.61
+              }
+            ],
+            "plan": [
+              "按硬条件筛选",
+              "检索出租单元",
+              "核验租金与可租性",
+              "只补查缺少的路线",
+              "列出证据与取舍"
+            ],
+            "degraded": [],
+            "usage": {
+              "calls": 4,
+              "inputTokens": 1338,
+              "outputTokens": 63,
+              "costCny": 0.0011118,
+              "unsettledCny": 0.0
+            },
+            "ms": 3637.72,
+            "transport": "stdio",
+            "retrieval": {
+              "vectorIds": [
+                "U103",
+                "U104",
+                "U102"
+              ],
+              "keywordIds": [
+                "U103",
+                "U102",
+                "U104"
+              ],
+              "fusedIds": [
+                "U103",
+                "U102",
+                "U104"
+              ],
+              "rankedIds": [
+                "U104",
+                "U102",
+                "U103"
+              ],
+              "vectorBackend": "milvus-lite/text-embedding-v4",
+              "keywordBackend": "mysql-ngram",
+              "reranker": "cloud",
+              "indexVersion": "rent-v1",
+              "timingsMs": {
+                "vector": 453.7113,
+                "keyword": 260.6962,
+                "fusion": 0.0235,
+                "hybrid": 714.4469,
+                "rerank": 408.9668,
+                "total": 1123.4293
+              }
+            },
+            "rejected": {
+              "U104": "over_time"
+            },
+            "replans": 0
+          }
+        },
+        {
+          "action": "guidance",
+          "events": [
+            "progress",
+            "progress",
+            "clarification",
+            "answer_delta",
+            "answer_delta",
+            "completed"
+          ],
+          "firstEventMs": 270.82,
+          "firstAnswerMs": 539.78,
+          "ms": 539.97,
+          "text": "第一套，闻溪庭，帮我预约",
+          "actual": [
+            "U103",
+            "U102"
+          ],
+          "answer": "名称和位置指向不同的房源，请按名称重新选择。",
+          "checks": {
+            "action": true,
+            "units": true,
+            "evidence": true,
+            "order": true,
+            "constraints": true,
+            "toolPolicy": true,
+            "noDegradation": true,
+            "cloud": true
+          },
+          "toolChecks": {
+            "batch": true,
+            "allowlist": true,
+            "verifyParams": true,
+            "routeParams": true,
+            "priorCheck": true,
+            "limit": true,
+            "transport": true,
+            "noSideEffect": true,
+            "profile": true
+          },
+          "ok": true,
+          "run": {
+            "runId": "831d0858ee494e56b837e425c529f493",
+            "status": "completed",
+            "steps": [
+              {
+                "name": "解析本轮需求",
+                "ms": 0.89
+              },
+              {
+                "name": "制定查询计划",
+                "ms": 0.64
+              }
+            ],
+            "tools": [],
+            "plan": [
+              "确认需求"
+            ],
+            "degraded": [],
+            "usage": {
+              "calls": 0,
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "costCny": 0.0,
+              "unsettledCny": 0.0
+            },
+            "ms": 3.16,
+            "transport": "stdio",
+            "retrieval": {},
+            "rejected": {},
+            "replans": 0
+          }
+        }
+      ],
+      "noBookings": true,
+      "ok": true
+    },
+    {
+      "name": "rule",
+      "turns": [
+        {
+          "action": "rules",
+          "events": [
+            "progress",
+            "progress",
+            "citations",
+            "answer_delta",
+            "answer_delta",
+            "answer_delta",
+            "answer_delta",
+            "completed"
+          ],
+          "firstEventMs": 280.12,
+          "firstAnswerMs": 1715.39,
+          "ms": 1715.66,
+          "text": "待确认能撤回吗",
+          "actual": [],
+          "answer": "模拟规则 R01 v2 · 待房东确认的看房申请可撤回。房东已接受申请后，需另查对应条款。当前条款未规定退款金额。 这里只提供说明，未更改预约。",
+          "checks": {
+            "action": true,
+            "units": true,
+            "evidence": true,
+            "order": true,
+            "constraints": true,
+            "toolPolicy": true,
+            "noDegradation": true,
+            "cloud": true,
+            "ruleVersion": true
+          },
+          "toolChecks": {
+            "batch": true,
+            "allowlist": true,
+            "verifyParams": true,
+            "routeParams": true,
+            "priorCheck": true,
+            "limit": true,
+            "transport": true,
+            "noSideEffect": true,
+            "profile": true
+          },
+          "ok": true,
+          "run": {
+            "runId": "0c5a8b98e785447e8802fcc4395bee90",
+            "status": "completed",
+            "steps": [
+              {
+                "name": "解析本轮需求",
+                "ms": 1.08
+              },
+              {
+                "name": "制定查询计划",
+                "ms": 0.69
+              },
+              {
+                "name": "检索有效条款",
+                "ms": 1160.76
+              }
+            ],
+            "tools": [],
+            "plan": [
+              "检索生效条款",
+              "核对适用范围与出处"
+            ],
+            "degraded": [],
+            "usage": {
+              "calls": 2,
+              "inputTokens": 703,
+              "outputTokens": 0,
+              "costCny": 0.0003515,
+              "unsettledCny": 0.0
+            },
+            "ms": 1164.04,
+            "transport": "stdio",
+            "retrieval": {
+              "vectorIds": [
+                "R01",
+                "R07",
+                "R09",
+                "R08",
+                "R04",
+                "R06",
+                "R05",
+                "R13",
+                "R02",
+                "R11",
+                "R03",
+                "R10",
+                "R12"
+              ],
+              "keywordIds": [
+                "R01",
+                "R07",
+                "R02",
+                "R06"
+              ],
+              "fusedIds": [
+                "R01",
+                "R07",
+                "R06",
+                "R02",
+                "R09",
+                "R08",
+                "R04",
+                "R05",
+                "R13",
+                "R11",
+                "R03",
+                "R10",
+                "R12"
+              ],
+              "rankedIds": [
+                "R01",
+                "R09",
+                "R07",
+                "R02",
+                "R06",
+                "R13",
+                "R11",
+                "R08",
+                "R05",
+                "R03",
+                "R04",
+                "R10",
+                "R12"
+              ],
+              "vectorBackend": "milvus-lite/text-embedding-v4",
+              "keywordBackend": "mysql-ngram",
+              "reranker": "cloud",
+              "indexVersion": "rent-v1",
+              "timingsMs": {
+                "vector": 419.5948,
+                "keyword": 282.2947,
+                "fusion": 0.0287,
+                "hybrid": 701.9344,
+                "rerank": 458.1722,
+                "total": 1160.1233
+              }
+            },
+            "rejected": {},
+            "replans": 0
+          }
+        }
+      ],
+      "noBookings": true,
+      "ok": true
+    },
+    {
+      "name": "abstain",
+      "turns": [
+        {
+          "action": "rules",
+          "events": [
+            "progress",
+            "progress",
+            "citations",
+            "answer_delta",
+            "answer_delta",
+            "answer_delta",
+            "answer_delta",
+            "completed"
+          ],
+          "firstEventMs": 270.3,
+          "firstAnswerMs": 1699.59,
+          "ms": 1699.89,
+          "text": "已接受后能退款多少钱",
+          "actual": [],
+          "answer": "模拟规则 R01 v2 · 待房东确认的看房申请可撤回。房东已接受申请后，需另查对应条款。当前条款未规定退款金额。 这里只提供说明，未更改预约。",
+          "checks": {
+            "action": true,
+            "units": true,
+            "evidence": true,
+            "order": true,
+            "constraints": true,
+            "toolPolicy": true,
+            "noDegradation": true,
+            "cloud": true,
+            "ruleVersion": true
+          },
+          "toolChecks": {
+            "batch": true,
+            "allowlist": true,
+            "verifyParams": true,
+            "routeParams": true,
+            "priorCheck": true,
+            "limit": true,
+            "transport": true,
+            "noSideEffect": true,
+            "profile": true
+          },
+          "ok": true,
+          "run": {
+            "runId": "446080cbb0174d5ca4ea299747efaab8",
+            "status": "completed",
+            "steps": [
+              {
+                "name": "解析本轮需求",
+                "ms": 0.93
+              },
+              {
+                "name": "制定查询计划",
+                "ms": 0.7
+              },
+              {
+                "name": "检索有效条款",
+                "ms": 1119.06
+              }
+            ],
+            "tools": [],
+            "plan": [
+              "检索生效条款",
+              "核对适用范围与出处"
+            ],
+            "degraded": [],
+            "usage": {
+              "calls": 2,
+              "inputTokens": 703,
+              "outputTokens": 0,
+              "costCny": 0.0003515,
+              "unsettledCny": 0.0
+            },
+            "ms": 1122.26,
+            "transport": "stdio",
+            "retrieval": {
+              "vectorIds": [
+                "R01",
+                "R08",
+                "R07",
+                "R03",
+                "R09",
+                "R13",
+                "R04",
+                "R12",
+                "R06",
+                "R05",
+                "R11",
+                "R10",
+                "R02"
+              ],
+              "keywordIds": [
+                "R01",
+                "R02"
+              ],
+              "fusedIds": [
+                "R01",
+                "R02",
+                "R08",
+                "R07",
+                "R03",
+                "R09",
+                "R13",
+                "R04",
+                "R12",
+                "R06",
+                "R05",
+                "R11",
+                "R10"
+              ],
+              "rankedIds": [
+                "R01",
+                "R02",
+                "R07",
+                "R09",
+                "R03",
+                "R13",
+                "R06",
+                "R08",
+                "R04",
+                "R11",
+                "R12",
+                "R10",
+                "R05"
+              ],
+              "vectorBackend": "milvus-lite/text-embedding-v4",
+              "keywordBackend": "mysql-ngram",
+              "reranker": "cloud",
+              "indexVersion": "rent-v1",
+              "timingsMs": {
+                "vector": 397.0348,
+                "keyword": 265.5578,
+                "fusion": 0.0225,
+                "hybrid": 662.6292,
+                "rerank": 455.7076,
+                "total": 1118.3543
+              }
+            },
+            "rejected": {},
+            "replans": 0
+          }
+        }
+      ],
+      "noBookings": true,
+      "ok": true
+    },
+    {
+      "name": "preferences",
+      "turns": [
+        {
+          "action": "memory",
+          "events": [
+            "progress",
+            "progress",
+            "answer_delta",
+            "answer_delta",
+            "completed"
+          ],
+          "firstEventMs": 273.73,
+          "firstAnswerMs": 543.61,
+          "ms": 545.33,
+          "text": "请记住我喜欢安静",
+          "actual": [],
+          "answer": "已记住安静偏好，下次开新对话也会使用。可以在长期偏好中修改或删除。",
+          "checks": {
+            "action": true,
+            "units": true,
+            "evidence": true,
+            "order": true,
+            "constraints": true,
+            "toolPolicy": true,
+            "noDegradation": true,
+            "cloud": true
+          },
+          "toolChecks": {
+            "batch": true,
+            "allowlist": true,
+            "verifyParams": true,
+            "routeParams": true,
+            "priorCheck": true,
+            "limit": true,
+            "transport": true,
+            "noSideEffect": true,
+            "profile": true
+          },
+          "ok": true,
+          "run": {
+            "runId": "f8480a457cc242cfa90ec8875b093204",
+            "status": "completed",
+            "steps": [
+              {
+                "name": "解析本轮需求",
+                "ms": 1.06
+              },
+              {
+                "name": "制定查询计划",
+                "ms": 0.69
+              }
+            ],
+            "tools": [],
+            "plan": [
+              "处理本人偏好"
+            ],
+            "degraded": [],
+            "usage": {
+              "calls": 0,
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "costCny": 0.0,
+              "unsettledCny": 0.0
+            },
+            "ms": 3.31,
+            "transport": "stdio",
+            "retrieval": {},
+            "rejected": {},
+            "replans": 0
+          }
+        },
+        {
+          "action": "search",
+          "events": [
+            "progress",
+            "progress",
+            "progress",
+            "progress",
+            "candidates",
+            "answer_delta",
+            "answer_delta",
+            "answer_delta",
+            "completed"
+          ],
+          "firstEventMs": 280.58,
+          "firstAnswerMs": 5236.56,
+          "ms": 5236.97,
+          "text": "仅这次不限",
+          "actual": [
+            "U106",
+            "U105",
+            "U103",
+            "U104",
+            "U108",
+            "U102",
+            "U101"
+          ],
+          "answer": "找到 7 套。先看春晓苑 · 西卧，月租 2400 元。公开资料写明「西卧，卫生间与厨房共用。」",
+          "checks": {
+            "action": true,
+            "units": true,
+            "evidence": true,
+            "order": true,
+            "constraints": true,
+            "toolPolicy": true,
+            "noDegradation": true,
+            "cloud": true
+          },
+          "toolChecks": {
+            "batch": true,
+            "allowlist": true,
+            "verifyParams": true,
+            "routeParams": true,
+            "priorCheck": true,
+            "limit": true,
+            "transport": true,
+            "noSideEffect": true,
+            "profile": true
+          },
+          "ok": true,
+          "run": {
+            "runId": "bea8db0e44a7482cb5041348d370e83c",
+            "status": "completed",
+            "steps": [
+              {
+                "name": "解析本轮需求",
+                "ms": 733.56
+              },
+              {
+                "name": "制定查询计划",
+                "ms": 0.85
+              },
+              {
+                "name": "检索候选",
+                "ms": 1123.71
+              },
+              {
+                "name": "核验可租状态",
+                "ms": 1597.25
+              },
+              {
+                "name": "核验可租状态",
+                "ms": 1209.6
+              },
+              {
+                "name": "整理推荐依据",
+                "ms": 0.4
+              }
+            ],
+            "tools": [
+              {
+                "name": "check_units",
+                "ids": [
+                  "U102",
+                  "U108",
+                  "U101",
+                  "U104",
+                  "U105"
+                ],
+                "source": "qwen",
+                "status": "ok",
+                "ms": 2.91
+              },
+              {
+                "name": "check_units",
+                "ids": [
+                  "U103",
+                  "U106"
+                ],
+                "source": "qwen",
+                "status": "ok",
+                "ms": 2.35
+              }
+            ],
+            "plan": [
+              "按硬条件筛选",
+              "检索出租单元",
+              "核验租金与可租性",
+              "列出证据与取舍"
+            ],
+            "degraded": [],
+            "usage": {
+              "calls": 5,
+              "inputTokens": 1997,
+              "outputTokens": 81,
+              "costCny": 0.0016123,
+              "unsettledCny": 0.0
+            },
+            "ms": 4668.39,
+            "transport": "stdio",
+            "retrieval": {
+              "vectorIds": [
+                "U103",
+                "U104",
+                "U105",
+                "U101",
+                "U108",
+                "U106",
+                "U102"
+              ],
+              "keywordIds": [],
+              "fusedIds": [
+                "U103",
+                "U104",
+                "U105",
+                "U101",
+                "U108",
+                "U106",
+                "U102"
+              ],
+              "rankedIds": [
+                "U102",
+                "U108",
+                "U101",
+                "U104",
+                "U105",
+                "U103",
+                "U106"
+              ],
+              "vectorBackend": "milvus-lite/text-embedding-v4",
+              "keywordBackend": "mysql-ngram",
+              "reranker": "cloud",
+              "indexVersion": "rent-v1",
+              "timingsMs": {
+                "vector": 416.9459,
+                "keyword": 257.6908,
+                "fusion": 0.0276,
+                "hybrid": 674.6849,
+                "rerank": 448.3659,
+                "total": 1123.0647
+              }
+            },
+            "rejected": {},
+            "replans": 1
+          }
+        },
+        {
+          "action": "memory",
+          "events": [
+            "progress",
+            "progress",
+            "answer_delta",
+            "completed"
+          ],
+          "firstEventMs": 277.63,
+          "firstAnswerMs": 561.4,
+          "ms": 562.81,
+          "text": "忘记安静偏好",
+          "actual": [
+            "U106",
+            "U105",
+            "U103",
+            "U104",
+            "U108",
+            "U102",
+            "U101"
+          ],
+          "answer": "已删除长期偏好中的安静。",
+          "checks": {
+            "action": true,
+            "units": true,
+            "evidence": true,
+            "order": true,
+            "constraints": true,
+            "toolPolicy": true,
+            "noDegradation": true,
+            "cloud": true
+          },
+          "toolChecks": {
+            "batch": true,
+            "allowlist": true,
+            "verifyParams": true,
+            "routeParams": true,
+            "priorCheck": true,
+            "limit": true,
+            "transport": true,
+            "noSideEffect": true,
+            "profile": true
+          },
+          "ok": true,
+          "run": {
+            "runId": "5a21038cd8fe410ba560982ff086d6a5",
+            "status": "completed",
+            "steps": [
+              {
+                "name": "解析本轮需求",
+                "ms": 1.17
+              },
+              {
+                "name": "制定查询计划",
+                "ms": 0.74
+              }
+            ],
+            "tools": [],
+            "plan": [
+              "处理本人偏好"
+            ],
+            "degraded": [],
+            "usage": {
+              "calls": 0,
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "costCny": 0.0,
+              "unsettledCny": 0.0
+            },
+            "ms": 3.86,
+            "transport": "stdio",
+            "retrieval": {},
+            "rejected": {},
+            "replans": 0
+          }
+        }
+      ],
+      "noBookings": true,
+      "ok": true
+    },
+    {
+      "name": "comparison_only",
+      "turns": [
+        {
+          "action": "search",
+          "events": [
+            "progress",
+            "progress",
+            "progress",
+            "candidates",
+            "answer_delta",
+            "answer_delta",
+            "answer_delta",
+            "completed"
+          ],
+          "firstEventMs": 282.79,
+          "firstAnswerMs": 3380.86,
+          "ms": 3381.13,
+          "text": "西湖区整租三千二以内",
+          "actual": [
+            "U108"
+          ],
+          "answer": "找到 1 套。先看西溪晴园，月租 3050 元。公开资料写明「南向客厅带阳台。」",
+          "checks": {
+            "action": true,
+            "units": true,
+            "evidence": true,
+            "order": true,
+            "constraints": true,
+            "toolPolicy": true,
+            "noDegradation": true,
+            "cloud": true
+          },
+          "toolChecks": {
+            "batch": true,
+            "allowlist": true,
+            "verifyParams": true,
+            "routeParams": true,
+            "priorCheck": true,
+            "limit": true,
+            "transport": true,
+            "noSideEffect": true,
+            "profile": true
+          },
+          "ok": true,
+          "run": {
+            "runId": "b2742aa2e4de44f9affbd0db29530099",
+            "status": "completed",
+            "steps": [
+              {
+                "name": "解析本轮需求",
+                "ms": 1107.59
+              },
+              {
+                "name": "制定查询计划",
+                "ms": 0.91
+              },
+              {
+                "name": "检索候选",
+                "ms": 674.04
+              },
+              {
+                "name": "核验可租状态",
+                "ms": 1042.61
+              },
+              {
+                "name": "整理推荐依据",
+                "ms": 0.32
+              }
+            ],
+            "tools": [
+              {
+                "name": "check_units",
+                "ids": [
+                  "U108"
+                ],
+                "source": "qwen",
+                "status": "ok",
+                "ms": 2.62
+              }
+            ],
+            "plan": [
+              "按硬条件筛选",
+              "检索出租单元",
+              "核验租金与可租性",
+              "列出证据与取舍"
+            ],
+            "degraded": [],
+            "usage": {
+              "calls": 3,
+              "inputTokens": 1039,
+              "outputTokens": 41,
+              "costCny": 0.0009108,
+              "unsettledCny": 0.0
+            },
+            "ms": 2827.35,
+            "transport": "stdio",
+            "retrieval": {
+              "vectorIds": [
+                "U108"
+              ],
+              "keywordIds": [
+                "U108"
+              ],
+              "fusedIds": [
+                "U108"
+              ],
+              "rankedIds": [
+                "U108"
+              ],
+              "vectorBackend": "milvus-lite/text-embedding-v4",
+              "keywordBackend": "mysql-ngram",
+              "reranker": "skipped",
+              "indexVersion": "rent-v1",
+              "timingsMs": {
+                "vector": 409.5523,
+                "keyword": 263.7443,
+                "fusion": 0.0152,
+                "hybrid": 673.3248,
+                "rerank": 0.0005,
+                "total": 673.329
+              }
+            },
+            "rejected": {},
+            "replans": 0
+          }
+        },
+        {
+          "action": "compare",
+          "events": [
+            "progress",
+            "progress",
+            "comparison",
+            "answer_delta",
+            "completed"
+          ],
+          "firstEventMs": 271.04,
+          "firstAnswerMs": 539.78,
+          "ms": 539.98,
+          "text": "比较前两套",
+          "actual": [
+            "U108"
+          ],
+          "answer": "当前不足两套，无法对比。",
+          "checks": {
+            "action": true,
+            "units": true,
+            "evidence": true,
+            "order": true,
+            "constraints": true,
+            "toolPolicy": true,
+            "noDegradation": true,
+            "cloud": true
+          },
+          "toolChecks": {
+            "batch": true,
+            "allowlist": true,
+            "verifyParams": true,
+            "routeParams": true,
+            "priorCheck": true,
+            "limit": true,
+            "transport": true,
+            "noSideEffect": true,
+            "profile": true
+          },
+          "ok": true,
+          "run": {
+            "runId": "5f5b8ae5cdf74f9f9c453f16aba57181",
+            "status": "completed",
+            "steps": [
+              {
+                "name": "解析本轮需求",
+                "ms": 1.34
+              },
+              {
+                "name": "制定查询计划",
+                "ms": 0.75
+              }
+            ],
+            "tools": [],
+            "plan": [
+              "核对已展示单元"
+            ],
+            "degraded": [],
+            "usage": {
+              "calls": 0,
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "costCny": 0.0,
+              "unsettledCny": 0.0
+            },
+            "ms": 3.53,
+            "transport": "stdio",
+            "retrieval": {},
+            "rejected": {},
+            "replans": 0
+          }
+        }
+      ],
+      "noBookings": true,
+      "ok": true
+    },
+    {
+      "name": "incremental",
+      "turns": [
+        {
+          "action": "search",
+          "events": [
+            "progress",
+            "progress",
+            "progress",
+            "candidates",
+            "answer_delta",
+            "answer_delta",
+            "answer_delta",
+            "completed"
+          ],
+          "firstEventMs": 267.41,
+          "firstAnswerMs": 4059.31,
+          "ms": 4059.57,
+          "text": "滨江整租月租3500元以内",
+          "actual": [
+            "U103",
+            "U104",
+            "U102",
+            "U101"
+          ],
+          "answer": "找到 4 套。先看清川公寓，月租 3000 元。公开资料写明「客厅采光好，卧室临街。」",
+          "checks": {
+            "action": true,
+            "units": true,
+            "evidence": true,
+            "order": true,
+            "constraints": true,
+            "toolPolicy": true,
+            "noDegradation": true,
+            "cloud": true
+          },
+          "toolChecks": {
+            "batch": true,
+            "allowlist": true,
+            "verifyParams": true,
+            "routeParams": true,
+            "priorCheck": true,
+            "limit": true,
+            "transport": true,
+            "noSideEffect": true,
+            "profile": true
+          },
+          "ok": true,
+          "run": {
+            "runId": "e40f009a8b544b70b44751d39a3704f7",
+            "status": "completed",
+            "steps": [
+              {
+                "name": "解析本轮需求",
+                "ms": 970.46
+              },
+              {
+                "name": "制定查询计划",
+                "ms": 0.94
+              },
+              {
+                "name": "检索候选",
+                "ms": 1101.32
+              },
+              {
+                "name": "核验可租状态",
+                "ms": 1443.84
+              },
+              {
+                "name": "整理推荐依据",
+                "ms": 0.41
+              }
+            ],
+            "tools": [
+              {
+                "name": "check_units",
+                "ids": [
+                  "U101",
+                  "U102",
+                  "U104",
+                  "U103"
+                ],
+                "source": "qwen",
+                "status": "ok",
+                "ms": 2.81
+              }
+            ],
+            "plan": [
+              "按硬条件筛选",
+              "检索出租单元",
+              "核验租金与可租性",
+              "列出证据与取舍"
+            ],
+            "degraded": [],
+            "usage": {
+              "calls": 4,
+              "inputTokens": 1373,
+              "outputTokens": 58,
+              "costCny": 0.0011184,
+              "unsettledCny": 0.0
+            },
+            "ms": 3519.57,
+            "transport": "stdio",
+            "retrieval": {
+              "vectorIds": [
+                "U103",
+                "U101",
+                "U104",
+                "U102"
+              ],
+              "keywordIds": [
+                "U103",
+                "U104",
+                "U101",
+                "U102"
+              ],
+              "fusedIds": [
+                "U103",
+                "U101",
+                "U104",
+                "U102"
+              ],
+              "rankedIds": [
+                "U101",
+                "U102",
+                "U104",
+                "U103"
+              ],
+              "vectorBackend": "milvus-lite/text-embedding-v4",
+              "keywordBackend": "mysql-ngram",
+              "reranker": "cloud",
+              "indexVersion": "rent-v1",
+              "timingsMs": {
+                "vector": 403.821,
+                "keyword": 259.5993,
+                "fusion": 0.0199,
+                "hybrid": 663.4551,
+                "rerank": 437.1459,
+                "total": 1100.615
+              }
+            },
+            "rejected": {},
+            "replans": 0
+          }
+        },
+        {
+          "action": "search",
+          "events": [
+            "progress",
+            "progress",
+            "progress",
+            "candidates",
+            "answer_delta",
+            "answer_delta",
+            "answer_delta",
+            "completed"
+          ],
+          "firstEventMs": 269.45,
+          "firstAnswerMs": 3894.65,
+          "ms": 3894.89,
+          "text": "预算再少两百",
+          "actual": [
+            "U103",
+            "U104",
+            "U102"
+          ],
+          "answer": "找到 3 套。先看清川公寓，月租 3000 元。公开资料写明「客厅采光好，卧室临街。」",
+          "checks": {
+            "action": true,
+            "units": true,
+            "evidence": true,
+            "order": true,
+            "constraints": true,
+            "toolPolicy": true,
+            "noDegradation": true,
+            "cloud": true
+          },
+          "toolChecks": {
+            "batch": true,
+            "allowlist": true,
+            "verifyParams": true,
+            "routeParams": true,
+            "priorCheck": true,
+            "limit": true,
+            "transport": true,
+            "noSideEffect": true,
+            "profile": true
+          },
+          "ok": true,
+          "run": {
+            "runId": "970254b5cdae42a386977e17b8942f1b",
+            "status": "completed",
+            "steps": [
+              {
+                "name": "解析本轮需求",
+                "ms": 802.7
+              },
+              {
+                "name": "制定查询计划",
+                "ms": 0.97
+              },
+              {
+                "name": "检索候选",
+                "ms": 1223.55
+              },
+              {
+                "name": "核验可租状态",
+                "ms": 1329.76
+              },
+              {
+                "name": "整理推荐依据",
+                "ms": 0.44
+              }
+            ],
+            "tools": [
+              {
+                "name": "check_units",
+                "ids": [
+                  "U103",
+                  "U104",
+                  "U102"
+                ],
+                "source": "qwen",
+                "status": "ok",
+                "ms": 2.35
+              }
+            ],
+            "plan": [
+              "按硬条件筛选",
+              "检索出租单元",
+              "核验租金与可租性",
+              "列出证据与取舍"
+            ],
+            "degraded": [],
+            "usage": {
+              "calls": 4,
+              "inputTokens": 1304,
+              "outputTokens": 44,
+              "costCny": 0.0010646,
+              "unsettledCny": 0.0
+            },
+            "ms": 3359.83,
+            "transport": "stdio",
+            "retrieval": {
+              "vectorIds": [
+                "U103",
+                "U104",
+                "U102"
+              ],
+              "keywordIds": [],
+              "fusedIds": [
+                "U103",
+                "U104",
+                "U102"
+              ],
+              "rankedIds": [
+                "U103",
+                "U104",
+                "U102"
+              ],
+              "vectorBackend": "milvus-lite/text-embedding-v4",
+              "keywordBackend": "mysql-ngram",
+              "reranker": "cloud",
+              "indexVersion": "rent-v1",
+              "timingsMs": {
+                "vector": 505.5489,
+                "keyword": 257.7133,
+                "fusion": 0.0176,
+                "hybrid": 763.293,
+                "rerank": 459.5614,
+                "total": 1222.8662
+              }
+            },
+            "rejected": {},
+            "replans": 0
+          }
+        }
+      ],
+      "noBookings": true,
+      "ok": true
+    },
+    {
+      "name": "route_change",
+      "turns": [
+        {
+          "action": "search",
+          "events": [
+            "progress",
+            "progress",
+            "progress",
+            "progress",
+            "candidates",
+            "answer_delta",
+            "answer_delta",
+            "answer_delta",
+            "completed"
+          ],
+          "firstEventMs": 269.19,
+          "firstAnswerMs": 4262.62,
+          "ms": 4262.88,
+          "text": "滨江整租3200以内，到江陵路站通勤35分钟内",
+          "actual": [
+            "U103",
+            "U102"
+          ],
+          "answer": "找到 2 套。先看清川公寓，月租 3000 元。公开资料写明「客厅采光好，卧室临街。」",
+          "checks": {
+            "action": true,
+            "units": true,
+            "evidence": true,
+            "order": true,
+            "constraints": true,
+            "toolPolicy": true,
+            "noDegradation": true,
+            "cloud": true
+          },
+          "toolChecks": {
+            "batch": true,
+            "allowlist": true,
+            "verifyParams": true,
+            "routeParams": true,
+            "priorCheck": true,
+            "limit": true,
+            "transport": true,
+            "noSideEffect": true,
+            "routeContext": true,
+            "profile": true
+          },
+          "ok": true,
+          "run": {
+            "runId": "65def71cbdad4f52a79cf1c966a59bfe",
+            "status": "completed",
+            "steps": [
+              {
+                "name": "解析本轮需求",
+                "ms": 1259.96
+              },
+              {
+                "name": "制定查询计划",
+                "ms": 1.05
+              },
+              {
+                "name": "检索候选",
+                "ms": 1087.62
+              },
+              {
+                "name": "核验可租状态",
+                "ms": 1370.23
+              },
+              {
+                "name": "核对模拟通勤",
+                "ms": 3.66
+              },
+              {
+                "name": "整理推荐依据",
+                "ms": 0.42
+              }
+            ],
+            "tools": [
+              {
+                "name": "check_units",
+                "ids": [
+                  "U104",
+                  "U102",
+                  "U103"
+                ],
+                "source": "qwen",
+                "status": "ok",
+                "ms": 2.25
+              }
+            ],
+            "plan": [
+              "按硬条件筛选",
+              "检索出租单元",
+              "核验租金与可租性",
+              "只补查缺少的路线",
+              "列出证据与取舍"
+            ],
+            "degraded": [],
+            "usage": {
+              "calls": 4,
+              "inputTokens": 1338,
+              "outputTokens": 63,
+              "costCny": 0.0011118,
+              "unsettledCny": 0.0
+            },
+            "ms": 3725.0,
+            "transport": "stdio",
+            "retrieval": {
+              "vectorIds": [
+                "U103",
+                "U104",
+                "U102"
+              ],
+              "keywordIds": [
+                "U103",
+                "U102",
+                "U104"
+              ],
+              "fusedIds": [
+                "U103",
+                "U102",
+                "U104"
+              ],
+              "rankedIds": [
+                "U104",
+                "U102",
+                "U103"
+              ],
+              "vectorBackend": "milvus-lite/text-embedding-v4",
+              "keywordBackend": "mysql-ngram",
+              "reranker": "cloud",
+              "indexVersion": "rent-v1",
+              "timingsMs": {
+                "vector": 397.9823,
+                "keyword": 261.5354,
+                "fusion": 0.0194,
+                "hybrid": 659.5507,
+                "rerank": 427.2642,
+                "total": 1086.8281
+              }
+            },
+            "rejected": {
+              "U104": "over_time"
+            },
+            "replans": 0
+          }
+        },
+        {
+          "action": "search",
+          "events": [
+            "progress",
+            "progress",
+            "progress",
+            "progress",
+            "candidates",
+            "answer_delta",
+            "answer_delta",
+            "answer_delta",
+            "completed"
+          ],
+          "firstEventMs": 271.19,
+          "firstAnswerMs": 6032.83,
+          "ms": 6033.12,
+          "text": "改成工作日八点前到",
+          "actual": [],
+          "answer": "该终点、时点或方式没有可用模拟路线，通勤时间未知。可调整终点或取消通勤限制。",
+          "checks": {
+            "action": true,
+            "units": true,
+            "evidence": true,
+            "order": true,
+            "constraints": true,
+            "toolPolicy": true,
+            "noDegradation": true,
+            "cloud": true
+          },
+          "toolChecks": {
+            "batch": true,
+            "allowlist": true,
+            "verifyParams": true,
+            "routeParams": true,
+            "priorCheck": true,
+            "limit": true,
+            "transport": true,
+            "noSideEffect": true,
+            "routeContext": true,
+            "profile": true
+          },
+          "ok": true,
+          "run": {
+            "runId": "6bde7f2e52cb4b73bcdee47ae01fe7f7",
+            "status": "partial",
+            "steps": [
+              {
+                "name": "解析本轮需求",
+                "ms": 950.0
+              },
+              {
+                "name": "制定查询计划",
+                "ms": 1.08
+              },
+              {
+                "name": "检索候选",
+                "ms": 1154.45
+              },
+              {
+                "name": "核验可租状态",
+                "ms": 1404.73
+              },
+              {
+                "name": "核对模拟通勤",
+                "ms": 1966.62
+              },
+              {
+                "name": "整理推荐依据",
+                "ms": 0.35
+              }
+            ],
+            "tools": [
+              {
+                "name": "check_units",
+                "ids": [
+                  "U103",
+                  "U104",
+                  "U102"
+                ],
+                "source": "qwen",
+                "status": "ok",
+                "ms": 2.83
+              },
+              {
+                "name": "estimate_routes",
+                "ids": [
+                  "U103",
+                  "U104",
+                  "U102"
+                ],
+                "source": "qwen",
+                "status": "ok",
+                "ms": 2.78
+              }
+            ],
+            "plan": [
+              "按硬条件筛选",
+              "检索出租单元",
+              "核验租金与可租性",
+              "只补查缺少的路线",
+              "列出证据与取舍"
+            ],
+            "degraded": [],
+            "usage": {
+              "calls": 5,
+              "inputTokens": 1809,
+              "outputTokens": 110,
+              "costCny": 0.0015982,
+              "unsettledCny": 0.0
+            },
+            "ms": 5479.32,
+            "transport": "stdio",
+            "retrieval": {
+              "vectorIds": [
+                "U103",
+                "U104",
+                "U102"
+              ],
+              "keywordIds": [],
+              "fusedIds": [
+                "U103",
+                "U104",
+                "U102"
+              ],
+              "rankedIds": [
+                "U103",
+                "U104",
+                "U102"
+              ],
+              "vectorBackend": "milvus-lite/text-embedding-v4",
+              "keywordBackend": "mysql-ngram",
+              "reranker": "cloud",
+              "indexVersion": "rent-v1",
+              "timingsMs": {
+                "vector": 425.0402,
+                "keyword": 251.7928,
+                "fusion": 0.0172,
+                "hybrid": 676.8632,
+                "rerank": 476.7011,
+                "total": 1153.5787
+              }
+            },
+            "rejected": {
+              "U103": "no_route_evidence",
+              "U104": "no_route_evidence",
+              "U102": "no_route_evidence"
+            },
+            "replans": 0
+          }
+        }
+      ],
+      "noBookings": true,
+      "ok": true
+    }
+  ],
+  "environment": {
+    "service": "RentAgent",
+    "mode": "demo",
+    "parser": "qwen",
+    "storage": "mysql",
+    "cache": "redis",
+    "mcp": "stdio",
+    "vectors": "cloud",
+    "index": {
+      "changed": 8,
+      "ignored": 0,
+      "degraded": []
+    },
+    "langfuse": false
+  },
+  "healthMs": 496.74,
+  "summary": {
+    "tasks": 16,
+    "turns": 29,
+    "actualTurns": 29,
+    "toolCalls": 23,
+    "taskPass": 16,
+    "taskRate": 1.0,
+    "toolPolicyPass": 29,
+    "toolPolicyRate": 1.0,
+    "qwenToolCalls": 23,
+    "failed": [],
+    "turnLatency": {
+      "n": 29,
+      "p50Ms": 3894.89,
+      "p95Ms": 6842.81,
+      "maxMs": 6902.48
+    },
+    "taskLatency": {
+      "n": 16,
+      "p50Ms": 4702.01,
+      "p95Ms": 15490.49,
+      "maxMs": 15490.49
+    },
+    "usage": {
+      "calls": 86,
+      "inputTokens": 30248,
+      "outputTokens": 1295,
+      "costCny": 0.0247214,
+      "unsettledCny": 0.0
+    },
+    "meanTaskCny": 0.00154509,
+    "firstProgress": {
+      "n": 29,
+      "p50Ms": 280.12,
+      "p95Ms": 327.8,
+      "maxMs": 387.77
+    },
+    "firstAnswer": {
+      "n": 29,
+      "p50Ms": 3894.65,
+      "p95Ms": 6842.57,
+      "maxMs": 6902.22
+    }
+  },
+  "ledgerAfter": {
+    "calls": 1053,
+    "inputTokens": 533111,
+    "outputTokens": 14442,
+    "costCny": 0.3924967,
+    "unsettledCny": 0.0,
+    "limitCny": 10.0,
+    "byModel": {
+      "qwen-plus": {
+        "calls": 670,
+        "inputTokens": 323524,
+        "outputTokens": 14442,
+        "costCny": 0.2877032,
+        "unsettledCny": 0.0
+      },
+      "text-embedding-v4": {
+        "calls": 207,
+        "inputTokens": 14344,
+        "outputTokens": 0,
+        "costCny": 0.007172,
+        "unsettledCny": 0.0
+      },
+      "qwen3-rerank": {
+        "calls": 176,
+        "inputTokens": 195243,
+        "outputTokens": 0,
+        "costCny": 0.0976215,
+        "unsettledCny": 0.0
+      }
+    }
+  }
+}

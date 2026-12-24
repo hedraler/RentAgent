@@ -1,0 +1,71 @@
+{
+  "id": "b8306d141d1a44b99594225d48f896be",
+  "started": "2026-12-15T11:35:58.375221+00:00",
+  "python": "3.11.9",
+  "platform": "Windows",
+  "sourceSha256": "45e3d944fa78cea04b1b653b1989500443f957e295b23889854d87f3bbe1a6fb",
+  "project": "rentagent-check",
+  "mode": "local offline",
+  "host": "Docker Desktop Linux engine on Windows",
+  "checks": [
+    {
+      "name": "compose_and_nginx",
+      "ok": true,
+      "sinceStartMs": 978.63
+    },
+    {
+      "name": "live_http_sse_and_mcp",
+      "ok": true,
+      "sinceStartMs": 1161.01,
+      "engines": [
+        "mysql-ngram",
+        "milvus-lite/local-hash",
+        "local-lexical"
+      ]
+    },
+    {
+      "name": "no_write_before_consent_and_other_tenant_rejected",
+      "ok": true,
+      "sinceStartMs": 1347.68
+    },
+    {
+      "name": "persisted_interrupt_after_api_restart",
+      "ok": true,
+      "sinceStartMs": 5606.41,
+      "recoveryMs": 4258.06
+    },
+    {
+      "name": "idempotent_submit_and_one_receipt",
+      "ok": true,
+      "sinceStartMs": 5856.65,
+      "applications": 1
+    },
+    {
+      "name": "withdrawal_releases_slot_and_keeps_history",
+      "ok": true,
+      "sinceStartMs": 6038.47
+    }
+  ],
+  "complete": false,
+  "health": {
+    "service": "RentAgent",
+    "mode": "demo",
+    "parser": "local",
+    "storage": "mysql",
+    "cache": "redis",
+    "mcp": "stdio",
+    "vectors": "offline",
+    "index": {
+      "changed": 0,
+      "ignored": 8,
+      "degraded": []
+    },
+    "langfuse": false
+  },
+  "images": {
+    "api": "sha256:922c4cea9980c31adc0dfc77c1587366d5502293e5f2c3b6fa48f7051cd3698c",
+    "mysql": "sha256:a81d043930e51745522bd5c430961cf8286f0a23f0a9a2a6e0108f7ea71b0902",
+    "redis": "sha256:2e3eb11462c4e3759e6972678dd051d150ff54b1e60714b3c33b701260172a90",
+    "web": "sha256:096a6ce8641efb8f018210903a1489262932afff4b463b5640d6416fc3294ba6"
+  }
+}

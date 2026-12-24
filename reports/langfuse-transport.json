@@ -1,0 +1,48 @@
+{
+  "mode": "synthetic cases / TraceSink / loopback HTTP receiver only",
+  "langfuse": "4.18.0",
+  "requests": {
+    "/api/public/otel/v1/traces": 1,
+    "/api/public/ingestion": 1
+  },
+  "counts": {
+    "traces": 3,
+    "spans": 9,
+    "scores": 3
+  },
+  "rows": [
+    {
+      "case": "find",
+      "runId": "210588f30c1a407a9488b83a5e777aaa",
+      "spans": [
+        "check_units",
+        "rentagent.turn",
+        "retrieval",
+        "检索候选"
+      ],
+      "score": "run_completed",
+      "value": 1.0
+    },
+    {
+      "case": "rule",
+      "runId": "1b7236afff3141f3bf7976bcc92a8ab0",
+      "spans": [
+        "rentagent.turn",
+        "retrieval",
+        "检索有效条款"
+      ],
+      "score": "run_completed",
+      "value": 1.0
+    },
+    {
+      "case": "booking",
+      "runId": "af337bdc494e4c6885c9f712b5f4af92",
+      "spans": [
+        "rentagent.booking",
+        "确认申请"
+      ],
+      "score": "booking_http_ok",
+      "value": 0.0
+    }
+  ]
+}

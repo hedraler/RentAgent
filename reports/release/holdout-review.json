@@ -1,0 +1,20 @@
+{
+  "reviewedAt": "2026-12-15T13:25:01.546640+00:00",
+  "review": "Independent synthetic author and second, file-only AI annotation review before first inference. Not a human review.",
+  "records": 100,
+  "emptyContext": 50,
+  "updates": 50,
+  "originalFileSha256": "5880b06cb51bf228f5755bfddb043a6da0c5c14c2277b3f21b156ced901dd637",
+  "changes": [
+    {
+      "id": "L084",
+      "removed": {
+        "halls": null
+      },
+      "reason": "The user only changed rooms and direction. Keep the existing two halls. No text, previous state, other label, ID, order or sample count changed."
+    }
+  ],
+  "fileSha256": "eaa9db907cf0b8f1330614d3c0f9765a98a788169b504e01369af227bf57d7ce",
+  "datasetSha256": "9b668508a7a86202a4d2bbec7d535a7a712d21c693878b706deecda6b468bb10",
+  "appSha256": "7da543d38393293f432135f065eb55363b2026631c2eae28ec9055e6905ebdee"
+}

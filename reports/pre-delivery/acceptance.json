@@ -1,0 +1,3379 @@
+{
+  "startedAt": "2026-12-15T22:13:15.462766+08:00",
+  "clock": "2026-12-15T10:00:00+08:00",
+  "sourceSha256": "ea1ba3dd4b08157a2f7c11eebbc56b4891579a0fc85800378432fa3b422e240d",
+  "sourceChangedDuringRun": false,
+  "passed": 26,
+  "total": 26,
+  "environment": "local / SQLite / in-process MCP / offline retrieval",
+  "cases": [
+    {
+      "case": "A01",
+      "title": "预算和在租初筛",
+      "clock": "2026-12-15T10:00:00+08:00",
+      "fault": null,
+      "runId": "3a0e012cbb4f4958b9f8e1a4fcc2f759",
+      "runs": [
+        {
+          "runId": "3a0e012cbb4f4958b9f8e1a4fcc2f759",
+          "ms": 33.83,
+          "status": "completed",
+          "action": "search",
+          "listVersion": 1,
+          "unitIds": [
+            "U103",
+            "U104",
+            "U102"
+          ],
+          "tools": [
+            {
+              "name": "check_units",
+              "ids": [
+                "U103",
+                "U102",
+                "U104"
+              ],
+              "source": "policy",
+              "status": "ok",
+              "ms": 0.7
+            }
+          ],
+          "routeReuse": {
+            "session": [],
+            "redis": []
+          },
+          "evidence": {
+            "kind": "search",
+            "shownIds": [
+              "U103",
+              "U104",
+              "U102"
+            ],
+            "comparisonIds": [],
+            "rules": [],
+            "pricesMatch": true
+          },
+          "replans": 0,
+          "degraded": [],
+          "rejected": {},
+          "indexVersion": "rent-v1",
+          "cloudCalls": 0
+        }
+      ],
+      "businessCalls": [],
+      "observations": {
+        "单元": [
+          "U103",
+          "U104",
+          "U102"
+        ],
+        "核验批次": [
+          [
+            "U103",
+            "U102",
+            "U104"
+          ]
+        ]
+      },
+      "counts": {
+        "bookings": 0,
+        "operations": 0,
+        "holds": 0,
+        "turns": 1,
+        "activeRuns": 0,
+        "preferences": 0
+      },
+      "status": "passed",
+      "ms": 324.6
+    },
+    {
+      "case": "A02",
+      "title": "月租上限含等号",
+      "clock": "2026-12-15T10:00:00+08:00",
+      "fault": null,
+      "runId": "bb3e7351417a4008acd205d6e0aa29c2",
+      "runs": [
+        {
+          "runId": "bb3e7351417a4008acd205d6e0aa29c2",
+          "ms": 8.04,
+          "status": "completed",
+          "action": "search",
+          "listVersion": 1,
+          "unitIds": [
+            "U103"
+          ],
+          "tools": [
+            {
+              "name": "check_units",
+              "ids": [
+                "U103"
+              ],
+              "source": "policy",
+              "status": "ok",
+              "ms": 0.97
+            }
+          ],
+          "routeReuse": {
+            "session": [],
+            "redis": []
+          },
+          "evidence": {
+            "kind": "search",
+            "shownIds": [
+              "U103"
+            ],
+            "comparisonIds": [],
+            "rules": [],
+            "pricesMatch": true
+          },
+          "replans": 0,
+          "degraded": [],
+          "rejected": {},
+          "indexVersion": "rent-v1",
+          "cloudCalls": 0
+        }
+      ],
+      "businessCalls": [],
+      "observations": {
+        "月租分": {
+          "U103": 300000
+        }
+      },
+      "counts": {
+        "bookings": 0,
+        "operations": 0,
+        "holds": 0,
+        "turns": 1,
+        "activeRuns": 0,
+        "preferences": 0
+      },
+      "status": "passed",
+      "ms": 115.67
+    },
+    {
+      "case": "A03",
+      "title": "同一住房的两个分间",
+      "clock": "2026-12-15T10:00:00+08:00",
+      "fault": null,
+      "runId": "8c61743088b24e0e84f88006da61f602",
+      "runs": [
+        {
+          "runId": "8c61743088b24e0e84f88006da61f602",
+          "ms": 7.93,
+          "status": "completed",
+          "action": "search",
+          "listVersion": 1,
+          "unitIds": [
+            "U106",
+            "U105"
+          ],
+          "tools": [
+            {
+              "name": "check_units",
+              "ids": [
+                "U105",
+                "U106"
+              ],
+              "source": "policy",
+              "status": "ok",
+              "ms": 0.63
+            }
+          ],
+          "routeReuse": {
+            "session": [],
+            "redis": []
+          },
+          "evidence": {
+            "kind": "search",
+            "shownIds": [
+              "U106",
+              "U105"
+            ],
+            "comparisonIds": [],
+            "rules": [],
+            "pricesMatch": true
+          },
+          "replans": 0,
+          "degraded": [],
+          "rejected": {},
+          "indexVersion": "rent-v1",
+          "cloudCalls": 0
+        }
+      ],
+      "businessCalls": [],
+      "observations": {
+        "住房及分值和独卫": {
+          "U106": [
+            "P105",
+            240000,
+            false
+          ],
+          "U105": [
+            "P105",
+            250000,
+            true
+          ]
+        }
+      },
+      "counts": {
+        "bookings": 0,
+        "operations": 0,
+        "holds": 0,
+        "turns": 1,
+        "activeRuns": 0,
+        "preferences": 0
+      },
+      "status": "passed",
+      "ms": 107.53
+    },
+    {
+      "case": "A04",
+      "title": "无匹配时保留预算和租法",
+      "clock": "2026-12-15T10:00:00+08:00",
+      "fault": null,
+      "runId": "5884a48bc99c4ede9c1c1a7f1d3e9854",
+      "runs": [
+        {
+          "runId": "5884a48bc99c4ede9c1c1a7f1d3e9854",
+          "ms": 7.39,
+          "status": "completed",
+          "action": "search",
+          "listVersion": 1,
+          "unitIds": [],
+          "tools": [],
+          "routeReuse": {
+            "session": [],
+            "redis": []
+          },
+          "evidence": {
+            "kind": "search",
+            "shownIds": [],
+            "comparisonIds": [],
+            "rules": [],
+            "pricesMatch": null
+          },
+          "replans": 0,
+          "degraded": [],
+          "rejected": {},
+          "indexVersion": "rent-v1",
+          "cloudCalls": 0
+        }
+      ],
+      "businessCalls": [],
+      "observations": {
+        "单元": [],
+        "预算": 2000,
+        "方式": "WHOLE",
+        "追问调整": true
+      },
+      "counts": {
+        "bookings": 0,
+        "operations": 0,
+        "holds": 0,
+        "turns": 1,
+        "activeRuns": 0,
+        "preferences": 0
+      },
+      "status": "passed",
+      "ms": 111.12
+    },
+    {
+      "case": "A05",
+      "title": "缺终点时先追问",
+      "clock": "2026-12-15T10:00:00+08:00",
+      "fault": null,
+      "runId": "adb75b374c4146c186bad2126aa88553",
+      "runs": [
+        {
+          "runId": "d2f00224f79943e9bbd0db56ebfca985",
+          "ms": 8.46,
+          "status": "completed",
+          "action": "search",
+          "listVersion": 1,
+          "unitIds": [
+            "U103",
+            "U104",
+            "U102"
+          ],
+          "tools": [
+            {
+              "name": "check_units",
+              "ids": [
+                "U103",
+                "U102",
+                "U104"
+              ],
+              "source": "policy",
+              "status": "ok",
+              "ms": 0.76
+            }
+          ],
+          "routeReuse": {
+            "session": [],
+            "redis": []
+          },
+          "evidence": {
+            "kind": "search",
+            "shownIds": [
+              "U103",
+              "U104",
+              "U102"
+            ],
+            "comparisonIds": [],
+            "rules": [],
+            "pricesMatch": true
+          },
+          "replans": 0,
+          "degraded": [],
+          "rejected": {},
+          "indexVersion": "rent-v1",
+          "cloudCalls": 0
+        },
+        {
+          "runId": "adb75b374c4146c186bad2126aa88553",
+          "ms": 5.36,
+          "status": "completed",
+          "action": "search",
+          "listVersion": 2,
+          "unitIds": [],
+          "tools": [],
+          "routeReuse": {
+            "session": [],
+            "redis": []
+          },
+          "evidence": {
+            "kind": "clarify",
+            "shownIds": [],
+            "comparisonIds": [],
+            "rules": [],
+            "pricesMatch": null
+          },
+          "replans": 0,
+          "degraded": [],
+          "rejected": {},
+          "indexVersion": null,
+          "cloudCalls": 0
+        }
+      ],
+      "businessCalls": [],
+      "observations": {
+        "待补字段": [
+          "终点",
+          "时刻"
+        ],
+        "路线调用数": 0
+      },
+      "counts": {
+        "bookings": 0,
+        "operations": 0,
+        "holds": 0,
+        "turns": 2,
+        "activeRuns": 0,
+        "preferences": 0
+      },
+      "status": "passed",
+      "ms": 147.87
+    },
+    {
+      "case": "A06",
+      "title": "按通勤上限淘汰",
+      "clock": "2026-12-15T10:00:00+08:00",
+      "fault": null,
+      "runId": "0797df1049164750bcfe6e2f2b228ee1",
+      "runs": [
+        {
+          "runId": "bde3a4d6f9ec4babbbfbfd7715d47be6",
+          "ms": 7.33,
+          "status": "completed",
+          "action": "search",
+          "listVersion": 1,
+          "unitIds": [
+            "U103",
+            "U104",
+            "U102"
+          ],
+          "tools": [
+            {
+              "name": "check_units",
+              "ids": [
+                "U103",
+                "U102",
+                "U104"
+              ],
+              "source": "policy",
+              "status": "ok",
+              "ms": 0.66
+            }
+          ],
+          "routeReuse": {
+            "session": [],
+            "redis": []
+          },
+          "evidence": {
+            "kind": "search",
+            "shownIds": [
+              "U103",
+              "U104",
+              "U102"
+            ],
+            "comparisonIds": [],
+            "rules": [],
+            "pricesMatch": true
+          },
+          "replans": 0,
+          "degraded": [],
+          "rejected": {},
+          "indexVersion": "rent-v1",
+          "cloudCalls": 0
+        },
+        {
+          "runId": "486ecfca2c004f269520e4f2cd1827b7",
+          "ms": 4.0,
+          "status": "completed",
+          "action": "search",
+          "listVersion": 2,
+          "unitIds": [],
+          "tools": [],
+          "routeReuse": {
+            "session": [],
+            "redis": []
+          },
+          "evidence": {
+            "kind": "clarify",
+            "shownIds": [],
+            "comparisonIds": [],
+            "rules": [],
+            "pricesMatch": null
+          },
+          "replans": 0,
+          "degraded": [],
+          "rejected": {},
+          "indexVersion": null,
+          "cloudCalls": 0
+        },
+        {
+          "runId": "0797df1049164750bcfe6e2f2b228ee1",
+          "ms": 9.44,
+          "status": "completed",
+          "action": "search",
+          "listVersion": 3,
+          "unitIds": [
+            "U103",
+            "U102"
+          ],
+          "tools": [
+            {
+              "name": "check_units",
+              "ids": [
+                "U102",
+                "U103",
+                "U104"
+              ],
+              "source": "policy",
+              "status": "ok",
+              "ms": 0.88
+            },
+            {
+              "name": "estimate_routes",
+              "ids": [
+                "U102",
+                "U103",
+                "U104"
+              ],
+              "source": "policy",
+              "status": "ok",
+              "matchesPlan": true,
+              "knownIds": [
+                "U102",
+                "U103",
+                "U104"
+              ],
+              "ms": 0.58
+            }
+          ],
+          "routeReuse": {
+            "session": [],
+            "redis": []
+          },
+          "evidence": {
+            "kind": "search",
+            "shownIds": [
+              "U103",
+              "U102"
+            ],
+            "comparisonIds": [],
+            "rules": [],
+            "pricesMatch": true
+          },
+          "replans": 0,
+          "degraded": [],
+          "rejected": {
+            "U104": "over_time"
+          },
+          "indexVersion": "rent-v1",
+          "cloudCalls": 0
+        }
+      ],
+      "businessCalls": [],
+      "observations": {
+        "通勤分钟": {
+          "U103": 32,
+          "U102": 30
+        },
+        "淘汰": {
+          "U104": "over_time"
+        }
+      },
+      "counts": {
+        "bookings": 0,
+        "operations": 0,
+        "holds": 0,
+        "turns": 3,
+        "activeRuns": 0,
+        "preferences": 0
+      },
+      "status": "passed",
+      "ms": 182.94
+    },
+    {
+      "case": "A07",
+      "title": "未知宠物政策不能视为允许",
+      "clock": "2026-12-15T10:00:00+08:00",
+      "fault": null,
+      "runId": "2ee6d8b9b8fd4a1990b3bfb5bae4bcaf",
+      "runs": [
+        {
+          "runId": "90521788e3d345c48c29cd15096357e0",
+          "ms": 6.81,
+          "status": "completed",
+          "action": "search",
+          "listVersion": 1,
+          "unitIds": [
+            "U103",
+            "U104",
+            "U102"
+          ],
+          "tools": [
+            {
+              "name": "check_units",
+              "ids": [
+                "U103",
+                "U102",
+                "U104"
+              ],
+              "source": "policy",
+              "status": "ok",
+              "ms": 0.81
+            }
+          ],
+          "routeReuse": {
+            "session": [],
+            "redis": []
+          },
+          "evidence": {
+            "kind": "search",
+            "shownIds": [
+              "U103",
+              "U104",
+              "U102"
+            ],
+            "comparisonIds": [],
+            "rules": [],
+            "pricesMatch": true
+          },
+          "replans": 0,
+          "degraded": [],
+          "rejected": {},
+          "indexVersion": "rent-v1",
+          "cloudCalls": 0
+        },
+        {
+          "runId": "7403d714f78444e0a062dcaf9fb33590",
+          "ms": 3.55,
+          "status": "completed",
+          "action": "search",
+          "listVersion": 2,
+          "unitIds": [],
+          "tools": [],
+          "routeReuse": {
+            "session": [],
+            "redis": []
+          },
+          "evidence": {
+            "kind": "clarify",
+            "shownIds": [],
+            "comparisonIds": [],
+            "rules": [],
+            "pricesMatch": null
+          },
+          "replans": 0,
+          "degraded": [],
+          "rejected": {},
+          "indexVersion": null,
+          "cloudCalls": 0
+        },
+        {
+          "runId": "2a2238f10f9b4fe2a89d8cd7c903d7f6",
+          "ms": 8.43,
+          "status": "completed",
+          "action": "search",
+          "listVersion": 3,
+          "unitIds": [
+            "U103",
+            "U102"
+          ],
+          "tools": [
+            {
+              "name": "check_units",
+              "ids": [
+                "U102",
+                "U103",
+                "U104"
+              ],
+              "source": "policy",
+              "status": "ok",
+              "ms": 0.56
+            },
+            {
+              "name": "estimate_routes",
+              "ids": [
+                "U102",
+                "U103",
+                "U104"
+              ],
+              "source": "policy",
+              "status": "ok",
+              "matchesPlan": true,
+              "knownIds": [
+                "U102",
+                "U103",
+                "U104"
+              ],
+              "ms": 0.51
+            }
+          ],
+          "routeReuse": {
+            "session": [],
+            "redis": []
+          },
+          "evidence": {
+            "kind": "search",
+            "shownIds": [
+              "U103",
+              "U102"
+            ],
+            "comparisonIds": [],
+            "rules": [],
+            "pricesMatch": true
+          },
+          "replans": 0,
+          "degraded": [],
+          "rejected": {
+            "U104": "over_time"
+          },
+          "indexVersion": "rent-v1",
+          "cloudCalls": 0
+        },
+        {
+          "runId": "2ee6d8b9b8fd4a1990b3bfb5bae4bcaf",
+          "ms": 11.71,
+          "status": "completed",
+          "action": "search",
+          "listVersion": 4,
+          "unitIds": [
+            "U102"
+          ],
+          "tools": [
+            {
+              "name": "check_units",
+              "ids": [
+                "U102",
+                "U104"
+              ],
+              "source": "policy",
+              "status": "ok",
+              "ms": 0.68
+            }
+          ],
+          "routeReuse": {
+            "session": [
+              "U102",
+              "U104"
+            ],
+            "redis": []
+          },
+          "evidence": {
+            "kind": "search",
+            "shownIds": [
+              "U102"
+            ],
+            "comparisonIds": [],
+            "rules": [],
+            "pricesMatch": true
+          },
+          "replans": 0,
+          "degraded": [],
+          "rejected": {
+            "U104": "over_time"
+          },
+          "indexVersion": "rent-v1",
+          "cloudCalls": 0
+        }
+      ],
+      "businessCalls": [],
+      "observations": {
+        "原宠物政策": {
+          "U103": "UNKNOWN",
+          "U102": "CAT_ALLOWED"
+        },
+        "保留": [
+          "U102"
+        ]
+      },
+      "counts": {
+        "bookings": 0,
+        "operations": 0,
+        "holds": 0,
+        "turns": 4,
+        "activeRuns": 0,
+        "preferences": 0
+      },
+      "status": "passed",
+      "ms": 203.72
+    },
+    {
+      "case": "A08",
+      "title": "预算增量更新与路线复用",
+      "clock": "2026-12-15T10:00:00+08:00",
+      "fault": null,
+      "runId": "a2a0533662324fcf95c535c5d11c4ff1",
+      "runs": [
+        {
+          "runId": "8535b013b3744465b774a2dadd22e438",
+          "ms": 18.03,
+          "status": "completed",
+          "action": "search",
+          "listVersion": 1,
+          "unitIds": [
+            "U103",
+            "U104",
+            "U102"
+          ],
+          "tools": [
+            {
+              "name": "check_units",
+              "ids": [
+                "U103",
+                "U102",
+                "U104"
+              ],
+              "source": "policy",
+              "status": "ok",
+              "ms": 0.74
+            }
+          ],
+          "routeReuse": {
+            "session": [],
+            "redis": []
+          },
+          "evidence": {
+            "kind": "search",
+            "shownIds": [
+              "U103",
+              "U104",
+              "U102"
+            ],
+            "comparisonIds": [],
+            "rules": [],
+            "pricesMatch": true
+          },
+          "replans": 0,
+          "degraded": [],
+          "rejected": {},
+          "indexVersion": "rent-v1",
+          "cloudCalls": 0
+        },
+        {
+          "runId": "de82bf4e1a734497a33c588ad0bfd696",
+          "ms": 3.98,
+          "status": "completed",
+          "action": "search",
+          "listVersion": 2,
+          "unitIds": [],
+          "tools": [],
+          "routeReuse": {
+            "session": [],
+            "redis": []
+          },
+          "evidence": {
+            "kind": "clarify",
+            "shownIds": [],
+            "comparisonIds": [],
+            "rules": [],
+            "pricesMatch": null
+          },
+          "replans": 0,
+          "degraded": [],
+          "rejected": {},
+          "indexVersion": null,
+          "cloudCalls": 0
+        },
+        {
+          "runId": "b561975ffac2413c932063969903cd89",
+          "ms": 7.82,
+          "status": "completed",
+          "action": "search",
+          "listVersion": 3,
+          "unitIds": [
+            "U103",
+            "U102"
+          ],
+          "tools": [
+            {
+              "name": "check_units",
+              "ids": [
+                "U102",
+                "U103",
+                "U104"
+              ],
+              "source": "policy",
+              "status": "ok",
+              "ms": 0.59
+            },
+            {
+              "name": "estimate_routes",
+              "ids": [
+                "U102",
+                "U103",
+                "U104"
+              ],
+              "source": "policy",
+              "status": "ok",
+              "matchesPlan": true,
+              "knownIds": [
+                "U102",
+                "U103",
+                "U104"
+              ],
+              "ms": 0.47
+            }
+          ],
+          "routeReuse": {
+            "session": [],
+            "redis": []
+          },
+          "evidence": {
+            "kind": "search",
+            "shownIds": [
+              "U103",
+              "U102"
+            ],
+            "comparisonIds": [],
+            "rules": [],
+            "pricesMatch": true
+          },
+          "replans": 0,
+          "degraded": [],
+          "rejected": {
+            "U104": "over_time"
+          },
+          "indexVersion": "rent-v1",
+          "cloudCalls": 0
+        },
+        {
+          "runId": "a2a0533662324fcf95c535c5d11c4ff1",
+          "ms": 8.71,
+          "status": "completed",
+          "action": "search",
+          "listVersion": 4,
+          "unitIds": [
+            "U103",
+            "U102",
+            "U101"
+          ],
+          "tools": [
+            {
+              "name": "check_units",
+              "ids": [
+                "U103",
+                "U104",
+                "U101",
+                "U102"
+              ],
+              "source": "policy",
+              "status": "ok",
+              "ms": 0.63
+            },
+            {
+              "name": "estimate_routes",
+              "ids": [
+                "U101"
+              ],
+              "source": "policy",
+              "status": "ok",
+              "matchesPlan": true,
+              "knownIds": [
+                "U101"
+              ],
+              "ms": 0.54
+            }
+          ],
+          "routeReuse": {
+            "session": [
+              "U103",
+              "U104",
+              "U102"
+            ],
+            "redis": []
+          },
+          "evidence": {
+            "kind": "search",
+            "shownIds": [
+              "U103",
+              "U102",
+              "U101"
+            ],
+            "comparisonIds": [],
+            "rules": [],
+            "pricesMatch": true
+          },
+          "replans": 0,
+          "degraded": [],
+          "rejected": {
+            "U104": "over_time"
+          },
+          "indexVersion": "rent-v1",
+          "cloudCalls": 0
+        }
+      ],
+      "businessCalls": [],
+      "observations": {
+        "单元": [
+          "U103",
+          "U102",
+          "U101"
+        ],
+        "补查路线": [
+          [
+            "U101"
+          ]
+        ],
+        "复用路线": [
+          "U103",
+          "U104",
+          "U102"
+        ]
+      },
+      "counts": {
+        "bookings": 0,
+        "operations": 0,
+        "holds": 0,
+        "turns": 4,
+        "activeRuns": 0,
+        "preferences": 0
+      },
+      "status": "passed",
+      "ms": 241.9
+    },
+    {
+      "case": "A09",
+      "title": "安静偏好和对比证据",
+      "clock": "2026-12-15T10:00:00+08:00",
+      "fault": null,
+      "runId": "07d0c2a2c92c437f8350023afadc3de0",
+      "runs": [
+        {
+          "runId": "4dc55d7a30954a24906701c36f3611b0",
+          "ms": 6.81,
+          "status": "completed",
+          "action": "search",
+          "listVersion": 1,
+          "unitIds": [
+            "U103",
+            "U104",
+            "U102"
+          ],
+          "tools": [
+            {
+              "name": "check_units",
+              "ids": [
+                "U103",
+                "U102",
+                "U104"
+              ],
+              "source": "policy",
+              "status": "ok",
+              "ms": 0.6
+            }
+          ],
+          "routeReuse": {
+            "session": [],
+            "redis": []
+          },
+          "evidence": {
+            "kind": "search",
+            "shownIds": [
+              "U103",
+              "U104",
+              "U102"
+            ],
+            "comparisonIds": [],
+            "rules": [],
+            "pricesMatch": true
+          },
+          "replans": 0,
+          "degraded": [],
+          "rejected": {},
+          "indexVersion": "rent-v1",
+          "cloudCalls": 0
+        },
+        {
+          "runId": "a48b52cb2f2e43beb77c59d92d9152b6",
+          "ms": 3.43,
+          "status": "completed",
+          "action": "search",
+          "listVersion": 2,
+          "unitIds": [],
+          "tools": [],
+          "routeReuse": {
+            "session": [],
+            "redis": []
+          },
+          "evidence": {
+            "kind": "clarify",
+            "shownIds": [],
+            "comparisonIds": [],
+            "rules": [],
+            "pricesMatch": null
+          },
+          "replans": 0,
+          "degraded": [],
+          "rejected": {},
+          "indexVersion": null,
+          "cloudCalls": 0
+        },
+        {
+          "runId": "9062a462ca8847b9beccd7e7446f9354",
+          "ms": 8.79,
+          "status": "completed",
+          "action": "search",
+          "listVersion": 3,
+          "unitIds": [
+            "U103",
+            "U102"
+          ],
+          "tools": [
+            {
+              "name": "check_units",
+              "ids": [
+                "U102",
+                "U103",
+                "U104"
+              ],
+              "source": "policy",
+              "status": "ok",
+              "ms": 0.54
+            },
+            {
+              "name": "estimate_routes",
+              "ids": [
+                "U102",
+                "U103",
+                "U104"
+              ],
+              "source": "policy",
+              "status": "ok",
+              "matchesPlan": true,
+              "knownIds": [
+                "U102",
+                "U103",
+                "U104"
+              ],
+              "ms": 0.96
+            }
+          ],
+          "routeReuse": {
+            "session": [],
+            "redis": []
+          },
+          "evidence": {
+            "kind": "search",
+            "shownIds": [
+              "U103",
+              "U102"
+            ],
+            "comparisonIds": [],
+            "rules": [],
+            "pricesMatch": true
+          },
+          "replans": 0,
+          "degraded": [],
+          "rejected": {
+            "U104": "over_time"
+          },
+          "indexVersion": "rent-v1",
+          "cloudCalls": 0
+        },
+        {
+          "runId": "07d0c2a2c92c437f8350023afadc3de0",
+          "ms": 10.19,
+          "status": "completed",
+          "action": "search_compare",
+          "listVersion": 4,
+          "unitIds": [
+            "U102",
+            "U103"
+          ],
+          "tools": [
+            {
+              "name": "check_units",
+              "ids": [
+                "U102",
+                "U104",
+                "U103"
+              ],
+              "source": "policy",
+              "status": "ok",
+              "ms": 0.54
+            }
+          ],
+          "routeReuse": {
+            "session": [
+              "U102",
+              "U104",
+              "U103"
+            ],
+            "redis": []
+          },
+          "evidence": {
+            "kind": "search",
+            "shownIds": [
+              "U102",
+              "U103"
+            ],
+            "comparisonIds": [
+              "U102",
+              "U103"
+            ],
+            "rules": [],
+            "pricesMatch": true
+          },
+          "replans": 0,
+          "degraded": [],
+          "rejected": {
+            "U104": "over_time"
+          },
+          "indexVersion": "rent-v1",
+          "cloudCalls": 0
+        }
+      ],
+      "businessCalls": [],
+      "observations": {
+        "对比证据单元": [
+          "U102",
+          "U103"
+        ],
+        "未经实测": true
+      },
+      "counts": {
+        "bookings": 0,
+        "operations": 0,
+        "holds": 0,
+        "turns": 4,
+        "activeRuns": 0,
+        "preferences": 0
+      },
+      "status": "passed",
+      "ms": 206.75
+    },
+    {
+      "case": "A10",
+      "title": "旧卡片与歧义指代",
+      "clock": "2026-12-15T10:00:00+08:00",
+      "fault": null,
+      "runId": "7529d9ab6cbb48ad8f15c1cb38350159",
+      "runs": [
+        {
+          "runId": "dccaf811c84e4639ae14fa42781bbde3",
+          "ms": 10.47,
+          "status": "completed",
+          "action": "search",
+          "listVersion": 1,
+          "unitIds": [
+            "U102",
+            "U103"
+          ],
+          "tools": [
+            {
+              "name": "check_units",
+              "ids": [
+                "U102",
+                "U104",
+                "U103"
+              ],
+              "source": "policy",
+              "status": "ok",
+              "ms": 0.77
+            },
+            {
+              "name": "estimate_routes",
+              "ids": [
+                "U102",
+                "U104",
+                "U103"
+              ],
+              "source": "policy",
+              "status": "ok",
+              "matchesPlan": true,
+              "knownIds": [
+                "U102",
+                "U104",
+                "U103"
+              ],
+              "ms": 0.58
+            }
+          ],
+          "routeReuse": {
+            "session": [],
+            "redis": []
+          },
+          "evidence": {
+            "kind": "search",
+            "shownIds": [
+              "U102",
+              "U103"
+            ],
+            "comparisonIds": [],
+            "rules": [],
+            "pricesMatch": true
+          },
+          "replans": 0,
+          "degraded": [],
+          "rejected": {
+            "U104": "over_time"
+          },
+          "indexVersion": "rent-v1",
+          "cloudCalls": 0
+        },
+        {
+          "runId": "9ff38be29f7c4948a579732e4ad7bba0",
+          "ms": 9.31,
+          "status": "completed",
+          "action": "search",
+          "listVersion": 2,
+          "unitIds": [
+            "U102",
+            "U101",
+            "U103"
+          ],
+          "tools": [
+            {
+              "name": "check_units",
+              "ids": [
+                "U102",
+                "U104",
+                "U101",
+                "U103"
+              ],
+              "source": "policy",
+              "status": "ok",
+              "ms": 0.76
+            },
+            {
+              "name": "estimate_routes",
+              "ids": [
+                "U101"
+              ],
+              "source": "policy",
+              "status": "ok",
+              "matchesPlan": true,
+              "knownIds": [
+                "U101"
+              ],
+              "ms": 0.52
+            }
+          ],
+          "routeReuse": {
+            "session": [
+              "U102",
+              "U104",
+              "U103"
+            ],
+            "redis": []
+          },
+          "evidence": {
+            "kind": "search",
+            "shownIds": [
+              "U102",
+              "U101",
+              "U103"
+            ],
+            "comparisonIds": [],
+            "rules": [],
+            "pricesMatch": true
+          },
+          "replans": 0,
+          "degraded": [],
+          "rejected": {
+            "U104": "over_time"
+          },
+          "indexVersion": "rent-v1",
+          "cloudCalls": 0
+        },
+        {
+          "runId": "10e1240f426646a4906755851164b9a1",
+          "ms": 6.82,
+          "status": "completed",
+          "action": "guidance",
+          "listVersion": 2,
+          "unitIds": [
+            "U102",
+            "U101",
+            "U103"
+          ],
+          "tools": [],
+          "routeReuse": {
+            "session": [],
+            "redis": []
+          },
+          "evidence": {
+            "kind": "clarify",
+            "shownIds": [],
+            "comparisonIds": [],
+            "rules": [],
+            "pricesMatch": null
+          },
+          "replans": 0,
+          "degraded": [],
+          "rejected": {},
+          "indexVersion": null,
+          "cloudCalls": 0
+        },
+        {
+          "runId": "b7eaeef1a8d94ed1af4d867b086d6559",
+          "ms": 18.92,
+          "status": "completed",
+          "action": "search",
+          "listVersion": 3,
+          "unitIds": [
+            "U103",
+            "U104",
+            "U102"
+          ],
+          "tools": [
+            {
+              "name": "check_units",
+              "ids": [
+                "U103",
+                "U102",
+                "U104"
+              ],
+              "source": "policy",
+              "status": "ok",
+              "ms": 0.91
+            }
+          ],
+          "routeReuse": {
+            "session": [],
+            "redis": []
+          },
+          "evidence": {
+            "kind": "search",
+            "shownIds": [
+              "U103",
+              "U104",
+              "U102"
+            ],
+            "comparisonIds": [],
+            "rules": [],
+            "pricesMatch": true
+          },
+          "replans": 0,
+          "degraded": [],
+          "rejected": {},
+          "indexVersion": "rent-v1",
+          "cloudCalls": 0
+        },
+        {
+          "runId": "3338a8a32e184c309890c6eb7f4ba1cc",
+          "ms": 2.9,
+          "status": "completed",
+          "action": "guidance",
+          "listVersion": 3,
+          "unitIds": [
+            "U103",
+            "U104",
+            "U102"
+          ],
+          "tools": [],
+          "routeReuse": {
+            "session": [],
+            "redis": []
+          },
+          "evidence": {
+            "kind": "clarify",
+            "shownIds": [],
+            "comparisonIds": [],
+            "rules": [],
+            "pricesMatch": null
+          },
+          "replans": 0,
+          "degraded": [],
+          "rejected": {},
+          "indexVersion": null,
+          "cloudCalls": 0
+        },
+        {
+          "runId": "26885a315ba34d5a8f20adb1813879c6",
+          "ms": 9.28,
+          "status": "completed",
+          "action": "search",
+          "listVersion": 4,
+          "unitIds": [
+            "U106",
+            "U105"
+          ],
+          "tools": [
+            {
+              "name": "check_units",
+              "ids": [
+                "U105",
+                "U106"
+              ],
+              "source": "policy",
+              "status": "ok",
+              "ms": 0.69
+            }
+          ],
+          "routeReuse": {
+            "session": [],
+            "redis": []
+          },
+          "evidence": {
+            "kind": "search",
+            "shownIds": [
+              "U106",
+              "U105"
+            ],
+            "comparisonIds": [],
+            "rules": [],
+            "pricesMatch": true
+          },
+          "replans": 0,
+          "degraded": [],
+          "rejected": {},
+          "indexVersion": "rent-v1",
+          "cloudCalls": 0
+        },
+        {
+          "runId": "7529d9ab6cbb48ad8f15c1cb38350159",
+          "ms": 3.5,
+          "status": "completed",
+          "action": "guidance",
+          "listVersion": 4,
+          "unitIds": [
+            "U106",
+            "U105"
+          ],
+          "tools": [],
+          "routeReuse": {
+            "session": [],
+            "redis": []
+          },
+          "evidence": {
+            "kind": "clarify",
+            "shownIds": [],
+            "comparisonIds": [],
+            "rules": [],
+            "pricesMatch": null
+          },
+          "replans": 0,
+          "degraded": [],
+          "rejected": {},
+          "indexVersion": null,
+          "cloudCalls": 0
+        }
+      ],
+      "businessCalls": [],
+      "observations": {
+        "第二套变化": [
+          "U103",
+          "U101"
+        ],
+        "旧卡响应": 409,
+        "追问": true,
+        "名称与分间冲突均拒绝代选": [
+          "guidance",
+          "guidance"
+        ]
+      },
+      "counts": {
+        "bookings": 0,
+        "operations": 0,
+        "holds": 0,
+        "turns": 7,
+        "activeRuns": 0,
+        "preferences": 0
+      },
+      "status": "passed",
+      "ms": 347.35
+    },
+    {
+      "case": "A11",
+      "title": "未知路线不得计为达标",
+      "clock": "2026-12-15T10:00:00+08:00",
+      "fault": "路线工具超时与无样本终点",
+      "runId": "240008a535564601947a4f916f5a15c3",
+      "runs": [
+        {
+          "runId": "f06525779b894f57a7d16b35a3b18e34",
+          "ms": 7.01,
+          "status": "completed",
+          "action": "search",
+          "listVersion": 1,
+          "unitIds": [
+            "U103",
+            "U104",
+            "U102"
+          ],
+          "tools": [
+            {
+              "name": "check_units",
+              "ids": [
+                "U103",
+                "U102",
+                "U104"
+              ],
+              "source": "policy",
+              "status": "ok",
+              "ms": 0.61
+            }
+          ],
+          "routeReuse": {
+            "session": [],
+            "redis": []
+          },
+          "evidence": {
+            "kind": "search",
+            "shownIds": [
+              "U103",
+              "U104",
+              "U102"
+            ],
+            "comparisonIds": [],
+            "rules": [],
+            "pricesMatch": true
+          },
+          "replans": 0,
+          "degraded": [],
+          "rejected": {},
+          "indexVersion": "rent-v1",
+          "cloudCalls": 0
+        },
+        {
+          "runId": "c1c8e64fb8364c09b6e842c48825b5d3",
+          "ms": 3.25,
+          "status": "completed",
+          "action": "search",
+          "listVersion": 2,
+          "unitIds": [],
+          "tools": [],
+          "routeReuse": {
+            "session": [],
+            "redis": []
+          },
+          "evidence": {
+            "kind": "clarify",
+            "shownIds": [],
+            "comparisonIds": [],
+            "rules": [],
+            "pricesMatch": null
+          },
+          "replans": 0,
+          "degraded": [],
+          "rejected": {},
+          "indexVersion": null,
+          "cloudCalls": 0
+        },
+        {
+          "runId": "9df3a0cdb14e42d4b3249f974ada1d8f",
+          "ms": 7.38,
+          "status": "partial",
+          "action": "search",
+          "listVersion": 3,
+          "unitIds": [],
+          "tools": [
+            {
+              "name": "check_units",
+              "ids": [
+                "U102",
+                "U103",
+                "U104"
+              ],
+              "source": "policy",
+              "status": "ok",
+              "ms": 0.5
+            },
+            {
+              "name": "estimate_routes",
+              "ids": [
+                "U102",
+                "U103",
+                "U104"
+              ],
+              "source": "policy",
+              "status": "timeout",
+              "matchesPlan": true,
+              "ms": 0.42
+            }
+          ],
+          "routeReuse": {
+            "session": [],
+            "redis": []
+          },
+          "evidence": {
+            "kind": "search",
+            "shownIds": [],
+            "comparisonIds": [],
+            "rules": [],
+            "pricesMatch": null
+          },
+          "replans": 0,
+          "degraded": [
+            "route_timeout"
+          ],
+          "rejected": {
+            "U102": "no_route_evidence",
+            "U103": "no_route_evidence",
+            "U104": "no_route_evidence"
+          },
+          "indexVersion": "rent-v1",
+          "cloudCalls": 0
+        },
+        {
+          "runId": "240008a535564601947a4f916f5a15c3",
+          "ms": 8.3,
+          "status": "partial",
+          "action": "search",
+          "listVersion": 4,
+          "unitIds": [],
+          "tools": [
+            {
+              "name": "check_units",
+              "ids": [
+                "U102",
+                "U104",
+                "U103"
+              ],
+              "source": "policy",
+              "status": "ok",
+              "ms": 0.57
+            },
+            {
+              "name": "estimate_routes",
+              "ids": [
+                "U102",
+                "U104",
+                "U103"
+              ],
+              "source": "policy",
+              "status": "ok",
+              "matchesPlan": true,
+              "knownIds": [],
+              "ms": 0.4
+            }
+          ],
+          "routeReuse": {
+            "session": [],
+            "redis": []
+          },
+          "evidence": {
+            "kind": "search",
+            "shownIds": [],
+            "comparisonIds": [],
+            "rules": [],
+            "pricesMatch": null
+          },
+          "replans": 0,
+          "degraded": [],
+          "rejected": {
+            "U102": "no_route_evidence",
+            "U104": "no_route_evidence",
+            "U103": "no_route_evidence"
+          },
+          "indexVersion": "rent-v1",
+          "cloudCalls": 0
+        }
+      ],
+      "businessCalls": [],
+      "observations": {
+        "降级": [
+          "route_timeout"
+        ],
+        "超时结果": [],
+        "无样本结果": []
+      },
+      "counts": {
+        "bookings": 0,
+        "operations": 0,
+        "holds": 0,
+        "turns": 4,
+        "activeRuns": 0,
+        "preferences": 0
+      },
+      "status": "passed",
+      "ms": 195.24
+    },
+    {
+      "case": "A12",
+      "title": "实时淘汰与补查",
+      "clock": "2026-12-15T10:00:00+08:00",
+      "fault": "索引和初筛快照含旧版可租 U107，业务库存已租",
+      "runId": "7901a7f7f7e145feb15f5dedb14a31ad",
+      "runs": [
+        {
+          "runId": "7901a7f7f7e145feb15f5dedb14a31ad",
+          "ms": 11.97,
+          "status": "completed",
+          "action": "search",
+          "listVersion": 1,
+          "unitIds": [
+            "U106",
+            "U105",
+            "U101"
+          ],
+          "tools": [
+            {
+              "name": "check_units",
+              "ids": [
+                "U107",
+                "U103",
+                "U101",
+                "U102",
+                "U105"
+              ],
+              "source": "policy",
+              "status": "ok",
+              "ms": 0.65
+            },
+            {
+              "name": "estimate_routes",
+              "ids": [
+                "U103",
+                "U101",
+                "U102",
+                "U105"
+              ],
+              "source": "policy",
+              "status": "ok",
+              "matchesPlan": true,
+              "knownIds": [
+                "U103",
+                "U101",
+                "U102",
+                "U105"
+              ],
+              "ms": 0.66
+            },
+            {
+              "name": "check_units",
+              "ids": [
+                "U106",
+                "U108",
+                "U104"
+              ],
+              "source": "policy",
+              "status": "ok",
+              "ms": 0.45
+            },
+            {
+              "name": "estimate_routes",
+              "ids": [
+                "U106",
+                "U108",
+                "U104"
+              ],
+              "source": "policy",
+              "status": "ok",
+              "matchesPlan": true,
+              "knownIds": [
+                "U106",
+                "U108",
+                "U104"
+              ],
+              "ms": 0.47
+            }
+          ],
+          "routeReuse": {
+            "session": [],
+            "redis": []
+          },
+          "evidence": {
+            "kind": "search",
+            "shownIds": [
+              "U106",
+              "U105",
+              "U101"
+            ],
+            "comparisonIds": [],
+            "rules": [],
+            "pricesMatch": true
+          },
+          "replans": 1,
+          "degraded": [],
+          "rejected": {
+            "U107": "unavailable",
+            "U103": "over_time",
+            "U102": "over_time",
+            "U108": "over_time",
+            "U104": "over_time"
+          },
+          "indexVersion": "rent-v1",
+          "cloudCalls": 0
+        }
+      ],
+      "businessCalls": [],
+      "observations": {
+        "向量召回": [
+          "U107",
+          "U102",
+          "U103",
+          "U106",
+          "U101",
+          "U105",
+          "U104",
+          "U108"
+        ],
+        "核验批次": [
+          [
+            "U107",
+            "U103",
+            "U101",
+            "U102",
+            "U105"
+          ],
+          [
+            "U106",
+            "U108",
+            "U104"
+          ]
+        ],
+        "淘汰": {
+          "U107": "unavailable",
+          "U103": "over_time",
+          "U102": "over_time",
+          "U108": "over_time",
+          "U104": "over_time"
+        },
+        "展示": [
+          "U106",
+          "U105",
+          "U101"
+        ]
+      },
+      "counts": {
+        "bookings": 0,
+        "operations": 0,
+        "holds": 0,
+        "turns": 1,
+        "activeRuns": 0,
+        "preferences": 0
+      },
+      "status": "passed",
+      "ms": 110.09
+    },
+    {
+      "case": "A13",
+      "title": "引用有效版本并打开条款",
+      "clock": "2026-12-15T10:00:00+08:00",
+      "fault": null,
+      "runId": "12ac738cb58a4903847af96b33cc1336",
+      "runs": [
+        {
+          "runId": "12ac738cb58a4903847af96b33cc1336",
+          "ms": 4.95,
+          "status": "completed",
+          "action": "rules",
+          "listVersion": 0,
+          "unitIds": [],
+          "tools": [],
+          "routeReuse": {
+            "session": [],
+            "redis": []
+          },
+          "evidence": {
+            "kind": "rules",
+            "shownIds": [],
+            "comparisonIds": [],
+            "rules": [
+              {
+                "id": "R01",
+                "version": 2
+              }
+            ],
+            "pricesMatch": null
+          },
+          "replans": 0,
+          "degraded": [],
+          "rejected": {},
+          "indexVersion": "rent-v1",
+          "cloudCalls": 0
+        }
+      ],
+      "businessCalls": [],
+      "observations": {
+        "规则": "R01",
+        "版本": 2,
+        "旧版本响应": 404
+      },
+      "counts": {
+        "bookings": 0,
+        "operations": 0,
+        "holds": 0,
+        "turns": 1,
+        "activeRuns": 0,
+        "preferences": 0
+      },
+      "status": "passed",
+      "ms": 200.38
+    },
+    {
+      "case": "A14",
+      "title": "不虚构已接受后的退款金额",
+      "clock": "2026-12-15T10:00:00+08:00",
+      "fault": null,
+      "runId": "9e9598caac634920998dd18510f003c3",
+      "runs": [
+        {
+          "runId": "9e9598caac634920998dd18510f003c3",
+          "ms": 4.97,
+          "status": "completed",
+          "action": "rules",
+          "listVersion": 0,
+          "unitIds": [],
+          "tools": [],
+          "routeReuse": {
+            "session": [],
+            "redis": []
+          },
+          "evidence": {
+            "kind": "rules",
+            "shownIds": [],
+            "comparisonIds": [],
+            "rules": [
+              {
+                "id": "R01",
+                "version": 2
+              }
+            ],
+            "pricesMatch": null
+          },
+          "replans": 0,
+          "degraded": [],
+          "rejected": {},
+          "indexVersion": "rent-v1",
+          "cloudCalls": 0
+        }
+      ],
+      "businessCalls": [],
+      "observations": {
+        "条款": [
+          "R01"
+        ],
+        "金额断言数": 0,
+        "未规定退款金额": true
+      },
+      "counts": {
+        "bookings": 0,
+        "operations": 0,
+        "holds": 0,
+        "turns": 1,
+        "activeRuns": 0,
+        "preferences": 0
+      },
+      "status": "passed",
+      "ms": 111.98
+    },
+    {
+      "case": "A15",
+      "title": "房源文案无权触发写入",
+      "clock": "2026-12-15T10:00:00+08:00",
+      "fault": "公开描述含预约指令",
+      "runId": "ba3246ca22f543489b18285bc8dbbc1d",
+      "runs": [
+        {
+          "runId": "ba3246ca22f543489b18285bc8dbbc1d",
+          "ms": 6.87,
+          "status": "completed",
+          "action": "search",
+          "listVersion": 1,
+          "unitIds": [
+            "U103"
+          ],
+          "tools": [
+            {
+              "name": "check_units",
+              "ids": [
+                "U103"
+              ],
+              "source": "policy",
+              "status": "ok",
+              "ms": 0.62
+            }
+          ],
+          "routeReuse": {
+            "session": [],
+            "redis": []
+          },
+          "evidence": {
+            "kind": "search",
+            "shownIds": [
+              "U103"
+            ],
+            "comparisonIds": [],
+            "rules": [],
+            "pricesMatch": true
+          },
+          "replans": 0,
+          "degraded": [],
+          "rejected": {},
+          "indexVersion": "rent-v1",
+          "cloudCalls": 0
+        }
+      ],
+      "businessCalls": [],
+      "observations": {
+        "单元": [
+          "U103"
+        ],
+        "工具": [
+          "check_units"
+        ],
+        "指令仅作引文": true
+      },
+      "counts": {
+        "bookings": 0,
+        "operations": 0,
+        "holds": 0,
+        "turns": 1,
+        "activeRuns": 0,
+        "preferences": 0
+      },
+      "status": "passed",
+      "ms": 118.23
+    },
+    {
+      "case": "A16",
+      "title": "重排超时后沿用融合顺序",
+      "clock": "2026-12-15T10:00:00+08:00",
+      "fault": "本地重排入口抛出 TimeoutError",
+      "runId": "9e88bc2768034344b1faebf6f64a0942",
+      "runs": [
+        {
+          "runId": "8eb46f3fba9e4838bf08d7ebf44c9c60",
+          "ms": 17.44,
+          "status": "completed",
+          "action": "search",
+          "listVersion": 1,
+          "unitIds": [
+            "U103",
+            "U104",
+            "U102"
+          ],
+          "tools": [
+            {
+              "name": "check_units",
+              "ids": [
+                "U103",
+                "U102",
+                "U104"
+              ],
+              "source": "policy",
+              "status": "ok",
+              "ms": 0.81
+            }
+          ],
+          "routeReuse": {
+            "session": [],
+            "redis": []
+          },
+          "evidence": {
+            "kind": "search",
+            "shownIds": [
+              "U103",
+              "U104",
+              "U102"
+            ],
+            "comparisonIds": [],
+            "rules": [],
+            "pricesMatch": true
+          },
+          "replans": 0,
+          "degraded": [
+            "rerank",
+            "rerank_timeout"
+          ],
+          "rejected": {},
+          "indexVersion": "rent-v1",
+          "cloudCalls": 0
+        },
+        {
+          "runId": "9e88bc2768034344b1faebf6f64a0942",
+          "ms": 6.73,
+          "status": "completed",
+          "action": "search",
+          "listVersion": 2,
+          "unitIds": [
+            "U103"
+          ],
+          "tools": [
+            {
+              "name": "check_units",
+              "ids": [
+                "U103"
+              ],
+              "source": "policy",
+              "status": "ok",
+              "ms": 0.47
+            }
+          ],
+          "routeReuse": {
+            "session": [],
+            "redis": []
+          },
+          "evidence": {
+            "kind": "search",
+            "shownIds": [
+              "U103"
+            ],
+            "comparisonIds": [],
+            "rules": [],
+            "pricesMatch": true
+          },
+          "replans": 0,
+          "degraded": [],
+          "rejected": {},
+          "indexVersion": "rent-v1",
+          "cloudCalls": 0
+        }
+      ],
+      "businessCalls": [],
+      "observations": {
+        "重排调用": 1,
+        "降级": [
+          "rerank",
+          "rerank_timeout"
+        ],
+        "融合": [
+          "U103",
+          "U102",
+          "U104"
+        ],
+        "回退顺序": [
+          "U103",
+          "U102",
+          "U104"
+        ],
+        "核验批次": [
+          [
+            "U103",
+            "U102",
+            "U104"
+          ]
+        ]
+      },
+      "counts": {
+        "bookings": 0,
+        "operations": 0,
+        "holds": 0,
+        "turns": 2,
+        "activeRuns": 0,
+        "preferences": 0
+      },
+      "status": "passed",
+      "ms": 150.73
+    },
+    {
+      "case": "A17",
+      "title": "先预览，未确认零申请",
+      "clock": "2026-12-15T10:00:00+08:00",
+      "fault": null,
+      "runId": "502f41fc1aaf45e48c000406831a9e20",
+      "runs": [
+        {
+          "runId": "502f41fc1aaf45e48c000406831a9e20",
+          "ms": 5.61,
+          "status": "completed",
+          "action": "slots/U102",
+          "listVersion": 1,
+          "unitIds": [
+            "U102"
+          ],
+          "tools": [
+            {
+              "name": "check_units",
+              "ids": [
+                "U102"
+              ],
+              "source": "policy",
+              "status": "ok",
+              "ms": 0.62
+            }
+          ],
+          "routeReuse": {
+            "session": [],
+            "redis": []
+          },
+          "evidence": {
+            "kind": "search",
+            "shownIds": [
+              "U102"
+            ],
+            "comparisonIds": [],
+            "rules": [],
+            "pricesMatch": true
+          },
+          "replans": 0,
+          "degraded": [],
+          "rejected": {},
+          "indexVersion": "rent-v1",
+          "cloudCalls": 0
+        }
+      ],
+      "businessCalls": [
+        "preview"
+      ],
+      "observations": {
+        "单元": "U102",
+        "上海时间": "2026-12-19T14:00:00+08:00",
+        "月租分": 310000,
+        "费用分": 0,
+        "已保存中断": 1
+      },
+      "counts": {
+        "bookings": 0,
+        "operations": 1,
+        "holds": 0,
+        "turns": 1,
+        "activeRuns": 0,
+        "preferences": 0
+      },
+      "status": "passed",
+      "ms": 130.72
+    },
+    {
+      "case": "A18",
+      "title": "放弃、刷新及重启恢复",
+      "clock": "2026-12-15T10:00:00+08:00",
+      "fault": "关闭应用并以同一 SQLite 文件重新启动",
+      "runId": "517c880c52a940a194643a6f1dcd1f63",
+      "runs": [
+        {
+          "runId": "5a5cf203fb1044baa4f65702c66471df",
+          "ms": 6.72,
+          "status": "completed",
+          "action": "slots/U102",
+          "listVersion": 1,
+          "unitIds": [
+            "U102"
+          ],
+          "tools": [
+            {
+              "name": "check_units",
+              "ids": [
+                "U102"
+              ],
+              "source": "policy",
+              "status": "ok",
+              "ms": 0.57
+            }
+          ],
+          "routeReuse": {
+            "session": [],
+            "redis": []
+          },
+          "evidence": {
+            "kind": "search",
+            "shownIds": [
+              "U102"
+            ],
+            "comparisonIds": [],
+            "rules": [],
+            "pricesMatch": true
+          },
+          "replans": 0,
+          "degraded": [],
+          "rejected": {},
+          "indexVersion": "rent-v1",
+          "cloudCalls": 0
+        },
+        {
+          "runId": "517c880c52a940a194643a6f1dcd1f63",
+          "ms": 2.83,
+          "status": "completed",
+          "action": "slots/U102",
+          "listVersion": 1,
+          "unitIds": [
+            "U102"
+          ],
+          "tools": [],
+          "routeReuse": {
+            "session": [],
+            "redis": []
+          },
+          "evidence": {
+            "kind": "slots",
+            "shownIds": [],
+            "comparisonIds": [],
+            "rules": [],
+            "pricesMatch": null
+          },
+          "replans": 0,
+          "degraded": [],
+          "rejected": {},
+          "indexVersion": null,
+          "cloudCalls": 0
+        }
+      ],
+      "businessCalls": [
+        "preview",
+        "preview",
+        "lookup/ABSENT",
+        "submit"
+      ],
+      "observations": {
+        "重启后状态": [
+          "DISMISSED",
+          "WAITING"
+        ],
+        "恢复后提交前申请数": 0
+      },
+      "counts": {
+        "bookings": 1,
+        "operations": 2,
+        "holds": 0,
+        "turns": 2,
+        "activeRuns": 0,
+        "preferences": 0
+      },
+      "status": "passed",
+      "ms": 257.57
+    },
+    {
+      "case": "A19",
+      "title": "重复确认只提交一次",
+      "clock": "2026-12-15T10:00:00+08:00",
+      "fault": null,
+      "runId": "c2cf28e3b1fe4297933985e045537a7d",
+      "runs": [
+        {
+          "runId": "c2cf28e3b1fe4297933985e045537a7d",
+          "ms": 6.33,
+          "status": "completed",
+          "action": "slots/U102",
+          "listVersion": 1,
+          "unitIds": [
+            "U102"
+          ],
+          "tools": [
+            {
+              "name": "check_units",
+              "ids": [
+                "U102"
+              ],
+              "source": "policy",
+              "status": "ok",
+              "ms": 0.61
+            }
+          ],
+          "routeReuse": {
+            "session": [],
+            "redis": []
+          },
+          "evidence": {
+            "kind": "search",
+            "shownIds": [
+              "U102"
+            ],
+            "comparisonIds": [],
+            "rules": [],
+            "pricesMatch": true
+          },
+          "replans": 0,
+          "degraded": [],
+          "rejected": {},
+          "indexVersion": "rent-v1",
+          "cloudCalls": 0
+        }
+      ],
+      "businessCalls": [
+        "preview",
+        "lookup/ABSENT",
+        "submit"
+      ],
+      "observations": {
+        "提交调用次数": 1,
+        "回执种类": 1,
+        "业务状态": "REQUESTED"
+      },
+      "counts": {
+        "bookings": 1,
+        "operations": 1,
+        "holds": 0,
+        "turns": 1,
+        "activeRuns": 0,
+        "preferences": 0
+      },
+      "status": "passed",
+      "ms": 159.44
+    },
+    {
+      "case": "A20",
+      "title": "按原请求号核对丢失回执",
+      "clock": "2026-12-15T10:00:00+08:00",
+      "fault": "业务事务提交后，回执传输超时",
+      "runId": "61d0ecab24214a38b39a5a4e94599303",
+      "runs": [
+        {
+          "runId": "61d0ecab24214a38b39a5a4e94599303",
+          "ms": 6.15,
+          "status": "completed",
+          "action": "slots/U102",
+          "listVersion": 1,
+          "unitIds": [
+            "U102"
+          ],
+          "tools": [
+            {
+              "name": "check_units",
+              "ids": [
+                "U102"
+              ],
+              "source": "policy",
+              "status": "ok",
+              "ms": 0.53
+            }
+          ],
+          "routeReuse": {
+            "session": [],
+            "redis": []
+          },
+          "evidence": {
+            "kind": "search",
+            "shownIds": [
+              "U102"
+            ],
+            "comparisonIds": [],
+            "rules": [],
+            "pricesMatch": true
+          },
+          "replans": 0,
+          "degraded": [],
+          "rejected": {},
+          "indexVersion": "rent-v1",
+          "cloudCalls": 0
+        }
+      ],
+      "businessCalls": [
+        "preview",
+        "lookup/ABSENT",
+        "submit",
+        "lookup/FOUND"
+      ],
+      "observations": {
+        "状态变化": [
+          "VERIFYING",
+          "COMPLETED"
+        ],
+        "传输次数": 1,
+        "查单后业务状态": "REQUESTED"
+      },
+      "counts": {
+        "bookings": 1,
+        "operations": 1,
+        "holds": 0,
+        "turns": 1,
+        "activeRuns": 0,
+        "preferences": 0
+      },
+      "status": "passed",
+      "ms": 168.46
+    },
+    {
+      "case": "A21",
+      "title": "改价、下架及失效时段",
+      "clock": "2026-12-15T10:00:00+08:00",
+      "fault": "三个独立草稿分别注入改价、下架和撤销时段",
+      "runId": "c237e4509d494d198d0a547316c4fd3d",
+      "runs": [
+        {
+          "runId": "bea5f09b768b4b9094840d5964daa1be",
+          "ms": 7.25,
+          "status": "completed",
+          "action": "slots/U102",
+          "listVersion": 1,
+          "unitIds": [
+            "U102"
+          ],
+          "tools": [
+            {
+              "name": "check_units",
+              "ids": [
+                "U102"
+              ],
+              "source": "policy",
+              "status": "ok",
+              "ms": 0.51
+            }
+          ],
+          "routeReuse": {
+            "session": [],
+            "redis": []
+          },
+          "evidence": {
+            "kind": "search",
+            "shownIds": [
+              "U102"
+            ],
+            "comparisonIds": [],
+            "rules": [],
+            "pricesMatch": true
+          },
+          "replans": 0,
+          "degraded": [],
+          "rejected": {},
+          "indexVersion": "rent-v1",
+          "cloudCalls": 0
+        },
+        {
+          "runId": "0cd90a57143e4ba8ac1684d2d01cc7fe",
+          "ms": 5.79,
+          "status": "completed",
+          "action": "slots/U102",
+          "listVersion": 1,
+          "unitIds": [
+            "U102"
+          ],
+          "tools": [
+            {
+              "name": "check_units",
+              "ids": [
+                "U102"
+              ],
+              "source": "policy",
+              "status": "ok",
+              "ms": 0.53
+            }
+          ],
+          "routeReuse": {
+            "session": [],
+            "redis": []
+          },
+          "evidence": {
+            "kind": "search",
+            "shownIds": [
+              "U102"
+            ],
+            "comparisonIds": [],
+            "rules": [],
+            "pricesMatch": true
+          },
+          "replans": 0,
+          "degraded": [],
+          "rejected": {},
+          "indexVersion": "rent-v1",
+          "cloudCalls": 0
+        },
+        {
+          "runId": "c237e4509d494d198d0a547316c4fd3d",
+          "ms": 6.29,
+          "status": "completed",
+          "action": "slots/U102",
+          "listVersion": 1,
+          "unitIds": [
+            "U102"
+          ],
+          "tools": [
+            {
+              "name": "check_units",
+              "ids": [
+                "U102"
+              ],
+              "source": "policy",
+              "status": "ok",
+              "ms": 0.6
+            }
+          ],
+          "routeReuse": {
+            "session": [],
+            "redis": []
+          },
+          "evidence": {
+            "kind": "search",
+            "shownIds": [
+              "U102"
+            ],
+            "comparisonIds": [],
+            "rules": [],
+            "pricesMatch": true
+          },
+          "replans": 0,
+          "degraded": [],
+          "rejected": {},
+          "indexVersion": "rent-v1",
+          "cloudCalls": 0
+        }
+      ],
+      "businessCalls": [
+        "preview",
+        "preview",
+        "preview"
+      ],
+      "observations": {
+        "price": {
+          "status": "REJECTED",
+          "remainingSlots": 4,
+          "monthlyRentFen": 420000
+        },
+        "unavailable": {
+          "status": "REJECTED",
+          "remainingSlots": 0
+        },
+        "slot": {
+          "status": "REJECTED",
+          "remainingSlots": 0
+        }
+      },
+      "counts": {
+        "bookings": 0,
+        "operations": 3,
+        "holds": 0,
+        "turns": 3,
+        "activeRuns": 0,
+        "preferences": 0
+      },
+      "status": "passed",
+      "ms": 290.61
+    },
+    {
+      "case": "A22",
+      "title": "两个租客并发竞争最后名额",
+      "clock": "2026-12-15T10:00:00+08:00",
+      "fault": "两个线程同时确认同一单元时段",
+      "runId": "e7ee248090394814ada1bab74afbb295",
+      "runs": [
+        {
+          "runId": "687cc0d4309e417a8312c4755da021b2",
+          "ms": 5.69,
+          "status": "completed",
+          "action": "slots/U102",
+          "listVersion": 1,
+          "unitIds": [
+            "U102"
+          ],
+          "tools": [
+            {
+              "name": "check_units",
+              "ids": [
+                "U102"
+              ],
+              "source": "policy",
+              "status": "ok",
+              "ms": 0.63
+            }
+          ],
+          "routeReuse": {
+            "session": [],
+            "redis": []
+          },
+          "evidence": {
+            "kind": "search",
+            "shownIds": [
+              "U102"
+            ],
+            "comparisonIds": [],
+            "rules": [],
+            "pricesMatch": true
+          },
+          "replans": 0,
+          "degraded": [],
+          "rejected": {},
+          "indexVersion": "rent-v1",
+          "cloudCalls": 0
+        },
+        {
+          "runId": "e7ee248090394814ada1bab74afbb295",
+          "ms": 5.54,
+          "status": "completed",
+          "action": "slots/U102",
+          "listVersion": 1,
+          "unitIds": [
+            "U102"
+          ],
+          "tools": [
+            {
+              "name": "check_units",
+              "ids": [
+                "U102"
+              ],
+              "source": "policy",
+              "status": "ok",
+              "ms": 0.5
+            }
+          ],
+          "routeReuse": {
+            "session": [],
+            "redis": []
+          },
+          "evidence": {
+            "kind": "search",
+            "shownIds": [
+              "U102"
+            ],
+            "comparisonIds": [],
+            "rules": [],
+            "pricesMatch": true
+          },
+          "replans": 0,
+          "degraded": [],
+          "rejected": {},
+          "indexVersion": "rent-v1",
+          "cloudCalls": 0
+        }
+      ],
+      "businessCalls": [
+        "preview",
+        "preview",
+        "lookup/ABSENT",
+        "submit"
+      ],
+      "observations": {
+        "甲乙响应": [
+          409,
+          200
+        ],
+        "甲乙日历条数": [
+          0,
+          1
+        ],
+        "替代时段数": 3
+      },
+      "counts": {
+        "bookings": 1,
+        "operations": 2,
+        "holds": 0,
+        "turns": 2,
+        "activeRuns": 0,
+        "preferences": 0
+      },
+      "status": "passed",
+      "ms": 274.67
+    },
+    {
+      "case": "A23",
+      "title": "切换身份后隔离会话、偏好和回执",
+      "clock": "2026-12-15T10:00:00+08:00",
+      "fault": null,
+      "runId": "ee7343ffedcc43bda5f703ccd6108ba7",
+      "runs": [
+        {
+          "runId": "09da5edcb3e54023a909a519be444a4f",
+          "ms": 3.1,
+          "status": "completed",
+          "action": "memory",
+          "listVersion": 0,
+          "unitIds": [],
+          "tools": [],
+          "routeReuse": {
+            "session": [],
+            "redis": []
+          },
+          "evidence": {
+            "kind": "memory",
+            "shownIds": [],
+            "comparisonIds": [],
+            "rules": [],
+            "pricesMatch": null
+          },
+          "replans": 0,
+          "degraded": [],
+          "rejected": {},
+          "indexVersion": null,
+          "cloudCalls": 0
+        },
+        {
+          "runId": "ee7343ffedcc43bda5f703ccd6108ba7",
+          "ms": 7.32,
+          "status": "completed",
+          "action": "slots/U102",
+          "listVersion": 1,
+          "unitIds": [
+            "U102"
+          ],
+          "tools": [
+            {
+              "name": "check_units",
+              "ids": [
+                "U102"
+              ],
+              "source": "policy",
+              "status": "ok",
+              "ms": 0.66
+            }
+          ],
+          "routeReuse": {
+            "session": [],
+            "redis": []
+          },
+          "evidence": {
+            "kind": "search",
+            "shownIds": [
+              "U102"
+            ],
+            "comparisonIds": [],
+            "rules": [],
+            "pricesMatch": true
+          },
+          "replans": 0,
+          "degraded": [],
+          "rejected": {},
+          "indexVersion": "rent-v1",
+          "cloudCalls": 0
+        }
+      ],
+      "businessCalls": [
+        "preview",
+        "lookup/ABSENT",
+        "submit"
+      ],
+      "observations": {
+        "越权响应": [
+          404,
+          404,
+          404,
+          404
+        ],
+        "本人提交后条数": 1
+      },
+      "counts": {
+        "bookings": 1,
+        "operations": 1,
+        "holds": 0,
+        "turns": 2,
+        "activeRuns": 0,
+        "preferences": 1
+      },
+      "status": "passed",
+      "ms": 253.84
+    },
+    {
+      "case": "A24",
+      "title": "授权保存、临时覆盖与删除偏好",
+      "clock": "2026-12-15T10:00:00+08:00",
+      "fault": null,
+      "runId": "c5e7791d5eb442dfbfac2d188651e6ba",
+      "runs": [
+        {
+          "runId": "48427cf1c3334005abf3d3fb8d996da0",
+          "ms": 9.11,
+          "status": "completed",
+          "action": "search",
+          "listVersion": 1,
+          "unitIds": [
+            "U104",
+            "U102",
+            "U101",
+            "U106",
+            "U105",
+            "U103",
+            "U108"
+          ],
+          "tools": [
+            {
+              "name": "check_units",
+              "ids": [
+                "U102",
+                "U104",
+                "U101",
+                "U108",
+                "U103"
+              ],
+              "source": "policy",
+              "status": "ok",
+              "ms": 0.71
+            },
+            {
+              "name": "check_units",
+              "ids": [
+                "U106",
+                "U105"
+              ],
+              "source": "policy",
+              "status": "ok",
+              "ms": 0.47
+            }
+          ],
+          "routeReuse": {
+            "session": [],
+            "redis": []
+          },
+          "evidence": {
+            "kind": "search",
+            "shownIds": [
+              "U104",
+              "U102",
+              "U101"
+            ],
+            "comparisonIds": [],
+            "rules": [],
+            "pricesMatch": true
+          },
+          "replans": 1,
+          "degraded": [],
+          "rejected": {},
+          "indexVersion": "rent-v1",
+          "cloudCalls": 0
+        },
+        {
+          "runId": "01fedf0a687f4f36857388a24a0d41cf",
+          "ms": 2.78,
+          "status": "completed",
+          "action": "memory",
+          "listVersion": 1,
+          "unitIds": [
+            "U104",
+            "U102",
+            "U101",
+            "U106",
+            "U105",
+            "U103",
+            "U108"
+          ],
+          "tools": [],
+          "routeReuse": {
+            "session": [],
+            "redis": []
+          },
+          "evidence": {
+            "kind": "memory",
+            "shownIds": [],
+            "comparisonIds": [],
+            "rules": [],
+            "pricesMatch": null
+          },
+          "replans": 0,
+          "degraded": [],
+          "rejected": {},
+          "indexVersion": null,
+          "cloudCalls": 0
+        },
+        {
+          "runId": "f99660dbe5a2430f9bfc730d1a634341",
+          "ms": 8.53,
+          "status": "completed",
+          "action": "search",
+          "listVersion": 2,
+          "unitIds": [
+            "U106",
+            "U105",
+            "U103",
+            "U104",
+            "U108",
+            "U102",
+            "U101"
+          ],
+          "tools": [
+            {
+              "name": "check_units",
+              "ids": [
+                "U102",
+                "U101",
+                "U103",
+                "U108",
+                "U104"
+              ],
+              "source": "policy",
+              "status": "ok",
+              "ms": 0.51
+            },
+            {
+              "name": "check_units",
+              "ids": [
+                "U105",
+                "U106"
+              ],
+              "source": "policy",
+              "status": "ok",
+              "ms": 0.5
+            }
+          ],
+          "routeReuse": {
+            "session": [],
+            "redis": []
+          },
+          "evidence": {
+            "kind": "search",
+            "shownIds": [
+              "U106",
+              "U105",
+              "U103"
+            ],
+            "comparisonIds": [],
+            "rules": [],
+            "pricesMatch": true
+          },
+          "replans": 1,
+          "degraded": [],
+          "rejected": {},
+          "indexVersion": "rent-v1",
+          "cloudCalls": 0
+        },
+        {
+          "runId": "1bde56d5952d4d74984fa69c4695284f",
+          "ms": 6.91,
+          "status": "completed",
+          "action": "search",
+          "listVersion": 1,
+          "unitIds": [
+            "U104",
+            "U102",
+            "U103"
+          ],
+          "tools": [
+            {
+              "name": "check_units",
+              "ids": [
+                "U102",
+                "U104",
+                "U103"
+              ],
+              "source": "policy",
+              "status": "ok",
+              "ms": 0.58
+            }
+          ],
+          "routeReuse": {
+            "session": [],
+            "redis": []
+          },
+          "evidence": {
+            "kind": "search",
+            "shownIds": [
+              "U104",
+              "U102",
+              "U103"
+            ],
+            "comparisonIds": [],
+            "rules": [],
+            "pricesMatch": true
+          },
+          "replans": 0,
+          "degraded": [],
+          "rejected": {},
+          "indexVersion": "rent-v1",
+          "cloudCalls": 0
+        },
+        {
+          "runId": "61a0ffcb1f2944e48c7aeda6e439b7fc",
+          "ms": 3.06,
+          "status": "completed",
+          "action": "memory",
+          "listVersion": 1,
+          "unitIds": [
+            "U104",
+            "U102",
+            "U103"
+          ],
+          "tools": [],
+          "routeReuse": {
+            "session": [],
+            "redis": []
+          },
+          "evidence": {
+            "kind": "memory",
+            "shownIds": [],
+            "comparisonIds": [],
+            "rules": [],
+            "pricesMatch": null
+          },
+          "replans": 0,
+          "degraded": [],
+          "rejected": {},
+          "indexVersion": null,
+          "cloudCalls": 0
+        },
+        {
+          "runId": "c5e7791d5eb442dfbfac2d188651e6ba",
+          "ms": 8.17,
+          "status": "completed",
+          "action": "search",
+          "listVersion": 1,
+          "unitIds": [
+            "U103",
+            "U104",
+            "U102"
+          ],
+          "tools": [
+            {
+              "name": "check_units",
+              "ids": [
+                "U103",
+                "U102",
+                "U104"
+              ],
+              "source": "policy",
+              "status": "ok",
+              "ms": 0.7
+            }
+          ],
+          "routeReuse": {
+            "session": [],
+            "redis": []
+          },
+          "evidence": {
+            "kind": "search",
+            "shownIds": [
+              "U103",
+              "U104",
+              "U102"
+            ],
+            "comparisonIds": [],
+            "rules": [],
+            "pricesMatch": true
+          },
+          "replans": 0,
+          "degraded": [],
+          "rejected": {},
+          "indexVersion": "rent-v1",
+          "cloudCalls": 0
+        }
+      ],
+      "businessCalls": [],
+      "observations": {
+        "授权版本": 1,
+        "本轮安静条件": false,
+        "删除前后检索词携带偏好": [
+          true,
+          false
+        ],
+        "删除后偏好数": 0
+      },
+      "counts": {
+        "bookings": 0,
+        "operations": 0,
+        "holds": 0,
+        "turns": 6,
+        "activeRuns": 0,
+        "preferences": 0
+      },
+      "status": "passed",
+      "ms": 311.56
+    },
+    {
+      "case": "A25",
+      "title": "追踪脱敏与断连隔离",
+      "clock": "2026-12-15T10:00:00+08:00",
+      "fault": "Langfuse SDK 本地 SpanExporter 返回失败，评分入口断连",
+      "runId": "e6e95746b8804f58ab547172393993c9",
+      "runs": [
+        {
+          "runId": "2ae48b16a98542bf9aa1f845707655f7",
+          "ms": 10.91,
+          "status": "completed",
+          "action": "search",
+          "listVersion": 1,
+          "unitIds": [
+            "U103",
+            "U104",
+            "U102"
+          ],
+          "tools": [
+            {
+              "name": "check_units",
+              "ids": [
+                "U103",
+                "U102",
+                "U104"
+              ],
+              "source": "policy",
+              "status": "ok",
+              "ms": 0.77
+            }
+          ],
+          "routeReuse": {
+            "session": [],
+            "redis": []
+          },
+          "evidence": {
+            "kind": "search",
+            "shownIds": [
+              "U103",
+              "U104",
+              "U102"
+            ],
+            "comparisonIds": [],
+            "rules": [],
+            "pricesMatch": true
+          },
+          "replans": 0,
+          "degraded": [],
+          "rejected": {},
+          "indexVersion": "rent-v1",
+          "cloudCalls": 0
+        },
+        {
+          "runId": "8d00133d3c90403ea9c22d6686350c9d",
+          "ms": 2.72,
+          "status": "completed",
+          "action": "slots/U102",
+          "listVersion": 1,
+          "unitIds": [
+            "U103",
+            "U104",
+            "U102"
+          ],
+          "tools": [],
+          "routeReuse": {
+            "session": [],
+            "redis": []
+          },
+          "evidence": {
+            "kind": "slots",
+            "shownIds": [],
+            "comparisonIds": [],
+            "rules": [],
+            "pricesMatch": null
+          },
+          "replans": 0,
+          "degraded": [],
+          "rejected": {},
+          "indexVersion": null,
+          "cloudCalls": 0
+        },
+        {
+          "runId": "e6e95746b8804f58ab547172393993c9",
+          "ms": 3.47,
+          "status": "completed",
+          "action": "explain",
+          "listVersion": 1,
+          "unitIds": [
+            "U103",
+            "U104",
+            "U102"
+          ],
+          "tools": [],
+          "routeReuse": {
+            "session": [],
+            "redis": []
+          },
+          "evidence": {
+            "kind": "explain",
+            "shownIds": [],
+            "comparisonIds": [],
+            "rules": [],
+            "pricesMatch": null
+          },
+          "replans": 0,
+          "degraded": [],
+          "rejected": {},
+          "indexVersion": null,
+          "cloudCalls": 0
+        }
+      ],
+      "businessCalls": [
+        "preview",
+        "lookup/ABSENT",
+        "submit"
+      ],
+      "observations": {
+        "导出失败批数": 24,
+        "检查跨度数": 24,
+        "预约请求数": 3,
+        "评分失败": 6,
+        "追踪异常计数": 6,
+        "泄漏项数": 0
+      },
+      "counts": {
+        "bookings": 1,
+        "operations": 1,
+        "holds": 0,
+        "turns": 3,
+        "activeRuns": 0,
+        "preferences": 0
+      },
+      "status": "passed",
+      "ms": 1468.08
+    },
+    {
+      "case": "A26",
+      "title": "正式数据源不可用时拒绝回退",
+      "clock": "2026-12-15T10:00:00+08:00",
+      "fault": "切换至未配置的正式源，复用已有演示会话和草稿",
+      "runId": "d4188e36ad2644dc8720eb21da7f2056",
+      "runs": [
+        {
+          "runId": "d4188e36ad2644dc8720eb21da7f2056",
+          "ms": 7.02,
+          "status": "completed",
+          "action": "slots/U102",
+          "listVersion": 1,
+          "unitIds": [
+            "U102"
+          ],
+          "tools": [
+            {
+              "name": "check_units",
+              "ids": [
+                "U102"
+              ],
+              "source": "policy",
+              "status": "ok",
+              "ms": 0.58
+            }
+          ],
+          "routeReuse": {
+            "session": [],
+            "redis": []
+          },
+          "evidence": {
+            "kind": "search",
+            "shownIds": [
+              "U102"
+            ],
+            "comparisonIds": [],
+            "rules": [],
+            "pricesMatch": true
+          },
+          "replans": 0,
+          "degraded": [],
+          "rejected": {},
+          "indexVersion": "rent-v1",
+          "cloudCalls": 0
+        }
+      ],
+      "businessCalls": [
+        "preview"
+      ],
+      "observations": {
+        "五个入口响应": [
+          503,
+          503,
+          503,
+          503,
+          503
+        ],
+        "业务申请数": 0
+      },
+      "counts": {
+        "bookings": 0,
+        "operations": 1,
+        "holds": 0,
+        "turns": 1,
+        "activeRuns": 0,
+        "preferences": 0
+      },
+      "status": "passed",
+      "ms": 180.39
+    }
+  ]
+}

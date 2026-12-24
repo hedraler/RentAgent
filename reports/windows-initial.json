@@ -1,0 +1,54 @@
+{
+  "started": "2026-12-15T12:02:39.574033+00:00",
+  "python": "3.11.9",
+  "cleanConfig": true,
+  "port": 18048,
+  "runs": [
+    {
+      "id": "55eb868f765e4744b5f3542622308618",
+      "units": [
+        "U102",
+        "U103",
+        "U104"
+      ],
+      "ms": 46.06,
+      "mcp": [
+        "check_units"
+      ],
+      "cloudCalls": 0
+    },
+    {
+      "id": "a0cd6751fa7e4fa4b020124697c77d9f",
+      "units": [
+        "U102",
+        "U103"
+      ],
+      "ms": 27.88,
+      "mcp": [
+        "check_units",
+        "estimate_routes"
+      ],
+      "cloudCalls": 0
+    }
+  ],
+  "health": {
+    "service": "RentAgent",
+    "mode": "demo",
+    "parser": "local",
+    "storage": "sqlite",
+    "cache": "local",
+    "mcp": "stdio",
+    "vectors": "offline",
+    "index": {
+      "changed": 8,
+      "ignored": 0,
+      "degraded": []
+    },
+    "langfuse": false
+  },
+  "startupMs": 6411.36,
+  "vue": true,
+  "secondStartFoundExistingWorker": true,
+  "exitCode": 0,
+  "completed": "2026-12-15T12:02:46.929169+00:00"
+}

@@ -1,0 +1,83 @@
+{
+  "mode": "synthetic live Qwen",
+  "runs": [
+    {
+      "runId": "597ce32416244a2ebe74e79fd688f849",
+      "usage": {
+        "calls": 1,
+        "inputTokens": 611,
+        "outputTokens": 33,
+        "costCny": 0.0005548,
+        "unsettledCny": 0
+      },
+      "transport": "stdio",
+      "ms": 1391.02,
+      "degraded": []
+    },
+    {
+      "runId": "cc1a027258264b26a3a712f7095bd82f",
+      "usage": {
+        "calls": 4,
+        "inputTokens": 1473,
+        "outputTokens": 63,
+        "costCny": 0.0011904,
+        "unsettledCny": 0
+      },
+      "transport": "stdio",
+      "ms": 4119.8,
+      "degraded": []
+    },
+    {
+      "runId": "308705c5e5f24910a60e4cd4e7c23dac",
+      "usage": {
+        "calls": 5,
+        "inputTokens": 1895,
+        "outputTokens": 106,
+        "costCny": 0.0016398,
+        "unsettledCny": 0
+      },
+      "transport": "stdio",
+      "ms": 5657.45,
+      "degraded": []
+    },
+    {
+      "runId": "b83647d0e4a741e88953aeff216a8f1d",
+      "usage": {
+        "calls": 2,
+        "inputTokens": 732,
+        "outputTokens": 0,
+        "costCny": 0.000366,
+        "unsettledCny": 0
+      },
+      "transport": "stdio",
+      "ms": 1338.96,
+      "degraded": []
+    },
+    {
+      "runId": "169211e706b94317894cb6cb14fd6011",
+      "usage": {
+        "calls": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "costCny": 0,
+        "unsettledCny": 0
+      },
+      "transport": "stdio",
+      "ms": 5.4,
+      "degraded": []
+    },
+    {
+      "runId": "46e74a07078a4873a20735ed44842b1e",
+      "usage": {
+        "calls": 4,
+        "inputTokens": 1339,
+        "outputTokens": 63,
+        "costCny": 0.0011147,
+        "unsettledCny": 0
+      },
+      "transport": "stdio",
+      "ms": 4085.21,
+      "degraded": []
+    }
+  ]
+}

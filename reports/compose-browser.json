@@ -1,0 +1,77 @@
+{
+  "time": "2026-12-15T15:59:18.356Z",
+  "health": {
+    "service": "RentAgent",
+    "mode": "demo",
+    "parser": "local",
+    "storage": "mysql",
+    "cache": "redis",
+    "mcp": "stdio",
+    "routes": "sample",
+    "vectors": "offline",
+    "index": {
+      "changed": 0,
+      "ignored": 8,
+      "degraded": []
+    },
+    "appSha256": "065df01252039176ca2ec5eddb7f5e693c98fa3b839bbb494a107baf0d239bd1",
+    "langfuse": false
+  },
+  "paths": 16,
+  "entry": "Nginx",
+  "contentType": "text/event-stream; charset=utf-8",
+  "runId": "6fdaa60562274fb692881d2f6f4d987a",
+  "units": [
+    "U102",
+    "U101",
+    "U103"
+  ],
+  "retrieval": {
+    "vectorIds": [
+      "U102",
+      "U104",
+      "U103",
+      "U101"
+    ],
+    "keywordIds": [
+      "U102",
+      "U104",
+      "U103",
+      "U101"
+    ],
+    "fusedIds": [
+      "U102",
+      "U104",
+      "U103",
+      "U101"
+    ],
+    "rankedIds": [
+      "U102",
+      "U104",
+      "U101",
+      "U103"
+    ],
+    "vectorBackend": "milvus-lite/local-hash",
+    "keywordBackend": "mysql-ngram",
+    "reranker": "local-lexical",
+    "indexVersion": "rent-v1",
+    "candidateCache": "miss",
+    "timingsMs": {
+      "vector": 10.0725,
+      "keyword": 34.1461,
+      "fusion": 0.029,
+      "hybrid": 44.2675,
+      "rerank": 0.9656,
+      "total": 45.2443
+    }
+  },
+  "cloudCalls": 0,
+  "bookingSteps": [
+    "empty calendar",
+    "reloaded draft",
+    "REQUESTED",
+    "WITHDRAWN"
+  ],
+  "originCount": 1,
+  "jsErrors": 0
+}

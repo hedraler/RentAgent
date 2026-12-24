@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1220" height="976" viewBox="0 0 1220 976" role="img" aria-labelledby="title desc"><title id="title">RentAgent  /  两条独立工作流</title><desc id="desc">左侧按一轮对话组织检索，右侧按一笔申请组织恢复。二者共享本人会话，模型没有写入口。</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#54837a"/></marker><marker id="gold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#ab6a2d"/></marker></defs>
+<style>text{font:15px "Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;fill:#395d58}.head{font-size:29px;font-weight:700;fill:#103b39}.caption{font-size:14px;fill:#496a63}.kicker{font-size:15px;font-weight:650;fill:#09685a;letter-spacing:1px}.title,.inverse{font-size:18px;font-weight:650;fill:#123c37}.inverse{fill:white}.reverse{fill:#e4f7ef}.copy{font-size:15px}.bg{fill:#f7f9f6}.white{fill:white;stroke:#cbded5;stroke-width:1.3}.group{fill:#eef4ef;stroke:#d5e5de}.tone{fill:#deefe6;stroke:#a0ccba}.warm{fill:#fff1dc;stroke:#e8c797}.strong{fill:#086457}.line{fill:none;stroke:#54837a;stroke-width:2;stroke-linejoin:round}.signal{stroke:#ab6a2d}.async{stroke-dasharray:6 5}.warn{fill:#965821;font-size:14px;font-weight:600}</style>
+<rect class="bg" x="0" y="0" width="1220" height="976" rx="20"/>
+<text class="head" x="36" y="49" text-anchor="start">RentAgent  /  两条独立工作流</text>
+<text class="caption" x="36" y="80" text-anchor="start">左侧按一轮对话组织检索，右侧按一笔申请组织恢复。二者共享本人会话，模型没有写入口。</text>
+<rect class="white" x="30" y="110" width="571" height="833" rx="14"/>
+<rect class="white" x="617" y="110" width="573" height="833" rx="14"/>
+<text class="kicker" x="54" y="148" text-anchor="start">01　对话主图</text>
+<text class="kicker" x="642" y="148" text-anchor="start">02　看房申请</text>
+<rect class="tone" x="66" y="174" width="494" height="66" rx="13"/>
+<text class="title" x="313" y="201" text-anchor="middle">理解输入　interpret</text>
+<text class="copy" x="313" y="226" text-anchor="middle">只合并本轮变化，核对数字、否定和指代</text>
+<path class="line normal" d="M313 240V267" marker-end="url(#arrow)"/>
+<rect class="white" x="66" y="269" width="494" height="66" rx="13"/>
+<text class="title" x="313" y="296" text-anchor="middle">制定计划　plan</text>
+<text class="copy" x="313" y="321" text-anchor="middle">先确认缺失信息，选择有权限的执行路径</text>
+<path class="line normal" d="M180 335V368" marker-end="url(#arrow)"/>
+<path class="line normal" d="M440 335V368" marker-end="url(#arrow)"/>
+<rect class="warm" x="66" y="370" width="230" height="74" rx="13"/>
+<text class="title" x="181" y="401" text-anchor="middle">直接响应或条款检索</text>
+<text class="copy" x="181" y="426" text-anchor="middle">追问、解释、偏好、rules</text>
+<rect class="tone" x="324" y="370" width="236" height="74" rx="13"/>
+<text class="title" x="442" y="401" text-anchor="middle">找房　retrieve</text>
+<text class="copy" x="442" y="426" text-anchor="middle">硬过滤、双路召回与重排</text>
+<path class="line normal" d="M442 444V479" marker-end="url(#arrow)"/>
+<rect class="white" x="324" y="481" width="236" height="74" rx="13"/>
+<text class="title" x="442" y="512" text-anchor="middle">核验　verify</text>
+<text class="copy" x="442" y="537" text-anchor="middle">每批最多 5 个单元</text>
+<path class="line normal" d="M442 555V590" marker-end="url(#arrow)"/>
+<rect class="white" x="324" y="592" width="236" height="74" rx="13"/>
+<text class="title" x="442" y="623" text-anchor="middle">有终点才查　commute</text>
+<text class="copy" x="442" y="648" text-anchor="middle">复用有效路线或补查</text>
+<path class="line normal" d="M442 666V701" marker-end="url(#arrow)"/>
+<rect class="white" x="324" y="703" width="236" height="74" rx="13"/>
+<text class="title" x="442" y="734" text-anchor="middle">合并　collect</text>
+<text class="copy" x="442" y="759" text-anchor="middle">未知条件不能算达标</text>
+<path class="line async" d="M324 738H221V515H322" marker-end="url(#arrow)"/>
+<text class="caption" x="210" y="600" text-anchor="end">补查</text>
+<text class="caption" x="210" y="624" text-anchor="end">最多 1 次</text>
+<path class="line normal" d="M442 777V812" marker-end="url(#arrow)"/>
+<rect class="tone" x="324" y="814" width="236" height="76" rx="13"/>
+<text class="title" x="442" y="846" text-anchor="middle">整理结果　rank</text>
+<text class="copy" x="442" y="871" text-anchor="middle">证据、排序和对比</text>
+<path class="line normal" d="M120 444V812" marker-end="url(#arrow)"/>
+<path class="line normal" d="M324 852H298" marker-end="url(#arrow)"/>
+<rect class="strong" x="66" y="814" width="230" height="76" rx="13"/>
+<text class="inverse" x="181" y="846" text-anchor="middle">持久化后发送完成帧</text>
+<text class="reverse" x="181" y="871" text-anchor="middle">保存版本与有限上下文</text>
+<text class="caption" x="66" y="922" text-anchor="start">每轮最多 6 次查询工具调用，页面仅展示前三套。</text>
+<rect class="tone" x="652" y="174" width="502" height="66" rx="13"/>
+<text class="title" x="903" y="201" text-anchor="middle">本人选房和时段，生成 10 分钟确认卡</text>
+<text class="copy" x="903" y="226" text-anchor="middle">校验可租性、本人冲突、租金与费用，尚未占位</text>
+<path class="line normal" d="M903 240V267" marker-end="url(#arrow)"/>
+<rect class="warm" x="652" y="269" width="502" height="66" rx="13"/>
+<text class="title" x="903" y="296" text-anchor="middle">等待确认　interrupt()</text>
+<text class="copy" x="903" y="321" text-anchor="middle">同一事务保存 WAITING、快照和检查点</text>
+<path class="line signal" d="M764 335V370" marker-end="url(#gold)"/>
+<path class="line normal" d="M1022 335V370" marker-end="url(#arrow)"/>
+<rect class="warm" x="652" y="372" width="222" height="72" rx="13"/>
+<text class="title" x="763" y="402" text-anchor="middle">放弃或过期</text>
+<text class="copy" x="763" y="427" text-anchor="middle">停止，不创建申请</text>
+<rect class="tone" x="897" y="372" width="257" height="72" rx="13"/>
+<text class="title" x="1025.5" y="402" text-anchor="middle">本人显式确认</text>
+<text class="copy" x="1025.5" y="427" text-anchor="middle">核对授权、价格和时段</text>
+<path class="line normal" d="M1025 444V479" marker-end="url(#arrow)"/>
+<rect class="white" x="652" y="481" width="502" height="74" rx="13"/>
+<text class="title" x="903" y="512" text-anchor="middle">占位并按原请求号查单</text>
+<text class="copy" x="903" y="537" text-anchor="middle">先持久化 SUBMITTING，再确定真实业务结果</text>
+<path class="line signal" d="M764 555V590" marker-end="url(#gold)"/>
+<path class="line normal" d="M1025 555V590" marker-end="url(#arrow)"/>
+<rect class="warm" x="652" y="592" width="222" height="74" rx="13"/>
+<text class="title" x="763" y="623" text-anchor="middle">未知　VERIFYING</text>
+<text class="copy" x="763" y="648" text-anchor="middle">保留占位，禁止补发</text>
+<rect class="white" x="897" y="592" width="257" height="74" rx="13"/>
+<text class="title" x="1025.5" y="623" text-anchor="middle">明确无单且仍有效</text>
+<text class="copy" x="1025.5" y="648" text-anchor="middle">确认请求可恢复工作流</text>
+<path class="line signal" d="M764 666V701" marker-end="url(#gold)"/>
+<path class="line normal" d="M1025 666V701" marker-end="url(#arrow)"/>
+<rect class="white" x="652" y="703" width="222" height="74" rx="13"/>
+<text class="title" x="763" y="734" text-anchor="middle">本人与后台只读核对</text>
+<text class="copy" x="763" y="759" text-anchor="middle">原号查单，不创建申请</text>
+<rect class="white" x="897" y="703" width="257" height="74" rx="13"/>
+<text class="title" x="1025.5" y="734" text-anchor="middle">Command(resume=True)</text>
+<text class="copy" x="1025.5" y="759" text-anchor="middle">再次核验，幂等提交</text>
+<path class="line async" d="M1154 518H1172V852H1156" marker-end="url(#arrow)"/>
+<path class="line normal" d="M764 777V812" marker-end="url(#arrow)"/>
+<path class="line normal" d="M1025 777V812" marker-end="url(#arrow)"/>
+<rect class="strong" x="652" y="814" width="502" height="76" rx="13"/>
+<text class="inverse" x="903" y="846" text-anchor="middle">取得回执　COMPLETED</text>
+<text class="reverse" x="903" y="871" text-anchor="middle">申请待房东确认，可在本人日历二次确认撤回</text>
+<text class="caption" x="650" y="922" text-anchor="start">虚线表示查到既有回执。明确无单且过期才允许释放未决占位。</text>
+</svg>

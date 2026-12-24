@@ -1,0 +1,152 @@
+{
+  "started": "2026-12-15T15:08:36.224440+00:00",
+  "appSha256": "065df01252039176ca2ec5eddb7f5e693c98fa3b839bbb494a107baf0d239bd1",
+  "mode": "FastAPI via ASGI, SQLite, in-process MCP, local retrieval, simulated inventory. Real SDK and loopback HTTP receiver only.",
+  "langfuse": "4.18.0",
+  "requests": {
+    "/api/public/otel/v1/traces": 1,
+    "/api/public/ingestion": 1
+  },
+  "counts": {
+    "traces": 10,
+    "spans": 36,
+    "scores": 10
+  },
+  "checks": {
+    "matchedClientLogAndExport": true,
+    "sensitiveMarkerHits": 0,
+    "parentLinks": true,
+    "distinctNonRecordingParents": 10,
+    "applicationsBeforeConfirmation": 0,
+    "applicationsAfterReplay": 1,
+    "withdrawn": true
+  },
+  "rows": [
+    {
+      "case": "search",
+      "runId": "9c390a2e86664f89b4bee2857847da16",
+      "httpStatus": 200,
+      "spans": [
+        "rentagent.turn",
+        "解析本轮需求",
+        "制定查询计划",
+        "检索候选",
+        "核验可租状态",
+        "核对通勤",
+        "整理推荐依据",
+        "check_units",
+        "estimate_routes",
+        "retrieval"
+      ],
+      "score": "run_completed",
+      "value": 1.0
+    },
+    {
+      "case": "rule",
+      "runId": "421e31486aa8430c94f29a2006a19b2d",
+      "httpStatus": 200,
+      "spans": [
+        "rentagent.turn",
+        "解析本轮需求",
+        "制定查询计划",
+        "检索有效条款",
+        "retrieval"
+      ],
+      "score": "run_completed",
+      "value": 1.0
+    },
+    {
+      "case": "slots",
+      "runId": "9f8e44258ee2436ea56edf66b2cbd4cb",
+      "httpStatus": 200,
+      "spans": [
+        "rentagent.booking",
+        "时段核验"
+      ],
+      "score": "booking_http_ok",
+      "value": 1.0
+    },
+    {
+      "case": "preview",
+      "runId": "fd5ce57b511c4e1b9de025a4cc6b8715",
+      "httpStatus": 200,
+      "spans": [
+        "rentagent.booking",
+        "确认卡预览",
+        "暂停并保存确认检查点"
+      ],
+      "score": "booking_http_ok",
+      "value": 1.0
+    },
+    {
+      "case": "outdated",
+      "runId": "37debfb40462486ba8a17cb5294ee341",
+      "httpStatus": 409,
+      "spans": [
+        "rentagent.booking",
+        "确认申请"
+      ],
+      "score": "booking_http_ok",
+      "value": 0.0
+    },
+    {
+      "case": "before",
+      "runId": "0e6b45674a2c4ad38aa598d4909e32b5",
+      "httpStatus": 200,
+      "spans": [
+        "rentagent.booking",
+        "本人日历"
+      ],
+      "score": "booking_http_ok",
+      "value": 1.0
+    },
+    {
+      "case": "confirm",
+      "runId": "288cbba99eca41cfb8246b258bbcd9a3",
+      "httpStatus": 200,
+      "spans": [
+        "rentagent.booking",
+        "确认申请",
+        "复核房源与预约条件",
+        "按请求号查单",
+        "恢复确认流程并提交模拟申请"
+      ],
+      "score": "booking_http_ok",
+      "value": 1.0
+    },
+    {
+      "case": "repeat",
+      "runId": "90f509db48ba44f2bb4fd629520fffb0",
+      "httpStatus": 200,
+      "spans": [
+        "rentagent.booking",
+        "确认申请"
+      ],
+      "score": "booking_http_ok",
+      "value": 1.0
+    },
+    {
+      "case": "after",
+      "runId": "faad6655bc364c1da4ea403dbd50608c",
+      "httpStatus": 200,
+      "spans": [
+        "rentagent.booking",
+        "本人日历"
+      ],
+      "score": "booking_http_ok",
+      "value": 1.0
+    },
+    {
+      "case": "withdraw",
+      "runId": "e6ad9b445e87470caea9e4f821cf0cb1",
+      "httpStatus": 200,
+      "spans": [
+        "rentagent.booking",
+        "撤回待确认申请",
+        "核验本人申请并撤回"
+      ],
+      "score": "booking_http_ok",
+      "value": 1.0
+    }
+  ]
+}

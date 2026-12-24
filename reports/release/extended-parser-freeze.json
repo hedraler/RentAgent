@@ -1,0 +1,34 @@
+{
+  "time": "2026-12-15T12:52:55.253881+00:00",
+  "files": {
+    "parse.py": "717eeafadf4b001f2592f89558290fc900bb3666c911ec5405a0b275d317b98f",
+    "constraints.py": "560633d02f3917e330c56818bc394b8d92dd7efdb7a24d3ec48a366cb67ef9ed"
+  },
+  "parserSha256": "67da7e52d9a1c3b6936afcf492fbe36e8662798a1806aac4b2d05a8a03f5b68a",
+  "fields": [
+    "district",
+    "mode",
+    "budget",
+    "minimum",
+    "cat",
+    "quiet",
+    "bathroom",
+    "minutes",
+    "station",
+    "order",
+    "commuteMode",
+    "condition",
+    "preferCat",
+    "preferBath",
+    "quietRequired",
+    "budgetExclusive",
+    "minimumExclusive",
+    "rooms",
+    "halls",
+    "minArea",
+    "maxArea",
+    "balcony",
+    "facing"
+  ],
+  "promptSha256": "0e22363ba3c8ae2a7a02b8fdddfb8264ae23fa39cd7c1cfe22726d775e8acaba"
+}

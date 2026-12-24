@@ -1,0 +1,8459 @@
+{
+  "started": "2026-12-15T12:23:26.851308+00:00",
+  "intervalSeconds": 15,
+  "tasks": [
+    {
+      "phase": "setup",
+      "task": "search",
+      "round": 0,
+      "startMs": 5704.146,
+      "firstProgress": 36.015,
+      "firstAnswer": 126.005,
+      "completed": 126.331,
+      "candidateCache": "miss",
+      "routeReuse": 3,
+      "ms": 126.759
+    },
+    {
+      "phase": "setup",
+      "task": "confirm",
+      "round": 0,
+      "startMs": 5830.915,
+      "ms": 408.869
+    },
+    {
+      "phase": "parallel_1",
+      "task": "search",
+      "round": 0,
+      "startMs": 6239.926,
+      "firstProgress": 39.854,
+      "firstAnswer": 125.403,
+      "completed": 125.596,
+      "candidateCache": "miss",
+      "routeReuse": 3,
+      "ms": 125.961
+    },
+    {
+      "phase": "parallel_1",
+      "task": "rules",
+      "round": 1,
+      "startMs": 6365.972,
+      "firstProgress": 34.476,
+      "firstAnswer": 100.252,
+      "completed": 100.541,
+      "ms": 100.975
+    },
+    {
+      "phase": "parallel_1",
+      "task": "search",
+      "round": 2,
+      "startMs": 6466.997,
+      "firstProgress": 35.659,
+      "firstAnswer": 77.231,
+      "completed": 77.419,
+      "candidateCache": "hit",
+      "routeReuse": 3,
+      "ms": 77.875
+    },
+    {
+      "phase": "parallel_1",
+      "task": "rules",
+      "round": 3,
+      "startMs": 6544.937,
+      "firstProgress": 35.425,
+      "firstAnswer": 101.551,
+      "completed": 101.771,
+      "ms": 102.151
+    },
+    {
+      "phase": "parallel_1",
+      "task": "search",
+      "round": 4,
+      "startMs": 6647.139,
+      "firstProgress": 33.165,
+      "firstAnswer": 76.05,
+      "completed": 76.354,
+      "candidateCache": "hit",
+      "routeReuse": 3,
+      "ms": 76.782
+    },
+    {
+      "phase": "parallel_1",
+      "task": "rules",
+      "round": 5,
+      "startMs": 6723.978,
+      "firstProgress": 39.468,
+      "firstAnswer": 105.668,
+      "completed": 106.458,
+      "ms": 106.837
+    },
+    {
+      "phase": "parallel_2",
+      "task": "search",
+      "round": 0,
+      "startMs": 8017.272,
+      "firstProgress": 43.34,
+      "firstAnswer": 105.297,
+      "completed": 105.569,
+      "candidateCache": "hit",
+      "routeReuse": 3,
+      "ms": 105.995
+    },
+    {
+      "phase": "parallel_2",
+      "task": "rules",
+      "round": 0,
+      "startMs": 8017.873,
+      "firstProgress": 55.399,
+      "firstAnswer": 132.955,
+      "completed": 133.139,
+      "ms": 133.436
+    },
+    {
+      "phase": "parallel_2",
+      "task": "rules",
+      "round": 1,
+      "startMs": 8151.374,
+      "firstProgress": 44.541,
+      "firstAnswer": 133.374,
+      "completed": 134.495,
+      "ms": 135.066
+    },
+    {
+      "phase": "parallel_2",
+      "task": "search",
+      "round": 1,
+      "startMs": 8151.818,
+      "firstProgress": 41.435,
+      "firstAnswer": 139.358,
+      "completed": 139.63,
+      "candidateCache": "miss",
+      "routeReuse": 3,
+      "ms": 139.929
+    },
+    {
+      "phase": "parallel_2",
+      "task": "search",
+      "round": 2,
+      "startMs": 8291.83,
+      "firstProgress": 50.538,
+      "firstAnswer": 108.974,
+      "completed": 109.238,
+      "candidateCache": "hit",
+      "routeReuse": 3,
+      "ms": 109.613
+    },
+    {
+      "phase": "parallel_2",
+      "task": "rules",
+      "round": 2,
+      "startMs": 8292.237,
+      "firstProgress": 44.068,
+      "firstAnswer": 130.913,
+      "completed": 131.281,
+      "ms": 131.687
+    },
+    {
+      "phase": "parallel_2",
+      "task": "rules",
+      "round": 3,
+      "startMs": 8423.985,
+      "firstProgress": 51.681,
+      "firstAnswer": 140.553,
+      "completed": 141.868,
+      "ms": 142.454
+    },
+    {
+      "phase": "parallel_2",
+      "task": "search",
+      "round": 3,
+      "startMs": 8424.453,
+      "firstProgress": 45.556,
+      "firstAnswer": 113.564,
+      "completed": 113.832,
+      "candidateCache": "hit",
+      "routeReuse": 3,
+      "ms": 114.137
+    },
+    {
+      "phase": "parallel_2",
+      "task": "search",
+      "round": 4,
+      "startMs": 8566.502,
+      "firstProgress": 44.126,
+      "firstAnswer": 111.826,
+      "completed": 112.104,
+      "candidateCache": "hit",
+      "routeReuse": 3,
+      "ms": 112.725
+    },
+    {
+      "phase": "parallel_2",
+      "task": "rules",
+      "round": 4,
+      "startMs": 8566.98,
+      "firstProgress": 51.373,
+      "firstAnswer": 137.596,
+      "completed": 137.822,
+      "ms": 138.151
+    },
+    {
+      "phase": "parallel_2",
+      "task": "rules",
+      "round": 5,
+      "startMs": 8705.188,
+      "firstProgress": 39.729,
+      "firstAnswer": 144.842,
+      "completed": 145.282,
+      "ms": 145.866
+    },
+    {
+      "phase": "parallel_2",
+      "task": "search",
+      "round": 5,
+      "startMs": 8705.584,
+      "firstProgress": 45.796,
+      "firstAnswer": 118.75,
+      "completed": 119.294,
+      "candidateCache": "hit",
+      "routeReuse": 3,
+      "ms": 119.868
+    },
+    {
+      "phase": "parallel_4",
+      "task": "search",
+      "round": 0,
+      "startMs": 10039.484,
+      "firstProgress": 64.778,
+      "firstAnswer": 149.382,
+      "completed": 149.63,
+      "candidateCache": "hit",
+      "routeReuse": 3,
+      "ms": 150.079
+    },
+    {
+      "phase": "parallel_4",
+      "task": "rules",
+      "round": 0,
+      "startMs": 10040.115,
+      "firstProgress": 77.248,
+      "firstAnswer": 235.131,
+      "completed": 235.564,
+      "ms": 235.882
+    },
+    {
+      "phase": "parallel_4",
+      "task": "search",
+      "round": 0,
+      "startMs": 10040.659,
+      "firstProgress": 77.838,
+      "firstAnswer": 259.572,
+      "completed": 259.926,
+      "candidateCache": "miss",
+      "routeReuse": 3,
+      "ms": 260.344
+    },
+    {
+      "phase": "parallel_4",
+      "task": "rules",
+      "round": 0,
+      "startMs": 10040.987,
+      "firstProgress": 67.603,
+      "firstAnswer": 170.722,
+      "completed": 171.004,
+      "ms": 171.396
+    },
+    {
+      "phase": "parallel_4",
+      "task": "rules",
+      "round": 1,
+      "startMs": 10301.087,
+      "firstProgress": 84.665,
+      "firstAnswer": 229.773,
+      "completed": 230.274,
+      "ms": 230.8
+    },
+    {
+      "phase": "parallel_4",
+      "task": "search",
+      "round": 1,
+      "startMs": 10301.533,
+      "firstProgress": 77.984,
+      "firstAnswer": 147.801,
+      "completed": 148.097,
+      "candidateCache": "hit",
+      "routeReuse": 3,
+      "ms": 148.46
+    },
+    {
+      "phase": "parallel_4",
+      "task": "rules",
+      "round": 1,
+      "startMs": 10301.788,
+      "firstProgress": 91.501,
+      "firstAnswer": 255.056,
+      "completed": 255.751,
+      "ms": 256.139
+    },
+    {
+      "phase": "parallel_4",
+      "task": "search",
+      "round": 1,
+      "startMs": 10301.989,
+      "firstProgress": 72.594,
+      "firstAnswer": 176.692,
+      "completed": 176.914,
+      "candidateCache": "miss",
+      "routeReuse": 3,
+      "ms": 177.26
+    },
+    {
+      "phase": "parallel_4",
+      "task": "search",
+      "round": 2,
+      "startMs": 10558.033,
+      "firstProgress": 65.909,
+      "firstAnswer": 165.915,
+      "completed": 166.357,
+      "candidateCache": "hit",
+      "routeReuse": 3,
+      "ms": 166.976
+    },
+    {
+      "phase": "parallel_4",
+      "task": "rules",
+      "round": 2,
+      "startMs": 10558.429,
+      "firstProgress": 60.226,
+      "firstAnswer": 192.178,
+      "completed": 192.572,
+      "ms": 192.952
+    },
+    {
+      "phase": "parallel_4",
+      "task": "search",
+      "round": 2,
+      "startMs": 10558.671,
+      "firstProgress": 110.809,
+      "firstAnswer": 245.974,
+      "completed": 246.27,
+      "candidateCache": "hit",
+      "routeReuse": 3,
+      "ms": 247.159
+    },
+    {
+      "phase": "parallel_4",
+      "task": "rules",
+      "round": 2,
+      "startMs": 10558.94,
+      "firstProgress": 104.785,
+      "firstAnswer": 251.456,
+      "completed": 251.883,
+      "ms": 252.268
+    },
+    {
+      "phase": "parallel_4",
+      "task": "rules",
+      "round": 3,
+      "startMs": 10811.283,
+      "firstProgress": 85.893,
+      "firstAnswer": 173.742,
+      "completed": 174.302,
+      "ms": 174.723
+    },
+    {
+      "phase": "parallel_4",
+      "task": "search",
+      "round": 3,
+      "startMs": 10811.77,
+      "firstProgress": 89.333,
+      "firstAnswer": 197.674,
+      "completed": 198.075,
+      "candidateCache": "hit",
+      "routeReuse": 3,
+      "ms": 198.488
+    },
+    {
+      "phase": "parallel_4",
+      "task": "rules",
+      "round": 3,
+      "startMs": 10812.021,
+      "firstProgress": 89.213,
+      "firstAnswer": 263.289,
+      "completed": 264.39,
+      "ms": 264.946
+    },
+    {
+      "phase": "parallel_4",
+      "task": "search",
+      "round": 3,
+      "startMs": 10812.261,
+      "firstProgress": 72.38,
+      "firstAnswer": 139.723,
+      "completed": 139.999,
+      "candidateCache": "hit",
+      "routeReuse": 3,
+      "ms": 140.317
+    },
+    {
+      "phase": "parallel_4",
+      "task": "search",
+      "round": 4,
+      "startMs": 11077.065,
+      "firstProgress": 94.264,
+      "firstAnswer": 163.988,
+      "completed": 164.439,
+      "candidateCache": "hit",
+      "routeReuse": 3,
+      "ms": 164.872
+    },
+    {
+      "phase": "parallel_4",
+      "task": "rules",
+      "round": 4,
+      "startMs": 11077.566,
+      "firstProgress": 101.683,
+      "firstAnswer": 201.425,
+      "completed": 201.697,
+      "ms": 202.131
+    },
+    {
+      "phase": "parallel_4",
+      "task": "search",
+      "round": 4,
+      "startMs": 11077.888,
+      "firstProgress": 105.571,
+      "firstAnswer": 245.674,
+      "completed": 245.879,
+      "candidateCache": "hit",
+      "routeReuse": 3,
+      "ms": 246.29
+    },
+    {
+      "phase": "parallel_4",
+      "task": "rules",
+      "round": 4,
+      "startMs": 11078.156,
+      "firstProgress": 104.588,
+      "firstAnswer": 232.794,
+      "completed": 233.553,
+      "ms": 233.99
+    },
+    {
+      "phase": "parallel_4",
+      "task": "rules",
+      "round": 5,
+      "startMs": 11324.258,
+      "firstProgress": 72.911,
+      "firstAnswer": 218.951,
+      "completed": 219.481,
+      "ms": 220.004
+    },
+    {
+      "phase": "parallel_4",
+      "task": "search",
+      "round": 5,
+      "startMs": 11324.671,
+      "firstProgress": 68.592,
+      "firstAnswer": 127.414,
+      "completed": 127.732,
+      "candidateCache": "hit",
+      "routeReuse": 3,
+      "ms": 128.051
+    },
+    {
+      "phase": "parallel_4",
+      "task": "rules",
+      "round": 5,
+      "startMs": 11324.891,
+      "firstProgress": 56.881,
+      "firstAnswer": 152.499,
+      "completed": 152.805,
+      "ms": 153.157
+    },
+    {
+      "phase": "parallel_4",
+      "task": "search",
+      "round": 5,
+      "startMs": 11325.084,
+      "firstProgress": 84.863,
+      "firstAnswer": 214.658,
+      "completed": 214.91,
+      "candidateCache": "hit",
+      "routeReuse": 3,
+      "ms": 215.232
+    },
+    {
+      "phase": "parallel_8",
+      "task": "search",
+      "round": 0,
+      "startMs": 12061.326,
+      "firstProgress": 369.839,
+      "firstAnswer": 584.464,
+      "completed": 584.75,
+      "candidateCache": "hit",
+      "routeReuse": 3,
+      "ms": 585.1
+    },
+    {
+      "phase": "parallel_8",
+      "task": "rules",
+      "round": 0,
+      "startMs": 12061.885,
+      "firstProgress": 313.618,
+      "firstAnswer": 454.201,
+      "completed": 454.776,
+      "ms": 455.206
+    },
+    {
+      "phase": "parallel_8",
+      "task": "search",
+      "round": 0,
+      "startMs": 12062.131,
+      "firstProgress": 319.432,
+      "firstAnswer": 425.96,
+      "completed": 426.274,
+      "candidateCache": "hit",
+      "routeReuse": 3,
+      "ms": 426.735
+    },
+    {
+      "phase": "parallel_8",
+      "task": "rules",
+      "round": 0,
+      "startMs": 12062.4,
+      "firstProgress": 368.594,
+      "firstAnswer": 590.943,
+      "completed": 593.224,
+      "ms": 594.822
+    },
+    {
+      "phase": "parallel_8",
+      "task": "search",
+      "round": 0,
+      "startMs": 12062.621,
+      "firstProgress": 368.732,
+      "firstAnswer": 667.976,
+      "completed": 668.366,
+      "candidateCache": "miss",
+      "routeReuse": 3,
+      "ms": 668.786
+    },
+    {
+      "phase": "parallel_8",
+      "task": "rules",
+      "round": 0,
+      "startMs": 12062.926,
+      "firstProgress": 360.665,
+      "firstAnswer": 531.498,
+      "completed": 531.813,
+      "ms": 532.149
+    },
+    {
+      "phase": "parallel_8",
+      "task": "search",
+      "round": 0,
+      "startMs": 12063.167,
+      "firstProgress": 343.602,
+      "firstAnswer": 512.743,
+      "completed": 513.032,
+      "candidateCache": "miss",
+      "routeReuse": 3,
+      "ms": 513.874
+    },
+    {
+      "phase": "parallel_8",
+      "task": "rules",
+      "round": 0,
+      "startMs": 12063.56,
+      "firstProgress": 369.77,
+      "firstAnswer": 675.16,
+      "completed": 675.434,
+      "ms": 675.726
+    },
+    {
+      "phase": "parallel_8",
+      "task": "rules",
+      "round": 1,
+      "startMs": 12739.424,
+      "firstProgress": 223.884,
+      "firstAnswer": 466.387,
+      "completed": 466.833,
+      "ms": 467.422
+    },
+    {
+      "phase": "parallel_8",
+      "task": "search",
+      "round": 1,
+      "startMs": 12739.951,
+      "firstProgress": 363.623,
+      "firstAnswer": 550.168,
+      "completed": 550.942,
+      "candidateCache": "hit",
+      "routeReuse": 3,
+      "ms": 551.376
+    },
+    {
+      "phase": "parallel_8",
+      "task": "rules",
+      "round": 1,
+      "startMs": 12740.353,
+      "firstProgress": 364.047,
+      "firstAnswer": 649.58,
+      "completed": 650.064,
+      "ms": 650.639
+    },
+    {
+      "phase": "parallel_8",
+      "task": "search",
+      "round": 1,
+      "startMs": 12740.652,
+      "firstProgress": 377.923,
+      "firstAnswer": 698.872,
+      "completed": 699.136,
+      "candidateCache": "hit",
+      "routeReuse": 3,
+      "ms": 699.475
+    },
+    {
+      "phase": "parallel_8",
+      "task": "rules",
+      "round": 1,
+      "startMs": 12740.932,
+      "firstProgress": 374.471,
+      "firstAnswer": 665.524,
+      "completed": 665.881,
+      "ms": 666.295
+    },
+    {
+      "phase": "parallel_8",
+      "task": "search",
+      "round": 1,
+      "startMs": 12741.234,
+      "firstProgress": 378.528,
+      "firstAnswer": 749.373,
+      "completed": 749.611,
+      "candidateCache": "miss",
+      "routeReuse": 3,
+      "ms": 749.946
+    },
+    {
+      "phase": "parallel_8",
+      "task": "rules",
+      "round": 1,
+      "startMs": 12741.467,
+      "firstProgress": 351.188,
+      "firstAnswer": 485.826,
+      "completed": 486.071,
+      "ms": 486.518
+    },
+    {
+      "phase": "parallel_8",
+      "task": "search",
+      "round": 1,
+      "startMs": 12741.679,
+      "firstProgress": 360.128,
+      "firstAnswer": 567.411,
+      "completed": 567.662,
+      "candidateCache": "miss",
+      "routeReuse": 3,
+      "ms": 568.184
+    },
+    {
+      "phase": "parallel_8",
+      "task": "search",
+      "round": 2,
+      "startMs": 13491.318,
+      "firstProgress": 394.699,
+      "firstAnswer": 625.094,
+      "completed": 625.6,
+      "candidateCache": "hit",
+      "routeReuse": 3,
+      "ms": 626.114
+    },
+    {
+      "phase": "parallel_8",
+      "task": "rules",
+      "round": 2,
+      "startMs": 13491.784,
+      "firstProgress": 291.003,
+      "firstAnswer": 456.978,
+      "completed": 457.297,
+      "ms": 457.711
+    },
+    {
+      "phase": "parallel_8",
+      "task": "search",
+      "round": 2,
+      "startMs": 13492.021,
+      "firstProgress": 378.295,
+      "firstAnswer": 505.782,
+      "completed": 506.02,
+      "candidateCache": "hit",
+      "routeReuse": 3,
+      "ms": 506.354
+    },
+    {
+      "phase": "parallel_8",
+      "task": "rules",
+      "round": 2,
+      "startMs": 13492.22,
+      "firstProgress": 383.06,
+      "firstAnswer": 593.586,
+      "completed": 593.892,
+      "ms": 594.534
+    },
+    {
+      "phase": "parallel_8",
+      "task": "search",
+      "round": 2,
+      "startMs": 13492.406,
+      "firstProgress": 391.768,
+      "firstAnswer": 562.365,
+      "completed": 562.695,
+      "candidateCache": "hit",
+      "routeReuse": 3,
+      "ms": 563.175
+    },
+    {
+      "phase": "parallel_8",
+      "task": "rules",
+      "round": 2,
+      "startMs": 13492.667,
+      "firstProgress": 394.121,
+      "firstAnswer": 675.332,
+      "completed": 675.638,
+      "ms": 676.293
+    },
+    {
+      "phase": "parallel_8",
+      "task": "search",
+      "round": 2,
+      "startMs": 13492.873,
+      "firstProgress": 312.041,
+      "firstAnswer": 434.908,
+      "completed": 435.051,
+      "candidateCache": "hit",
+      "routeReuse": 3,
+      "ms": 435.368
+    },
+    {
+      "phase": "parallel_8",
+      "task": "rules",
+      "round": 2,
+      "startMs": 13493.057,
+      "firstProgress": 376.155,
+      "firstAnswer": 509.209,
+      "completed": 509.456,
+      "ms": 509.82
+    },
+    {
+      "phase": "parallel_8",
+      "task": "rules",
+      "round": 3,
+      "startMs": 14169.134,
+      "firstProgress": 432.612,
+      "firstAnswer": 688.777,
+      "completed": 689.3,
+      "ms": 689.799
+    },
+    {
+      "phase": "parallel_8",
+      "task": "search",
+      "round": 3,
+      "startMs": 14169.59,
+      "firstProgress": 422.873,
+      "firstAnswer": 518.143,
+      "completed": 518.69,
+      "candidateCache": "hit",
+      "routeReuse": 3,
+      "ms": 519.767
+    },
+    {
+      "phase": "parallel_8",
+      "task": "rules",
+      "round": 3,
+      "startMs": 14169.832,
+      "firstProgress": 431.276,
+      "firstAnswer": 632.022,
+      "completed": 632.91,
+      "ms": 633.248
+    },
+    {
+      "phase": "parallel_8",
+      "task": "search",
+      "round": 3,
+      "startMs": 14170.061,
+      "firstProgress": 430.063,
+      "firstAnswer": 554.837,
+      "completed": 555.124,
+      "candidateCache": "hit",
+      "routeReuse": 3,
+      "ms": 555.549
+    },
+    {
+      "phase": "parallel_8",
+      "task": "rules",
+      "round": 3,
+      "startMs": 14170.375,
+      "firstProgress": 430.828,
+      "firstAnswer": 606.177,
+      "completed": 607.401,
+      "ms": 607.83
+    },
+    {
+      "phase": "parallel_8",
+      "task": "search",
+      "round": 3,
+      "startMs": 14170.683,
+      "firstProgress": 431.329,
+      "firstAnswer": 682.614,
+      "completed": 682.782,
+      "candidateCache": "hit",
+      "routeReuse": 3,
+      "ms": 683.109
+    },
+    {
+      "phase": "parallel_8",
+      "task": "rules",
+      "round": 3,
+      "startMs": 14170.982,
+      "firstProgress": 314.883,
+      "firstAnswer": 496.336,
+      "completed": 496.936,
+      "ms": 497.387
+    },
+    {
+      "phase": "parallel_8",
+      "task": "search",
+      "round": 3,
+      "startMs": 14171.287,
+      "firstProgress": 318.779,
+      "firstAnswer": 454.778,
+      "completed": 454.999,
+      "candidateCache": "hit",
+      "routeReuse": 3,
+      "ms": 455.371
+    },
+    {
+      "phase": "parallel_8",
+      "task": "search",
+      "round": 4,
+      "startMs": 14859.066,
+      "firstProgress": 426.543,
+      "firstAnswer": 751.869,
+      "completed": 752.414,
+      "candidateCache": "hit",
+      "routeReuse": 3,
+      "ms": 752.882
+    },
+    {
+      "phase": "parallel_8",
+      "task": "rules",
+      "round": 4,
+      "startMs": 14859.463,
+      "firstProgress": 410.218,
+      "firstAnswer": 531.298,
+      "completed": 531.828,
+      "ms": 532.48
+    },
+    {
+      "phase": "parallel_8",
+      "task": "search",
+      "round": 4,
+      "startMs": 14859.697,
+      "firstProgress": 320.51,
+      "firstAnswer": 478.007,
+      "completed": 478.41,
+      "candidateCache": "hit",
+      "routeReuse": 3,
+      "ms": 478.834
+    },
+    {
+      "phase": "parallel_8",
+      "task": "rules",
+      "round": 4,
+      "startMs": 14859.915,
+      "firstProgress": 434.888,
+      "firstAnswer": 787.654,
+      "completed": 788.089,
+      "ms": 788.531
+    },
+    {
+      "phase": "parallel_8",
+      "task": "search",
+      "round": 4,
+      "startMs": 14860.236,
+      "firstProgress": 416.832,
+      "firstAnswer": 558.024,
+      "completed": 558.471,
+      "candidateCache": "hit",
+      "routeReuse": 3,
+      "ms": 558.998
+    },
+    {
+      "phase": "parallel_8",
+      "task": "rules",
+      "round": 4,
+      "startMs": 14860.524,
+      "firstProgress": 417.898,
+      "firstAnswer": 670.128,
+      "completed": 670.653,
+      "ms": 671.537
+    },
+    {
+      "phase": "parallel_8",
+      "task": "search",
+      "round": 4,
+      "startMs": 14860.747,
+      "firstProgress": 422.72,
+      "firstAnswer": 654.124,
+      "completed": 654.697,
+      "candidateCache": "hit",
+      "routeReuse": 3,
+      "ms": 656.448
+    },
+    {
+      "phase": "parallel_8",
+      "task": "rules",
+      "round": 4,
+      "startMs": 14860.955,
+      "firstProgress": 441.24,
+      "firstAnswer": 823.045,
+      "completed": 823.226,
+      "ms": 823.613
+    },
+    {
+      "phase": "parallel_8",
+      "task": "rules",
+      "round": 5,
+      "startMs": 15684.689,
+      "firstProgress": 392.846,
+      "firstAnswer": 600.461,
+      "completed": 601.759,
+      "ms": 602.156
+    },
+    {
+      "phase": "parallel_8",
+      "task": "search",
+      "round": 5,
+      "startMs": 15685.094,
+      "firstProgress": 402.207,
+      "firstAnswer": 657.028,
+      "completed": 657.595,
+      "candidateCache": "hit",
+      "routeReuse": 3,
+      "ms": 657.995
+    },
+    {
+      "phase": "parallel_8",
+      "task": "rules",
+      "round": 5,
+      "startMs": 15685.311,
+      "firstProgress": 302.683,
+      "firstAnswer": 465.611,
+      "completed": 466.291,
+      "ms": 466.962
+    },
+    {
+      "phase": "parallel_8",
+      "task": "search",
+      "round": 5,
+      "startMs": 15685.515,
+      "firstProgress": 401.669,
+      "firstAnswer": 659.917,
+      "completed": 660.264,
+      "candidateCache": "hit",
+      "routeReuse": 3,
+      "ms": 660.695
+    },
+    {
+      "phase": "parallel_8",
+      "task": "rules",
+      "round": 5,
+      "startMs": 15685.699,
+      "firstProgress": 384.97,
+      "firstAnswer": 515.13,
+      "completed": 515.474,
+      "ms": 515.928
+    },
+    {
+      "phase": "parallel_8",
+      "task": "search",
+      "round": 5,
+      "startMs": 15685.882,
+      "firstProgress": 401.21,
+      "firstAnswer": 593.383,
+      "completed": 593.645,
+      "candidateCache": "hit",
+      "routeReuse": 3,
+      "ms": 594.054
+    },
+    {
+      "phase": "parallel_8",
+      "task": "rules",
+      "round": 5,
+      "startMs": 15686.057,
+      "firstProgress": 389.903,
+      "firstAnswer": 537.934,
+      "completed": 538.223,
+      "ms": 538.584
+    },
+    {
+      "phase": "parallel_8",
+      "task": "search",
+      "round": 5,
+      "startMs": 15686.233,
+      "firstProgress": 306.876,
+      "firstAnswer": 437.575,
+      "completed": 438.12,
+      "candidateCache": "hit",
+      "routeReuse": 3,
+      "ms": 438.483
+    },
+    {
+      "phase": "soak",
+      "task": "search",
+      "round": 0,
+      "startMs": 16453.976,
+      "firstProgress": 41.474,
+      "firstAnswer": 96.778,
+      "completed": 97.338,
+      "candidateCache": "hit",
+      "routeReuse": 3,
+      "ms": 97.853
+    },
+    {
+      "phase": "soak",
+      "task": "rules",
+      "round": 1,
+      "startMs": 31455.542,
+      "firstProgress": 43.753,
+      "firstAnswer": 114.782,
+      "completed": 115.196,
+      "ms": 115.654
+    },
+    {
+      "phase": "soak",
+      "task": "replay",
+      "round": 1,
+      "startMs": 31456.103,
+      "ms": 105.225
+    },
+    {
+      "phase": "soak",
+      "task": "replay",
+      "round": 2,
+      "startMs": 46454.11,
+      "ms": 95.277
+    },
+    {
+      "phase": "soak",
+      "task": "search",
+      "round": 3,
+      "startMs": 61455.155,
+      "firstProgress": 47.776,
+      "firstAnswer": 113.03,
+      "completed": 113.57,
+      "candidateCache": "hit",
+      "routeReuse": 3,
+      "ms": 114.463
+    },
+    {
+      "phase": "soak",
+      "task": "rules",
+      "round": 3,
+      "startMs": 61455.852,
+      "firstProgress": 50.269,
+      "firstAnswer": 129.106,
+      "completed": 129.696,
+      "ms": 130.176
+    },
+    {
+      "phase": "soak",
+      "task": "rules",
+      "round": 4,
+      "startMs": 76454.471,
+      "firstProgress": 42.216,
+      "firstAnswer": 110.729,
+      "completed": 111.087,
+      "ms": 111.52
+    },
+    {
+      "phase": "soak",
+      "task": "replay",
+      "round": 5,
+      "startMs": 91445.897,
+      "ms": 102.809
+    },
+    {
+      "phase": "soak",
+      "task": "search",
+      "round": 5,
+      "startMs": 91446.565,
+      "firstProgress": 39.856,
+      "firstAnswer": 119.483,
+      "completed": 119.853,
+      "candidateCache": "miss",
+      "routeReuse": 3,
+      "ms": 120.323
+    },
+    {
+      "phase": "soak",
+      "task": "search",
+      "round": 6,
+      "startMs": 106454.766,
+      "firstProgress": 43.034,
+      "firstAnswer": 97.289,
+      "completed": 97.719,
+      "candidateCache": "hit",
+      "routeReuse": 3,
+      "ms": 98.445
+    },
+    {
+      "phase": "soak",
+      "task": "rules",
+      "round": 7,
+      "startMs": 121455.205,
+      "firstProgress": 41.033,
+      "firstAnswer": 115.867,
+      "completed": 116.857,
+      "ms": 117.345
+    },
+    {
+      "phase": "soak",
+      "task": "replay",
+      "round": 7,
+      "startMs": 121455.71,
+      "ms": 104.226
+    },
+    {
+      "phase": "soak",
+      "task": "replay",
+      "round": 8,
+      "startMs": 136454.871,
+      "ms": 94.138
+    },
+    {
+      "phase": "soak",
+      "task": "search",
+      "round": 9,
+      "startMs": 151454.784,
+      "firstProgress": 68.372,
+      "firstAnswer": 177.523,
+      "completed": 178.487,
+      "candidateCache": "miss",
+      "routeReuse": 3,
+      "ms": 178.93
+    },
+    {
+      "phase": "soak",
+      "task": "rules",
+      "round": 9,
+      "startMs": 151455.327,
+      "firstProgress": 49.143,
+      "firstAnswer": 150.55,
+      "completed": 152.038,
+      "ms": 152.638
+    },
+    {
+      "phase": "soak",
+      "task": "rules",
+      "round": 10,
+      "startMs": 166455.513,
+      "firstProgress": 41.291,
+      "firstAnswer": 113.767,
+      "completed": 114.486,
+      "ms": 114.948
+    },
+    {
+      "phase": "soak",
+      "task": "replay",
+      "round": 11,
+      "startMs": 181454.526,
+      "ms": 101.501
+    },
+    {
+      "phase": "soak",
+      "task": "search",
+      "round": 11,
+      "startMs": 181455.082,
+      "firstProgress": 41.366,
+      "firstAnswer": 92.23,
+      "completed": 92.524,
+      "candidateCache": "hit",
+      "routeReuse": 3,
+      "ms": 92.924
+    },
+    {
+      "phase": "soak",
+      "task": "search",
+      "round": 12,
+      "startMs": 196454.385,
+      "firstProgress": 38.29,
+      "firstAnswer": 83.586,
+      "completed": 84.039,
+      "candidateCache": "hit",
+      "routeReuse": 3,
+      "ms": 84.468
+    },
+    {
+      "phase": "soak",
+      "task": "rules",
+      "round": 13,
+      "startMs": 211454.514,
+      "firstProgress": 47.99,
+      "firstAnswer": 119.367,
+      "completed": 120.394,
+      "ms": 120.841
+    },
+    {
+      "phase": "soak",
+      "task": "replay",
+      "round": 13,
+      "startMs": 211455.024,
+      "ms": 98.309
+    },
+    {
+      "phase": "soak",
+      "task": "replay",
+      "round": 14,
+      "startMs": 226454.853,
+      "ms": 97.206
+    },
+    {
+      "phase": "soak",
+      "task": "search",
+      "round": 15,
+      "startMs": 241455.275,
+      "firstProgress": 65.159,
+      "firstAnswer": 238.297,
+      "completed": 238.595,
+      "candidateCache": "miss",
+      "routeReuse": 3,
+      "ms": 239.139
+    },
+    {
+      "phase": "soak",
+      "task": "rules",
+      "round": 15,
+      "startMs": 241455.764,
+      "firstProgress": 92.103,
+      "firstAnswer": 300.95,
+      "completed": 301.529,
+      "ms": 302.127
+    },
+    {
+      "phase": "soak",
+      "task": "rules",
+      "round": 16,
+      "startMs": 256454.39,
+      "firstProgress": 57.794,
+      "firstAnswer": 146.806,
+      "completed": 147.461,
+      "ms": 148.049
+    },
+    {
+      "phase": "soak",
+      "task": "replay",
+      "round": 17,
+      "startMs": 271454.908,
+      "ms": 130.662
+    },
+    {
+      "phase": "soak",
+      "task": "search",
+      "round": 17,
+      "startMs": 271455.407,
+      "firstProgress": 46.582,
+      "firstAnswer": 126.776,
+      "completed": 128.742,
+      "candidateCache": "hit",
+      "routeReuse": 0,
+      "ms": 129.472
+    },
+    {
+      "phase": "soak",
+      "task": "search",
+      "round": 18,
+      "startMs": 286455.519,
+      "firstProgress": 40.176,
+      "firstAnswer": 88.458,
+      "completed": 88.835,
+      "candidateCache": "hit",
+      "routeReuse": 3,
+      "ms": 89.259
+    },
+    {
+      "phase": "soak",
+      "task": "rules",
+      "round": 19,
+      "startMs": 301454.696,
+      "firstProgress": 46.17,
+      "firstAnswer": 121.081,
+      "completed": 121.574,
+      "ms": 121.99
+    },
+    {
+      "phase": "soak",
+      "task": "replay",
+      "round": 19,
+      "startMs": 301455.211,
+      "ms": 102.781
+    },
+    {
+      "phase": "soak",
+      "task": "replay",
+      "round": 20,
+      "startMs": 316554.72,
+      "ms": 98.902
+    },
+    {
+      "phase": "soak",
+      "task": "search",
+      "round": 21,
+      "startMs": 331455.76,
+      "firstProgress": 64.896,
+      "firstAnswer": 177.572,
+      "completed": 177.855,
+      "candidateCache": "miss",
+      "routeReuse": 3,
+      "ms": 178.284
+    },
+    {
+      "phase": "soak",
+      "task": "rules",
+      "round": 21,
+      "startMs": 331456.478,
+      "firstProgress": 55.022,
+      "firstAnswer": 165.666,
+      "completed": 166.667,
+      "ms": 168.66
+    },
+    {
+      "phase": "soak",
+      "task": "rules",
+      "round": 22,
+      "startMs": 346455.286,
+      "firstProgress": 46.622,
+      "firstAnswer": 130.498,
+      "completed": 131.741,
+      "ms": 132.234
+    },
+    {
+      "phase": "soak",
+      "task": "replay",
+      "round": 23,
+      "startMs": 361453.568,
+      "ms": 103.336
+    },
+    {
+      "phase": "soak",
+      "task": "search",
+      "round": 23,
+      "startMs": 361454.058,
+      "firstProgress": 49.977,
+      "firstAnswer": 99.669,
+      "completed": 99.919,
+      "candidateCache": "hit",
+      "routeReuse": 3,
+      "ms": 100.502
+    },
+    {
+      "phase": "soak",
+      "task": "search",
+      "round": 24,
+      "startMs": 376454.584,
+      "firstProgress": 38.762,
+      "firstAnswer": 86.957,
+      "completed": 87.218,
+      "candidateCache": "hit",
+      "routeReuse": 3,
+      "ms": 87.797
+    },
+    {
+      "phase": "soak",
+      "task": "rules",
+      "round": 25,
+      "startMs": 391454.041,
+      "firstProgress": 45.463,
+      "firstAnswer": 118.218,
+      "completed": 119.008,
+      "ms": 119.611
+    },
+    {
+      "phase": "soak",
+      "task": "replay",
+      "round": 25,
+      "startMs": 391454.753,
+      "ms": 100.001
+    },
+    {
+      "phase": "soak",
+      "task": "replay",
+      "round": 26,
+      "startMs": 406455.536,
+      "ms": 102.971
+    },
+    {
+      "phase": "soak",
+      "task": "search",
+      "round": 27,
+      "startMs": 421455.311,
+      "firstProgress": 49.449,
+      "firstAnswer": 144.242,
+      "completed": 144.47,
+      "candidateCache": "miss",
+      "routeReuse": 3,
+      "ms": 144.848
+    },
+    {
+      "phase": "soak",
+      "task": "rules",
+      "round": 27,
+      "startMs": 421455.978,
+      "firstProgress": 43.851,
+      "firstAnswer": 132.825,
+      "completed": 133.915,
+      "ms": 134.461
+    },
+    {
+      "phase": "soak",
+      "task": "rules",
+      "round": 28,
+      "startMs": 436455.246,
+      "firstProgress": 40.697,
+      "firstAnswer": 114.018,
+      "completed": 114.386,
+      "ms": 114.892
+    },
+    {
+      "phase": "soak",
+      "task": "replay",
+      "round": 29,
+      "startMs": 451454.887,
+      "ms": 99.688
+    },
+    {
+      "phase": "soak",
+      "task": "search",
+      "round": 29,
+      "startMs": 451455.473,
+      "firstProgress": 43.173,
+      "firstAnswer": 89.815,
+      "completed": 90.124,
+      "candidateCache": "hit",
+      "routeReuse": 3,
+      "ms": 90.548
+    },
+    {
+      "phase": "soak",
+      "task": "search",
+      "round": 30,
+      "startMs": 466455.253,
+      "firstProgress": 41.098,
+      "firstAnswer": 91.356,
+      "completed": 91.85,
+      "candidateCache": "hit",
+      "routeReuse": 3,
+      "ms": 92.308
+    },
+    {
+      "phase": "soak",
+      "task": "rules",
+      "round": 31,
+      "startMs": 481454.726,
+      "firstProgress": 44.259,
+      "firstAnswer": 119.953,
+      "completed": 120.747,
+      "ms": 121.218
+    },
+    {
+      "phase": "soak",
+      "task": "replay",
+      "round": 31,
+      "startMs": 481455.32,
+      "ms": 96.563
+    },
+    {
+      "phase": "soak",
+      "task": "replay",
+      "round": 32,
+      "startMs": 496454.767,
+      "ms": 96.248
+    },
+    {
+      "phase": "soak",
+      "task": "search",
+      "round": 33,
+      "startMs": 511454.029,
+      "firstProgress": 40.738,
+      "firstAnswer": 128.234,
+      "completed": 128.924,
+      "candidateCache": "miss",
+      "routeReuse": 3,
+      "ms": 129.442
+    },
+    {
+      "phase": "soak",
+      "task": "rules",
+      "round": 33,
+      "startMs": 511454.687,
+      "firstProgress": 51.468,
+      "firstAnswer": 135.285,
+      "completed": 135.752,
+      "ms": 136.214
+    },
+    {
+      "phase": "soak",
+      "task": "rules",
+      "round": 34,
+      "startMs": 526454.913,
+      "firstProgress": 43.771,
+      "firstAnswer": 122.529,
+      "completed": 123.348,
+      "ms": 123.977
+    },
+    {
+      "phase": "soak",
+      "task": "replay",
+      "round": 35,
+      "startMs": 541454.213,
+      "ms": 112.13
+    },
+    {
+      "phase": "soak",
+      "task": "search",
+      "round": 35,
+      "startMs": 541454.745,
+      "firstProgress": 48.556,
+      "firstAnswer": 117.277,
+      "completed": 117.707,
+      "candidateCache": "hit",
+      "routeReuse": 3,
+      "ms": 118.093
+    },
+    {
+      "phase": "soak",
+      "task": "search",
+      "round": 36,
+      "startMs": 556454.895,
+      "firstProgress": 41.66,
+      "firstAnswer": 88.696,
+      "completed": 88.948,
+      "candidateCache": "hit",
+      "routeReuse": 3,
+      "ms": 89.327
+    },
+    {
+      "phase": "soak",
+      "task": "rules",
+      "round": 37,
+      "startMs": 571455.078,
+      "firstProgress": 45.426,
+      "firstAnswer": 123.035,
+      "completed": 124.332,
+      "ms": 124.803
+    },
+    {
+      "phase": "soak",
+      "task": "replay",
+      "round": 37,
+      "startMs": 571455.595,
+      "ms": 100.351
+    },
+    {
+      "phase": "soak",
+      "task": "replay",
+      "round": 38,
+      "startMs": 586454.007,
+      "ms": 94.945
+    },
+    {
+      "phase": "soak",
+      "task": "search",
+      "round": 39,
+      "startMs": 601454.959,
+      "firstProgress": 47.542,
+      "firstAnswer": 154.37,
+      "completed": 154.651,
+      "candidateCache": "miss",
+      "routeReuse": 0,
+      "ms": 155.021
+    },
+    {
+      "phase": "soak",
+      "task": "rules",
+      "round": 39,
+      "startMs": 601455.546,
+      "firstProgress": 49.436,
+      "firstAnswer": 137.287,
+      "completed": 138.755,
+      "ms": 139.354
+    },
+    {
+      "phase": "soak",
+      "task": "rules",
+      "round": 40,
+      "startMs": 616551.639,
+      "firstProgress": 40.598,
+      "firstAnswer": 111.758,
+      "completed": 112.304,
+      "ms": 113.065
+    },
+    {
+      "phase": "soak",
+      "task": "replay",
+      "round": 41,
+      "startMs": 631455.192,
+      "ms": 97.065
+    },
+    {
+      "phase": "soak",
+      "task": "search",
+      "round": 41,
+      "startMs": 631455.832,
+      "firstProgress": 42.177,
+      "firstAnswer": 89.112,
+      "completed": 89.421,
+      "candidateCache": "hit",
+      "routeReuse": 3,
+      "ms": 89.798
+    },
+    {
+      "phase": "soak",
+      "task": "search",
+      "round": 42,
+      "startMs": 646454.416,
+      "firstProgress": 40.75,
+      "firstAnswer": 91.121,
+      "completed": 91.431,
+      "candidateCache": "hit",
+      "routeReuse": 3,
+      "ms": 91.748
+    },
+    {
+      "phase": "soak",
+      "task": "rules",
+      "round": 43,
+      "startMs": 661454.933,
+      "firstProgress": 46.925,
+      "firstAnswer": 121.041,
+      "completed": 121.677,
+      "ms": 122.44
+    },
+    {
+      "phase": "soak",
+      "task": "replay",
+      "round": 43,
+      "startMs": 661455.617,
+      "ms": 100.957
+    },
+    {
+      "phase": "soak",
+      "task": "replay",
+      "round": 44,
+      "startMs": 676454.468,
+      "ms": 99.167
+    },
+    {
+      "phase": "soak",
+      "task": "search",
+      "round": 45,
+      "startMs": 691454.721,
+      "firstProgress": 54.582,
+      "firstAnswer": 163.7,
+      "completed": 164.078,
+      "candidateCache": "miss",
+      "routeReuse": 3,
+      "ms": 164.525
+    },
+    {
+      "phase": "soak",
+      "task": "rules",
+      "round": 45,
+      "startMs": 691455.545,
+      "firstProgress": 45.302,
+      "firstAnswer": 149.094,
+      "completed": 149.883,
+      "ms": 150.592
+    },
+    {
+      "phase": "soak",
+      "task": "rules",
+      "round": 46,
+      "startMs": 706454.939,
+      "firstProgress": 43.658,
+      "firstAnswer": 125.609,
+      "completed": 126.268,
+      "ms": 126.819
+    },
+    {
+      "phase": "soak",
+      "task": "replay",
+      "round": 47,
+      "startMs": 721454.761,
+      "ms": 106.7
+    },
+    {
+      "phase": "soak",
+      "task": "search",
+      "round": 47,
+      "startMs": 721455.293,
+      "firstProgress": 42.065,
+      "firstAnswer": 96.035,
+      "completed": 96.505,
+      "candidateCache": "hit",
+      "routeReuse": 3,
+      "ms": 96.883
+    },
+    {
+      "phase": "soak",
+      "task": "search",
+      "round": 48,
+      "startMs": 736454.883,
+      "firstProgress": 54.072,
+      "firstAnswer": 112.949,
+      "completed": 114.498,
+      "candidateCache": "hit",
+      "routeReuse": 3,
+      "ms": 115.552
+    },
+    {
+      "phase": "soak",
+      "task": "rules",
+      "round": 49,
+      "startMs": 751454.881,
+      "firstProgress": 48.045,
+      "firstAnswer": 123.527,
+      "completed": 124.285,
+      "ms": 124.821
+    },
+    {
+      "phase": "soak",
+      "task": "replay",
+      "round": 49,
+      "startMs": 751455.591,
+      "ms": 100.966
+    },
+    {
+      "phase": "soak",
+      "task": "replay",
+      "round": 50,
+      "startMs": 766455.552,
+      "ms": 97.73
+    },
+    {
+      "phase": "soak",
+      "task": "search",
+      "round": 51,
+      "startMs": 781453.901,
+      "firstProgress": 49.798,
+      "firstAnswer": 151.144,
+      "completed": 151.518,
+      "candidateCache": "miss",
+      "routeReuse": 3,
+      "ms": 151.991
+    },
+    {
+      "phase": "soak",
+      "task": "rules",
+      "round": 51,
+      "startMs": 781454.455,
+      "firstProgress": 52.725,
+      "firstAnswer": 136.831,
+      "completed": 137.631,
+      "ms": 138.337
+    },
+    {
+      "phase": "soak",
+      "task": "rules",
+      "round": 52,
+      "startMs": 796453.633,
+      "firstProgress": 44.226,
+      "firstAnswer": 116.982,
+      "completed": 117.713,
+      "ms": 118.25
+    },
+    {
+      "phase": "soak",
+      "task": "replay",
+      "round": 53,
+      "startMs": 811455.08,
+      "ms": 148.558
+    },
+    {
+      "phase": "soak",
+      "task": "search",
+      "round": 53,
+      "startMs": 811455.914,
+      "firstProgress": 57.711,
+      "firstAnswer": 125.899,
+      "completed": 126.559,
+      "candidateCache": "hit",
+      "routeReuse": 3,
+      "ms": 127.016
+    },
+    {
+      "phase": "soak",
+      "task": "search",
+      "round": 54,
+      "startMs": 826455.511,
+      "firstProgress": 44.531,
+      "firstAnswer": 102.955,
+      "completed": 104.04,
+      "candidateCache": "hit",
+      "routeReuse": 3,
+      "ms": 104.546
+    },
+    {
+      "phase": "soak",
+      "task": "rules",
+      "round": 55,
+      "startMs": 841455.943,
+      "firstProgress": 47.248,
+      "firstAnswer": 134.663,
+      "completed": 136.977,
+      "ms": 137.862
+    },
+    {
+      "phase": "soak",
+      "task": "replay",
+      "round": 55,
+      "startMs": 841456.475,
+      "ms": 118.209
+    },
+    {
+      "phase": "soak",
+      "task": "replay",
+      "round": 56,
+      "startMs": 856455.427,
+      "ms": 97.836
+    },
+    {
+      "phase": "soak",
+      "task": "search",
+      "round": 57,
+      "startMs": 871454.375,
+      "firstProgress": 51.491,
+      "firstAnswer": 151.792,
+      "completed": 152.111,
+      "candidateCache": "miss",
+      "routeReuse": 3,
+      "ms": 152.511
+    },
+    {
+      "phase": "soak",
+      "task": "rules",
+      "round": 57,
+      "startMs": 871455.034,
+      "firstProgress": 44.668,
+      "firstAnswer": 147.659,
+      "completed": 148.352,
+      "ms": 148.957
+    },
+    {
+      "phase": "soak",
+      "task": "rules",
+      "round": 58,
+      "startMs": 886454.268,
+      "firstProgress": 43.669,
+      "firstAnswer": 122.04,
+      "completed": 122.569,
+      "ms": 122.979
+    },
+    {
+      "phase": "soak",
+      "task": "replay",
+      "round": 59,
+      "startMs": 901454.264,
+      "ms": 104.516
+    },
+    {
+      "phase": "soak",
+      "task": "search",
+      "round": 59,
+      "startMs": 901454.911,
+      "firstProgress": 46.605,
+      "firstAnswer": 97.651,
+      "completed": 97.919,
+      "candidateCache": "hit",
+      "routeReuse": 3,
+      "ms": 98.584
+    },
+    {
+      "phase": "soak",
+      "task": "search",
+      "round": 60,
+      "startMs": 916556.035,
+      "firstProgress": 38.205,
+      "firstAnswer": 91.956,
+      "completed": 92.173,
+      "candidateCache": "hit",
+      "routeReuse": 0,
+      "ms": 92.55
+    },
+    {
+      "phase": "soak",
+      "task": "rules",
+      "round": 61,
+      "startMs": 931454.235,
+      "firstProgress": 44.438,
+      "firstAnswer": 114.574,
+      "completed": 115.944,
+      "ms": 116.493
+    },
+    {
+      "phase": "soak",
+      "task": "replay",
+      "round": 61,
+      "startMs": 931454.743,
+      "ms": 97.903
+    },
+    {
+      "phase": "soak",
+      "task": "replay",
+      "round": 62,
+      "startMs": 946454.931,
+      "ms": 99.886
+    },
+    {
+      "phase": "soak",
+      "task": "search",
+      "round": 63,
+      "startMs": 961454.911,
+      "firstProgress": 59.676,
+      "firstAnswer": 157.566,
+      "completed": 157.985,
+      "candidateCache": "miss",
+      "routeReuse": 3,
+      "ms": 158.427
+    },
+    {
+      "phase": "soak",
+      "task": "rules",
+      "round": 63,
+      "startMs": 961455.464,
+      "firstProgress": 53.458,
+      "firstAnswer": 141.017,
+      "completed": 141.48,
+      "ms": 142.162
+    },
+    {
+      "phase": "soak",
+      "task": "rules",
+      "round": 64,
+      "startMs": 976454.591,
+      "firstProgress": 41.429,
+      "firstAnswer": 112.542,
+      "completed": 113.831,
+      "ms": 114.303
+    },
+    {
+      "phase": "soak",
+      "task": "replay",
+      "round": 65,
+      "startMs": 991454.514,
+      "ms": 100.443
+    },
+    {
+      "phase": "soak",
+      "task": "search",
+      "round": 65,
+      "startMs": 991455.146,
+      "firstProgress": 46.457,
+      "firstAnswer": 100.929,
+      "completed": 101.611,
+      "candidateCache": "hit",
+      "routeReuse": 3,
+      "ms": 102.019
+    },
+    {
+      "phase": "soak",
+      "task": "search",
+      "round": 66,
+      "startMs": 1006454.658,
+      "firstProgress": 42.482,
+      "firstAnswer": 96.555,
+      "completed": 96.85,
+      "candidateCache": "hit",
+      "routeReuse": 3,
+      "ms": 97.296
+    },
+    {
+      "phase": "soak",
+      "task": "rules",
+      "round": 67,
+      "startMs": 1021454.396,
+      "firstProgress": 50.075,
+      "firstAnswer": 135.061,
+      "completed": 136.295,
+      "ms": 136.855
+    },
+    {
+      "phase": "soak",
+      "task": "replay",
+      "round": 67,
+      "startMs": 1021454.943,
+      "ms": 108.081
+    },
+    {
+      "phase": "soak",
+      "task": "replay",
+      "round": 68,
+      "startMs": 1036454.707,
+      "ms": 106.174
+    },
+    {
+      "phase": "soak",
+      "task": "search",
+      "round": 69,
+      "startMs": 1051454.278,
+      "firstProgress": 45.46,
+      "firstAnswer": 142.245,
+      "completed": 142.481,
+      "candidateCache": "miss",
+      "routeReuse": 3,
+      "ms": 143.012
+    },
+    {
+      "phase": "soak",
+      "task": "rules",
+      "round": 69,
+      "startMs": 1051454.924,
+      "firstProgress": 48.908,
+      "firstAnswer": 129.469,
+      "completed": 130.878,
+      "ms": 131.396
+    },
+    {
+      "phase": "soak",
+      "task": "rules",
+      "round": 70,
+      "startMs": 1066454.833,
+      "firstProgress": 42.802,
+      "firstAnswer": 126.13,
+      "completed": 128.606,
+      "ms": 129.125
+    },
+    {
+      "phase": "soak",
+      "task": "replay",
+      "round": 71,
+      "startMs": 1081455.433,
+      "ms": 106.322
+    },
+    {
+      "phase": "soak",
+      "task": "search",
+      "round": 71,
+      "startMs": 1081456.106,
+      "firstProgress": 43.722,
+      "firstAnswer": 97.395,
+      "completed": 97.926,
+      "candidateCache": "hit",
+      "routeReuse": 3,
+      "ms": 98.31
+    },
+    {
+      "phase": "soak",
+      "task": "search",
+      "round": 72,
+      "startMs": 1096455.369,
+      "firstProgress": 49.808,
+      "firstAnswer": 108.621,
+      "completed": 109.076,
+      "candidateCache": "hit",
+      "routeReuse": 3,
+      "ms": 109.524
+    },
+    {
+      "phase": "soak",
+      "task": "rules",
+      "round": 73,
+      "startMs": 1111454.476,
+      "firstProgress": 58.89,
+      "firstAnswer": 153.168,
+      "completed": 154.98,
+      "ms": 159.343
+    },
+    {
+      "phase": "soak",
+      "task": "replay",
+      "round": 73,
+      "startMs": 1111455.086,
+      "ms": 131.02
+    },
+    {
+      "phase": "soak",
+      "task": "replay",
+      "round": 74,
+      "startMs": 1126455.631,
+      "ms": 93.736
+    },
+    {
+      "phase": "soak",
+      "task": "search",
+      "round": 75,
+      "startMs": 1141454.924,
+      "firstProgress": 53.431,
+      "firstAnswer": 152.904,
+      "completed": 153.174,
+      "candidateCache": "miss",
+      "routeReuse": 3,
+      "ms": 153.577
+    },
+    {
+      "phase": "soak",
+      "task": "rules",
+      "round": 75,
+      "startMs": 1141455.758,
+      "firstProgress": 43.934,
+      "firstAnswer": 135.731,
+      "completed": 136.402,
+      "ms": 137.035
+    },
+    {
+      "phase": "soak",
+      "task": "rules",
+      "round": 76,
+      "startMs": 1156454.836,
+      "firstProgress": 37.47,
+      "firstAnswer": 105.555,
+      "completed": 105.928,
+      "ms": 106.42
+    },
+    {
+      "phase": "soak",
+      "task": "replay",
+      "round": 77,
+      "startMs": 1171455.416,
+      "ms": 102.383
+    },
+    {
+      "phase": "soak",
+      "task": "search",
+      "round": 77,
+      "startMs": 1171455.974,
+      "firstProgress": 45.512,
+      "firstAnswer": 89.395,
+      "completed": 89.683,
+      "candidateCache": "hit",
+      "routeReuse": 3,
+      "ms": 90.544
+    },
+    {
+      "phase": "soak",
+      "task": "search",
+      "round": 78,
+      "startMs": 1186455.087,
+      "firstProgress": 53.499,
+      "firstAnswer": 118.637,
+      "completed": 118.916,
+      "candidateCache": "hit",
+      "routeReuse": 3,
+      "ms": 119.418
+    },
+    {
+      "phase": "soak",
+      "task": "rules",
+      "round": 79,
+      "startMs": 1201453.702,
+      "firstProgress": 48.441,
+      "firstAnswer": 123.95,
+      "completed": 124.503,
+      "ms": 124.976
+    },
+    {
+      "phase": "soak",
+      "task": "replay",
+      "round": 79,
+      "startMs": 1201454.369,
+      "ms": 101.556
+    },
+    {
+      "phase": "soak",
+      "task": "replay",
+      "round": 80,
+      "startMs": 1216556.254,
+      "ms": 96.642
+    },
+    {
+      "phase": "soak",
+      "task": "search",
+      "round": 81,
+      "startMs": 1231455.111,
+      "firstProgress": 48.408,
+      "firstAnswer": 159.033,
+      "completed": 159.378,
+      "candidateCache": "miss",
+      "routeReuse": 0,
+      "ms": 159.789
+    },
+    {
+      "phase": "soak",
+      "task": "rules",
+      "round": 81,
+      "startMs": 1231455.787,
+      "firstProgress": 53.405,
+      "firstAnswer": 143.055,
+      "completed": 144.768,
+      "ms": 145.377
+    },
+    {
+      "phase": "soak",
+      "task": "rules",
+      "round": 82,
+      "startMs": 1246453.871,
+      "firstProgress": 39.862,
+      "firstAnswer": 115.514,
+      "completed": 115.912,
+      "ms": 116.352
+    },
+    {
+      "phase": "soak",
+      "task": "replay",
+      "round": 83,
+      "startMs": 1261454.227,
+      "ms": 129.925
+    },
+    {
+      "phase": "soak",
+      "task": "search",
+      "round": 83,
+      "startMs": 1261454.827,
+      "firstProgress": 41.083,
+      "firstAnswer": 101.611,
+      "completed": 101.895,
+      "candidateCache": "hit",
+      "routeReuse": 3,
+      "ms": 102.262
+    },
+    {
+      "phase": "soak",
+      "task": "search",
+      "round": 84,
+      "startMs": 1276454.707,
+      "firstProgress": 38.255,
+      "firstAnswer": 84.208,
+      "completed": 84.514,
+      "candidateCache": "hit",
+      "routeReuse": 3,
+      "ms": 84.892
+    },
+    {
+      "phase": "soak",
+      "task": "rules",
+      "round": 85,
+      "startMs": 1291455.86,
+      "firstProgress": 45.504,
+      "firstAnswer": 120.29,
+      "completed": 120.827,
+      "ms": 121.275
+    },
+    {
+      "phase": "soak",
+      "task": "replay",
+      "round": 85,
+      "startMs": 1291456.513,
+      "ms": 101.44
+    },
+    {
+      "phase": "soak",
+      "task": "replay",
+      "round": 86,
+      "startMs": 1306454.384,
+      "ms": 105.733
+    },
+    {
+      "phase": "soak",
+      "task": "search",
+      "round": 87,
+      "startMs": 1321455.027,
+      "firstProgress": 50.048,
+      "firstAnswer": 141.39,
+      "completed": 141.841,
+      "candidateCache": "miss",
+      "routeReuse": 3,
+      "ms": 142.268
+    },
+    {
+      "phase": "soak",
+      "task": "rules",
+      "round": 87,
+      "startMs": 1321455.541,
+      "firstProgress": 41.417,
+      "firstAnswer": 128.65,
+      "completed": 129.63,
+      "ms": 130.082
+    },
+    {
+      "phase": "soak",
+      "task": "rules",
+      "round": 88,
+      "startMs": 1336454.849,
+      "firstProgress": 40.03,
+      "firstAnswer": 110.309,
+      "completed": 112.224,
+      "ms": 112.73
+    },
+    {
+      "phase": "soak",
+      "task": "replay",
+      "round": 89,
+      "startMs": 1351455.474,
+      "ms": 116.016
+    },
+    {
+      "phase": "soak",
+      "task": "search",
+      "round": 89,
+      "startMs": 1351456.124,
+      "firstProgress": 44.514,
+      "firstAnswer": 99.292,
+      "completed": 99.657,
+      "candidateCache": "hit",
+      "routeReuse": 3,
+      "ms": 100.044
+    },
+    {
+      "phase": "soak",
+      "task": "search",
+      "round": 90,
+      "startMs": 1366455.021,
+      "firstProgress": 42.404,
+      "firstAnswer": 93.788,
+      "completed": 94.495,
+      "candidateCache": "hit",
+      "routeReuse": 3,
+      "ms": 95.082
+    },
+    {
+      "phase": "soak",
+      "task": "rules",
+      "round": 91,
+      "startMs": 1381454.462,
+      "firstProgress": 40.828,
+      "firstAnswer": 118.67,
+      "completed": 119.494,
+      "ms": 120.166
+    },
+    {
+      "phase": "soak",
+      "task": "replay",
+      "round": 91,
+      "startMs": 1381454.963,
+      "ms": 104.486
+    },
+    {
+      "phase": "soak",
+      "task": "replay",
+      "round": 92,
+      "startMs": 1396455.314,
+      "ms": 99.221
+    },
+    {
+      "phase": "soak",
+      "task": "search",
+      "round": 93,
+      "startMs": 1411454.117,
+      "firstProgress": 49.55,
+      "firstAnswer": 150.419,
+      "completed": 150.718,
+      "candidateCache": "miss",
+      "routeReuse": 3,
+      "ms": 151.124
+    },
+    {
+      "phase": "soak",
+      "task": "rules",
+      "round": 93,
+      "startMs": 1411454.661,
+      "firstProgress": 54.725,
+      "firstAnswer": 146.539,
+      "completed": 147.369,
+      "ms": 148.017
+    },
+    {
+      "phase": "soak",
+      "task": "rules",
+      "round": 94,
+      "startMs": 1426454.401,
+      "firstProgress": 52.962,
+      "firstAnswer": 133.048,
+      "completed": 133.895,
+      "ms": 134.43
+    },
+    {
+      "phase": "soak",
+      "task": "replay",
+      "round": 95,
+      "startMs": 1441455.001,
+      "ms": 105.537
+    },
+    {
+      "phase": "soak",
+      "task": "search",
+      "round": 95,
+      "startMs": 1441455.843,
+      "firstProgress": 44.512,
+      "firstAnswer": 91.679,
+      "completed": 92.071,
+      "candidateCache": "hit",
+      "routeReuse": 3,
+      "ms": 92.949
+    },
+    {
+      "phase": "soak",
+      "task": "search",
+      "round": 96,
+      "startMs": 1456455.449,
+      "firstProgress": 54.99,
+      "firstAnswer": 108.31,
+      "completed": 108.593,
+      "candidateCache": "hit",
+      "routeReuse": 3,
+      "ms": 109.121
+    },
+    {
+      "phase": "soak",
+      "task": "rules",
+      "round": 97,
+      "startMs": 1471455.025,
+      "firstProgress": 42.364,
+      "firstAnswer": 120.512,
+      "completed": 121.517,
+      "ms": 122.103
+    },
+    {
+      "phase": "soak",
+      "task": "replay",
+      "round": 97,
+      "startMs": 1471455.734,
+      "ms": 101.817
+    },
+    {
+      "phase": "soak",
+      "task": "replay",
+      "round": 98,
+      "startMs": 1486454.089,
+      "ms": 125.335
+    },
+    {
+      "phase": "soak",
+      "task": "search",
+      "round": 99,
+      "startMs": 1501455.21,
+      "firstProgress": 43.591,
+      "firstAnswer": 145.604,
+      "completed": 145.972,
+      "candidateCache": "miss",
+      "routeReuse": 3,
+      "ms": 146.798
+    },
+    {
+      "phase": "soak",
+      "task": "rules",
+      "round": 99,
+      "startMs": 1501455.873,
+      "firstProgress": 48.305,
+      "firstAnswer": 148.199,
+      "completed": 148.95,
+      "ms": 149.461
+    },
+    {
+      "phase": "soak",
+      "task": "rules",
+      "round": 100,
+      "startMs": 1516598.89,
+      "firstProgress": 42.095,
+      "firstAnswer": 115.525,
+      "completed": 116.224,
+      "ms": 116.748
+    },
+    {
+      "phase": "soak",
+      "task": "replay",
+      "round": 101,
+      "startMs": 1531454.82,
+      "ms": 114.077
+    },
+    {
+      "phase": "soak",
+      "task": "search",
+      "round": 101,
+      "startMs": 1531455.492,
+      "firstProgress": 53.158,
+      "firstAnswer": 104.142,
+      "completed": 104.527,
+      "candidateCache": "hit",
+      "routeReuse": 3,
+      "ms": 105.127
+    },
+    {
+      "phase": "soak",
+      "task": "search",
+      "round": 102,
+      "startMs": 1546454.821,
+      "firstProgress": 42.054,
+      "firstAnswer": 92.352,
+      "completed": 92.562,
+      "candidateCache": "hit",
+      "routeReuse": 0,
+      "ms": 93.019
+    },
+    {
+      "phase": "soak",
+      "task": "rules",
+      "round": 103,
+      "startMs": 1561454.774,
+      "firstProgress": 46.534,
+      "firstAnswer": 128.004,
+      "completed": 128.751,
+      "ms": 129.301
+    },
+    {
+      "phase": "soak",
+      "task": "replay",
+      "round": 103,
+      "startMs": 1561455.514,
+      "ms": 101.636
+    },
+    {
+      "phase": "soak",
+      "task": "replay",
+      "round": 104,
+      "startMs": 1576455.02,
+      "ms": 150.774
+    },
+    {
+      "phase": "soak",
+      "task": "search",
+      "round": 105,
+      "startMs": 1591454.423,
+      "firstProgress": 44.341,
+      "firstAnswer": 152.328,
+      "completed": 152.593,
+      "candidateCache": "miss",
+      "routeReuse": 3,
+      "ms": 153.008
+    },
+    {
+      "phase": "soak",
+      "task": "rules",
+      "round": 105,
+      "startMs": 1591455.034,
+      "firstProgress": 48.653,
+      "firstAnswer": 139.528,
+      "completed": 140.28,
+      "ms": 140.823
+    },
+    {
+      "phase": "soak",
+      "task": "rules",
+      "round": 106,
+      "startMs": 1606455.519,
+      "firstProgress": 45.859,
+      "firstAnswer": 125.975,
+      "completed": 127.046,
+      "ms": 127.789
+    },
+    {
+      "phase": "soak",
+      "task": "replay",
+      "round": 107,
+      "startMs": 1621454.798,
+      "ms": 101.498
+    },
+    {
+      "phase": "soak",
+      "task": "search",
+      "round": 107,
+      "startMs": 1621455.374,
+      "firstProgress": 42.746,
+      "firstAnswer": 89.93,
+      "completed": 90.309,
+      "candidateCache": "hit",
+      "routeReuse": 3,
+      "ms": 90.994
+    },
+    {
+      "phase": "soak",
+      "task": "search",
+      "round": 108,
+      "startMs": 1636454.462,
+      "firstProgress": 38.303,
+      "firstAnswer": 82.903,
+      "completed": 83.387,
+      "candidateCache": "hit",
+      "routeReuse": 3,
+      "ms": 83.88
+    },
+    {
+      "phase": "soak",
+      "task": "rules",
+      "round": 109,
+      "startMs": 1651454.508,
+      "firstProgress": 56.206,
+      "firstAnswer": 141.076,
+      "completed": 142.373,
+      "ms": 142.902
+    },
+    {
+      "phase": "soak",
+      "task": "replay",
+      "round": 109,
+      "startMs": 1651455.071,
+      "ms": 116.572
+    },
+    {
+      "phase": "soak",
+      "task": "replay",
+      "round": 110,
+      "startMs": 1666454.802,
+      "ms": 97.393
+    },
+    {
+      "phase": "soak",
+      "task": "search",
+      "round": 111,
+      "startMs": 1681455.066,
+      "firstProgress": 43.037,
+      "firstAnswer": 140.986,
+      "completed": 141.451,
+      "candidateCache": "miss",
+      "routeReuse": 3,
+      "ms": 141.869
+    },
+    {
+      "phase": "soak",
+      "task": "rules",
+      "round": 111,
+      "startMs": 1681455.579,
+      "firstProgress": 52.281,
+      "firstAnswer": 137.889,
+      "completed": 138.454,
+      "ms": 140.036
+    },
+    {
+      "phase": "soak",
+      "task": "rules",
+      "round": 112,
+      "startMs": 1696454.245,
+      "firstProgress": 42.852,
+      "firstAnswer": 113.478,
+      "completed": 114.039,
+      "ms": 114.5
+    },
+    {
+      "phase": "soak",
+      "task": "replay",
+      "round": 113,
+      "startMs": 1711454.288,
+      "ms": 116.754
+    },
+    {
+      "phase": "soak",
+      "task": "search",
+      "round": 113,
+      "startMs": 1711454.87,
+      "firstProgress": 51.215,
+      "firstAnswer": 101.266,
+      "completed": 101.824,
+      "candidateCache": "hit",
+      "routeReuse": 3,
+      "ms": 102.243
+    },
+    {
+      "phase": "soak",
+      "task": "search",
+      "round": 114,
+      "startMs": 1726454.091,
+      "firstProgress": 43.033,
+      "firstAnswer": 91.912,
+      "completed": 92.266,
+      "candidateCache": "hit",
+      "routeReuse": 3,
+      "ms": 92.693
+    },
+    {
+      "phase": "soak",
+      "task": "rules",
+      "round": 115,
+      "startMs": 1741454.771,
+      "firstProgress": 46.508,
+      "firstAnswer": 130.421,
+      "completed": 131.223,
+      "ms": 132.022
+    },
+    {
+      "phase": "soak",
+      "task": "replay",
+      "round": 115,
+      "startMs": 1741455.413,
+      "ms": 109.39
+    },
+    {
+      "phase": "soak",
+      "task": "replay",
+      "round": 116,
+      "startMs": 1756455.259,
+      "ms": 94.071
+    },
+    {
+      "phase": "soak",
+      "task": "search",
+      "round": 117,
+      "startMs": 1771454.494,
+      "firstProgress": 48.534,
+      "firstAnswer": 138.39,
+      "completed": 138.657,
+      "candidateCache": "miss",
+      "routeReuse": 3,
+      "ms": 139.064
+    },
+    {
+      "phase": "soak",
+      "task": "rules",
+      "round": 117,
+      "startMs": 1771455.152,
+      "firstProgress": 45.57,
+      "firstAnswer": 133.524,
+      "completed": 133.959,
+      "ms": 134.464
+    },
+    {
+      "phase": "soak",
+      "task": "rules",
+      "round": 118,
+      "startMs": 1786454.87,
+      "firstProgress": 37.52,
+      "firstAnswer": 111.053,
+      "completed": 112.098,
+      "ms": 112.554
+    },
+    {
+      "phase": "soak",
+      "task": "replay",
+      "round": 119,
+      "startMs": 1801455.181,
+      "ms": 96.595
+    },
+    {
+      "phase": "soak",
+      "task": "search",
+      "round": 119,
+      "startMs": 1801455.714,
+      "firstProgress": 47.518,
+      "firstAnswer": 96.453,
+      "completed": 96.975,
+      "candidateCache": "hit",
+      "routeReuse": 3,
+      "ms": 97.454
+    },
+    {
+      "phase": "soak",
+      "task": "search",
+      "round": 120,
+      "startMs": 1816561.532,
+      "firstProgress": 40.043,
+      "firstAnswer": 91.004,
+      "completed": 91.225,
+      "candidateCache": "hit",
+      "routeReuse": 3,
+      "ms": 91.745
+    }
+  ],
+  "requests": [
+    {
+      "phase": "setup",
+      "endpoint": "sessions",
+      "http": 200,
+      "ms": 38.18
+    },
+    {
+      "phase": "setup",
+      "endpoint": "sessions",
+      "http": 200,
+      "ms": 38.661
+    },
+    {
+      "phase": "setup",
+      "endpoint": "sessions",
+      "http": 200,
+      "ms": 35.026
+    },
+    {
+      "phase": "setup",
+      "endpoint": "sessions",
+      "http": 200,
+      "ms": 35.821
+    },
+    {
+      "phase": "setup",
+      "endpoint": "sessions",
+      "http": 200,
+      "ms": 38.073
+    },
+    {
+      "phase": "setup",
+      "endpoint": "sessions",
+      "http": 200,
+      "ms": 37.573
+    },
+    {
+      "phase": "setup",
+      "endpoint": "sessions",
+      "http": 200,
+      "ms": 34.769
+    },
+    {
+      "phase": "setup",
+      "endpoint": "sessions",
+      "http": 200,
+      "ms": 33.511
+    },
+    {
+      "phase": "setup",
+      "endpoint": "sessions",
+      "http": 200,
+      "ms": 34.672
+    },
+    {
+      "phase": "setup",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 126.704
+    },
+    {
+      "phase": "setup",
+      "endpoint": "slots",
+      "http": 200,
+      "ms": 80.233
+    },
+    {
+      "phase": "setup",
+      "endpoint": "drafts",
+      "http": 200,
+      "ms": 49.315
+    },
+    {
+      "phase": "setup",
+      "endpoint": "confirm",
+      "http": 200,
+      "ms": 220.397
+    },
+    {
+      "phase": "setup",
+      "endpoint": "lookup",
+      "http": 200,
+      "ms": 29.3
+    },
+    {
+      "phase": "setup",
+      "endpoint": "calendar",
+      "http": 200,
+      "ms": 29.437
+    },
+    {
+      "phase": "parallel_1",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 125.921
+    },
+    {
+      "phase": "parallel_1",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 100.936
+    },
+    {
+      "phase": "parallel_1",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 77.822
+    },
+    {
+      "phase": "parallel_1",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 102.108
+    },
+    {
+      "phase": "parallel_1",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 76.734
+    },
+    {
+      "phase": "parallel_1",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 106.806
+    },
+    {
+      "phase": "parallel_2",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 105.943
+    },
+    {
+      "phase": "parallel_2",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 133.412
+    },
+    {
+      "phase": "parallel_2",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 135.01
+    },
+    {
+      "phase": "parallel_2",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 139.902
+    },
+    {
+      "phase": "parallel_2",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 109.569
+    },
+    {
+      "phase": "parallel_2",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 131.66
+    },
+    {
+      "phase": "parallel_2",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 142.397
+    },
+    {
+      "phase": "parallel_2",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 114.111
+    },
+    {
+      "phase": "parallel_2",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 112.672
+    },
+    {
+      "phase": "parallel_2",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 138.125
+    },
+    {
+      "phase": "parallel_2",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 145.817
+    },
+    {
+      "phase": "parallel_2",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 119.817
+    },
+    {
+      "phase": "parallel_4",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 150.031
+    },
+    {
+      "phase": "parallel_4",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 235.851
+    },
+    {
+      "phase": "parallel_4",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 260.309
+    },
+    {
+      "phase": "parallel_4",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 171.379
+    },
+    {
+      "phase": "parallel_4",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 230.751
+    },
+    {
+      "phase": "parallel_4",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 148.428
+    },
+    {
+      "phase": "parallel_4",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 256.119
+    },
+    {
+      "phase": "parallel_4",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 177.235
+    },
+    {
+      "phase": "parallel_4",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 166.913
+    },
+    {
+      "phase": "parallel_4",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 192.93
+    },
+    {
+      "phase": "parallel_4",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 247.091
+    },
+    {
+      "phase": "parallel_4",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 252.248
+    },
+    {
+      "phase": "parallel_4",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 174.679
+    },
+    {
+      "phase": "parallel_4",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 198.449
+    },
+    {
+      "phase": "parallel_4",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 264.921
+    },
+    {
+      "phase": "parallel_4",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 140.291
+    },
+    {
+      "phase": "parallel_4",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 164.828
+    },
+    {
+      "phase": "parallel_4",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 202.101
+    },
+    {
+      "phase": "parallel_4",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 246.259
+    },
+    {
+      "phase": "parallel_4",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 233.96
+    },
+    {
+      "phase": "parallel_4",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 219.963
+    },
+    {
+      "phase": "parallel_4",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 128.024
+    },
+    {
+      "phase": "parallel_4",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 153.136
+    },
+    {
+      "phase": "parallel_4",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 215.208
+    },
+    {
+      "phase": "parallel_8",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 585.057
+    },
+    {
+      "phase": "parallel_8",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 455.183
+    },
+    {
+      "phase": "parallel_8",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 426.699
+    },
+    {
+      "phase": "parallel_8",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 594.777
+    },
+    {
+      "phase": "parallel_8",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 668.749
+    },
+    {
+      "phase": "parallel_8",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 532.132
+    },
+    {
+      "phase": "parallel_8",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 513.832
+    },
+    {
+      "phase": "parallel_8",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 675.709
+    },
+    {
+      "phase": "parallel_8",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 467.367
+    },
+    {
+      "phase": "parallel_8",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 551.335
+    },
+    {
+      "phase": "parallel_8",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 650.602
+    },
+    {
+      "phase": "parallel_8",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 699.447
+    },
+    {
+      "phase": "parallel_8",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 666.262
+    },
+    {
+      "phase": "parallel_8",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 749.919
+    },
+    {
+      "phase": "parallel_8",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 486.485
+    },
+    {
+      "phase": "parallel_8",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 568.148
+    },
+    {
+      "phase": "parallel_8",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 626.04
+    },
+    {
+      "phase": "parallel_8",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 457.681
+    },
+    {
+      "phase": "parallel_8",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 506.327
+    },
+    {
+      "phase": "parallel_8",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 594.489
+    },
+    {
+      "phase": "parallel_8",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 563.14
+    },
+    {
+      "phase": "parallel_8",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 676.261
+    },
+    {
+      "phase": "parallel_8",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 435.344
+    },
+    {
+      "phase": "parallel_8",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 509.803
+    },
+    {
+      "phase": "parallel_8",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 689.759
+    },
+    {
+      "phase": "parallel_8",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 519.703
+    },
+    {
+      "phase": "parallel_8",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 633.228
+    },
+    {
+      "phase": "parallel_8",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 555.514
+    },
+    {
+      "phase": "parallel_8",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 607.809
+    },
+    {
+      "phase": "parallel_8",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 683.078
+    },
+    {
+      "phase": "parallel_8",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 497.352
+    },
+    {
+      "phase": "parallel_8",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 455.327
+    },
+    {
+      "phase": "parallel_8",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 752.835
+    },
+    {
+      "phase": "parallel_8",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 532.438
+    },
+    {
+      "phase": "parallel_8",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 478.782
+    },
+    {
+      "phase": "parallel_8",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 788.499
+    },
+    {
+      "phase": "parallel_8",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 558.95
+    },
+    {
+      "phase": "parallel_8",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 671.493
+    },
+    {
+      "phase": "parallel_8",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 656.368
+    },
+    {
+      "phase": "parallel_8",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 823.587
+    },
+    {
+      "phase": "parallel_8",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 602.123
+    },
+    {
+      "phase": "parallel_8",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 657.96
+    },
+    {
+      "phase": "parallel_8",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 466.935
+    },
+    {
+      "phase": "parallel_8",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 660.663
+    },
+    {
+      "phase": "parallel_8",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 515.905
+    },
+    {
+      "phase": "parallel_8",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 594.019
+    },
+    {
+      "phase": "parallel_8",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 538.564
+    },
+    {
+      "phase": "parallel_8",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 438.458
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 97.802
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 115.607
+    },
+    {
+      "phase": "soak",
+      "endpoint": "confirm",
+      "http": 200,
+      "ms": 38.255
+    },
+    {
+      "phase": "soak",
+      "endpoint": "lookup",
+      "http": 200,
+      "ms": 31.928
+    },
+    {
+      "phase": "soak",
+      "endpoint": "calendar",
+      "http": 200,
+      "ms": 34.994
+    },
+    {
+      "phase": "soak",
+      "endpoint": "confirm",
+      "http": 200,
+      "ms": 32.304
+    },
+    {
+      "phase": "soak",
+      "endpoint": "lookup",
+      "http": 200,
+      "ms": 32.327
+    },
+    {
+      "phase": "soak",
+      "endpoint": "calendar",
+      "http": 200,
+      "ms": 30.591
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 114.401
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 130.145
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 111.475
+    },
+    {
+      "phase": "soak",
+      "endpoint": "confirm",
+      "http": 200,
+      "ms": 37.886
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 120.266
+    },
+    {
+      "phase": "soak",
+      "endpoint": "lookup",
+      "http": 200,
+      "ms": 34.217
+    },
+    {
+      "phase": "soak",
+      "endpoint": "calendar",
+      "http": 200,
+      "ms": 30.656
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 98.365
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 117.299
+    },
+    {
+      "phase": "soak",
+      "endpoint": "confirm",
+      "http": 200,
+      "ms": 36.537
+    },
+    {
+      "phase": "soak",
+      "endpoint": "lookup",
+      "http": 200,
+      "ms": 34.883
+    },
+    {
+      "phase": "soak",
+      "endpoint": "calendar",
+      "http": 200,
+      "ms": 32.76
+    },
+    {
+      "phase": "soak",
+      "endpoint": "confirm",
+      "http": 200,
+      "ms": 32.618
+    },
+    {
+      "phase": "soak",
+      "endpoint": "lookup",
+      "http": 200,
+      "ms": 30.886
+    },
+    {
+      "phase": "soak",
+      "endpoint": "calendar",
+      "http": 200,
+      "ms": 30.567
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 178.869
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 152.587
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 114.904
+    },
+    {
+      "phase": "soak",
+      "endpoint": "confirm",
+      "http": 200,
+      "ms": 36.513
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 92.88
+    },
+    {
+      "phase": "soak",
+      "endpoint": "lookup",
+      "http": 200,
+      "ms": 32.717
+    },
+    {
+      "phase": "soak",
+      "endpoint": "calendar",
+      "http": 200,
+      "ms": 32.211
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 84.418
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 120.795
+    },
+    {
+      "phase": "soak",
+      "endpoint": "confirm",
+      "http": 200,
+      "ms": 36.875
+    },
+    {
+      "phase": "soak",
+      "endpoint": "lookup",
+      "http": 200,
+      "ms": 29.984
+    },
+    {
+      "phase": "soak",
+      "endpoint": "calendar",
+      "http": 200,
+      "ms": 31.4
+    },
+    {
+      "phase": "soak",
+      "endpoint": "confirm",
+      "http": 200,
+      "ms": 35.56
+    },
+    {
+      "phase": "soak",
+      "endpoint": "lookup",
+      "http": 200,
+      "ms": 31.069
+    },
+    {
+      "phase": "soak",
+      "endpoint": "calendar",
+      "http": 200,
+      "ms": 30.527
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 239.081
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 302.078
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 147.985
+    },
+    {
+      "phase": "soak",
+      "endpoint": "confirm",
+      "http": 200,
+      "ms": 41.382
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 129.424
+    },
+    {
+      "phase": "soak",
+      "endpoint": "lookup",
+      "http": 200,
+      "ms": 37.027
+    },
+    {
+      "phase": "soak",
+      "endpoint": "calendar",
+      "http": 200,
+      "ms": 52.211
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 89.207
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 121.945
+    },
+    {
+      "phase": "soak",
+      "endpoint": "confirm",
+      "http": 200,
+      "ms": 39.455
+    },
+    {
+      "phase": "soak",
+      "endpoint": "lookup",
+      "http": 200,
+      "ms": 30.58
+    },
+    {
+      "phase": "soak",
+      "endpoint": "calendar",
+      "http": 200,
+      "ms": 32.696
+    },
+    {
+      "phase": "soak",
+      "endpoint": "confirm",
+      "http": 200,
+      "ms": 35.186
+    },
+    {
+      "phase": "soak",
+      "endpoint": "lookup",
+      "http": 200,
+      "ms": 34.241
+    },
+    {
+      "phase": "soak",
+      "endpoint": "calendar",
+      "http": 200,
+      "ms": 29.428
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 178.23
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 168.594
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 132.182
+    },
+    {
+      "phase": "soak",
+      "endpoint": "confirm",
+      "http": 200,
+      "ms": 38.088
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 100.453
+    },
+    {
+      "phase": "soak",
+      "endpoint": "lookup",
+      "http": 200,
+      "ms": 31.759
+    },
+    {
+      "phase": "soak",
+      "endpoint": "calendar",
+      "http": 200,
+      "ms": 33.444
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 87.722
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 119.535
+    },
+    {
+      "phase": "soak",
+      "endpoint": "confirm",
+      "http": 200,
+      "ms": 36.538
+    },
+    {
+      "phase": "soak",
+      "endpoint": "lookup",
+      "http": 200,
+      "ms": 32.523
+    },
+    {
+      "phase": "soak",
+      "endpoint": "calendar",
+      "http": 200,
+      "ms": 30.894
+    },
+    {
+      "phase": "soak",
+      "endpoint": "confirm",
+      "http": 200,
+      "ms": 36.305
+    },
+    {
+      "phase": "soak",
+      "endpoint": "lookup",
+      "http": 200,
+      "ms": 33.641
+    },
+    {
+      "phase": "soak",
+      "endpoint": "calendar",
+      "http": 200,
+      "ms": 32.967
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 144.793
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 134.426
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 114.833
+    },
+    {
+      "phase": "soak",
+      "endpoint": "confirm",
+      "http": 200,
+      "ms": 36.314
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 90.503
+    },
+    {
+      "phase": "soak",
+      "endpoint": "lookup",
+      "http": 200,
+      "ms": 30.372
+    },
+    {
+      "phase": "soak",
+      "endpoint": "calendar",
+      "http": 200,
+      "ms": 32.945
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 92.241
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 121.165
+    },
+    {
+      "phase": "soak",
+      "endpoint": "confirm",
+      "http": 200,
+      "ms": 35.091
+    },
+    {
+      "phase": "soak",
+      "endpoint": "lookup",
+      "http": 200,
+      "ms": 30.026
+    },
+    {
+      "phase": "soak",
+      "endpoint": "calendar",
+      "http": 200,
+      "ms": 31.401
+    },
+    {
+      "phase": "soak",
+      "endpoint": "confirm",
+      "http": 200,
+      "ms": 33.58
+    },
+    {
+      "phase": "soak",
+      "endpoint": "lookup",
+      "http": 200,
+      "ms": 32.234
+    },
+    {
+      "phase": "soak",
+      "endpoint": "calendar",
+      "http": 200,
+      "ms": 30.381
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 129.357
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 136.18
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 123.904
+    },
+    {
+      "phase": "soak",
+      "endpoint": "confirm",
+      "http": 200,
+      "ms": 40.838
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 118.052
+    },
+    {
+      "phase": "soak",
+      "endpoint": "lookup",
+      "http": 200,
+      "ms": 36.308
+    },
+    {
+      "phase": "soak",
+      "endpoint": "calendar",
+      "http": 200,
+      "ms": 34.929
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 89.283
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 124.763
+    },
+    {
+      "phase": "soak",
+      "endpoint": "confirm",
+      "http": 200,
+      "ms": 38.47
+    },
+    {
+      "phase": "soak",
+      "endpoint": "lookup",
+      "http": 200,
+      "ms": 29.947
+    },
+    {
+      "phase": "soak",
+      "endpoint": "calendar",
+      "http": 200,
+      "ms": 31.888
+    },
+    {
+      "phase": "soak",
+      "endpoint": "confirm",
+      "http": 200,
+      "ms": 32.485
+    },
+    {
+      "phase": "soak",
+      "endpoint": "lookup",
+      "http": 200,
+      "ms": 31.384
+    },
+    {
+      "phase": "soak",
+      "endpoint": "calendar",
+      "http": 200,
+      "ms": 31.008
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 154.975
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 139.294
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 113.024
+    },
+    {
+      "phase": "soak",
+      "endpoint": "confirm",
+      "http": 200,
+      "ms": 35.908
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 89.756
+    },
+    {
+      "phase": "soak",
+      "endpoint": "lookup",
+      "http": 200,
+      "ms": 30.213
+    },
+    {
+      "phase": "soak",
+      "endpoint": "calendar",
+      "http": 200,
+      "ms": 30.89
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 91.709
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 122.372
+    },
+    {
+      "phase": "soak",
+      "endpoint": "confirm",
+      "http": 200,
+      "ms": 35.78
+    },
+    {
+      "phase": "soak",
+      "endpoint": "lookup",
+      "http": 200,
+      "ms": 33.399
+    },
+    {
+      "phase": "soak",
+      "endpoint": "calendar",
+      "http": 200,
+      "ms": 31.729
+    },
+    {
+      "phase": "soak",
+      "endpoint": "confirm",
+      "http": 200,
+      "ms": 36.921
+    },
+    {
+      "phase": "soak",
+      "endpoint": "lookup",
+      "http": 200,
+      "ms": 30.892
+    },
+    {
+      "phase": "soak",
+      "endpoint": "calendar",
+      "http": 200,
+      "ms": 31.309
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 164.467
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 150.505
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 126.727
+    },
+    {
+      "phase": "soak",
+      "endpoint": "confirm",
+      "http": 200,
+      "ms": 37.115
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 96.843
+    },
+    {
+      "phase": "soak",
+      "endpoint": "lookup",
+      "http": 200,
+      "ms": 37.207
+    },
+    {
+      "phase": "soak",
+      "endpoint": "calendar",
+      "http": 200,
+      "ms": 32.331
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 115.485
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 124.76
+    },
+    {
+      "phase": "soak",
+      "endpoint": "confirm",
+      "http": 200,
+      "ms": 36.837
+    },
+    {
+      "phase": "soak",
+      "endpoint": "lookup",
+      "http": 200,
+      "ms": 31.097
+    },
+    {
+      "phase": "soak",
+      "endpoint": "calendar",
+      "http": 200,
+      "ms": 32.982
+    },
+    {
+      "phase": "soak",
+      "endpoint": "confirm",
+      "http": 200,
+      "ms": 32.53
+    },
+    {
+      "phase": "soak",
+      "endpoint": "lookup",
+      "http": 200,
+      "ms": 35.137
+    },
+    {
+      "phase": "soak",
+      "endpoint": "calendar",
+      "http": 200,
+      "ms": 30.009
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 151.939
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 138.276
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 118.196
+    },
+    {
+      "phase": "soak",
+      "endpoint": "confirm",
+      "http": 200,
+      "ms": 58.067
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 126.97
+    },
+    {
+      "phase": "soak",
+      "endpoint": "lookup",
+      "http": 200,
+      "ms": 45.059
+    },
+    {
+      "phase": "soak",
+      "endpoint": "calendar",
+      "http": 200,
+      "ms": 45.378
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 104.447
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 137.737
+    },
+    {
+      "phase": "soak",
+      "endpoint": "confirm",
+      "http": 200,
+      "ms": 44.24
+    },
+    {
+      "phase": "soak",
+      "endpoint": "lookup",
+      "http": 200,
+      "ms": 37.838
+    },
+    {
+      "phase": "soak",
+      "endpoint": "calendar",
+      "http": 200,
+      "ms": 36.081
+    },
+    {
+      "phase": "soak",
+      "endpoint": "confirm",
+      "http": 200,
+      "ms": 35.546
+    },
+    {
+      "phase": "soak",
+      "endpoint": "lookup",
+      "http": 200,
+      "ms": 32.962
+    },
+    {
+      "phase": "soak",
+      "endpoint": "calendar",
+      "http": 200,
+      "ms": 29.283
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 152.453
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 148.895
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 122.932
+    },
+    {
+      "phase": "soak",
+      "endpoint": "confirm",
+      "http": 200,
+      "ms": 38.357
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 98.533
+    },
+    {
+      "phase": "soak",
+      "endpoint": "lookup",
+      "http": 200,
+      "ms": 31.584
+    },
+    {
+      "phase": "soak",
+      "endpoint": "calendar",
+      "http": 200,
+      "ms": 34.516
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 92.509
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 116.436
+    },
+    {
+      "phase": "soak",
+      "endpoint": "confirm",
+      "http": 200,
+      "ms": 36.028
+    },
+    {
+      "phase": "soak",
+      "endpoint": "lookup",
+      "http": 200,
+      "ms": 29.638
+    },
+    {
+      "phase": "soak",
+      "endpoint": "calendar",
+      "http": 200,
+      "ms": 32.184
+    },
+    {
+      "phase": "soak",
+      "endpoint": "confirm",
+      "http": 200,
+      "ms": 38.693
+    },
+    {
+      "phase": "soak",
+      "endpoint": "lookup",
+      "http": 200,
+      "ms": 31.79
+    },
+    {
+      "phase": "soak",
+      "endpoint": "calendar",
+      "http": 200,
+      "ms": 29.356
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 158.379
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 142.102
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 114.256
+    },
+    {
+      "phase": "soak",
+      "endpoint": "confirm",
+      "http": 200,
+      "ms": 39.087
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 101.971
+    },
+    {
+      "phase": "soak",
+      "endpoint": "lookup",
+      "http": 200,
+      "ms": 30.464
+    },
+    {
+      "phase": "soak",
+      "endpoint": "calendar",
+      "http": 200,
+      "ms": 30.842
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 97.238
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 136.8
+    },
+    {
+      "phase": "soak",
+      "endpoint": "confirm",
+      "http": 200,
+      "ms": 43.173
+    },
+    {
+      "phase": "soak",
+      "endpoint": "lookup",
+      "http": 200,
+      "ms": 32.228
+    },
+    {
+      "phase": "soak",
+      "endpoint": "calendar",
+      "http": 200,
+      "ms": 32.635
+    },
+    {
+      "phase": "soak",
+      "endpoint": "confirm",
+      "http": 200,
+      "ms": 36.789
+    },
+    {
+      "phase": "soak",
+      "endpoint": "lookup",
+      "http": 200,
+      "ms": 36.285
+    },
+    {
+      "phase": "soak",
+      "endpoint": "calendar",
+      "http": 200,
+      "ms": 33.05
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 142.959
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 131.346
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 129.075
+    },
+    {
+      "phase": "soak",
+      "endpoint": "confirm",
+      "http": 200,
+      "ms": 38.11
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 98.266
+    },
+    {
+      "phase": "soak",
+      "endpoint": "lookup",
+      "http": 200,
+      "ms": 33.519
+    },
+    {
+      "phase": "soak",
+      "endpoint": "calendar",
+      "http": 200,
+      "ms": 34.643
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 109.465
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 159.236
+    },
+    {
+      "phase": "soak",
+      "endpoint": "confirm",
+      "http": 200,
+      "ms": 50.233
+    },
+    {
+      "phase": "soak",
+      "endpoint": "lookup",
+      "http": 200,
+      "ms": 40.092
+    },
+    {
+      "phase": "soak",
+      "endpoint": "calendar",
+      "http": 200,
+      "ms": 40.636
+    },
+    {
+      "phase": "soak",
+      "endpoint": "confirm",
+      "http": 200,
+      "ms": 33.373
+    },
+    {
+      "phase": "soak",
+      "endpoint": "lookup",
+      "http": 200,
+      "ms": 30.844
+    },
+    {
+      "phase": "soak",
+      "endpoint": "calendar",
+      "http": 200,
+      "ms": 29.47
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 153.521
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 136.948
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 106.373
+    },
+    {
+      "phase": "soak",
+      "endpoint": "confirm",
+      "http": 200,
+      "ms": 37.247
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 90.496
+    },
+    {
+      "phase": "soak",
+      "endpoint": "lookup",
+      "http": 200,
+      "ms": 32.96
+    },
+    {
+      "phase": "soak",
+      "endpoint": "calendar",
+      "http": 200,
+      "ms": 32.132
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 119.347
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 124.927
+    },
+    {
+      "phase": "soak",
+      "endpoint": "confirm",
+      "http": 200,
+      "ms": 36.207
+    },
+    {
+      "phase": "soak",
+      "endpoint": "lookup",
+      "http": 200,
+      "ms": 29.937
+    },
+    {
+      "phase": "soak",
+      "endpoint": "calendar",
+      "http": 200,
+      "ms": 35.363
+    },
+    {
+      "phase": "soak",
+      "endpoint": "confirm",
+      "http": 200,
+      "ms": 35.863
+    },
+    {
+      "phase": "soak",
+      "endpoint": "lookup",
+      "http": 200,
+      "ms": 30.616
+    },
+    {
+      "phase": "soak",
+      "endpoint": "calendar",
+      "http": 200,
+      "ms": 30.109
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 159.731
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 145.33
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 116.301
+    },
+    {
+      "phase": "soak",
+      "endpoint": "confirm",
+      "http": 200,
+      "ms": 54.276
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 102.212
+    },
+    {
+      "phase": "soak",
+      "endpoint": "lookup",
+      "http": 200,
+      "ms": 41.68
+    },
+    {
+      "phase": "soak",
+      "endpoint": "calendar",
+      "http": 200,
+      "ms": 33.906
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 84.838
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 121.231
+    },
+    {
+      "phase": "soak",
+      "endpoint": "confirm",
+      "http": 200,
+      "ms": 38.839
+    },
+    {
+      "phase": "soak",
+      "endpoint": "lookup",
+      "http": 200,
+      "ms": 30.056
+    },
+    {
+      "phase": "soak",
+      "endpoint": "calendar",
+      "http": 200,
+      "ms": 32.494
+    },
+    {
+      "phase": "soak",
+      "endpoint": "confirm",
+      "http": 200,
+      "ms": 38.637
+    },
+    {
+      "phase": "soak",
+      "endpoint": "lookup",
+      "http": 200,
+      "ms": 32.763
+    },
+    {
+      "phase": "soak",
+      "endpoint": "calendar",
+      "http": 200,
+      "ms": 34.269
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 142.214
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 130.055
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 112.686
+    },
+    {
+      "phase": "soak",
+      "endpoint": "confirm",
+      "http": 200,
+      "ms": 42.199
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 99.994
+    },
+    {
+      "phase": "soak",
+      "endpoint": "lookup",
+      "http": 200,
+      "ms": 39.484
+    },
+    {
+      "phase": "soak",
+      "endpoint": "calendar",
+      "http": 200,
+      "ms": 34.283
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 95.026
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 120.094
+    },
+    {
+      "phase": "soak",
+      "endpoint": "confirm",
+      "http": 200,
+      "ms": 37.561
+    },
+    {
+      "phase": "soak",
+      "endpoint": "lookup",
+      "http": 200,
+      "ms": 35.455
+    },
+    {
+      "phase": "soak",
+      "endpoint": "calendar",
+      "http": 200,
+      "ms": 31.425
+    },
+    {
+      "phase": "soak",
+      "endpoint": "confirm",
+      "http": 200,
+      "ms": 34.69
+    },
+    {
+      "phase": "soak",
+      "endpoint": "lookup",
+      "http": 200,
+      "ms": 34.538
+    },
+    {
+      "phase": "soak",
+      "endpoint": "calendar",
+      "http": 200,
+      "ms": 29.944
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 151.065
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 147.95
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 134.369
+    },
+    {
+      "phase": "soak",
+      "endpoint": "confirm",
+      "http": 200,
+      "ms": 39.706
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 92.881
+    },
+    {
+      "phase": "soak",
+      "endpoint": "lookup",
+      "http": 200,
+      "ms": 33.487
+    },
+    {
+      "phase": "soak",
+      "endpoint": "calendar",
+      "http": 200,
+      "ms": 32.281
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 109.05
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 122.02
+    },
+    {
+      "phase": "soak",
+      "endpoint": "confirm",
+      "http": 200,
+      "ms": 36.499
+    },
+    {
+      "phase": "soak",
+      "endpoint": "lookup",
+      "http": 200,
+      "ms": 34.206
+    },
+    {
+      "phase": "soak",
+      "endpoint": "calendar",
+      "http": 200,
+      "ms": 31.065
+    },
+    {
+      "phase": "soak",
+      "endpoint": "confirm",
+      "http": 200,
+      "ms": 41.817
+    },
+    {
+      "phase": "soak",
+      "endpoint": "lookup",
+      "http": 200,
+      "ms": 42.975
+    },
+    {
+      "phase": "soak",
+      "endpoint": "calendar",
+      "http": 200,
+      "ms": 40.493
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 146.728
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 149.411
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 116.701
+    },
+    {
+      "phase": "soak",
+      "endpoint": "confirm",
+      "http": 200,
+      "ms": 43.058
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 105.07
+    },
+    {
+      "phase": "soak",
+      "endpoint": "lookup",
+      "http": 200,
+      "ms": 36.472
+    },
+    {
+      "phase": "soak",
+      "endpoint": "calendar",
+      "http": 200,
+      "ms": 34.49
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 92.949
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 129.23
+    },
+    {
+      "phase": "soak",
+      "endpoint": "confirm",
+      "http": 200,
+      "ms": 37.581
+    },
+    {
+      "phase": "soak",
+      "endpoint": "lookup",
+      "http": 200,
+      "ms": 31.152
+    },
+    {
+      "phase": "soak",
+      "endpoint": "calendar",
+      "http": 200,
+      "ms": 32.862
+    },
+    {
+      "phase": "soak",
+      "endpoint": "confirm",
+      "http": 200,
+      "ms": 46.859
+    },
+    {
+      "phase": "soak",
+      "endpoint": "lookup",
+      "http": 200,
+      "ms": 53.589
+    },
+    {
+      "phase": "soak",
+      "endpoint": "calendar",
+      "http": 200,
+      "ms": 50.259
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 152.959
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 140.771
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 127.698
+    },
+    {
+      "phase": "soak",
+      "endpoint": "confirm",
+      "http": 200,
+      "ms": 39.659
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 90.941
+    },
+    {
+      "phase": "soak",
+      "endpoint": "lookup",
+      "http": 200,
+      "ms": 32.754
+    },
+    {
+      "phase": "soak",
+      "endpoint": "calendar",
+      "http": 200,
+      "ms": 29.037
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 83.826
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 142.844
+    },
+    {
+      "phase": "soak",
+      "endpoint": "confirm",
+      "http": 200,
+      "ms": 49.897
+    },
+    {
+      "phase": "soak",
+      "endpoint": "lookup",
+      "http": 200,
+      "ms": 32.279
+    },
+    {
+      "phase": "soak",
+      "endpoint": "calendar",
+      "http": 200,
+      "ms": 34.338
+    },
+    {
+      "phase": "soak",
+      "endpoint": "confirm",
+      "http": 200,
+      "ms": 37.286
+    },
+    {
+      "phase": "soak",
+      "endpoint": "lookup",
+      "http": 200,
+      "ms": 31.132
+    },
+    {
+      "phase": "soak",
+      "endpoint": "calendar",
+      "http": 200,
+      "ms": 28.927
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 141.81
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 139.96
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 114.46
+    },
+    {
+      "phase": "soak",
+      "endpoint": "confirm",
+      "http": 200,
+      "ms": 44.881
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 102.196
+    },
+    {
+      "phase": "soak",
+      "endpoint": "lookup",
+      "http": 200,
+      "ms": 38.361
+    },
+    {
+      "phase": "soak",
+      "endpoint": "calendar",
+      "http": 200,
+      "ms": 33.456
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 92.641
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 131.917
+    },
+    {
+      "phase": "soak",
+      "endpoint": "confirm",
+      "http": 200,
+      "ms": 37.149
+    },
+    {
+      "phase": "soak",
+      "endpoint": "lookup",
+      "http": 200,
+      "ms": 33.317
+    },
+    {
+      "phase": "soak",
+      "endpoint": "calendar",
+      "http": 200,
+      "ms": 38.872
+    },
+    {
+      "phase": "soak",
+      "endpoint": "confirm",
+      "http": 200,
+      "ms": 34.092
+    },
+    {
+      "phase": "soak",
+      "endpoint": "lookup",
+      "http": 200,
+      "ms": 30.698
+    },
+    {
+      "phase": "soak",
+      "endpoint": "calendar",
+      "http": 200,
+      "ms": 29.229
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 139.01
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 134.418
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 112.512
+    },
+    {
+      "phase": "soak",
+      "endpoint": "confirm",
+      "http": 200,
+      "ms": 35.937
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 97.401
+    },
+    {
+      "phase": "soak",
+      "endpoint": "lookup",
+      "http": 200,
+      "ms": 29.72
+    },
+    {
+      "phase": "soak",
+      "endpoint": "calendar",
+      "http": 200,
+      "ms": 30.884
+    },
+    {
+      "phase": "soak",
+      "endpoint": "runs",
+      "http": 200,
+      "ms": 91.699
+    }
+  ],
+  "samples": [
+    {
+      "phase": "idle",
+      "atMs": 4986.678,
+      "collectionMs": 2094.678,
+      "host": {
+        "cpuPct": 22.3,
+        "availableMiB": 2646.49,
+        "physicalMiB": 23853.35,
+        "pagefileUsedMiB": 2262.75,
+        "pagefileTotalMiB": 19456.0
+      },
+      "web": {
+        "cpuPct": 0.0,
+        "memoryMiB": 15.56,
+        "pids": 17
+      },
+      "api": {
+        "cpuPct": 0.27,
+        "memoryMiB": 223.2,
+        "pids": 35
+      },
+      "mysql": {
+        "cpuPct": 0.94,
+        "memoryMiB": 449.5,
+        "pids": 40
+      },
+      "redis": {
+        "cpuPct": 0.25,
+        "memoryMiB": 5.758,
+        "pids": 6
+      },
+      "combined": {
+        "cpuPct": 1.46,
+        "memoryMiB": 694.018,
+        "pids": 98
+      }
+    },
+    {
+      "phase": "parallel_1",
+      "atMs": 8016.529,
+      "collectionMs": 1776.657,
+      "host": {
+        "cpuPct": 26.5,
+        "availableMiB": 2626.48,
+        "physicalMiB": 23853.35,
+        "pagefileUsedMiB": 2262.75,
+        "pagefileTotalMiB": 19456.0
+      },
+      "web": {
+        "cpuPct": 0.0,
+        "memoryMiB": 15.68,
+        "pids": 17
+      },
+      "api": {
+        "cpuPct": 0.64,
+        "memoryMiB": 225.1,
+        "pids": 35
+      },
+      "mysql": {
+        "cpuPct": 0.78,
+        "memoryMiB": 451.0,
+        "pids": 40
+      },
+      "redis": {
+        "cpuPct": 0.22,
+        "memoryMiB": 5.84,
+        "pids": 6
+      },
+      "combined": {
+        "cpuPct": 1.64,
+        "memoryMiB": 697.62,
+        "pids": 98
+      }
+    },
+    {
+      "phase": "parallel_2",
+      "atMs": 10038.556,
+      "collectionMs": 2021.333,
+      "host": {
+        "cpuPct": 37.3,
+        "availableMiB": 2592.48,
+        "physicalMiB": 23853.35,
+        "pagefileUsedMiB": 2262.75,
+        "pagefileTotalMiB": 19456.0
+      },
+      "web": {
+        "cpuPct": 0.0,
+        "memoryMiB": 15.48,
+        "pids": 17
+      },
+      "api": {
+        "cpuPct": 0.74,
+        "memoryMiB": 227.0,
+        "pids": 37
+      },
+      "mysql": {
+        "cpuPct": 0.84,
+        "memoryMiB": 451.8,
+        "pids": 41
+      },
+      "redis": {
+        "cpuPct": 0.3,
+        "memoryMiB": 6.035,
+        "pids": 6
+      },
+      "combined": {
+        "cpuPct": 1.88,
+        "memoryMiB": 700.315,
+        "pids": 101
+      }
+    },
+    {
+      "phase": "parallel_4",
+      "atMs": 12060.633,
+      "collectionMs": 2021.2,
+      "host": {
+        "cpuPct": 34.7,
+        "availableMiB": 2592.31,
+        "physicalMiB": 23853.35,
+        "pagefileUsedMiB": 2262.75,
+        "pagefileTotalMiB": 19456.0
+      },
+      "web": {
+        "cpuPct": 0.88,
+        "memoryMiB": 15.55,
+        "pids": 17
+      },
+      "api": {
+        "cpuPct": 87.88,
+        "memoryMiB": 230.5,
+        "pids": 39
+      },
+      "mysql": {
+        "cpuPct": 10.24,
+        "memoryMiB": 453.6,
+        "pids": 43
+      },
+      "redis": {
+        "cpuPct": 0.38,
+        "memoryMiB": 5.539,
+        "pids": 6
+      },
+      "combined": {
+        "cpuPct": 99.38,
+        "memoryMiB": 705.189,
+        "pids": 105
+      }
+    },
+    {
+      "phase": "parallel_8",
+      "atMs": 14081.795,
+      "collectionMs": 2020.514,
+      "host": {
+        "cpuPct": 34.9,
+        "availableMiB": 2582.41,
+        "physicalMiB": 23853.35,
+        "pagefileUsedMiB": 2262.75,
+        "pagefileTotalMiB": 19456.0
+      },
+      "web": {
+        "cpuPct": 1.42,
+        "memoryMiB": 15.79,
+        "pids": 17
+      },
+      "api": {
+        "cpuPct": 177.05,
+        "memoryMiB": 235.3,
+        "pids": 42
+      },
+      "mysql": {
+        "cpuPct": 21.04,
+        "memoryMiB": 455.1,
+        "pids": 46
+      },
+      "redis": {
+        "cpuPct": 0.57,
+        "memoryMiB": 5.297,
+        "pids": 6
+      },
+      "combined": {
+        "cpuPct": 200.08,
+        "memoryMiB": 711.487,
+        "pids": 111
+      }
+    },
+    {
+      "phase": "soak",
+      "atMs": 17928.281,
+      "collectionMs": 1474.348,
+      "host": {
+        "cpuPct": 33.1,
+        "availableMiB": 2586.64,
+        "physicalMiB": 23853.35,
+        "pagefileUsedMiB": 2262.75,
+        "pagefileTotalMiB": 19456.0
+      },
+      "web": {
+        "cpuPct": 0.0,
+        "memoryMiB": 15.87,
+        "pids": 17
+      },
+      "api": {
+        "cpuPct": 0.6,
+        "memoryMiB": 235.5,
+        "pids": 42
+      },
+      "mysql": {
+        "cpuPct": 0.72,
+        "memoryMiB": 456.2,
+        "pids": 46
+      },
+      "redis": {
+        "cpuPct": 0.29,
+        "memoryMiB": 5.66,
+        "pids": 6
+      },
+      "combined": {
+        "cpuPct": 1.61,
+        "memoryMiB": 713.23,
+        "pids": 111
+      }
+    },
+    {
+      "phase": "soak",
+      "atMs": 47912.791,
+      "collectionMs": 1458.732,
+      "host": {
+        "cpuPct": 19.8,
+        "availableMiB": 2608.99,
+        "physicalMiB": 23853.35,
+        "pagefileUsedMiB": 2262.75,
+        "pagefileTotalMiB": 19456.0
+      },
+      "web": {
+        "cpuPct": 0.0,
+        "memoryMiB": 15.61,
+        "pids": 17
+      },
+      "api": {
+        "cpuPct": 0.26,
+        "memoryMiB": 235.6,
+        "pids": 42
+      },
+      "mysql": {
+        "cpuPct": 0.82,
+        "memoryMiB": 457.2,
+        "pids": 45
+      },
+      "redis": {
+        "cpuPct": 0.25,
+        "memoryMiB": 5.418,
+        "pids": 6
+      },
+      "combined": {
+        "cpuPct": 1.33,
+        "memoryMiB": 713.828,
+        "pids": 110
+      }
+    },
+    {
+      "phase": "soak",
+      "atMs": 77914.224,
+      "collectionMs": 1459.814,
+      "host": {
+        "cpuPct": 20.2,
+        "availableMiB": 2613.16,
+        "physicalMiB": 23853.35,
+        "pagefileUsedMiB": 2262.75,
+        "pagefileTotalMiB": 19456.0
+      },
+      "web": {
+        "cpuPct": 0.0,
+        "memoryMiB": 15.26,
+        "pids": 17
+      },
+      "api": {
+        "cpuPct": 15.4,
+        "memoryMiB": 235.6,
+        "pids": 42
+      },
+      "mysql": {
+        "cpuPct": 0.97,
+        "memoryMiB": 457.5,
+        "pids": 45
+      },
+      "redis": {
+        "cpuPct": 0.26,
+        "memoryMiB": 5.805,
+        "pids": 6
+      },
+      "combined": {
+        "cpuPct": 16.63,
+        "memoryMiB": 714.165,
+        "pids": 110
+      }
+    },
+    {
+      "phase": "soak",
+      "atMs": 107904.0,
+      "collectionMs": 1449.29,
+      "host": {
+        "cpuPct": 20.1,
+        "availableMiB": 2605.25,
+        "physicalMiB": 23853.35,
+        "pagefileUsedMiB": 2262.75,
+        "pagefileTotalMiB": 19456.0
+      },
+      "web": {
+        "cpuPct": 0.0,
+        "memoryMiB": 15.66,
+        "pids": 17
+      },
+      "api": {
+        "cpuPct": 21.89,
+        "memoryMiB": 236.0,
+        "pids": 42
+      },
+      "mysql": {
+        "cpuPct": 0.98,
+        "memoryMiB": 457.2,
+        "pids": 45
+      },
+      "redis": {
+        "cpuPct": 0.25,
+        "memoryMiB": 5.523,
+        "pids": 6
+      },
+      "combined": {
+        "cpuPct": 23.12,
+        "memoryMiB": 714.383,
+        "pids": 110
+      }
+    },
+    {
+      "phase": "soak",
+      "atMs": 137915.215,
+      "collectionMs": 1460.409,
+      "host": {
+        "cpuPct": 20.1,
+        "availableMiB": 2636.4,
+        "physicalMiB": 23853.35,
+        "pagefileUsedMiB": 2262.75,
+        "pagefileTotalMiB": 19456.0
+      },
+      "web": {
+        "cpuPct": 0.0,
+        "memoryMiB": 15.82,
+        "pids": 17
+      },
+      "api": {
+        "cpuPct": 0.24,
+        "memoryMiB": 236.2,
+        "pids": 42
+      },
+      "mysql": {
+        "cpuPct": 0.81,
+        "memoryMiB": 457.3,
+        "pids": 45
+      },
+      "redis": {
+        "cpuPct": 0.25,
+        "memoryMiB": 5.73,
+        "pids": 6
+      },
+      "combined": {
+        "cpuPct": 1.3,
+        "memoryMiB": 715.05,
+        "pids": 110
+      }
+    },
+    {
+      "phase": "soak",
+      "atMs": 167926.593,
+      "collectionMs": 1471.135,
+      "host": {
+        "cpuPct": 20.1,
+        "availableMiB": 2655.29,
+        "physicalMiB": 23853.35,
+        "pagefileUsedMiB": 2262.75,
+        "pagefileTotalMiB": 19456.0
+      },
+      "web": {
+        "cpuPct": 0.0,
+        "memoryMiB": 15.71,
+        "pids": 17
+      },
+      "api": {
+        "cpuPct": 0.34,
+        "memoryMiB": 235.7,
+        "pids": 42
+      },
+      "mysql": {
+        "cpuPct": 0.74,
+        "memoryMiB": 457.5,
+        "pids": 45
+      },
+      "redis": {
+        "cpuPct": 0.22,
+        "memoryMiB": 5.727,
+        "pids": 6
+      },
+      "combined": {
+        "cpuPct": 1.3,
+        "memoryMiB": 714.637,
+        "pids": 110
+      }
+    },
+    {
+      "phase": "soak",
+      "atMs": 197922.315,
+      "collectionMs": 1467.993,
+      "host": {
+        "cpuPct": 19.3,
+        "availableMiB": 2668.06,
+        "physicalMiB": 23853.35,
+        "pagefileUsedMiB": 2262.75,
+        "pagefileTotalMiB": 19456.0
+      },
+      "web": {
+        "cpuPct": 0.0,
+        "memoryMiB": 15.82,
+        "pids": 17
+      },
+      "api": {
+        "cpuPct": 0.26,
+        "memoryMiB": 235.4,
+        "pids": 42
+      },
+      "mysql": {
+        "cpuPct": 0.77,
+        "memoryMiB": 457.7,
+        "pids": 45
+      },
+      "redis": {
+        "cpuPct": 0.27,
+        "memoryMiB": 5.379,
+        "pids": 6
+      },
+      "combined": {
+        "cpuPct": 1.3,
+        "memoryMiB": 714.299,
+        "pids": 110
+      }
+    },
+    {
+      "phase": "soak",
+      "atMs": 227911.014,
+      "collectionMs": 1456.211,
+      "host": {
+        "cpuPct": 17.6,
+        "availableMiB": 2625.04,
+        "physicalMiB": 23853.35,
+        "pagefileUsedMiB": 2262.75,
+        "pagefileTotalMiB": 19456.0
+      },
+      "web": {
+        "cpuPct": 0.0,
+        "memoryMiB": 15.94,
+        "pids": 17
+      },
+      "api": {
+        "cpuPct": 0.22,
+        "memoryMiB": 236.0,
+        "pids": 42
+      },
+      "mysql": {
+        "cpuPct": 0.88,
+        "memoryMiB": 458.3,
+        "pids": 45
+      },
+      "redis": {
+        "cpuPct": 2.84,
+        "memoryMiB": 6.625,
+        "pids": 6
+      },
+      "combined": {
+        "cpuPct": 3.94,
+        "memoryMiB": 716.865,
+        "pids": 110
+      }
+    },
+    {
+      "phase": "soak",
+      "atMs": 258005.549,
+      "collectionMs": 1551.212,
+      "host": {
+        "cpuPct": 27.2,
+        "availableMiB": 2488.64,
+        "physicalMiB": 23853.35,
+        "pagefileUsedMiB": 2262.37,
+        "pagefileTotalMiB": 19456.0
+      },
+      "web": {
+        "cpuPct": 0.0,
+        "memoryMiB": 15.49,
+        "pids": 17
+      },
+      "api": {
+        "cpuPct": 0.34,
+        "memoryMiB": 236.1,
+        "pids": 42
+      },
+      "mysql": {
+        "cpuPct": 0.77,
+        "memoryMiB": 458.1,
+        "pids": 45
+      },
+      "redis": {
+        "cpuPct": 2.78,
+        "memoryMiB": 5.816,
+        "pids": 6
+      },
+      "combined": {
+        "cpuPct": 3.89,
+        "memoryMiB": 715.506,
+        "pids": 110
+      }
+    },
+    {
+      "phase": "soak",
+      "atMs": 287918.125,
+      "collectionMs": 1462.671,
+      "host": {
+        "cpuPct": 19.4,
+        "availableMiB": 2590.38,
+        "physicalMiB": 23853.35,
+        "pagefileUsedMiB": 2262.37,
+        "pagefileTotalMiB": 19456.0
+      },
+      "web": {
+        "cpuPct": 0.0,
+        "memoryMiB": 15.43,
+        "pids": 17
+      },
+      "api": {
+        "cpuPct": 0.27,
+        "memoryMiB": 236.5,
+        "pids": 42
+      },
+      "mysql": {
+        "cpuPct": 0.77,
+        "memoryMiB": 457.7,
+        "pids": 45
+      },
+      "redis": {
+        "cpuPct": 2.78,
+        "memoryMiB": 5.637,
+        "pids": 6
+      },
+      "combined": {
+        "cpuPct": 3.82,
+        "memoryMiB": 715.267,
+        "pids": 110
+      }
+    },
+    {
+      "phase": "soak",
+      "atMs": 317916.878,
+      "collectionMs": 1362.202,
+      "host": {
+        "cpuPct": 17.9,
+        "availableMiB": 2617.84,
+        "physicalMiB": 23853.35,
+        "pagefileUsedMiB": 2262.37,
+        "pagefileTotalMiB": 19456.0
+      },
+      "web": {
+        "cpuPct": 0.0,
+        "memoryMiB": 15.11,
+        "pids": 17
+      },
+      "api": {
+        "cpuPct": 0.23,
+        "memoryMiB": 236.3,
+        "pids": 42
+      },
+      "mysql": {
+        "cpuPct": 0.79,
+        "memoryMiB": 458.3,
+        "pids": 45
+      },
+      "redis": {
+        "cpuPct": 2.83,
+        "memoryMiB": 5.867,
+        "pids": 6
+      },
+      "combined": {
+        "cpuPct": 3.85,
+        "memoryMiB": 715.577,
+        "pids": 110
+      }
+    },
+    {
+      "phase": "soak",
+      "atMs": 347930.471,
+      "collectionMs": 1475.273,
+      "host": {
+        "cpuPct": 21.9,
+        "availableMiB": 2365.47,
+        "physicalMiB": 23853.35,
+        "pagefileUsedMiB": 2261.87,
+        "pagefileTotalMiB": 19456.0
+      },
+      "web": {
+        "cpuPct": 0.0,
+        "memoryMiB": 15.36,
+        "pids": 17
+      },
+      "api": {
+        "cpuPct": 0.32,
+        "memoryMiB": 236.2,
+        "pids": 42
+      },
+      "mysql": {
+        "cpuPct": 4.91,
+        "memoryMiB": 458.1,
+        "pids": 45
+      },
+      "redis": {
+        "cpuPct": 3.1,
+        "memoryMiB": 10.05,
+        "pids": 6
+      },
+      "combined": {
+        "cpuPct": 8.33,
+        "memoryMiB": 719.71,
+        "pids": 110
+      }
+    },
+    {
+      "phase": "soak",
+      "atMs": 377924.028,
+      "collectionMs": 1469.515,
+      "host": {
+        "cpuPct": 18.0,
+        "availableMiB": 2557.33,
+        "physicalMiB": 23853.35,
+        "pagefileUsedMiB": 2261.87,
+        "pagefileTotalMiB": 19456.0
+      },
+      "web": {
+        "cpuPct": 0.0,
+        "memoryMiB": 14.8,
+        "pids": 17
+      },
+      "api": {
+        "cpuPct": 0.26,
+        "memoryMiB": 235.9,
+        "pids": 42
+      },
+      "mysql": {
+        "cpuPct": 5.17,
+        "memoryMiB": 458.4,
+        "pids": 45
+      },
+      "redis": {
+        "cpuPct": 0.28,
+        "memoryMiB": 5.918,
+        "pids": 6
+      },
+      "combined": {
+        "cpuPct": 5.71,
+        "memoryMiB": 715.018,
+        "pids": 110
+      }
+    },
+    {
+      "phase": "soak",
+      "atMs": 407918.005,
+      "collectionMs": 1462.526,
+      "host": {
+        "cpuPct": 17.1,
+        "availableMiB": 2485.21,
+        "physicalMiB": 23853.35,
+        "pagefileUsedMiB": 2261.87,
+        "pagefileTotalMiB": 19456.0
+      },
+      "web": {
+        "cpuPct": 0.0,
+        "memoryMiB": 15.0,
+        "pids": 17
+      },
+      "api": {
+        "cpuPct": 0.24,
+        "memoryMiB": 236.2,
+        "pids": 42
+      },
+      "mysql": {
+        "cpuPct": 4.68,
+        "memoryMiB": 457.8,
+        "pids": 45
+      },
+      "redis": {
+        "cpuPct": 0.26,
+        "memoryMiB": 5.48,
+        "pids": 6
+      },
+      "combined": {
+        "cpuPct": 5.18,
+        "memoryMiB": 714.48,
+        "pids": 110
+      }
+    },
+    {
+      "phase": "soak",
+      "atMs": 437925.701,
+      "collectionMs": 1470.522,
+      "host": {
+        "cpuPct": 18.0,
+        "availableMiB": 2531.01,
+        "physicalMiB": 23853.35,
+        "pagefileUsedMiB": 2261.87,
+        "pagefileTotalMiB": 19456.0
+      },
+      "web": {
+        "cpuPct": 0.0,
+        "memoryMiB": 15.42,
+        "pids": 17
+      },
+      "api": {
+        "cpuPct": 0.32,
+        "memoryMiB": 235.4,
+        "pids": 42
+      },
+      "mysql": {
+        "cpuPct": 4.74,
+        "memoryMiB": 458.6,
+        "pids": 45
+      },
+      "redis": {
+        "cpuPct": 0.24,
+        "memoryMiB": 5.156,
+        "pids": 6
+      },
+      "combined": {
+        "cpuPct": 5.3,
+        "memoryMiB": 714.576,
+        "pids": 110
+      }
+    },
+    {
+      "phase": "soak",
+      "atMs": 467919.709,
+      "collectionMs": 1464.523,
+      "host": {
+        "cpuPct": 18.2,
+        "availableMiB": 2548.77,
+        "physicalMiB": 23853.35,
+        "pagefileUsedMiB": 2261.87,
+        "pagefileTotalMiB": 19456.0
+      },
+      "web": {
+        "cpuPct": 0.0,
+        "memoryMiB": 15.84,
+        "pids": 17
+      },
+      "api": {
+        "cpuPct": 0.24,
+        "memoryMiB": 235.6,
+        "pids": 42
+      },
+      "mysql": {
+        "cpuPct": 0.79,
+        "memoryMiB": 458.4,
+        "pids": 45
+      },
+      "redis": {
+        "cpuPct": 0.24,
+        "memoryMiB": 5.18,
+        "pids": 6
+      },
+      "combined": {
+        "cpuPct": 1.27,
+        "memoryMiB": 715.02,
+        "pids": 110
+      }
+    },
+    {
+      "phase": "soak",
+      "atMs": 497942.661,
+      "collectionMs": 1487.955,
+      "host": {
+        "cpuPct": 17.8,
+        "availableMiB": 2541.36,
+        "physicalMiB": 23853.35,
+        "pagefileUsedMiB": 2261.87,
+        "pagefileTotalMiB": 19456.0
+      },
+      "web": {
+        "cpuPct": 0.0,
+        "memoryMiB": 15.6,
+        "pids": 17
+      },
+      "api": {
+        "cpuPct": 0.24,
+        "memoryMiB": 236.8,
+        "pids": 42
+      },
+      "mysql": {
+        "cpuPct": 0.84,
+        "memoryMiB": 458.5,
+        "pids": 45
+      },
+      "redis": {
+        "cpuPct": 0.29,
+        "memoryMiB": 5.32,
+        "pids": 6
+      },
+      "combined": {
+        "cpuPct": 1.37,
+        "memoryMiB": 716.22,
+        "pids": 110
+      }
+    },
+    {
+      "phase": "soak",
+      "atMs": 527932.689,
+      "collectionMs": 1477.847,
+      "host": {
+        "cpuPct": 19.7,
+        "availableMiB": 2328.18,
+        "physicalMiB": 23853.35,
+        "pagefileUsedMiB": 2261.87,
+        "pagefileTotalMiB": 19456.0
+      },
+      "web": {
+        "cpuPct": 0.0,
+        "memoryMiB": 15.03,
+        "pids": 17
+      },
+      "api": {
+        "cpuPct": 21.62,
+        "memoryMiB": 236.4,
+        "pids": 42
+      },
+      "mysql": {
+        "cpuPct": 1.22,
+        "memoryMiB": 458.7,
+        "pids": 45
+      },
+      "redis": {
+        "cpuPct": 0.25,
+        "memoryMiB": 5.445,
+        "pids": 6
+      },
+      "combined": {
+        "cpuPct": 23.09,
+        "memoryMiB": 715.575,
+        "pids": 110
+      }
+    },
+    {
+      "phase": "soak",
+      "atMs": 557929.265,
+      "collectionMs": 1474.42,
+      "host": {
+        "cpuPct": 26.3,
+        "availableMiB": 2445.65,
+        "physicalMiB": 23853.35,
+        "pagefileUsedMiB": 2261.87,
+        "pagefileTotalMiB": 19456.0
+      },
+      "web": {
+        "cpuPct": 0.0,
+        "memoryMiB": 15.19,
+        "pids": 17
+      },
+      "api": {
+        "cpuPct": 0.27,
+        "memoryMiB": 236.6,
+        "pids": 42
+      },
+      "mysql": {
+        "cpuPct": 0.75,
+        "memoryMiB": 458.9,
+        "pids": 45
+      },
+      "redis": {
+        "cpuPct": 0.29,
+        "memoryMiB": 5.797,
+        "pids": 6
+      },
+      "combined": {
+        "cpuPct": 1.31,
+        "memoryMiB": 716.487,
+        "pids": 110
+      }
+    },
+    {
+      "phase": "soak",
+      "atMs": 587931.491,
+      "collectionMs": 1477.535,
+      "host": {
+        "cpuPct": 16.7,
+        "availableMiB": 2421.79,
+        "physicalMiB": 23853.35,
+        "pagefileUsedMiB": 2261.87,
+        "pagefileTotalMiB": 19456.0
+      },
+      "web": {
+        "cpuPct": 0.0,
+        "memoryMiB": 15.61,
+        "pids": 17
+      },
+      "api": {
+        "cpuPct": 0.23,
+        "memoryMiB": 236.2,
+        "pids": 42
+      },
+      "mysql": {
+        "cpuPct": 0.78,
+        "memoryMiB": 458.5,
+        "pids": 45
+      },
+      "redis": {
+        "cpuPct": 0.28,
+        "memoryMiB": 6.125,
+        "pids": 6
+      },
+      "combined": {
+        "cpuPct": 1.29,
+        "memoryMiB": 716.435,
+        "pids": 110
+      }
+    },
+    {
+      "phase": "soak",
+      "atMs": 617933.088,
+      "collectionMs": 1381.49,
+      "host": {
+        "cpuPct": 17.2,
+        "availableMiB": 2466.57,
+        "physicalMiB": 23853.35,
+        "pagefileUsedMiB": 2261.87,
+        "pagefileTotalMiB": 19456.0
+      },
+      "web": {
+        "cpuPct": 0.0,
+        "memoryMiB": 16.12,
+        "pids": 17
+      },
+      "api": {
+        "cpuPct": 0.34,
+        "memoryMiB": 236.3,
+        "pids": 42
+      },
+      "mysql": {
+        "cpuPct": 0.79,
+        "memoryMiB": 458.9,
+        "pids": 45
+      },
+      "redis": {
+        "cpuPct": 0.28,
+        "memoryMiB": 5.973,
+        "pids": 6
+      },
+      "combined": {
+        "cpuPct": 1.41,
+        "memoryMiB": 717.293,
+        "pids": 110
+      }
+    },
+    {
+      "phase": "soak",
+      "atMs": 647937.135,
+      "collectionMs": 1482.768,
+      "host": {
+        "cpuPct": 16.7,
+        "availableMiB": 2510.66,
+        "physicalMiB": 23853.35,
+        "pagefileUsedMiB": 2261.87,
+        "pagefileTotalMiB": 19456.0
+      },
+      "web": {
+        "cpuPct": 0.0,
+        "memoryMiB": 15.91,
+        "pids": 17
+      },
+      "api": {
+        "cpuPct": 0.29,
+        "memoryMiB": 236.0,
+        "pids": 42
+      },
+      "mysql": {
+        "cpuPct": 0.78,
+        "memoryMiB": 458.8,
+        "pids": 45
+      },
+      "redis": {
+        "cpuPct": 0.25,
+        "memoryMiB": 5.598,
+        "pids": 6
+      },
+      "combined": {
+        "cpuPct": 1.32,
+        "memoryMiB": 716.308,
+        "pids": 110
+      }
+    },
+    {
+      "phase": "soak",
+      "atMs": 677940.329,
+      "collectionMs": 1485.911,
+      "host": {
+        "cpuPct": 18.2,
+        "availableMiB": 2476.2,
+        "physicalMiB": 23853.35,
+        "pagefileUsedMiB": 2136.46,
+        "pagefileTotalMiB": 19456.0
+      },
+      "web": {
+        "cpuPct": 0.0,
+        "memoryMiB": 15.42,
+        "pids": 17
+      },
+      "api": {
+        "cpuPct": 0.25,
+        "memoryMiB": 235.9,
+        "pids": 42
+      },
+      "mysql": {
+        "cpuPct": 0.85,
+        "memoryMiB": 459.1,
+        "pids": 45
+      },
+      "redis": {
+        "cpuPct": 0.28,
+        "memoryMiB": 5.867,
+        "pids": 6
+      },
+      "combined": {
+        "cpuPct": 1.38,
+        "memoryMiB": 716.287,
+        "pids": 110
+      }
+    },
+    {
+      "phase": "soak",
+      "atMs": 707970.935,
+      "collectionMs": 1516.066,
+      "host": {
+        "cpuPct": 25.5,
+        "availableMiB": 2154.66,
+        "physicalMiB": 23853.35,
+        "pagefileUsedMiB": 2136.46,
+        "pagefileTotalMiB": 19456.0
+      },
+      "web": {
+        "cpuPct": 0.0,
+        "memoryMiB": 15.47,
+        "pids": 17
+      },
+      "api": {
+        "cpuPct": 0.36,
+        "memoryMiB": 236.4,
+        "pids": 42
+      },
+      "mysql": {
+        "cpuPct": 0.82,
+        "memoryMiB": 459.1,
+        "pids": 45
+      },
+      "redis": {
+        "cpuPct": 0.26,
+        "memoryMiB": 5.965,
+        "pids": 6
+      },
+      "combined": {
+        "cpuPct": 1.44,
+        "memoryMiB": 716.935,
+        "pids": 110
+      }
+    },
+    {
+      "phase": "soak",
+      "atMs": 737964.764,
+      "collectionMs": 1509.951,
+      "host": {
+        "cpuPct": 30.1,
+        "availableMiB": 2493.48,
+        "physicalMiB": 23853.35,
+        "pagefileUsedMiB": 2136.46,
+        "pagefileTotalMiB": 19456.0
+      },
+      "web": {
+        "cpuPct": 0.0,
+        "memoryMiB": 15.62,
+        "pids": 17
+      },
+      "api": {
+        "cpuPct": 0.24,
+        "memoryMiB": 236.6,
+        "pids": 42
+      },
+      "mysql": {
+        "cpuPct": 0.79,
+        "memoryMiB": 459.0,
+        "pids": 45
+      },
+      "redis": {
+        "cpuPct": 0.26,
+        "memoryMiB": 5.809,
+        "pids": 6
+      },
+      "combined": {
+        "cpuPct": 1.29,
+        "memoryMiB": 717.029,
+        "pids": 110
+      }
+    },
+    {
+      "phase": "soak",
+      "atMs": 767952.804,
+      "collectionMs": 1497.326,
+      "host": {
+        "cpuPct": 22.0,
+        "availableMiB": 2542.38,
+        "physicalMiB": 23853.35,
+        "pagefileUsedMiB": 2136.46,
+        "pagefileTotalMiB": 19456.0
+      },
+      "web": {
+        "cpuPct": 0.0,
+        "memoryMiB": 15.32,
+        "pids": 17
+      },
+      "api": {
+        "cpuPct": 0.26,
+        "memoryMiB": 236.4,
+        "pids": 42
+      },
+      "mysql": {
+        "cpuPct": 0.84,
+        "memoryMiB": 459.7,
+        "pids": 45
+      },
+      "redis": {
+        "cpuPct": 0.27,
+        "memoryMiB": 5.504,
+        "pids": 6
+      },
+      "combined": {
+        "cpuPct": 1.37,
+        "memoryMiB": 716.924,
+        "pids": 110
+      }
+    },
+    {
+      "phase": "soak",
+      "atMs": 797964.003,
+      "collectionMs": 1510.422,
+      "host": {
+        "cpuPct": 22.1,
+        "availableMiB": 2656.53,
+        "physicalMiB": 23853.35,
+        "pagefileUsedMiB": 2136.46,
+        "pagefileTotalMiB": 19456.0
+      },
+      "web": {
+        "cpuPct": 0.0,
+        "memoryMiB": 15.77,
+        "pids": 17
+      },
+      "api": {
+        "cpuPct": 0.37,
+        "memoryMiB": 236.4,
+        "pids": 42
+      },
+      "mysql": {
+        "cpuPct": 0.76,
+        "memoryMiB": 458.5,
+        "pids": 45
+      },
+      "redis": {
+        "cpuPct": 0.27,
+        "memoryMiB": 5.254,
+        "pids": 6
+      },
+      "combined": {
+        "cpuPct": 1.4,
+        "memoryMiB": 715.924,
+        "pids": 110
+      }
+    },
+    {
+      "phase": "soak",
+      "atMs": 827947.091,
+      "collectionMs": 1491.635,
+      "host": {
+        "cpuPct": 25.7,
+        "availableMiB": 2534.64,
+        "physicalMiB": 23853.35,
+        "pagefileUsedMiB": 2136.33,
+        "pagefileTotalMiB": 19456.0
+      },
+      "web": {
+        "cpuPct": 0.0,
+        "memoryMiB": 15.67,
+        "pids": 17
+      },
+      "api": {
+        "cpuPct": 0.23,
+        "memoryMiB": 236.4,
+        "pids": 42
+      },
+      "mysql": {
+        "cpuPct": 0.8,
+        "memoryMiB": 459.1,
+        "pids": 45
+      },
+      "redis": {
+        "cpuPct": 0.29,
+        "memoryMiB": 5.02,
+        "pids": 6
+      },
+      "combined": {
+        "cpuPct": 1.32,
+        "memoryMiB": 716.19,
+        "pids": 110
+      }
+    },
+    {
+      "phase": "soak",
+      "atMs": 857940.519,
+      "collectionMs": 1485.148,
+      "host": {
+        "cpuPct": 23.8,
+        "availableMiB": 2632.87,
+        "physicalMiB": 23853.35,
+        "pagefileUsedMiB": 2136.33,
+        "pagefileTotalMiB": 19456.0
+      },
+      "web": {
+        "cpuPct": 0.0,
+        "memoryMiB": 15.33,
+        "pids": 17
+      },
+      "api": {
+        "cpuPct": 0.24,
+        "memoryMiB": 236.8,
+        "pids": 42
+      },
+      "mysql": {
+        "cpuPct": 4.62,
+        "memoryMiB": 459.1,
+        "pids": 45
+      },
+      "redis": {
+        "cpuPct": 0.29,
+        "memoryMiB": 5.656,
+        "pids": 6
+      },
+      "combined": {
+        "cpuPct": 5.15,
+        "memoryMiB": 716.886,
+        "pids": 110
+      }
+    },
+    {
+      "phase": "soak",
+      "atMs": 887951.332,
+      "collectionMs": 1497.135,
+      "host": {
+        "cpuPct": 25.7,
+        "availableMiB": 2381.96,
+        "physicalMiB": 23853.35,
+        "pagefileUsedMiB": 2136.33,
+        "pagefileTotalMiB": 19456.0
+      },
+      "web": {
+        "cpuPct": 0.0,
+        "memoryMiB": 15.54,
+        "pids": 17
+      },
+      "api": {
+        "cpuPct": 0.36,
+        "memoryMiB": 236.2,
+        "pids": 42
+      },
+      "mysql": {
+        "cpuPct": 5.12,
+        "memoryMiB": 459.2,
+        "pids": 45
+      },
+      "redis": {
+        "cpuPct": 0.25,
+        "memoryMiB": 5.438,
+        "pids": 6
+      },
+      "combined": {
+        "cpuPct": 5.73,
+        "memoryMiB": 716.378,
+        "pids": 110
+      }
+    },
+    {
+      "phase": "soak",
+      "atMs": 917949.102,
+      "collectionMs": 1393.108,
+      "host": {
+        "cpuPct": 21.3,
+        "availableMiB": 2332.4,
+        "physicalMiB": 23853.35,
+        "pagefileUsedMiB": 2136.33,
+        "pagefileTotalMiB": 19456.0
+      },
+      "web": {
+        "cpuPct": 0.0,
+        "memoryMiB": 14.96,
+        "pids": 17
+      },
+      "api": {
+        "cpuPct": 23.19,
+        "memoryMiB": 235.9,
+        "pids": 42
+      },
+      "mysql": {
+        "cpuPct": 4.96,
+        "memoryMiB": 460.0,
+        "pids": 45
+      },
+      "redis": {
+        "cpuPct": 0.24,
+        "memoryMiB": 5.777,
+        "pids": 6
+      },
+      "combined": {
+        "cpuPct": 28.39,
+        "memoryMiB": 716.637,
+        "pids": 110
+      }
+    },
+    {
+      "phase": "soak",
+      "atMs": 947959.138,
+      "collectionMs": 1504.268,
+      "host": {
+        "cpuPct": 21.1,
+        "availableMiB": 2294.99,
+        "physicalMiB": 23853.35,
+        "pagefileUsedMiB": 2136.33,
+        "pagefileTotalMiB": 19456.0
+      },
+      "web": {
+        "cpuPct": 0.0,
+        "memoryMiB": 15.5,
+        "pids": 17
+      },
+      "api": {
+        "cpuPct": 21.94,
+        "memoryMiB": 235.6,
+        "pids": 42
+      },
+      "mysql": {
+        "cpuPct": 4.39,
+        "memoryMiB": 466.0,
+        "pids": 47
+      },
+      "redis": {
+        "cpuPct": 2.81,
+        "memoryMiB": 5.848,
+        "pids": 6
+      },
+      "combined": {
+        "cpuPct": 29.14,
+        "memoryMiB": 722.948,
+        "pids": 112
+      }
+    },
+    {
+      "phase": "soak",
+      "atMs": 977953.142,
+      "collectionMs": 1498.604,
+      "host": {
+        "cpuPct": 22.1,
+        "availableMiB": 2281.01,
+        "physicalMiB": 23853.35,
+        "pagefileUsedMiB": 2137.61,
+        "pagefileTotalMiB": 19456.0
+      },
+      "web": {
+        "cpuPct": 0.0,
+        "memoryMiB": 15.75,
+        "pids": 17
+      },
+      "api": {
+        "cpuPct": 0.4,
+        "memoryMiB": 236.3,
+        "pids": 42
+      },
+      "mysql": {
+        "cpuPct": 1.03,
+        "memoryMiB": 459.7,
+        "pids": 45
+      },
+      "redis": {
+        "cpuPct": 2.94,
+        "memoryMiB": 5.973,
+        "pids": 6
+      },
+      "combined": {
+        "cpuPct": 4.37,
+        "memoryMiB": 717.723,
+        "pids": 110
+      }
+    },
+    {
+      "phase": "soak",
+      "atMs": 1007971.628,
+      "collectionMs": 1517.022,
+      "host": {
+        "cpuPct": 21.3,
+        "availableMiB": 2202.44,
+        "physicalMiB": 23853.35,
+        "pagefileUsedMiB": 2137.61,
+        "pagefileTotalMiB": 19456.0
+      },
+      "web": {
+        "cpuPct": 0.0,
+        "memoryMiB": 15.85,
+        "pids": 17
+      },
+      "api": {
+        "cpuPct": 0.27,
+        "memoryMiB": 236.3,
+        "pids": 42
+      },
+      "mysql": {
+        "cpuPct": 0.83,
+        "memoryMiB": 459.2,
+        "pids": 45
+      },
+      "redis": {
+        "cpuPct": 3.03,
+        "memoryMiB": 5.852,
+        "pids": 6
+      },
+      "combined": {
+        "cpuPct": 4.13,
+        "memoryMiB": 717.202,
+        "pids": 110
+      }
+    },
+    {
+      "phase": "soak",
+      "atMs": 1037958.768,
+      "collectionMs": 1504.113,
+      "host": {
+        "cpuPct": 21.1,
+        "availableMiB": 2159.18,
+        "physicalMiB": 23853.35,
+        "pagefileUsedMiB": 2137.61,
+        "pagefileTotalMiB": 19456.0
+      },
+      "web": {
+        "cpuPct": 0.0,
+        "memoryMiB": 15.56,
+        "pids": 17
+      },
+      "api": {
+        "cpuPct": 0.25,
+        "memoryMiB": 236.0,
+        "pids": 42
+      },
+      "mysql": {
+        "cpuPct": 0.76,
+        "memoryMiB": 459.1,
+        "pids": 45
+      },
+      "redis": {
+        "cpuPct": 2.83,
+        "memoryMiB": 6.004,
+        "pids": 6
+      },
+      "combined": {
+        "cpuPct": 3.84,
+        "memoryMiB": 716.664,
+        "pids": 110
+      }
+    },
+    {
+      "phase": "soak",
+      "atMs": 1067954.259,
+      "collectionMs": 1499.477,
+      "host": {
+        "cpuPct": 22.8,
+        "availableMiB": 2184.08,
+        "physicalMiB": 23853.35,
+        "pagefileUsedMiB": 2137.61,
+        "pagefileTotalMiB": 19456.0
+      },
+      "web": {
+        "cpuPct": 0.0,
+        "memoryMiB": 15.71,
+        "pids": 17
+      },
+      "api": {
+        "cpuPct": 0.37,
+        "memoryMiB": 236.5,
+        "pids": 42
+      },
+      "mysql": {
+        "cpuPct": 0.88,
+        "memoryMiB": 459.4,
+        "pids": 45
+      },
+      "redis": {
+        "cpuPct": 0.22,
+        "memoryMiB": 5.785,
+        "pids": 6
+      },
+      "combined": {
+        "cpuPct": 1.47,
+        "memoryMiB": 717.395,
+        "pids": 110
+      }
+    },
+    {
+      "phase": "soak",
+      "atMs": 1097963.642,
+      "collectionMs": 1508.342,
+      "host": {
+        "cpuPct": 19.2,
+        "availableMiB": 2378.86,
+        "physicalMiB": 23853.35,
+        "pagefileUsedMiB": 2137.61,
+        "pagefileTotalMiB": 19456.0
+      },
+      "web": {
+        "cpuPct": 0.0,
+        "memoryMiB": 15.32,
+        "pids": 17
+      },
+      "api": {
+        "cpuPct": 0.26,
+        "memoryMiB": 236.3,
+        "pids": 42
+      },
+      "mysql": {
+        "cpuPct": 0.82,
+        "memoryMiB": 459.2,
+        "pids": 45
+      },
+      "redis": {
+        "cpuPct": 0.34,
+        "memoryMiB": 5.703,
+        "pids": 6
+      },
+      "combined": {
+        "cpuPct": 1.42,
+        "memoryMiB": 716.523,
+        "pids": 110
+      }
+    },
+    {
+      "phase": "soak",
+      "atMs": 1127959.114,
+      "collectionMs": 1503.536,
+      "host": {
+        "cpuPct": 19.3,
+        "availableMiB": 2409.96,
+        "physicalMiB": 23853.35,
+        "pagefileUsedMiB": 2137.61,
+        "pagefileTotalMiB": 19456.0
+      },
+      "web": {
+        "cpuPct": 0.0,
+        "memoryMiB": 15.66,
+        "pids": 17
+      },
+      "api": {
+        "cpuPct": 0.22,
+        "memoryMiB": 236.7,
+        "pids": 42
+      },
+      "mysql": {
+        "cpuPct": 0.84,
+        "memoryMiB": 459.7,
+        "pids": 45
+      },
+      "redis": {
+        "cpuPct": 0.22,
+        "memoryMiB": 5.719,
+        "pids": 6
+      },
+      "combined": {
+        "cpuPct": 1.28,
+        "memoryMiB": 717.779,
+        "pids": 110
+      }
+    },
+    {
+      "phase": "soak",
+      "atMs": 1157955.053,
+      "collectionMs": 1500.287,
+      "host": {
+        "cpuPct": 20.5,
+        "availableMiB": 2435.88,
+        "physicalMiB": 23853.35,
+        "pagefileUsedMiB": 2137.61,
+        "pagefileTotalMiB": 19456.0
+      },
+      "web": {
+        "cpuPct": 0.0,
+        "memoryMiB": 16.04,
+        "pids": 17
+      },
+      "api": {
+        "cpuPct": 0.33,
+        "memoryMiB": 235.9,
+        "pids": 42
+      },
+      "mysql": {
+        "cpuPct": 0.83,
+        "memoryMiB": 459.2,
+        "pids": 45
+      },
+      "redis": {
+        "cpuPct": 0.25,
+        "memoryMiB": 5.383,
+        "pids": 6
+      },
+      "combined": {
+        "cpuPct": 1.41,
+        "memoryMiB": 716.523,
+        "pids": 110
+      }
+    },
+    {
+      "phase": "soak",
+      "atMs": 1187970.21,
+      "collectionMs": 1515.219,
+      "host": {
+        "cpuPct": 19.9,
+        "availableMiB": 2373.53,
+        "physicalMiB": 23853.35,
+        "pagefileUsedMiB": 2137.61,
+        "pagefileTotalMiB": 19456.0
+      },
+      "web": {
+        "cpuPct": 0.0,
+        "memoryMiB": 15.72,
+        "pids": 17
+      },
+      "api": {
+        "cpuPct": 0.22,
+        "memoryMiB": 236.3,
+        "pids": 42
+      },
+      "mysql": {
+        "cpuPct": 0.77,
+        "memoryMiB": 460.2,
+        "pids": 45
+      },
+      "redis": {
+        "cpuPct": 0.25,
+        "memoryMiB": 5.449,
+        "pids": 6
+      },
+      "combined": {
+        "cpuPct": 1.24,
+        "memoryMiB": 717.669,
+        "pids": 110
+      }
+    },
+    {
+      "phase": "soak",
+      "atMs": 1217984.185,
+      "collectionMs": 1427.974,
+      "host": {
+        "cpuPct": 20.7,
+        "availableMiB": 2386.69,
+        "physicalMiB": 23853.35,
+        "pagefileUsedMiB": 2137.61,
+        "pagefileTotalMiB": 19456.0
+      },
+      "web": {
+        "cpuPct": 0.0,
+        "memoryMiB": 15.61,
+        "pids": 17
+      },
+      "api": {
+        "cpuPct": 0.24,
+        "memoryMiB": 236.2,
+        "pids": 42
+      },
+      "mysql": {
+        "cpuPct": 0.86,
+        "memoryMiB": 459.8,
+        "pids": 45
+      },
+      "redis": {
+        "cpuPct": 0.26,
+        "memoryMiB": 5.469,
+        "pids": 6
+      },
+      "combined": {
+        "cpuPct": 1.36,
+        "memoryMiB": 717.079,
+        "pids": 110
+      }
+    },
+    {
+      "phase": "soak",
+      "atMs": 1247980.796,
+      "collectionMs": 1526.998,
+      "host": {
+        "cpuPct": 21.1,
+        "availableMiB": 2445.26,
+        "physicalMiB": 23853.35,
+        "pagefileUsedMiB": 2137.61,
+        "pagefileTotalMiB": 19456.0
+      },
+      "web": {
+        "cpuPct": 0.0,
+        "memoryMiB": 15.83,
+        "pids": 17
+      },
+      "api": {
+        "cpuPct": 0.33,
+        "memoryMiB": 236.3,
+        "pids": 42
+      },
+      "mysql": {
+        "cpuPct": 0.75,
+        "memoryMiB": 460.0,
+        "pids": 45
+      },
+      "redis": {
+        "cpuPct": 0.27,
+        "memoryMiB": 5.457,
+        "pids": 6
+      },
+      "combined": {
+        "cpuPct": 1.35,
+        "memoryMiB": 717.587,
+        "pids": 110
+      }
+    },
+    {
+      "phase": "soak",
+      "atMs": 1277979.636,
+      "collectionMs": 1524.984,
+      "host": {
+        "cpuPct": 18.7,
+        "availableMiB": 2427.67,
+        "physicalMiB": 23853.35,
+        "pagefileUsedMiB": 2137.61,
+        "pagefileTotalMiB": 19456.0
+      },
+      "web": {
+        "cpuPct": 0.0,
+        "memoryMiB": 15.43,
+        "pids": 17
+      },
+      "api": {
+        "cpuPct": 0.24,
+        "memoryMiB": 236.0,
+        "pids": 42
+      },
+      "mysql": {
+        "cpuPct": 0.82,
+        "memoryMiB": 460.1,
+        "pids": 45
+      },
+      "redis": {
+        "cpuPct": 0.22,
+        "memoryMiB": 5.82,
+        "pids": 6
+      },
+      "combined": {
+        "cpuPct": 1.28,
+        "memoryMiB": 717.35,
+        "pids": 110
+      }
+    },
+    {
+      "phase": "soak",
+      "atMs": 1307973.891,
+      "collectionMs": 1519.601,
+      "host": {
+        "cpuPct": 20.4,
+        "availableMiB": 2241.05,
+        "physicalMiB": 23853.35,
+        "pagefileUsedMiB": 2137.61,
+        "pagefileTotalMiB": 19456.0
+      },
+      "web": {
+        "cpuPct": 0.06,
+        "memoryMiB": 16.08,
+        "pids": 17
+      },
+      "api": {
+        "cpuPct": 3.25,
+        "memoryMiB": 236.6,
+        "pids": 42
+      },
+      "mysql": {
+        "cpuPct": 1.09,
+        "memoryMiB": 459.9,
+        "pids": 45
+      },
+      "redis": {
+        "cpuPct": 0.28,
+        "memoryMiB": 5.574,
+        "pids": 6
+      },
+      "combined": {
+        "cpuPct": 4.68,
+        "memoryMiB": 718.154,
+        "pids": 110
+      }
+    },
+    {
+      "phase": "soak",
+      "atMs": 1337978.264,
+      "collectionMs": 1523.474,
+      "host": {
+        "cpuPct": 21.1,
+        "availableMiB": 2417.0,
+        "physicalMiB": 23853.35,
+        "pagefileUsedMiB": 2137.61,
+        "pagefileTotalMiB": 19456.0
+      },
+      "web": {
+        "cpuPct": 2.35,
+        "memoryMiB": 16.41,
+        "pids": 17
+      },
+      "api": {
+        "cpuPct": 22.7,
+        "memoryMiB": 236.6,
+        "pids": 42
+      },
+      "mysql": {
+        "cpuPct": 1.32,
+        "memoryMiB": 459.9,
+        "pids": 45
+      },
+      "redis": {
+        "cpuPct": 0.27,
+        "memoryMiB": 5.688,
+        "pids": 6
+      },
+      "combined": {
+        "cpuPct": 26.64,
+        "memoryMiB": 718.598,
+        "pids": 110
+      }
+    },
+    {
+      "phase": "soak",
+      "atMs": 1367982.211,
+      "collectionMs": 1527.237,
+      "host": {
+        "cpuPct": 24.0,
+        "availableMiB": 2146.2,
+        "physicalMiB": 23853.35,
+        "pagefileUsedMiB": 2137.61,
+        "pagefileTotalMiB": 19456.0
+      },
+      "web": {
+        "cpuPct": 2.61,
+        "memoryMiB": 16.05,
+        "pids": 17
+      },
+      "api": {
+        "cpuPct": 27.29,
+        "memoryMiB": 236.9,
+        "pids": 42
+      },
+      "mysql": {
+        "cpuPct": 5.07,
+        "memoryMiB": 459.8,
+        "pids": 45
+      },
+      "redis": {
+        "cpuPct": 0.26,
+        "memoryMiB": 5.969,
+        "pids": 6
+      },
+      "combined": {
+        "cpuPct": 35.23,
+        "memoryMiB": 718.719,
+        "pids": 110
+      }
+    },
+    {
+      "phase": "soak",
+      "atMs": 1397976.841,
+      "collectionMs": 1521.577,
+      "host": {
+        "cpuPct": 19.6,
+        "availableMiB": 2444.27,
+        "physicalMiB": 23853.35,
+        "pagefileUsedMiB": 2137.61,
+        "pagefileTotalMiB": 19456.0
+      },
+      "web": {
+        "cpuPct": 2.59,
+        "memoryMiB": 15.98,
+        "pids": 17
+      },
+      "api": {
+        "cpuPct": 3.12,
+        "memoryMiB": 236.1,
+        "pids": 42
+      },
+      "mysql": {
+        "cpuPct": 5.49,
+        "memoryMiB": 459.4,
+        "pids": 45
+      },
+      "redis": {
+        "cpuPct": 0.33,
+        "memoryMiB": 5.719,
+        "pids": 6
+      },
+      "combined": {
+        "cpuPct": 11.53,
+        "memoryMiB": 717.199,
+        "pids": 110
+      }
+    },
+    {
+      "phase": "soak",
+      "atMs": 1427975.577,
+      "collectionMs": 1521.237,
+      "host": {
+        "cpuPct": 19.4,
+        "availableMiB": 2402.04,
+        "physicalMiB": 23853.35,
+        "pagefileUsedMiB": 2137.61,
+        "pagefileTotalMiB": 19456.0
+      },
+      "web": {
+        "cpuPct": 2.52,
+        "memoryMiB": 15.75,
+        "pids": 17
+      },
+      "api": {
+        "cpuPct": 2.85,
+        "memoryMiB": 236.1,
+        "pids": 42
+      },
+      "mysql": {
+        "cpuPct": 5.17,
+        "memoryMiB": 460.0,
+        "pids": 45
+      },
+      "redis": {
+        "cpuPct": 0.3,
+        "memoryMiB": 5.699,
+        "pids": 6
+      },
+      "combined": {
+        "cpuPct": 10.84,
+        "memoryMiB": 717.549,
+        "pids": 110
+      }
+    },
+    {
+      "phase": "soak",
+      "atMs": 1457978.55,
+      "collectionMs": 1523.167,
+      "host": {
+        "cpuPct": 23.0,
+        "availableMiB": 2393.85,
+        "physicalMiB": 23853.35,
+        "pagefileUsedMiB": 2137.61,
+        "pagefileTotalMiB": 19456.0
+      },
+      "web": {
+        "cpuPct": 2.49,
+        "memoryMiB": 15.71,
+        "pids": 17
+      },
+      "api": {
+        "cpuPct": 2.94,
+        "memoryMiB": 237.0,
+        "pids": 42
+      },
+      "mysql": {
+        "cpuPct": 5.46,
+        "memoryMiB": 463.9,
+        "pids": 45
+      },
+      "redis": {
+        "cpuPct": 0.26,
+        "memoryMiB": 5.176,
+        "pids": 6
+      },
+      "combined": {
+        "cpuPct": 11.15,
+        "memoryMiB": 721.786,
+        "pids": 110
+      }
+    },
+    {
+      "phase": "soak",
+      "atMs": 1487982.726,
+      "collectionMs": 1528.685,
+      "host": {
+        "cpuPct": 22.5,
+        "availableMiB": 2612.13,
+        "physicalMiB": 23853.35,
+        "pagefileUsedMiB": 2137.61,
+        "pagefileTotalMiB": 19456.0
+      },
+      "web": {
+        "cpuPct": 0.0,
+        "memoryMiB": 16.14,
+        "pids": 17
+      },
+      "api": {
+        "cpuPct": 0.27,
+        "memoryMiB": 235.9,
+        "pids": 42
+      },
+      "mysql": {
+        "cpuPct": 0.86,
+        "memoryMiB": 459.1,
+        "pids": 45
+      },
+      "redis": {
+        "cpuPct": 0.22,
+        "memoryMiB": 5.566,
+        "pids": 6
+      },
+      "combined": {
+        "cpuPct": 1.35,
+        "memoryMiB": 716.706,
+        "pids": 110
+      }
+    },
+    {
+      "phase": "soak",
+      "atMs": 1517978.441,
+      "collectionMs": 1379.603,
+      "host": {
+        "cpuPct": 21.2,
+        "availableMiB": 2538.02,
+        "physicalMiB": 23853.35,
+        "pagefileUsedMiB": 2137.61,
+        "pagefileTotalMiB": 19456.0
+      },
+      "web": {
+        "cpuPct": 0.0,
+        "memoryMiB": 15.95,
+        "pids": 17
+      },
+      "api": {
+        "cpuPct": 0.36,
+        "memoryMiB": 236.3,
+        "pids": 42
+      },
+      "mysql": {
+        "cpuPct": 0.81,
+        "memoryMiB": 459.5,
+        "pids": 45
+      },
+      "redis": {
+        "cpuPct": 0.27,
+        "memoryMiB": 5.629,
+        "pids": 6
+      },
+      "combined": {
+        "cpuPct": 1.44,
+        "memoryMiB": 717.379,
+        "pids": 110
+      }
+    },
+    {
+      "phase": "soak",
+      "atMs": 1547973.376,
+      "collectionMs": 1518.613,
+      "host": {
+        "cpuPct": 19.4,
+        "availableMiB": 2484.14,
+        "physicalMiB": 23853.35,
+        "pagefileUsedMiB": 2137.61,
+        "pagefileTotalMiB": 19456.0
+      },
+      "web": {
+        "cpuPct": 0.0,
+        "memoryMiB": 16.02,
+        "pids": 17
+      },
+      "api": {
+        "cpuPct": 0.27,
+        "memoryMiB": 236.2,
+        "pids": 42
+      },
+      "mysql": {
+        "cpuPct": 0.82,
+        "memoryMiB": 459.4,
+        "pids": 45
+      },
+      "redis": {
+        "cpuPct": 0.29,
+        "memoryMiB": 6.121,
+        "pids": 6
+      },
+      "combined": {
+        "cpuPct": 1.38,
+        "memoryMiB": 717.741,
+        "pids": 110
+      }
+    },
+    {
+      "phase": "soak",
+      "atMs": 1578002.887,
+      "collectionMs": 1547.957,
+      "host": {
+        "cpuPct": 27.5,
+        "availableMiB": 2397.48,
+        "physicalMiB": 23853.35,
+        "pagefileUsedMiB": 2137.61,
+        "pagefileTotalMiB": 19456.0
+      },
+      "web": {
+        "cpuPct": 0.0,
+        "memoryMiB": 15.37,
+        "pids": 17
+      },
+      "api": {
+        "cpuPct": 0.27,
+        "memoryMiB": 237.1,
+        "pids": 42
+      },
+      "mysql": {
+        "cpuPct": 0.9,
+        "memoryMiB": 460.0,
+        "pids": 45
+      },
+      "redis": {
+        "cpuPct": 0.27,
+        "memoryMiB": 5.594,
+        "pids": 6
+      },
+      "combined": {
+        "cpuPct": 1.44,
+        "memoryMiB": 718.064,
+        "pids": 110
+      }
+    },
+    {
+      "phase": "soak",
+      "atMs": 1607975.114,
+      "collectionMs": 1519.645,
+      "host": {
+        "cpuPct": 23.7,
+        "availableMiB": 2292.32,
+        "physicalMiB": 23853.35,
+        "pagefileUsedMiB": 2137.61,
+        "pagefileTotalMiB": 19456.0
+      },
+      "web": {
+        "cpuPct": 0.0,
+        "memoryMiB": 15.78,
+        "pids": 17
+      },
+      "api": {
+        "cpuPct": 0.38,
+        "memoryMiB": 236.3,
+        "pids": 42
+      },
+      "mysql": {
+        "cpuPct": 0.8,
+        "memoryMiB": 460.0,
+        "pids": 45
+      },
+      "redis": {
+        "cpuPct": 0.22,
+        "memoryMiB": 5.844,
+        "pids": 6
+      },
+      "combined": {
+        "cpuPct": 1.4,
+        "memoryMiB": 717.924,
+        "pids": 110
+      }
+    },
+    {
+      "phase": "soak",
+      "atMs": 1637992.888,
+      "collectionMs": 1538.492,
+      "host": {
+        "cpuPct": 22.2,
+        "availableMiB": 2646.03,
+        "physicalMiB": 23853.35,
+        "pagefileUsedMiB": 2137.61,
+        "pagefileTotalMiB": 19456.0
+      },
+      "web": {
+        "cpuPct": 0.0,
+        "memoryMiB": 15.5,
+        "pids": 17
+      },
+      "api": {
+        "cpuPct": 0.25,
+        "memoryMiB": 236.7,
+        "pids": 42
+      },
+      "mysql": {
+        "cpuPct": 0.76,
+        "memoryMiB": 460.0,
+        "pids": 45
+      },
+      "redis": {
+        "cpuPct": 2.88,
+        "memoryMiB": 5.777,
+        "pids": 6
+      },
+      "combined": {
+        "cpuPct": 3.89,
+        "memoryMiB": 717.977,
+        "pids": 110
+      }
+    },
+    {
+      "phase": "soak",
+      "atMs": 1667979.791,
+      "collectionMs": 1525.044,
+      "host": {
+        "cpuPct": 19.3,
+        "availableMiB": 2799.71,
+        "physicalMiB": 23853.35,
+        "pagefileUsedMiB": 2137.61,
+        "pagefileTotalMiB": 19456.0
+      },
+      "web": {
+        "cpuPct": 0.0,
+        "memoryMiB": 15.05,
+        "pids": 17
+      },
+      "api": {
+        "cpuPct": 0.25,
+        "memoryMiB": 236.4,
+        "pids": 42
+      },
+      "mysql": {
+        "cpuPct": 0.76,
+        "memoryMiB": 460.1,
+        "pids": 45
+      },
+      "redis": {
+        "cpuPct": 2.99,
+        "memoryMiB": 5.801,
+        "pids": 6
+      },
+      "combined": {
+        "cpuPct": 4.0,
+        "memoryMiB": 717.351,
+        "pids": 110
+      }
+    },
+    {
+      "phase": "soak",
+      "atMs": 1697987.546,
+      "collectionMs": 1533.351,
+      "host": {
+        "cpuPct": 18.4,
+        "availableMiB": 2761.31,
+        "physicalMiB": 23853.35,
+        "pagefileUsedMiB": 2137.61,
+        "pagefileTotalMiB": 19456.0
+      },
+      "web": {
+        "cpuPct": 0.0,
+        "memoryMiB": 15.43,
+        "pids": 17
+      },
+      "api": {
+        "cpuPct": 0.3,
+        "memoryMiB": 236.8,
+        "pids": 42
+      },
+      "mysql": {
+        "cpuPct": 0.77,
+        "memoryMiB": 459.7,
+        "pids": 45
+      },
+      "redis": {
+        "cpuPct": 2.72,
+        "memoryMiB": 5.555,
+        "pids": 6
+      },
+      "combined": {
+        "cpuPct": 3.79,
+        "memoryMiB": 717.485,
+        "pids": 110
+      }
+    },
+    {
+      "phase": "soak",
+      "atMs": 1727997.433,
+      "collectionMs": 1543.394,
+      "host": {
+        "cpuPct": 18.7,
+        "availableMiB": 2740.04,
+        "physicalMiB": 23853.35,
+        "pagefileUsedMiB": 2137.61,
+        "pagefileTotalMiB": 19456.0
+      },
+      "web": {
+        "cpuPct": 0.0,
+        "memoryMiB": 15.12,
+        "pids": 17
+      },
+      "api": {
+        "cpuPct": 0.23,
+        "memoryMiB": 236.6,
+        "pids": 42
+      },
+      "mysql": {
+        "cpuPct": 0.76,
+        "memoryMiB": 459.9,
+        "pids": 45
+      },
+      "redis": {
+        "cpuPct": 2.79,
+        "memoryMiB": 5.305,
+        "pids": 6
+      },
+      "combined": {
+        "cpuPct": 3.78,
+        "memoryMiB": 716.925,
+        "pids": 110
+      }
+    },
+    {
+      "phase": "soak",
+      "atMs": 1757987.977,
+      "collectionMs": 1532.766,
+      "host": {
+        "cpuPct": 18.9,
+        "availableMiB": 2790.9,
+        "physicalMiB": 23853.35,
+        "pagefileUsedMiB": 2137.61,
+        "pagefileTotalMiB": 19456.0
+      },
+      "web": {
+        "cpuPct": 0.0,
+        "memoryMiB": 15.72,
+        "pids": 17
+      },
+      "api": {
+        "cpuPct": 19.47,
+        "memoryMiB": 236.8,
+        "pids": 42
+      },
+      "mysql": {
+        "cpuPct": 1.11,
+        "memoryMiB": 459.4,
+        "pids": 45
+      },
+      "redis": {
+        "cpuPct": 2.91,
+        "memoryMiB": 5.883,
+        "pids": 6
+      },
+      "combined": {
+        "cpuPct": 23.49,
+        "memoryMiB": 717.803,
+        "pids": 110
+      }
+    },
+    {
+      "phase": "soak",
+      "atMs": 1787983.473,
+      "collectionMs": 1528.655,
+      "host": {
+        "cpuPct": 19.9,
+        "availableMiB": 2652.75,
+        "physicalMiB": 23853.35,
+        "pagefileUsedMiB": 2137.61,
+        "pagefileTotalMiB": 19456.0
+      },
+      "web": {
+        "cpuPct": 0.0,
+        "memoryMiB": 15.09,
+        "pids": 17
+      },
+      "api": {
+        "cpuPct": 22.81,
+        "memoryMiB": 236.8,
+        "pids": 42
+      },
+      "mysql": {
+        "cpuPct": 1.01,
+        "memoryMiB": 459.8,
+        "pids": 45
+      },
+      "redis": {
+        "cpuPct": 0.27,
+        "memoryMiB": 5.395,
+        "pids": 6
+      },
+      "combined": {
+        "cpuPct": 24.09,
+        "memoryMiB": 717.085,
+        "pids": 110
+      }
+    },
+    {
+      "phase": "soak",
+      "atMs": 1817984.697,
+      "collectionMs": 1423.214,
+      "host": {
+        "cpuPct": 18.3,
+        "availableMiB": 2696.46,
+        "physicalMiB": 23853.35,
+        "pagefileUsedMiB": 2137.61,
+        "pagefileTotalMiB": 19456.0
+      },
+      "web": {
+        "cpuPct": 0.0,
+        "memoryMiB": 15.78,
+        "pids": 17
+      },
+      "api": {
+        "cpuPct": 0.26,
+        "memoryMiB": 236.7,
+        "pids": 42
+      },
+      "mysql": {
+        "cpuPct": 0.86,
+        "memoryMiB": 460.1,
+        "pids": 45
+      },
+      "redis": {
+        "cpuPct": 0.28,
+        "memoryMiB": 5.301,
+        "pids": 6
+      },
+      "combined": {
+        "cpuPct": 1.4,
+        "memoryMiB": 717.881,
+        "pids": 110
+      }
+    }
+  ],
+  "measurementErrors": 0,
+  "vmSwap": null,
+  "target": "rentagent-check",
+  "health": {
+    "mode": "demo",
+    "parser": "local",
+    "vectors": "offline",
+    "mcp": "stdio",
+    "storage": "mysql",
+    "cache": "redis",
+    "langfuse": false
+  },
+  "before": {
+    "web": {
+      "memoryLimitBytes": 100663296,
+      "cpuQuotaNano": 0,
+      "writableLayerBytes": 81920,
+      "restarts": 0,
+      "oomKilled": false,
+      "cgroup": {
+        "swapBytes": 0,
+        "memoryPeakBytes": 20787200,
+        "swapPeakBytes": 0,
+        "oomKills": 0
+      }
+    },
+    "api": {
+      "memoryLimitBytes": 2415919104,
+      "cpuQuotaNano": 2000000000,
+      "writableLayerBytes": 16384,
+      "restarts": 0,
+      "oomKilled": false,
+      "dataKiB": 532,
+      "cgroup": {
+        "swapBytes": 0,
+        "memoryPeakBytes": 248209408,
+        "swapPeakBytes": 0,
+        "oomKills": 0
+      }
+    },
+    "mysql": {
+      "memoryLimitBytes": 1073741824,
+      "cpuQuotaNano": 0,
+      "writableLayerBytes": 32768,
+      "restarts": 0,
+      "oomKilled": false,
+      "dataKiB": 240676,
+      "cgroup": {
+        "swapBytes": 0,
+        "memoryPeakBytes": 478429184,
+        "swapPeakBytes": 0,
+        "oomKills": 0
+      }
+    },
+    "redis": {
+      "memoryLimitBytes": 167772160,
+      "cpuQuotaNano": 0,
+      "writableLayerBytes": 4096,
+      "restarts": 0,
+      "oomKilled": false,
+      "cgroup": {
+        "swapBytes": 0,
+        "memoryPeakBytes": 11112448,
+        "swapPeakBytes": 0,
+        "oomKills": 0
+      }
+    }
+  },
+  "soakStartMs": 16453.896,
+  "soakSeconds": 1800.199,
+  "after": {
+    "web": {
+      "memoryLimitBytes": 100663296,
+      "cpuQuotaNano": 0,
+      "writableLayerBytes": 81920,
+      "restarts": 0,
+      "oomKilled": false,
+      "cgroup": {
+        "swapBytes": 0,
+        "memoryPeakBytes": 21774336,
+        "swapPeakBytes": 0,
+        "oomKills": 0
+      }
+    },
+    "api": {
+      "memoryLimitBytes": 2415919104,
+      "cpuQuotaNano": 2000000000,
+      "writableLayerBytes": 16384,
+      "restarts": 0,
+      "oomKilled": false,
+      "dataKiB": 856,
+      "cgroup": {
+        "swapBytes": 0,
+        "memoryPeakBytes": 263155712,
+        "swapPeakBytes": 0,
+        "oomKills": 0
+      }
+    },
+    "mysql": {
+      "memoryLimitBytes": 1073741824,
+      "cpuQuotaNano": 0,
+      "writableLayerBytes": 32768,
+      "restarts": 0,
+      "oomKilled": false,
+      "dataKiB": 245236,
+      "cgroup": {
+        "swapBytes": 0,
+        "memoryPeakBytes": 497766400,
+        "swapPeakBytes": 0,
+        "oomKills": 0
+      }
+    },
+    "redis": {
+      "memoryLimitBytes": 167772160,
+      "cpuQuotaNano": 0,
+      "writableLayerBytes": 4096,
+      "restarts": 0,
+      "oomKilled": false,
+      "cgroup": {
+        "swapBytes": 0,
+        "memoryPeakBytes": 12263424,
+        "swapPeakBytes": 0,
+        "oomKills": 0
+      }
+    }
+  },
+  "slotReleased": true,
+  "durationSeconds": 1818.94,
+  "ended": "2026-12-15T12:53:45.791457+00:00",
+  "requestsByEndpoint": {
+    "calendar": {
+      "attempts": 61,
+      "successful": 61,
+      "errors": {},
+      "timeouts": 0,
+      "degraded": 0,
+      "ms": {
+        "n": 61,
+        "p50Ms": 32.21,
+        "p95Ms": 40.64,
+        "maxMs": 52.21
+      }
+    },
+    "confirm": {
+      "attempts": 61,
+      "successful": 61,
+      "errors": {},
+      "timeouts": 0,
+      "degraded": 0,
+      "ms": {
+        "n": 61,
+        "p50Ms": 37.25,
+        "p95Ms": 50.23,
+        "maxMs": 220.4
+      }
+    },
+    "drafts": {
+      "attempts": 1,
+      "successful": 1,
+      "errors": {},
+      "timeouts": 0,
+      "degraded": 0,
+      "ms": {
+        "n": 1,
+        "p50Ms": 49.31,
+        "p95Ms": 49.31,
+        "maxMs": 49.31
+      }
+    },
+    "lookup": {
+      "attempts": 61,
+      "successful": 61,
+      "errors": {},
+      "timeouts": 0,
+      "degraded": 0,
+      "ms": {
+        "n": 61,
+        "p50Ms": 32.52,
+        "p95Ms": 41.68,
+        "maxMs": 53.59
+      }
+    },
+    "runs": {
+      "attempts": 212,
+      "successful": 212,
+      "errors": {},
+      "timeouts": 0,
+      "degraded": 0,
+      "ms": {
+        "n": 212,
+        "p50Ms": 139.01,
+        "p95Ms": 668.75,
+        "maxMs": 823.59
+      }
+    },
+    "sessions": {
+      "attempts": 9,
+      "successful": 9,
+      "errors": {},
+      "timeouts": 0,
+      "degraded": 0,
+      "ms": {
+        "n": 9,
+        "p50Ms": 35.82,
+        "p95Ms": 38.66,
+        "maxMs": 38.66
+      }
+    },
+    "slots": {
+      "attempts": 1,
+      "successful": 1,
+      "errors": {},
+      "timeouts": 0,
+      "degraded": 0,
+      "ms": {
+        "n": 1,
+        "p50Ms": 80.23,
+        "p95Ms": 80.23,
+        "maxMs": 80.23
+      }
+    }
+  },
+  "tasksByPhase": {
+    "parallel_1": {
+      "attempts": 6,
+      "successful": 6,
+      "errors": {},
+      "timeouts": 0,
+      "degraded": 0,
+      "ms": {
+        "n": 6,
+        "p50Ms": 100.97,
+        "p95Ms": 125.96,
+        "maxMs": 125.96
+      },
+      "firstProgress": {
+        "n": 6,
+        "p50Ms": 35.42,
+        "p95Ms": 39.85,
+        "maxMs": 39.85
+      },
+      "firstAnswer": {
+        "n": 6,
+        "p50Ms": 100.25,
+        "p95Ms": 125.4,
+        "maxMs": 125.4
+      },
+      "completed": {
+        "n": 6,
+        "p50Ms": 100.54,
+        "p95Ms": 125.6,
+        "maxMs": 125.6
+      }
+    },
+    "parallel_2": {
+      "attempts": 12,
+      "successful": 12,
+      "errors": {},
+      "timeouts": 0,
+      "degraded": 0,
+      "ms": {
+        "n": 12,
+        "p50Ms": 131.69,
+        "p95Ms": 145.87,
+        "maxMs": 145.87
+      },
+      "firstProgress": {
+        "n": 12,
+        "p50Ms": 44.54,
+        "p95Ms": 55.4,
+        "maxMs": 55.4
+      },
+      "firstAnswer": {
+        "n": 12,
+        "p50Ms": 130.91,
+        "p95Ms": 144.84,
+        "maxMs": 144.84
+      },
+      "completed": {
+        "n": 12,
+        "p50Ms": 131.28,
+        "p95Ms": 145.28,
+        "maxMs": 145.28
+      }
+    },
+    "parallel_4": {
+      "attempts": 24,
+      "successful": 24,
+      "errors": {},
+      "timeouts": 0,
+      "degraded": 0,
+      "ms": {
+        "n": 24,
+        "p50Ms": 198.49,
+        "p95Ms": 260.34,
+        "maxMs": 264.95
+      },
+      "firstProgress": {
+        "n": 24,
+        "p50Ms": 77.98,
+        "p95Ms": 105.57,
+        "maxMs": 110.81
+      },
+      "firstAnswer": {
+        "n": 24,
+        "p50Ms": 197.67,
+        "p95Ms": 259.57,
+        "maxMs": 263.29
+      },
+      "completed": {
+        "n": 24,
+        "p50Ms": 198.07,
+        "p95Ms": 259.93,
+        "maxMs": 264.39
+      }
+    },
+    "parallel_8": {
+      "attempts": 48,
+      "successful": 48,
+      "errors": {},
+      "timeouts": 0,
+      "degraded": 0,
+      "ms": {
+        "n": 48,
+        "p50Ms": 568.18,
+        "p95Ms": 752.88,
+        "maxMs": 823.61
+      },
+      "firstProgress": {
+        "n": 48,
+        "p50Ms": 378.3,
+        "p95Ms": 432.61,
+        "maxMs": 441.24
+      },
+      "firstAnswer": {
+        "n": 48,
+        "p50Ms": 567.41,
+        "p95Ms": 751.87,
+        "maxMs": 823.04
+      },
+      "completed": {
+        "n": 48,
+        "p50Ms": 567.66,
+        "p95Ms": 752.41,
+        "maxMs": 823.23
+      }
+    },
+    "setup": {
+      "attempts": 2,
+      "successful": 2,
+      "errors": {},
+      "timeouts": 0,
+      "degraded": 0,
+      "ms": {
+        "n": 2,
+        "p50Ms": 126.76,
+        "p95Ms": 408.87,
+        "maxMs": 408.87
+      },
+      "firstProgress": {
+        "n": 1,
+        "p50Ms": 36.02,
+        "p95Ms": 36.02,
+        "maxMs": 36.02
+      },
+      "firstAnswer": {
+        "n": 1,
+        "p50Ms": 126.0,
+        "p95Ms": 126.0,
+        "maxMs": 126.0
+      },
+      "completed": {
+        "n": 1,
+        "p50Ms": 126.33,
+        "p95Ms": 126.33,
+        "maxMs": 126.33
+      }
+    },
+    "soak": {
+      "attempts": 181,
+      "successful": 181,
+      "errors": {},
+      "timeouts": 0,
+      "degraded": 0,
+      "ms": {
+        "n": 181,
+        "p50Ms": 114.3,
+        "p95Ms": 155.02,
+        "maxMs": 302.13
+      },
+      "firstProgress": {
+        "n": 121,
+        "p50Ms": 45.46,
+        "p95Ms": 57.79,
+        "maxMs": 92.1
+      },
+      "firstAnswer": {
+        "n": 121,
+        "p50Ms": 120.51,
+        "p95Ms": 159.03,
+        "maxMs": 300.95
+      },
+      "completed": {
+        "n": 121,
+        "p50Ms": 121.52,
+        "p95Ms": 159.38,
+        "maxMs": 301.53
+      }
+    }
+  },
+  "tasksByKind": {
+    "confirm": {
+      "attempts": 1,
+      "successful": 1,
+      "errors": {},
+      "timeouts": 0,
+      "degraded": 0,
+      "ms": {
+        "n": 1,
+        "p50Ms": 408.87,
+        "p95Ms": 408.87,
+        "maxMs": 408.87
+      }
+    },
+    "replay": {
+      "attempts": 60,
+      "successful": 60,
+      "errors": {},
+      "timeouts": 0,
+      "degraded": 0,
+      "ms": {
+        "n": 60,
+        "p50Ms": 101.56,
+        "p95Ms": 130.66,
+        "maxMs": 150.77
+      }
+    },
+    "rules": {
+      "attempts": 105,
+      "successful": 105,
+      "errors": {},
+      "timeouts": 0,
+      "degraded": 0,
+      "ms": {
+        "n": 105,
+        "p50Ms": 139.35,
+        "p95Ms": 671.54,
+        "maxMs": 823.61
+      },
+      "firstProgress": {
+        "n": 105,
+        "p50Ms": 50.08,
+        "p95Ms": 417.9,
+        "maxMs": 441.24
+      },
+      "firstAnswer": {
+        "n": 105,
+        "p50Ms": 137.6,
+        "p95Ms": 670.13,
+        "maxMs": 823.04
+      },
+      "completed": {
+        "n": 105,
+        "p50Ms": 138.45,
+        "p95Ms": 670.65,
+        "maxMs": 823.23
+      }
+    },
+    "search": {
+      "attempts": 107,
+      "successful": 107,
+      "errors": {},
+      "timeouts": 0,
+      "degraded": 0,
+      "ms": {
+        "n": 107,
+        "p50Ms": 139.06,
+        "p95Ms": 660.7,
+        "maxMs": 752.88
+      },
+      "firstProgress": {
+        "n": 107,
+        "p50Ms": 49.8,
+        "p95Ms": 416.83,
+        "maxMs": 431.33
+      },
+      "firstAnswer": {
+        "n": 107,
+        "p50Ms": 138.39,
+        "p95Ms": 659.92,
+        "maxMs": 751.87
+      },
+      "completed": {
+        "n": 107,
+        "p50Ms": 138.66,
+        "p95Ms": 660.26,
+        "maxMs": 752.41
+      }
+    }
+  },
+  "soakByKind": {
+    "replay": {
+      "attempts": 60,
+      "successful": 60,
+      "errors": {},
+      "timeouts": 0,
+      "degraded": 0,
+      "ms": {
+        "n": 60,
+        "p50Ms": 101.56,
+        "p95Ms": 130.66,
+        "maxMs": 150.77
+      }
+    },
+    "rules": {
+      "attempts": 60,
+      "successful": 60,
+      "errors": {},
+      "timeouts": 0,
+      "degraded": 0,
+      "ms": {
+        "n": 60,
+        "p50Ms": 127.79,
+        "p95Ms": 152.64,
+        "maxMs": 302.13
+      },
+      "firstProgress": {
+        "n": 60,
+        "p50Ms": 45.5,
+        "p95Ms": 56.21,
+        "maxMs": 92.1
+      },
+      "firstAnswer": {
+        "n": 60,
+        "p50Ms": 125.97,
+        "p95Ms": 150.55,
+        "maxMs": 300.95
+      },
+      "completed": {
+        "n": 60,
+        "p50Ms": 127.05,
+        "p95Ms": 152.04,
+        "maxMs": 301.53
+      }
+    },
+    "search": {
+      "attempts": 61,
+      "successful": 61,
+      "errors": {},
+      "timeouts": 0,
+      "degraded": 0,
+      "ms": {
+        "n": 61,
+        "p50Ms": 102.26,
+        "p95Ms": 164.53,
+        "maxMs": 239.14
+      },
+      "firstProgress": {
+        "n": 61,
+        "p50Ms": 44.53,
+        "p95Ms": 59.68,
+        "maxMs": 68.37
+      },
+      "firstAnswer": {
+        "n": 61,
+        "p50Ms": 101.61,
+        "p95Ms": 163.7,
+        "maxMs": 238.3
+      },
+      "completed": {
+        "n": 61,
+        "p50Ms": 101.89,
+        "p95Ms": 164.08,
+        "maxMs": 238.59
+      }
+    }
+  },
+  "soakRequests": {
+    "calendar": {
+      "attempts": 60,
+      "successful": 60,
+      "errors": {},
+      "timeouts": 0,
+      "degraded": 0,
+      "ms": {
+        "n": 60,
+        "p50Ms": 32.21,
+        "p95Ms": 40.64,
+        "maxMs": 52.21
+      }
+    },
+    "confirm": {
+      "attempts": 60,
+      "successful": 60,
+      "errors": {},
+      "timeouts": 0,
+      "degraded": 0,
+      "ms": {
+        "n": 60,
+        "p50Ms": 37.15,
+        "p95Ms": 49.9,
+        "maxMs": 58.07
+      }
+    },
+    "lookup": {
+      "attempts": 60,
+      "successful": 60,
+      "errors": {},
+      "timeouts": 0,
+      "degraded": 0,
+      "ms": {
+        "n": 60,
+        "p50Ms": 32.52,
+        "p95Ms": 41.68,
+        "maxMs": 53.59
+      }
+    },
+    "runs": {
+      "attempts": 121,
+      "successful": 121,
+      "errors": {},
+      "timeouts": 0,
+      "degraded": 0,
+      "ms": {
+        "n": 121,
+        "p50Ms": 121.94,
+        "p95Ms": 159.73,
+        "maxMs": 302.08
+      }
+    }
+  },
+  "soakResources": {
+    "web": {
+      "cpuPct": {
+        "min": 0.0,
+        "max": 2.61,
+        "p50": 0.0,
+        "p95": 2.49
+      },
+      "memoryMiB": {
+        "min": 14.8,
+        "max": 16.41,
+        "p50": 15.62,
+        "p95": 16.08
+      },
+      "pids": {
+        "min": 17,
+        "max": 17,
+        "p50": 17,
+        "p95": 17
+      }
+    },
+    "api": {
+      "cpuPct": {
+        "min": 0.22,
+        "max": 27.29,
+        "p50": 0.27,
+        "p95": 22.7
+      },
+      "memoryMiB": {
+        "min": 235.4,
+        "max": 237.1,
+        "p50": 236.3,
+        "p95": 236.8
+      },
+      "pids": {
+        "min": 42,
+        "max": 42,
+        "p50": 42,
+        "p95": 42
+      }
+    },
+    "mysql": {
+      "cpuPct": {
+        "min": 0.72,
+        "max": 5.49,
+        "p50": 0.83,
+        "p95": 5.17
+      },
+      "memoryMiB": {
+        "min": 456.2,
+        "max": 466.0,
+        "p50": 459.2,
+        "p95": 460.1
+      },
+      "pids": {
+        "min": 45,
+        "max": 47,
+        "p50": 45,
+        "p95": 45
+      }
+    },
+    "redis": {
+      "cpuPct": {
+        "min": 0.22,
+        "max": 3.1,
+        "p50": 0.27,
+        "p95": 2.94
+      },
+      "memoryMiB": {
+        "min": 5.02,
+        "max": 10.05,
+        "p50": 5.7,
+        "p95": 6.12
+      },
+      "pids": {
+        "min": 6,
+        "max": 6,
+        "p50": 6,
+        "p95": 6
+      }
+    },
+    "combined": {
+      "cpuPct": {
+        "min": 1.24,
+        "max": 35.23,
+        "p50": 1.61,
+        "p95": 26.64
+      },
+      "memoryMiB": {
+        "min": 713.23,
+        "max": 722.948,
+        "p50": 716.92,
+        "p95": 718.72
+      },
+      "pids": {
+        "min": 110,
+        "max": 112,
+        "p50": 110,
+        "p95": 110
+      }
+    },
+    "host": {
+      "cpuPct": {
+        "min": 16.7,
+        "max": 33.1,
+        "p50": 20.1,
+        "p95": 27.2
+      },
+      "availableMiB": {
+        "min": 2146.2,
+        "max": 2799.71,
+        "p50": 2485.21,
+        "p95": 2740.04
+      },
+      "physicalMiB": {
+        "min": 23853.35,
+        "max": 23853.35,
+        "p50": 23853.35,
+        "p95": 23853.35
+      },
+      "pagefileUsedMiB": {
+        "min": 2136.33,
+        "max": 2262.75,
+        "p50": 2137.61,
+        "p95": 2262.75
+      },
+      "pagefileTotalMiB": {
+        "min": 19456.0,
+        "max": 19456.0,
+        "p50": 19456.0,
+        "p95": 19456.0
+      }
+    }
+  },
+  "complete": true,
+  "taskSummary": {
+    "attempts": 273,
+    "successful": 273,
+    "errors": {},
+    "timeouts": 0,
+    "degraded": 0,
+    "ms": {
+      "n": 273,
+      "p50Ms": 127.02,
+      "p95Ms": 658.0,
+      "maxMs": 823.61
+    },
+    "firstProgress": {
+      "n": 212,
+      "p50Ms": 49.8,
+      "p95Ms": 417.9,
+      "maxMs": 441.24
+    },
+    "firstAnswer": {
+      "n": 212,
+      "p50Ms": 137.6,
+      "p95Ms": 667.98,
+      "maxMs": 823.04
+    },
+    "completed": {
+      "n": 212,
+      "p50Ms": 138.45,
+      "p95Ms": 668.37,
+      "maxMs": 823.23
+    }
+  },
+  "requestSummary": {
+    "attempts": 406,
+    "successful": 406,
+    "errors": {},
+    "timeouts": 0,
+    "degraded": 0,
+    "ms": {
+      "n": 406,
+      "p50Ms": 90.5,
+      "p95Ms": 594.78,
+      "maxMs": 823.59
+    }
+  }
+}

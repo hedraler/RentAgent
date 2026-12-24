@@ -1,0 +1,108 @@
+{
+  "id": "998a510ab1d246f3924cc8e334de7699",
+  "started": "2026-12-15T15:14:07.152615+00:00",
+  "python": "3.11.9",
+  "platform": "Windows",
+  "sourceSha256": "d41b89ad2fdeff422d44fafa8f6ae9905074b088a6a9a113d91e4b6156c3d6a7",
+  "project": "rentagent-check",
+  "mode": "local offline",
+  "host": "Docker Desktop Linux engine on Windows",
+  "checks": [
+    {
+      "name": "compose_and_nginx",
+      "ok": true,
+      "sinceStartMs": 925.7
+    },
+    {
+      "name": "live_http_sse_and_mcp",
+      "ok": true,
+      "sinceStartMs": 1104.43,
+      "engines": [
+        "mysql-ngram",
+        "milvus-lite/local-hash",
+        "local-lexical"
+      ]
+    },
+    {
+      "name": "redis_candidate_cache_and_live_reverification",
+      "ok": true,
+      "sinceStartMs": 1185.73
+    },
+    {
+      "name": "no_write_before_consent_and_other_tenant_rejected",
+      "ok": true,
+      "sinceStartMs": 1355.55
+    },
+    {
+      "name": "persisted_interrupt_after_api_restart",
+      "ok": true,
+      "sinceStartMs": 5454.84,
+      "recoveryMs": 4098.57
+    },
+    {
+      "name": "idempotent_submit_and_one_receipt",
+      "ok": true,
+      "sinceStartMs": 5695.69,
+      "applications": 1
+    },
+    {
+      "name": "withdrawal_releases_slot_and_keeps_history",
+      "ok": true,
+      "sinceStartMs": 5895.22
+    },
+    {
+      "name": "redis_down_local_fallback",
+      "ok": true,
+      "sinceStartMs": 7300.48
+    },
+    {
+      "name": "redis_recovered",
+      "ok": true,
+      "sinceStartMs": 13388.71
+    },
+    {
+      "name": "rollback_to_rrf_preserves_constraints",
+      "ok": true,
+      "sinceStartMs": 20158.56
+    },
+    {
+      "name": "rerank_restored_and_history_retained",
+      "ok": true,
+      "sinceStartMs": 26928.09
+    },
+    {
+      "name": "mysql_outage_503_no_fallback",
+      "ok": true,
+      "sinceStartMs": 34934.24
+    },
+    {
+      "name": "mysql_recovered_with_history_and_fulltext",
+      "ok": true,
+      "sinceStartMs": 38208.44
+    }
+  ],
+  "complete": true,
+  "health": {
+    "service": "RentAgent",
+    "mode": "demo",
+    "parser": "local",
+    "storage": "mysql",
+    "cache": "redis",
+    "mcp": "stdio",
+    "routes": "sample",
+    "vectors": "offline",
+    "index": {
+      "changed": 0,
+      "ignored": 8,
+      "degraded": []
+    },
+    "appSha256": "065df01252039176ca2ec5eddb7f5e693c98fa3b839bbb494a107baf0d239bd1",
+    "langfuse": false
+  },
+  "images": {
+    "api": "sha256:873ebaf94a17fb80cf1adb00d183eae2510a757a685f3af457dca926654fcf19",
+    "mysql": "sha256:a81d043930e51745522bd5c430961cf8286f0a23f0a9a2a6e0108f7ea71b0902",
+    "redis": "sha256:2e3eb11462c4e3759e6972678dd051d150ff54b1e60714b3c33b701260172a90",
+    "web": "sha256:3fd92399e2a042fb73b2decc4986a703c27f92ae901fe04038faf140e89e4ffc"
+  }
+}

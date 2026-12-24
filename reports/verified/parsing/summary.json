@@ -1,0 +1,476 @@
+{
+  "method": "Known-set regression, 23-field exact resulting state. The last 60 requests are also rescored against the original labels without extra calls.",
+  "sourceSha256": "bb98039c3c54dbfd25ee5d9bfca9620102708f6bfdb9334aaa4ddbaca891be8a",
+  "appSha256": "8fa1f27f2b0a5a77dad3401b0c4887515f9bb30c350faf5e0ae9993734859390",
+  "parserSha256": "15c7795960ec01131dd682db51ed3868d1082f6ac51936e5b1dedbf09c0e1a69",
+  "promptSha256": "0e22363ba3c8ae2a7a02b8fdddfb8264ae23fa39cd7c1cfe22726d775e8acaba",
+  "model": "qwen-plus",
+  "fields": [
+    "district",
+    "mode",
+    "budget",
+    "minimum",
+    "cat",
+    "quiet",
+    "bathroom",
+    "minutes",
+    "station",
+    "order",
+    "commuteMode",
+    "condition",
+    "preferCat",
+    "preferBath",
+    "quietRequired",
+    "budgetExclusive",
+    "minimumExclusive",
+    "rooms",
+    "halls",
+    "minArea",
+    "maxArea",
+    "balcony",
+    "facing"
+  ],
+  "count": 296,
+  "started": "2026-12-15T14:00:28.104742+00:00",
+  "usage": {
+    "calls": 296,
+    "inputTokens": 189724,
+    "outputTokens": 5081,
+    "costCny": 0.1619412,
+    "unsettledCny": 0.0
+  },
+  "latency": {
+    "n": 296,
+    "p50Ms": 1016.32,
+    "p95Ms": 1394.07,
+    "maxMs": 1618.55
+  },
+  "attemptedItems": 296,
+  "clarifications": [],
+  "fallback": [
+    "V43",
+    "X34",
+    "X45",
+    "X59"
+  ],
+  "breakdown": {
+    "dev": {
+      "local": {
+        "n": 40,
+        "passed": 40,
+        "rate": 1.0,
+        "failures": []
+      },
+      "qwen": {
+        "n": 40,
+        "passed": 33,
+        "rate": 0.825,
+        "failures": [
+          "P01",
+          "P11",
+          "P14",
+          "P15",
+          "P16",
+          "P29",
+          "P30"
+        ]
+      },
+      "combined": {
+        "n": 40,
+        "passed": 40,
+        "rate": 1.0,
+        "failures": []
+      }
+    },
+    "holdout": {
+      "local": {
+        "n": 20,
+        "passed": 20,
+        "rate": 1.0,
+        "failures": []
+      },
+      "qwen": {
+        "n": 20,
+        "passed": 15,
+        "rate": 0.75,
+        "failures": [
+          "H02",
+          "H04",
+          "H06",
+          "H10",
+          "H14"
+        ]
+      },
+      "combined": {
+        "n": 20,
+        "passed": 20,
+        "rate": 1.0,
+        "failures": []
+      }
+    },
+    "independent": {
+      "local": {
+        "n": 30,
+        "passed": 30,
+        "rate": 1.0,
+        "failures": []
+      },
+      "qwen": {
+        "n": 30,
+        "passed": 29,
+        "rate": 0.9666666666666667,
+        "failures": [
+          "I30"
+        ]
+      },
+      "combined": {
+        "n": 30,
+        "passed": 30,
+        "rate": 1.0,
+        "failures": []
+      }
+    },
+    "unseen": {
+      "local": {
+        "n": 36,
+        "passed": 36,
+        "rate": 1.0,
+        "failures": []
+      },
+      "qwen": {
+        "n": 36,
+        "passed": 31,
+        "rate": 0.8611111111111112,
+        "failures": [
+          "U05",
+          "U09",
+          "U16",
+          "U26",
+          "U32"
+        ]
+      },
+      "combined": {
+        "n": 36,
+        "passed": 36,
+        "rate": 1.0,
+        "failures": []
+      }
+    },
+    "validation": {
+      "local": {
+        "n": 50,
+        "passed": 50,
+        "rate": 1.0,
+        "failures": []
+      },
+      "qwen": {
+        "n": 50,
+        "passed": 43,
+        "rate": 0.86,
+        "failures": [
+          "V09",
+          "V13",
+          "V15",
+          "V16",
+          "V24",
+          "V33",
+          "V43"
+        ]
+      },
+      "combined": {
+        "n": 50,
+        "passed": 50,
+        "rate": 1.0,
+        "failures": []
+      }
+    },
+    "audit": {
+      "local": {
+        "n": 60,
+        "passed": 60,
+        "rate": 1.0,
+        "failures": []
+      },
+      "qwen": {
+        "n": 60,
+        "passed": 49,
+        "rate": 0.8166666666666667,
+        "failures": [
+          "F04",
+          "F05",
+          "F15",
+          "F17",
+          "F18",
+          "F21",
+          "F23",
+          "F24",
+          "F29",
+          "F43",
+          "F52"
+        ]
+      },
+      "combined": {
+        "n": 60,
+        "passed": 60,
+        "rate": 1.0,
+        "failures": []
+      }
+    },
+    "extended-reviewed": {
+      "local": {
+        "n": 60,
+        "passed": 59,
+        "rate": 0.9833333333333333,
+        "failures": [
+          "X54"
+        ]
+      },
+      "qwen": {
+        "n": 60,
+        "passed": 42,
+        "rate": 0.7,
+        "failures": [
+          "X02",
+          "X04",
+          "X05",
+          "X08",
+          "X15",
+          "X21",
+          "X24",
+          "X25",
+          "X26",
+          "X28",
+          "X29",
+          "X33",
+          "X34",
+          "X36",
+          "X42",
+          "X45",
+          "X54",
+          "X59"
+        ]
+      },
+      "combined": {
+        "n": 60,
+        "passed": 59,
+        "rate": 0.9833333333333333,
+        "failures": [
+          "X54"
+        ]
+      }
+    }
+  },
+  "extendedOriginal": {
+    "local": {
+      "n": 60,
+      "passed": 57,
+      "rate": 0.95,
+      "failures": [
+        "X52",
+        "X54",
+        "X55"
+      ]
+    },
+    "qwen": {
+      "n": 60,
+      "passed": 40,
+      "rate": 0.6666666666666666,
+      "failures": [
+        "X02",
+        "X04",
+        "X05",
+        "X08",
+        "X15",
+        "X21",
+        "X24",
+        "X25",
+        "X26",
+        "X28",
+        "X29",
+        "X33",
+        "X34",
+        "X36",
+        "X42",
+        "X45",
+        "X52",
+        "X54",
+        "X55",
+        "X59"
+      ]
+    },
+    "combined": {
+      "n": 60,
+      "passed": 57,
+      "rate": 0.95,
+      "failures": [
+        "X52",
+        "X54",
+        "X55"
+      ]
+    }
+  },
+  "allOriginal": {
+    "local": {
+      "n": 296,
+      "passed": 293,
+      "rate": 0.9898648648648649,
+      "failures": [
+        "X52",
+        "X54",
+        "X55"
+      ]
+    },
+    "qwen": {
+      "n": 296,
+      "passed": 240,
+      "rate": 0.8108108108108109,
+      "failures": [
+        "P01",
+        "P11",
+        "P14",
+        "P15",
+        "P16",
+        "P29",
+        "P30",
+        "H02",
+        "H04",
+        "H06",
+        "H10",
+        "H14",
+        "I30",
+        "U05",
+        "U09",
+        "U16",
+        "U26",
+        "U32",
+        "V09",
+        "V13",
+        "V15",
+        "V16",
+        "V24",
+        "V33",
+        "V43",
+        "F04",
+        "F05",
+        "F15",
+        "F17",
+        "F18",
+        "F21",
+        "F23",
+        "F24",
+        "F29",
+        "F43",
+        "F52",
+        "X02",
+        "X04",
+        "X05",
+        "X08",
+        "X15",
+        "X21",
+        "X24",
+        "X25",
+        "X26",
+        "X28",
+        "X29",
+        "X33",
+        "X34",
+        "X36",
+        "X42",
+        "X45",
+        "X52",
+        "X54",
+        "X55",
+        "X59"
+      ]
+    },
+    "combined": {
+      "n": 296,
+      "passed": 293,
+      "rate": 0.9898648648648649,
+      "failures": [
+        "X52",
+        "X54",
+        "X55"
+      ]
+    }
+  },
+  "allReviewed": {
+    "local": {
+      "n": 296,
+      "passed": 295,
+      "rate": 0.9966216216216216,
+      "failures": [
+        "X54"
+      ]
+    },
+    "qwen": {
+      "n": 296,
+      "passed": 242,
+      "rate": 0.8175675675675675,
+      "failures": [
+        "P01",
+        "P11",
+        "P14",
+        "P15",
+        "P16",
+        "P29",
+        "P30",
+        "H02",
+        "H04",
+        "H06",
+        "H10",
+        "H14",
+        "I30",
+        "U05",
+        "U09",
+        "U16",
+        "U26",
+        "U32",
+        "V09",
+        "V13",
+        "V15",
+        "V16",
+        "V24",
+        "V33",
+        "V43",
+        "F04",
+        "F05",
+        "F15",
+        "F17",
+        "F18",
+        "F21",
+        "F23",
+        "F24",
+        "F29",
+        "F43",
+        "F52",
+        "X02",
+        "X04",
+        "X05",
+        "X08",
+        "X15",
+        "X21",
+        "X24",
+        "X25",
+        "X26",
+        "X28",
+        "X29",
+        "X33",
+        "X34",
+        "X36",
+        "X42",
+        "X45",
+        "X54",
+        "X59"
+      ]
+    },
+    "combined": {
+      "n": 296,
+      "passed": 295,
+      "rate": 0.9966216216216216,
+      "failures": [
+        "X54"
+      ]
+    }
+  }
+}
