@@ -460,7 +460,7 @@ def create_app(
                     cleanup.push_async_callback(app.state.chat.close)
                 if not contract:
                     app.state.tool_rpc = None
-                    if os.getenv("RENT_RPC_ENDPOINTS"):
+                    if os.getenv("RENT_RPC_ENDPOINTS") or os.getenv("RENT_RPC_DISCOVERY"):
                         from .tool_rpc import ToolChannel
 
                         app.state.tool_rpc = ToolChannel.from_env()
