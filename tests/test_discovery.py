@@ -10,6 +10,26 @@ import pytest
 from backend.discovery import INSTANCE, LOGIN, Registration, RegistryError, Settings
 
 
+def health(**updates):
+    policy = {
+        "roles": ["advisor", "booking", "search", "route"],
+        "flow": "supervised",
+        "response": "stream",
+        "streamFormat": "live",
+        "ruleFallback": False,
+        "intent": "model_function_calling",
+        "enabled": True,
+        "restricted": True,
+    }
+    policy.update(updates)
+    return {
+        "service": "RentAgent",
+        "mode": "enjoyrent",
+        "storage": "postgresql",
+        "orchestration": policy,
+    }
+
+
 def configuration(**changes):
     return Settings.load(
         {
@@ -52,9 +72,7 @@ def test_one_instance_heartbeat_expiry_refresh_readiness_and_shutdown():
             if request.url.path.endswith("/health"):
                 assert request.url.port == 39991
                 assert "accessToken" not in request.headers
-                return httpx.Response(
-                    200 if ready else 503, json={"service": "RentAgent", "mode": "enjoyrent"}
-                )
+                return httpx.Response(200 if ready else 503, json=health())
             if request.url.path == LOGIN:
                 tokens.append(f"token-{len(tokens)}")
                 return httpx.Response(200, json={"accessToken": tokens[-1], "tokenTtl": 600})
@@ -122,7 +140,7 @@ def test_lost_registration_reply_still_triggers_withdrawal():
 
         def handle(request):
             if request.url.path.endswith("/health"):
-                return httpx.Response(200, json={"service": "RentAgent", "mode": "enjoyrent"})
+                return httpx.Response(200, json=health())
             if request.url.path == LOGIN:
                 return httpx.Response(200, json={"accessToken": "demo"})
             events.append(request.method)
@@ -138,5 +156,81 @@ def test_lost_registration_reply_still_triggers_withdrawal():
                 await reg.tick()
             await reg.withdraw()
             assert events == ["POST", "DELETE"] and not reg.owned
+
+    asyncio.run(exercise())
+
+
+@pytest.mark.parametrize(
+    "bad",
+    [
+        None,
+        [],
+        {"service": "RentAgent", "mode": "enjoyrent"},
+        dict(health(), mode="unavailable"),
+        dict(health(), storage="memory"),
+        dict(health(), orchestration=None),
+        health(roles=["advisor"]),
+        health(roles=["search", "route", "booking", "route"]),
+        health(roles=["advisor", "search", "booking", {}]),
+        health(roles=["advisor", "search", "booking", "route", "other"]),
+        health(roles="search,advisor,route,booking"),
+        health(flow="single"),
+        health(response="controlled"),
+        health(intent="disabled"),
+        health(enabled=False),
+        health(ruleFallback=True),
+        health(restricted=False),
+        health(streamFormat=None),
+    ],
+)
+def test_registry_removes_incomplete_application_even_with_http_200(bad):
+    async def exercise():
+        states = iter([health(), bad, bad, health()])
+        observed = []
+
+        def transport(req):
+            if req.url.path.endswith("/health"):
+                return httpx.Response(200, json=next(states))
+            if req.url.path == LOGIN:
+                return httpx.Response(200, json={"accessToken": "demo"})
+            assert req.url.path == INSTANCE
+            observed.append(req.method)
+            return httpx.Response(200, json={"code": 0})
+
+        async with httpx.AsyncClient(
+            transport=httpx.MockTransport(transport), base_url="http://127.0.0.1:8848"
+        ) as client:
+            reg = Registration(configuration(), 39993, client)
+            await reg.tick()
+            assert reg.registered
+            for _ in range(2):
+                with pytest.raises(RegistryError):
+                    await reg.tick()
+                assert not reg.registered and not reg.owned
+            await reg.tick()
+            assert reg.registered and observed == ["POST", "DELETE", "POST"]
+            await reg.withdraw()
+
+    asyncio.run(exercise())
+
+
+def test_registry_rejects_false_instead_of_numeric_status():
+    async def exercise():
+        def transport(req):
+            if req.url.path.endswith("/health"):
+                return httpx.Response(200, json=health())
+            if req.url.path == LOGIN:
+                return httpx.Response(200, json={"accessToken": "demo"})
+            return httpx.Response(200, json={"code": 0 if req.method == "DELETE" else False})
+
+        async with httpx.AsyncClient(
+            transport=httpx.MockTransport(transport), base_url="http://127.0.0.1:8848"
+        ) as client:
+            reg = Registration(configuration(), 39994, client)
+            with pytest.raises(RegistryError):
+                await reg.tick()
+            assert not reg.registered
+            await reg.withdraw()
+            assert not reg.owned
 
     asyncio.run(exercise())

@@ -25,6 +25,33 @@ INSTANCE = "/nacos/v3/client/ns/instance"
 LOGIN = "/nacos/v3/auth/user/login"
 SERVICE = "enjoy-agent"
 HEALTH = "/api/agent/v1/health"
+ROLES = frozenset(("search", "advisor", "route", "booking"))
+
+
+def ready_for_registry(info):
+    """A disabled supervisor or an individual specialist must never enter the full application pool."""
+    if not isinstance(info, dict):
+        return False
+    policy = info.get("orchestration")
+    if not isinstance(policy, dict):
+        return False
+    roles = policy.get("roles")
+    return (
+        info.get("service") == "RentAgent"
+        and info.get("mode") == "enjoyrent"
+        and info.get("storage") == "postgresql"
+        and policy.get("flow") == "supervised"
+        and policy.get("enabled") is True
+        and policy.get("restricted") is True
+        and policy.get("ruleFallback") is False
+        and policy.get("intent") == "model_function_calling"
+        and policy.get("response") == "stream"
+        and policy.get("streamFormat") == "live"
+        and isinstance(roles, list)
+        and len(roles) == len(ROLES)
+        and all(type(role) is str for role in roles)
+        and set(roles) == ROLES
+    )
 
 
 @dataclass(frozen=True)
@@ -127,6 +154,8 @@ class Registration:
                 if attempt == 0:
                     continue
                 raise RegistryError("registry denied")
+            if type(code) is not int:
+                raise RegistryError("invalid registry response")
             if code == 21003 and action != "add":
                 return False
             if r.status_code != 200 or code != 0:
@@ -143,11 +172,7 @@ class Registration:
         try:
             r = await self.client.get(self.local)
             info = r.json() if r.status_code == 200 else {}
-            ready = (
-                isinstance(info, dict)
-                and info.get("service") == "RentAgent"
-                and info.get("mode") == "enjoyrent"
-            )
+            ready = ready_for_registry(info)
         except (httpx.HTTPError, ValueError):
             ready = False
         if not ready:
