@@ -1,38 +1,64 @@
 # RentAgent · AI 找房助手
 
-RentAgent 使用 **FastAPI、LangGraph 和 Vue 3**，支持多轮筛选、房间对比、预约预览、本人确认与按原请求号恢复。享租客站内版与独立演示共用 [Conversation.vue](web/src/Conversation.vue)。两种入口的身份、房源、操作和历史分开保存。
+用自然语言筛选房源、比较通勤时间、预约看房。RentAgent 基于 **FastAPI、LangGraph 和 Vue 3**，可以独立离线运行，也可以接入 [EnjoyRent](https://github.com/hedraler/enjoy-rent)。
 
-[PostgreSQL 与服务治理手册](../enjoy-rent/docs/micro/PostgreSQL与服务治理.md)列出独立助手库迁入、旧缓存回填、影子检索与隔离演练步骤。
+[快速开始](#快速开始) · [接入 EnjoyRent](#接入-enjoyrent) · [OpenAPI](docs/openapi.json) · [MCP 工具](docs/mcp.json)
 
-## 享租客站内版
+在同一个会话里试试这三句话。助手会保留上轮条件，逐步缩小范围。
 
-在 Windows 上保持 `rent-agent` 与 `enjoy-rent` 同级。已部署的主机先打开 Docker Desktop 的 Linux 引擎，从两仓父目录执行以下命令。
+| 你说 | 离线样例结果 |
+| --- | --- |
+| 杭州滨江整租，月租不超 3200 元 | 3 套 |
+| 到江陵路站通勤 35 分钟内 | 2 套 |
+| 一定能养猫 | 1 套 · 闻溪庭，月租 3,100 元 |
+
+## 快速开始
+
+在 Windows 上安装 Git、**Python 3.11 或 3.12**、**Node.js 22.18+** 和 npm。在 PowerShell 中执行以下命令，首次启动会联网安装依赖并构建前端。
 
 ```powershell
-.\enjoy-rent\infra\scripts\EnjoyRent.ps1 Preflight
-.\enjoy-rent\infra\scripts\EnjoyRent.ps1 Start -Environment dev
-.\enjoy-rent\infra\scripts\EnjoyRent.ps1 Verify -Environment dev -Suite live,contracts
+git clone https://github.com/hedraler/RentAgent.git rent-agent
+Set-Location .\rent-agent
+.\start.cmd
 ```
 
-从[找房页](http://127.0.0.1:24131/find)进入 [AI 找房](http://127.0.0.1:24131/agent)，使用平台登录。试试「杭州，两居，按租金从低到高」，然后比较已展示的房间。确认前会重新核对可见性、房间、版本和价格。预约与订单使用同一业务入口，资金均为模拟资金。
+浏览器会自动打开 [本地助手](http://127.0.0.1:8018/)。默认使用本地规则和 SQLite，无需 Docker 或模型 API 密钥。[健康检查](http://127.0.0.1:8018/api/agent/v1/health) 中的 `mode` 应为 `demo`。
 
-平台由 Elasticsearch 召回关键词，search 管理 pgvector，另支持原 Milvus。HK 用 `er cloud status` 核对状态，用 `er cloud on` 或 `er cloud off` 切换百炼查询向量与重排。启用后，`text-embedding-v4` 处理检索条件，`qwen3-rerank` 对通过核验的公开候选排序。云服务不可用时保留可核验的关键词结果。网站高德定位单独使用 `er map status`、`er map on` 和 `er map off` 管理。
+房源、通勤和预约均为模拟数据。选择看房时段后，点击「确认申请」才会提交。
 
-站内意图解析在本地完成。正常服务不重建全库向量，不调用聊天模型或演示路线。调用次数、Token 与耗时用于排障，配额和费用由服务商管理。
+在另一个终端进入 `rent-agent`，执行 `.\stop.cmd` 停止演示。
 
-- [联调、关键接口与恢复](docs/integration.md)
-- [部署、依赖与切换](../enjoy-rent/docs/micro/部署与恢复.md)
-- [网关 OpenAPI](../enjoy-rent/docs/micro/enjoyrent-gateway.openapi.json)
-- [本轮验收结果](../EnjoyRent微服务改造/改造说明与验收结果.md)
+<details>
+<summary>使用 Docker 或运行离线测试</summary>
 
-## 独立离线演示
+Docker 版使用 MySQL 和 Redis。请先停止占用 `8018` 的本地演示，再用 Python 和 Docker Desktop 的 Linux 引擎启动。
 
-演示的房源、路线和预约为模拟数据。可以先说「滨江整租，月租不超 3500 元，到江陵路站通勤不超过 35 分钟」，再说「上限改成 3200 元，比较前两套」。只有点击「确认申请」才会提交模拟预约。
+```powershell
+.\start-docker.cmd
+```
 
-![离线演示按月租和通勤时间筛选滨江整租](docs/rentagent-preview.png)
+使用 `.\stop-docker.cmd` 停止容器。若已通过 `.\start.cmd` 安装本机依赖，可直接运行离线对话和接口契约测试。
 
-Windows 需要 Python 3.11 或 3.12、Node 22.18 及以上版本和 npm。独立使用时从本仓根目录执行 `.\start.cmd`，首次启动安装依赖并构建前端，之后可离线运行。默认地址为 [8018](http://127.0.0.1:8018/)，使用 `.\stop.cmd` 停止自己启动的演示。端口已有其他服务时先核对归属，不要按端口终止进程。
+```powershell
+.\.venv\Scripts\python.exe -m pytest -q tests/test_demo.py tests/test_contracts.py
+```
 
-- 站内模式首次安装依赖用 `.\setup.cmd --vectors`。已有工作环境无需重新安装。独立演示支持 `.\start-docker.cmd --tag release`，其 [Compose](compose.yaml) 只提供离线样本、专用 MySQL、Redis 与 Nginx。请在没有现存同名资源冲突的演示环境使用。
-- 默认演示向量使用本地哈希和余弦检索。平台强制校验 Standalone 环境、账号与集合。历史 Lite 文件留存供恢复，启动不读取旧 `rent.db`。
-- 独立演示的 `start-cloud.cmd` 和带 `--live` 或 `--cloud` 的评测会使用外部接口。运行前核对目标和密钥。它们与 HK 的站内服务独立。
+</details>
+
+## 工作原理
+
+- **多轮对话** · [LangGraph 工作流](backend/graph.py) 跟踪预算、区域和通勤条件，通过 SSE 向前端推送进度和结果。
+- **混合检索** · 离线版用 [RRF](backend/retrieval/rank.py) 合并关键词和本地向量两种检索结果的排名。
+- **多 Agent 协作** · 站内启用 `supervised` 模式后，[主管 Agent](backend/agents/supervisor.py) 按需调度房源检索、通勤查询、比较建议和预约协助。
+- **预约确认** · [预约流程](backend/booking/) 将预览与提交分开。提交后若连接中断，可用原请求号查询处理结果。
+
+## 接入 EnjoyRent
+
+将 `enjoy-rent` 和 `rent-agent` 放在同一父目录下。在已部署的 Windows 主机上，启动 Docker Desktop 的 Linux 引擎，从 `enjoy-rent` 根目录运行[统一启动脚本](https://github.com/hedraler/enjoy-rent/blob/main/infra/scripts/EnjoyRent.ps1)，预检通过后再启动。
+
+```powershell
+.\infra\scripts\EnjoyRent.ps1 Preflight -Environment dev
+.\infra\scripts\EnjoyRent.ps1 Start -Environment dev
+```
+
+用平台账号登录 [站内助手](http://127.0.0.1:24131/agent)。网页通过统一网关访问 [站内 API](docs/openapi-enjoyrent.json)，会话和预约与 `8018` 离线演示相互独立。
