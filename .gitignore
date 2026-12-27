@@ -15,3 +15,11 @@ web/playwright-report/
 *.db*
 *.sqlite*
 *.tsbuildinfo
+
+# Keep local instructions, working notes and generated reports out of commits.
+/AGENTS.md
+/reports/
+/docs/*
+!/docs/mcp.json
+!/docs/openapi-enjoyrent.json
+!/docs/openapi.json
