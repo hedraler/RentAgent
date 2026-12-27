@@ -29,7 +29,17 @@ def ranking_data():
     if set(labels) != {r["id"] for r in entries} or len(labels) != len(entries):
         raise ValueError("Different held-out queries")
     comparison = {arm: summary(entries, arm) for arm in FIELDS}
-    if comparison != source["summary"]["final"]:
+    # Older frozen exports also recorded cost aggregates. Recompute those
+    # two fields from their own receipts, without changing live metering.
+    recorded = source["summary"]["final"]
+    if any("averageCny" in row or "unsettledCny" in row for row in recorded.values()):
+        from statistics import fmean
+
+        for arm, row in comparison.items():
+            usage = [entry["arms"][arm]["usage"] for entry in entries]
+            row["averageCny"] = round(fmean(item["costCny"] for item in usage), 8)
+            row["unsettledCny"] = round(sum(item["unsettledCny"] for item in usage), 8)
+    if comparison != recorded:
         raise ValueError("Summary mismatch")
     keys, queries = set(), []
     for r in entries:
