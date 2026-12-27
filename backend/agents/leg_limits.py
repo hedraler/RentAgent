@@ -1,7 +1,5 @@
 """Validate platform-supplied leg details against the model's typed constraints."""
 
-import re
-
 KEYS = ("maxTransfers", "maxWalkMeters", "maxWalkSeconds", "metroLine")
 
 
@@ -22,13 +20,12 @@ def verified(route, req):
     line = req.get("metroLine")
     if not req.get("metro") and line is None:
         return True
-    return any(
-        leg.mode == "metro"
-        and (
-            line is None
-            or re.fullmatch(
-                rf"(?:(?:杭州)?(?:地铁|轨道交通))?{line}号线(?:[（(].*[）)])?", leg.line or ""
-            )
-        )
-        for leg in route.legs
-    )
+    if line is None:
+        return any(leg.mode == "metro" for leg in route.legs)
+    if type(line) is not int or not 1 <= line <= 99:
+        return False
+    # The platform has already separated the direction and terminal names.
+    # Match only a complete public service identifier in a typed metro leg.
+    code = f"{line}号线"
+    identities = {code, f"地铁{code}", f"轨道交通{code}", f"杭州地铁{code}", f"杭州轨道交通{code}"}
+    return any(leg.mode == "metro" and leg.line in identities for leg in route.legs)
