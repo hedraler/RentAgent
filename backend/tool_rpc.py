@@ -149,7 +149,11 @@ class ToolChannel:
             "bench": {25400},
             "exercise": {25300, 25600, 25610},
         }
-        hosts = {f"[::1]:{port}" for port in allowed.get(env, set())}
+        family = os.environ.get("MS_RPC_LOOPBACK", "ipv6")
+        if family not in ("ipv4", "ipv6"):
+            raise ValueError("Expected an RPC loopback family")
+        address = "127.0.0.1" if family == "ipv4" else "[::1]"
+        hosts = {f"{address}:{port}" for port in allowed.get(env, set())}
         directory = None
         if discovery:
             endpoints = sorted(hosts)
