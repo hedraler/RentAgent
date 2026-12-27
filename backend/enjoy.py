@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 import hashlib
 import math
 import os
@@ -171,8 +172,12 @@ class Published(BaseModel):
 class EnjoyRent:
     """One verified bearer per HTTP request, kept apart from query text, traces and receipts."""
 
-    def __init__(self, client: httpx.AsyncClient, authorization: str, *, delegated=False, verified_owner=None):
+    def __init__(
+        self, client: httpx.AsyncClient, authorization: str, *, delegated=False, verified_owner=None
+    ):
         self.delegated = delegated
+        self.rpc = None
+        self.allow_joint_read = False
         # Only the gateway-verified account participates. Never use a token, request ID, cookie or header.
         self.vector_bucket = None
         if delegated and verified_owner is not None:
@@ -183,6 +188,7 @@ class EnjoyRent:
         self.client = client
         self._authorization = authorization
         self._inventory = None
+        self.check_retry_until = 0.0
 
     async def request(self, path, body=None):
         if self.delegated and not path.startswith(BASE + "/"):
@@ -190,27 +196,86 @@ class EnjoyRent:
         self.calls += 1
         trace = delegation.request_id.get()
         start = time.perf_counter()
-        headers = {"X-Er-Agent-Callback" if self.delegated else "Authorization": self._authorization}
+        headers = {
+            "X-Er-Agent-Callback" if self.delegated else "Authorization": self._authorization
+        }
         if self.delegated:
             headers["X-Request-ID"] = trace
         try:
-            response = await self.client.request(
-                "GET" if body is None else "POST",
-                path,
-                headers=headers,
-                json=body,
-            )
+            use_rpc = False
+            if self.delegated and self.rpc is not None:
+                from .tool_rpc import operation
+
+                use_rpc = operation(path, body) is not None
+            if use_rpc:
+                response = await self.rpc.request(path, body, self._authorization, trace)
+            else:
+                response = await self.client.request(
+                    "GET" if body is None else "POST",
+                    path,
+                    headers=headers,
+                    json=body,
+                )
             if self.delegated:
                 delegation.logger.info(
-                    "request=%s child=%s callback=%s ms=%.2f status=%d",
+                    "request=%s child=%s callback=%s ms=%.2f status=%d protocol=%s",
                     trace,
                     response.headers.get("X-Request-ID")
-                    if re.fullmatch("[0-9a-f-]{36}", response.headers.get("X-Request-ID", "")) else "-",
-                    path.split("?", 1)[0].split("/")[-1] if path in (
-                        BASE + "/candidates", BASE + "/units/check", BASE + "/window", BASE + "/preview",
-                        BASE + "/vector-context", BASE + "/vector-candidates"
-                    ) else "booking", 1000 * (time.perf_counter() - start), response.status_code
+                    if re.fullmatch("[0-9a-f-]{36}", response.headers.get("X-Request-ID", ""))
+                    else "-",
+                    path.split("?", 1)[0].split("/")[-1]
+                    if path
+                    in (
+                        BASE + "/candidates",
+                        BASE + "/units/check",
+                        BASE + "/window",
+                        BASE + "/preview",
+                        BASE + "/vector-context",
+                        BASE + "/vector-candidates",
+                        BASE + "/destinations/resolve",
+                        BASE + "/commutes/estimate",
+                    )
+                    else "booking",
+                    1000 * (time.perf_counter() - start),
+                    response.status_code,
+                    "grpc" if use_rpc else "http",
                 )
+            from .telemetry import current_run
+
+            if (run := current_run.get()) and self.delegated:
+                name = path.rsplit("/", 1)[-1]
+                if name not in {
+                    "check",
+                    "window",
+                    "preview",
+                    "candidates",
+                    "vector-context",
+                    "vector-candidates",
+                    "resolve",
+                    "estimate",
+                }:
+                    name = "booking"
+                run.callbacks.append(
+                    dict(
+                        name=name,
+                        status=response.status_code,
+                        ms=round(1000 * (time.perf_counter() - start), 2),
+                    )
+                )
+            # One retry across the entire supervised request. Only this fixed,
+            # idempotent read can be repeated, with the same tenant and batch.
+            # Never retry 4xx, malformed data, previews or booking writes here.
+            if (
+                self.delegated
+                and path == BASE + "/units/check"
+                and response.status_code in (502, 503, 504)
+                and self.check_retry_until - time.monotonic() > 1.8
+            ):
+                self.check_retry_until = 0.0
+                if run:
+                    run.steps.append({"name": "短暂故障后重新核验房源", "ms": 0})
+                await asyncio.sleep(0.08)
+                return await self.request(path, body)
             if response.status_code == 401:
                 raise HTTPException(401, "登录已过期，请重新登录。")
             if response.status_code == 403:
@@ -260,7 +325,9 @@ class EnjoyRent:
         if len(cities) != 1 or re.search("排除|不考虑|不要|避开|别看|不想住", text):
             return regions
         city = cities[0]
-        typed = re.findall(re.escape(city) + r"市?\s*([\u4e00-\u9fff]{2,8}?[区县])(?!域|间|别)", text)
+        typed = re.findall(
+            re.escape(city) + r"市?\s*([\u4e00-\u9fff]{2,8}?[区县])(?!域|间|别)", text
+        )
         if len(typed) != 1 or typed[0].endswith(("小区", "社区", "地区")):
             return regions
         district = typed[0]
@@ -283,6 +350,10 @@ class EnjoyRent:
 
     async def candidates(self, query, hard, *, limit=200):
         rows = await self.request(BASE + "/candidates", dict(hard, text=query, limit=limit))
+        return self.validated_candidates(rows, limit)
+
+    @staticmethod
+    def validated_candidates(rows, limit=200):
         if not isinstance(rows, list) or len(rows) > limit:
             raise HTTPException(503, UNAVAILABLE)
         seen = set()
@@ -290,9 +361,14 @@ class EnjoyRent:
             if (
                 not isinstance(row, dict)
                 or set(row) != {"unitId", "propertyId", "version", "monthlyRentFen", "score"}
-                or any(type(row[k]) is not int or row[k] <= 0 for k in ("unitId", "propertyId", "monthlyRentFen"))
-                or type(row["version"]) is not int or row["version"] < 0
-                or type(row["score"]) not in (int, float) or not 0 <= row["score"] < math.inf
+                or any(
+                    type(row[k]) is not int or row[k] <= 0
+                    for k in ("unitId", "propertyId", "monthlyRentFen")
+                )
+                or type(row["version"]) is not int
+                or row["version"] < 0
+                or type(row["score"]) not in (int, float)
+                or not 0 <= row["score"] < math.inf
                 or row["unitId"] in seen
             ):
                 raise HTTPException(503, UNAVAILABLE)
@@ -344,6 +420,10 @@ class EnjoyRent:
                     unit = Published.model_validate(row["unit"]).public()
                     if unit["unitId"] != uid:
                         raise ValueError
+                    if (place := row.get("publicPlaceId")) is not None:
+                        if place != f"hz-{unit['propertyId']}-v{unit['revision']}":
+                            raise ValueError
+                        unit["publicPlaceId"] = place
                     checked[uid] = unit
                 elif status in {"RENTED", "OFFLINE"}:
                     checked[uid] = {"unitId": uid, "availability": status}
@@ -353,7 +433,7 @@ class EnjoyRent:
         except (KeyError, TypeError, ValueError, ValidationError):
             raise HTTPException(503, UNAVAILABLE) from None
 
-    async def recheck(self, cards):
+    async def recheck(self, cards, *, check_origins=False):
         if not cards:
             return
         current = await self.check([card["unitId"] for card in cards])
@@ -371,24 +451,43 @@ class EnjoyRent:
             if card["propertyId"] != unit["propertyId"] or card["revision"] != unit["revision"]:
                 raise HTTPException(409, f"{card['name']}资料已更新，请重新搜索并核对。")
 
+            # Public access may be withdrawn without a price or version change.
+            # A different journey must never inherit the previous entrance.
+            if check_origins and card.get("publicPlaceId") != unit.get("publicPlaceId"):
+                raise HTTPException(409, "小区公共入口已变化，请重新搜索并核对房源。")
+
     async def rule(self, question: str):
-        window = await self.window()
-        if re.search(r"退款|退钱|取消|撤销|撤回|临时有事|退订", question):
+        # Legacy standalone adapter. The supervised service only accepts a typed topic.
+        topic = (
+            "withdrawal"
+            if re.search(r"退款|退钱|取消|撤销|撤回|临时有事|退订", question)
+            else (
+                "booking"
+                if re.search(r"约|看房|申请|付款|支付|费用|确认|R01", question, re.I)
+                else "other"
+            )
+        )
+        return await self.rule_by_topic(topic)
+
+    async def rule_by_topic(self, topic):
+        if topic == "withdrawal":
             return {
                 "action": "rules",
                 "citations": [],
                 "answer": "请在「我的订单」打开对应预约，查看当前状态和取消说明。退款取决于付款状态和离看房还有多久。这里没有取消你的预约。",
             }
-        if not re.search(r"约|看房|申请|付款|支付|费用|确认|R01", question, re.I):
+        if topic != "booking":
             return {
                 "action": "rules",
                 "citations": [],
                 "answer": "暂时没有可核验的对应条款，请在享租客向平台客服确认。",
             }
+        window = await self.window()
         text = f"看房时间由你提出，需提前 15 分钟至 60 天申请。预约款 {window['feeFen'] / 100:g} 元。{window['feeNote']}"
         return {
             "action": "rules",
             "answer": text,
+            "ruleFee": window["feeFen"],
             "citations": [
                 {
                     "id": "ER-BOOKING",

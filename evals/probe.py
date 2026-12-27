@@ -1,9 +1,9 @@
 """Explicit, short connectivity checks. Only synthetic data leaves this host."""
 
 import argparse
-import os
 import asyncio
 import json
+import os
 
 from dotenv import load_dotenv
 

@@ -23,6 +23,7 @@ CHAT = BASE + "/compatible-mode/v1/chat/completions"
 EMBED = BASE + "/compatible-mode/v1/embeddings"
 RERANK = BASE + "/api/v1/services/rerank/text-rerank/text-rerank"
 
+
 class CloudError(RuntimeError):
     """Only fixed reason codes may leave the client."""
 
@@ -83,6 +84,30 @@ def _validate(url, payload, kind):
     source = os.getenv("RENT_SOURCE", "demo")
     if source not in {"demo", "enjoyrent"}:
         raise CloudError("source_unavailable")
+    if url == CHAT and kind in {"platform_chat", "platform_response", "platform_verify"}:
+        if (
+            source != "enjoyrent"
+            or os.getenv("RENT_AGENT_FLOW") != "supervised"
+            or os.getenv("RENT_PARSER", "local") != "local"
+            or model not in {"qwen-plus", "qwen-flash"}
+            or model != os.getenv("RENT_CHAT_MODEL", "qwen-plus")
+        ):
+            raise CloudError("platform_chat_disabled")
+        if kind != "platform_chat":
+            from .agents.language import valid_payload as valid_language
+
+            if (
+                model != "qwen-plus"
+                or os.getenv("RENT_AGENT_RESPONSE") != "stream"
+                or not valid_language(payload, kind)
+            ):
+                raise CloudError("invalid_response_payload")
+            return
+        from .agents.model import valid_payload
+
+        if not valid_payload(payload):
+            raise CloudError("invalid_chat_payload")
+        return
     if url == CHAT and model == "qwen-plus" and source == "demo":
         if os.getenv("RENT_PARSER") != "qwen":
             raise CloudError("parser_disabled")
@@ -118,9 +143,11 @@ def documents_enabled() -> bool:
     )
 
 
-def _secret():
+def _secret(*, platform_chat=False):
     key = os.getenv("DASHSCOPE_API_KEY")
     path = os.getenv("RENT_MODEL_SECRET")
+    if platform_chat:
+        path = os.getenv("RENT_CHAT_SECRET") or path
     if not key and path and os.getenv("RENT_SOURCE") == "enjoyrent":
         from dotenv import dotenv_values
 
@@ -136,7 +163,7 @@ def _secret():
 def _tokens(row: dict, usage: dict) -> None:
     prompt = usage.get("prompt_tokens", usage.get("input_tokens"))
     completion = usage.get("completion_tokens", usage.get("output_tokens", 0))
-    if row["model"] != "qwen-plus":
+    if row["model"] not in {"qwen-plus", "qwen-flash"}:
         prompt = usage.get("total_tokens", prompt)
         completion = 0
     if type(prompt) is int and prompt >= 0 and type(completion) is int and completion >= 0:
@@ -171,8 +198,10 @@ class SearchClient:
 
 
 async def _request(url: str, payload: dict, kind: str, *, _http=None) -> dict:
+    if kind == "platform_response":
+        raise CloudError("stream_required")
     _validate(url, payload, kind)
-    key = _secret()
+    key = _secret(platform_chat=True) if kind in {"platform_chat", "platform_verify"} else _secret()
     row = dict(
         model=payload["model"], kind=kind, input_tokens=0, output_tokens=0, status="pending", ms=0.0
     )
@@ -196,7 +225,9 @@ async def _request(url: str, payload: dict, kind: str, *, _http=None) -> dict:
         row["status"] = "ok" if row["input_tokens"] else "usage_missing"
         return body
     except (httpx.ConnectTimeout, httpx.ConnectError) as exc:
-        row["status"] = "connect_timeout" if isinstance(exc, httpx.ConnectTimeout) else "connect_error"
+        row["status"] = (
+            "connect_timeout" if isinstance(exc, httpx.ConnectTimeout) else "connect_error"
+        )
         raise CloudError("connect_error") from None
     except (httpx.TimeoutException, TimeoutError):
         row["status"] = "request_timeout"

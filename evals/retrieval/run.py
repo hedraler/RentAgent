@@ -33,7 +33,13 @@ def scores(grades, ranked):
         }
 
     def dcg(values):
-        return sum((2**v - 1) / math.log2(i + 2) for i, v in enumerate(values[:5]))
+        # Reproduce published pre-3.12 scores bit for bit. Python's builtin
+        # floating sum changed across runtimes. Keep the original left fold
+        # for both the ideal and the observed list, without rounding or epsilon.
+        total = 0.0
+        for i, v in enumerate(values[:5]):
+            total += (2**v - 1) / math.log2(i + 2)
+        return total
 
     ideal = dcg(sorted(grades.values(), reverse=True))
     values = [grades[uid] for uid in ranked]

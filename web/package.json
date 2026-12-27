@@ -6,6 +6,8 @@
   "scripts": {
     "dev": "vite --host 127.0.0.1",
     "build": "vue-tsc --noEmit && vite build",
+    "test:protocol": "node --experimental-transform-types --test test/transit.test.mjs test/live.test.mjs",
+    "test:live": "node --test test/live.browser.mjs",
     "test:ui": "playwright test"
   },
   "dependencies": {

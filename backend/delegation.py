@@ -75,6 +75,7 @@ def verify(request):
             if jti in _used or len(_used) >= 50000:
                 raise ValueError
             _used[jti] = time.monotonic()
+        request.state.delegate_until = time.monotonic() + max(0, claims["exp"] - time.time())
         return f"enjoyrent:{int(claims['sub'])}:", token, trace
     except (jwt.PyJWTError, ValueError, TypeError, KeyError, UnicodeError):
         raise HTTPException(401, "请从享租客登录后重新进入。") from None

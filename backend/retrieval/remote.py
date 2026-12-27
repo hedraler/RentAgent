@@ -10,6 +10,7 @@ import time
 from fastapi import HTTPException
 
 from ..cloud import CloudError
+from ..enjoy import EnjoyRent
 from .documents import INDEX_VERSION
 from .index import DIM, MODEL
 
@@ -20,6 +21,17 @@ class RemoteVectors:
         self._context = None
         self._until = 0.0
         self._refresh = asyncio.Lock()
+        self._verified_at = None
+        self._failed_at = None
+
+    def health(self):
+        """Last observation, distinct from a fresh authorization or a provider probe."""
+        return dict(lastVerifiedAt=self._verified_at, lastFailedAt=self._failed_at,
+                    lastGeneration=(self._context or {}).get("generation"),
+                    status=("unknown" if self._verified_at is None and self._failed_at is None else
+                            "unavailable" if self._failed_at is not None and
+                            (self._verified_at is None or self._failed_at >= self._verified_at)
+                            else "last_verified"))
 
     def current(self):
         return self._context if time.monotonic() < self._until else None
@@ -57,9 +69,12 @@ class RemoteVectors:
             except HTTPException as exc:
                 if exc.status_code in (401, 403):
                     raise
+                self._failed_at = time.time()
                 raise CloudError("index_unavailable") from None
-            except (OSError, TimeoutError):
+            except (OSError, TimeoutError, CloudError):
+                self._failed_at = time.time()
                 raise CloudError("index_unavailable") from None
+            self._verified_at = time.time()
             self._context = {
                 key: result[key]
                 for key in (
@@ -71,6 +86,7 @@ class RemoteVectors:
                     "regions",
                 )
             }
+            self._context["jointRead"] = result.get("jointRead") is True
             self._until = time.monotonic() + self.ttl
             return self._context
 
@@ -82,6 +98,13 @@ class RemoteVectors:
         return {str(i): dict(r) for i, r in enumerate(context["regions"])}
 
     async def recall(self, platform, context, embedding, hard, target, skip, keyword_ids):
+        result, generation, _ = await self._request(platform, context, embedding, hard, target, skip, keyword_ids)
+        return result, generation
+
+    async def joint(self, platform, context, embedding, hard, target, skip, query):
+        return await self._request(platform, context, embedding, hard, target, skip, (), query=query)
+
+    async def _request(self, platform, context, embedding, hard, target, skip, keyword_ids, *, query=None):
         if (
             not isinstance(embedding, (list, tuple))
             or len(embedding) != DIM
@@ -108,7 +131,11 @@ class RemoteVectors:
             exclude=sorted(map(int, skip)),
             keywordIds=ids,
         )
+        if query is not None:
+            body["keyword"] = {"text": query, "sort": hard["sort"]}
         for attempt in range(2):
+            if query is not None and context.get("jointRead") is not True:
+                raise CloudError("index_unavailable")
             try:
                 reply = await asyncio.wait_for(
                     platform.vector_candidates(dict(body, generation=context["generation"])), 2.5
@@ -120,7 +147,13 @@ class RemoteVectors:
                 ):
                     raise CloudError("index_unavailable")
                 if reply["generation"] == context["generation"]:
-                    return self.validate(reply, ids), context["generation"]
+                    keywords = None
+                    if query is not None:
+                        keywords = EnjoyRent.validated_candidates(reply.get("keywords"))
+                        ids = [row["unitId"] for row in keywords]
+                        if any(str(uid) in skip or (target and str(uid) != target) for uid in ids):
+                            raise CloudError("index_unavailable")
+                    return self.validate(reply, ids), context["generation"], keywords
             except HTTPException as exc:
                 if exc.status_code in (401, 403):
                     raise

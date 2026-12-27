@@ -32,6 +32,10 @@ LABELS = {
     "EXPIRED": "已过期",
     "NO_SHOW": "未到场",
 }
+TERMINAL_OPERATION_NOTES = {
+    "REJECTED": "最近一次看房申请操作未成功，没有取得该次申请的成功回执。",
+    "DISMISSED": "最近一次看房申请草稿已放弃，没有提交。",
+}
 
 
 def selection(unit, slot):
@@ -54,6 +58,7 @@ def receipt(row, draft):
             or type(row["id"]) is not int
             or row["id"] <= 0
             or not isinstance(row["status"], str)
+            or row["status"] not in LABELS
             or row.get("simulated")
             or (draft.get("id") and str(row["id"]) != draft["id"])
         ):
@@ -80,11 +85,45 @@ async def lookup(draft):
     return None if row is None else receipt(row, draft)
 
 
-async def status_note(snapshot):
-    if (snapshot.get("bookingOperation") or {}).get("status") in PENDING:
+def draft_evidence(expires_at):
+    """Read-only evidence for an unsubmitted card, never for a pending operation."""
+    try:
+        deadline = datetime.fromisoformat(expires_at)
+        if deadline.tzinfo is None:
+            raise ValueError
+    except (TypeError, ValueError, OverflowError):
+        return "UNCONFIRMED", "无法核实这张确认卡的有效期，请先核对申请状态，不要重复提交。"
+    if deadline <= datetime.now(SHANGHAI):
+        return (
+            "DRAFT_EXPIRED",
+            "最近一次看房申请草稿已过期，未提交。原确认卡不能再确认，需要重新选择看房时间并预览。",
+        )
+    return (
+        "DRAFT",
+        "本次仅有对话中的待确认草稿，没有提交或平台收件。在本对话确认卡核对，草稿不在我的订单中。",
+    )
+
+
+async def status_note(snapshot, *, check_draft_expiry=False):
+    current = snapshot.get("bookingOperation") or {}
+    if current.get("status") in PENDING:
+        draft = snapshot.get("draft")
+        if (
+            isinstance(draft, dict)
+            and draft.get("requestId")
+            and draft["requestId"] == current.get("requestId")
+        ):
+            if latest := await lookup(draft):
+                return f"已按原申请编号核实，{LABELS[latest['status']]}。", latest
         return "上次申请的结果还在核对中，请点确认卡里的「查询进度」。", None
     if snapshot.get("draft"):
+        if check_draft_expiry:
+            return draft_evidence(snapshot["draft"].get("expiresAt"))[1], None
         return "当前确认卡还没有提交。请在卡片里核对时间和房源后确认。", None
+    # A failed or dismissed operation has no receipt of its own. A receipt
+    # retained for a previous request must never stand in for this one.
+    if terminal := TERMINAL_OPERATION_NOTES.get(current.get("status")):
+        return terminal, None
     if snapshot.get("booking"):
         latest = await lookup(snapshot["booking"])
         if latest:
@@ -145,6 +184,37 @@ def record(store, db, view, op, status, note, booking=None, retryable=False):
             view["booking"] = booking
         store.save(db, view)
     return detail
+
+
+def reconcile_in_turn(db, view, owner, latest):
+    """Only close this actor's pending operation inside the existing single turn commit."""
+    op = view.get("bookingOperation") or {}
+    if op.get("status") not in PENDING:
+        return
+    draft = view.get("draft") or {}
+    if (
+        op.get("requestId") != latest["requestId"]
+        or op.get("operationId") != draft.get("draftId")
+        or draft.get("requestId") != latest["requestId"]
+        or draft.get("unitId") != latest["unitId"]
+        or draft.get("propertyId") != latest["propertyId"]
+    ):
+        raise HTTPException(409, STALE)
+    op.update(status="COMPLETED", booking=latest, message=LABELS[latest["status"]], retryable=False)
+    row = db.execute(
+        "UPDATE booking_ops SET status='COMPLETED',detail=?,checkpoint=NULL "
+        "WHERE owner=? AND sid=? AND id=? AND request_id=? AND status IN ('VERIFYING','SUBMITTING')",
+        (
+            json.dumps(op, ensure_ascii=False),
+            owner + PROFILE,
+            view["sessionId"],
+            draft["draftId"],
+            latest["requestId"],
+        ),
+    )
+    if row.rowcount != 1:
+        raise HTTPException(409, STALE)
+    view["draft"] = None
 
 
 def install_platform_booking(app, store, prefix):

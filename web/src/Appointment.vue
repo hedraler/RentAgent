@@ -1,5 +1,10 @@
+<script lang="ts">
+// Sibling cards share a conversation client. A lost confirmation and failed
+// lookup must also protect the other cards, without changing server state.
+const unknownByClient = new WeakMap<object, Set<string>>()
+</script>
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
 import { CalendarDays, CheckCircle2 } from 'lucide-vue-next'
 import {
   message,
@@ -39,13 +44,19 @@ const operation = computed(() =>
   props.view.bookingOperation?.operationId === preview?.operationId ? props.view.bookingOperation : null,
 )
 const waiting = computed(() => pendingOperation(operation.value?.status))
+const unknown = unknownByClient.get(props.api) ?? reactive(new Set<string>())
+unknownByClient.set(props.api, unknown)
+const uncertain = computed(() => !!preview && unknown.has(preview.operationId))
+const previewBlocked = computed(() =>
+  pendingOperation(props.view.bookingOperation?.status) ||
+  (!!props.view.draft && unknown.has(props.view.draft.operationId)),
+)
 const limits = ref<TimeWindow>()
 const slot = ref('')
 const result = ref<Booking>()
 const loading = ref(false)
 const saving = ref(false)
 const error = ref('')
-const uncertain = ref(false)
 const expired = ref(false)
 let deadline: ReturnType<typeof setTimeout> | undefined
 function checkExpiry() {
@@ -66,7 +77,7 @@ const originalVisit = computed(() => {
 })
 function reselect() {
   const original = originalVisit.value
-  if (original?.visit && !props.busy) emit('again', original, original.visit)
+  if (original?.visit && !props.busy && !previewBlocked.value) emit('again', original, original.visit)
 }
 let alive = true
 const displayed = computed(() => result.value ?? props.row.receipt)
@@ -133,6 +144,7 @@ async function write(kind: 'preview' | 'confirm' | 'dismiss' | 'query') {
   if (saving.value || props.busy) return
   const current = props.view
   const d = draft.value
+  if (kind === 'preview' && previewBlocked.value) return
   if (kind !== 'preview' && !d) return
   if (kind === 'confirm') {
     checkExpiry()
@@ -156,7 +168,7 @@ async function write(kind: 'preview' | 'confirm' | 'dismiss' | 'query') {
     } else if (d && kind === 'query') {
       const latest = await readOperation(current, d.operationId, undefined, props.api)
       if (alive) {
-        uncertain.value = false
+        unknown.delete(d.operationId)
         emit('update', latest.view, !!latest.operation?.booking)
         if (!latest.operation) error.value = '确认卡已更新，请核对最新申请。'
       }
@@ -166,7 +178,7 @@ async function write(kind: 'preview' | 'confirm' | 'dismiss' | 'query') {
         confirmationToken: d.confirmationToken,
       })
       if (alive) {
-        uncertain.value = false
+        unknown.delete(d.operationId)
         if (fresh.draft && fresh.draft.operationId !== d.operationId) {
           error.value = '确认卡已更新，请核对最新申请。'
           emit('update', await props.api<View>(path), false)
@@ -178,11 +190,11 @@ async function write(kind: 'preview' | 'confirm' | 'dismiss' | 'query') {
     error.value = message(e)
     if (d && kind === 'confirm') {
       // Never automatically replay a write after a lost response. Read through the operation UUID.
-      uncertain.value = true
+      unknown.add(d.operationId)
       try {
         const latest = await readOperation(current, d.operationId, undefined, props.api)
         if (alive) {
-          uncertain.value = false
+          unknown.delete(d.operationId)
           if (latest.operation?.booking || latest.operation?.status === 'REJECTED') error.value = ''
           emit('update', latest.view, !!latest.operation?.booking)
         }
@@ -269,8 +281,10 @@ onBeforeUnmount(() => {
           </label>
         </template>
         <div v-if="!limits.simulated || limits.slots?.length" class="ra-decisions">
-          <button class="ra-primary" :disabled="!slot || busy">预览申请</button>
-          <span>这一步不会提交</span>
+          <button class="ra-primary" :disabled="!slot || busy || previewBlocked">预览申请</button>
+          <span v-if="previewBlocked" role="status">上次申请的结果还在核对中，请先在原确认卡上查询进度。</span>
+          <span v-else-if="view.draft" role="status">继续预览会替换上一张确认卡，不会提交申请。</span>
+          <span v-else>这一步不会提交</span>
         </div>
       </form>
       <button v-else class="ra-link" :disabled="busy" @click="choose">
@@ -308,7 +322,7 @@ onBeforeUnmount(() => {
       <button
         v-if="
           originalVisit &&
-          !waiting &&
+          !previewBlocked &&
           !uncertain &&
           ((draft && expired) || (decision?.status === 'REJECTED' && !host.transport))
         "

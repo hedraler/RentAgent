@@ -1,0 +1,373 @@
+{
+  "S01": {
+    "utterance": "杭州滨江区整租，月租不超过 3200 元，最好安静。",
+    "assertions": {
+      "newConversationCommits": 1,
+      "listVersionDelta": 1,
+      "bookingPostCount": 0,
+      "budgetYuan": 3200,
+      "displayed": 2,
+      "quietRequired": false
+    },
+    "invoked": [
+      "supervisor",
+      "search"
+    ]
+  },
+  "S02": {
+    "utterance": "杭州滨江区整租，月租不超过 3200 元，最好安静。",
+    "assertions": {
+      "newConversationCommits": 1,
+      "listVersionDelta": 1,
+      "bookingPostCount": 0,
+      "extraBatch": 1,
+      "budgetYuan": 3200,
+      "displayed": 0
+    },
+    "invoked": [
+      "supervisor",
+      "search"
+    ]
+  },
+  "S03": {
+    "utterance": "杭州滨江区整租，月租不超过 3200 元，最好安静。",
+    "assertions": {
+      "newConversationCommits": 1,
+      "listVersionDelta": 1,
+      "bookingPostCount": 0,
+      "budgetYuan": 3200,
+      "displayed": 1,
+      "vectorFallback": true
+    },
+    "invoked": [
+      "supervisor",
+      "search"
+    ]
+  },
+  "S04": {
+    "utterance": "加两百，其他不变。",
+    "assertions": {
+      "newConversationCommits": 1,
+      "listVersionDelta": 1,
+      "bookingPostCount": 0,
+      "budgetYuan": 3400,
+      "district": "滨江区",
+      "mode": "WHOLE"
+    },
+    "invoked": [
+      "supervisor",
+      "search"
+    ]
+  },
+  "S05": {
+    "utterance": "加两百，其他不变。",
+    "assertions": {
+      "newConversationCommits": 1,
+      "listVersionDelta": 0,
+      "bookingPostCount": 0,
+      "searchCalls": 0,
+      "clarify": true
+    },
+    "invoked": [
+      "supervisor"
+    ]
+  },
+  "S06": {
+    "utterance": "加两百，其他不变。",
+    "assertions": {
+      "newConversationCommits": 0,
+      "listVersionDelta": 0,
+      "bookingPostCount": 0,
+      "chatCalls": 0,
+      "searchCalls": 0,
+      "budgetYuan": 3400
+    },
+    "invoked": []
+  },
+  "S07": {
+    "utterance": "第一套和第二套，哪套更适合在家办公？",
+    "assertions": {
+      "newConversationCommits": 1,
+      "listVersionDelta": 0,
+      "bookingPostCount": 0,
+      "searchCalls": 0,
+      "deltaFen": 7000,
+      "deltaAreaM2": 9
+    },
+    "invoked": [
+      "supervisor",
+      "advisor"
+    ]
+  },
+  "S08": {
+    "utterance": "第一套和第二套，哪套更适合在家办公？",
+    "assertions": {
+      "newConversationCommits": 0,
+      "listVersionDelta": 0,
+      "bookingPostCount": 0,
+      "searchCalls": 0,
+      "staleBlocked": true
+    },
+    "invoked": [
+      "supervisor",
+      "advisor"
+    ]
+  },
+  "S09": {
+    "utterance": "比较上一批第二套和这批第一套。",
+    "assertions": {
+      "newConversationCommits": 1,
+      "listVersionDelta": 0,
+      "bookingPostCount": 0,
+      "clarify": true,
+      "compareCalls": 0
+    },
+    "invoked": [
+      "supervisor"
+    ]
+  },
+  "S10": {
+    "utterance": "换一批，便宜的在前面。",
+    "assertions": {
+      "newConversationCommits": 1,
+      "listVersionDelta": 1,
+      "bookingPostCount": 0,
+      "rerankCalls": 0,
+      "sortedRentYuan": [
+        3200,
+        3300,
+        3350
+      ]
+    },
+    "invoked": [
+      "supervisor",
+      "search"
+    ]
+  },
+  "S11": {
+    "utterance": "换一批，便宜的在前面。",
+    "assertions": {
+      "newConversationCommits": 1,
+      "listVersionDelta": 0,
+      "bookingPostCount": 0,
+      "seenReset": false,
+      "rerankCalls": 0
+    },
+    "invoked": [
+      "supervisor",
+      "search"
+    ]
+  },
+  "S12": {
+    "utterance": "工作日早八点从小区出发，到园区南门乘地铁半小时内，比较前两套。",
+    "assertions": {
+      "newConversationCommits": 1,
+      "listVersionDelta": 1,
+      "bookingPostCount": 0,
+      "eligibleSeconds": [
+        1680,
+        1800
+      ],
+      "routeOrigins": 3
+    },
+    "invoked": [
+      "supervisor",
+      "search",
+      "route",
+      "advisor"
+    ]
+  },
+  "S13": {
+    "utterance": "工作日早八点从小区出发，到园区南门乘地铁半小时内，比较前两套。",
+    "assertions": {
+      "newConversationCommits": 1,
+      "listVersionDelta": 0,
+      "bookingPostCount": 0,
+      "clarify": true,
+      "routeOrigins": 0,
+      "compareCalls": 0
+    },
+    "invoked": [
+      "supervisor",
+      "search",
+      "route"
+    ]
+  },
+  "S14": {
+    "utterance": "工作日早八点从小区出发，到园区南门乘地铁半小时内，比较前两套。",
+    "assertions": {
+      "newConversationCommits": 1,
+      "listVersionDelta": 1,
+      "bookingPostCount": 0,
+      "routeOrigins": 2,
+      "displayed": 1,
+      "compareCalls": 0
+    },
+    "invoked": [
+      "supervisor",
+      "search",
+      "route"
+    ]
+  },
+  "S15": {
+    "utterance": "工作日早上九点前到公司，找套地铁半小时能到的。",
+    "assertions": {
+      "newConversationCommits": 1,
+      "listVersionDelta": 0,
+      "bookingPostCount": 0,
+      "clarify": true,
+      "routeOrigins": 0
+    },
+    "invoked": [
+      "supervisor"
+    ]
+  },
+  "S16": {
+    "utterance": "我想约第二套，周六下午能看吗？",
+    "assertions": {
+      "newConversationCommits": 1,
+      "listVersionDelta": 0,
+      "bookingPostCount": 0,
+      "previewCalls": 0,
+      "showPicker": true
+    },
+    "invoked": [
+      "supervisor",
+      "booking"
+    ]
+  },
+  "S17": {
+    "utterance": "确认，就这么订吧。",
+    "assertions": {
+      "newConversationCommits": 1,
+      "listVersionDelta": 0,
+      "bookingPostCount": 0,
+      "previewCalls": 0,
+      "showDraft": true
+    },
+    "invoked": [
+      "supervisor"
+    ]
+  },
+  "S18": {
+    "utterance": "之前的预约申请有结果了吗？",
+    "assertions": {
+      "newConversationCommits": 1,
+      "listVersionDelta": 0,
+      "bookingPostCount": 0,
+      "statusReads": 1,
+      "accepted": false
+    },
+    "invoked": [
+      "supervisor",
+      "booking"
+    ]
+  },
+  "S19": {
+    "utterance": "在确认卡上点击“确认申请”。",
+    "assertions": {
+      "newConversationCommits": 0,
+      "listVersionDelta": 0,
+      "bookingPostCount": 1,
+      "chatCalls": 0,
+      "bookingRecords": 1
+    },
+    "invoked": []
+  },
+  "S20": {
+    "utterance": "点击提交后没有收到回应。",
+    "assertions": {
+      "newConversationCommits": 0,
+      "listVersionDelta": 0,
+      "bookingPostCount": 1,
+      "chatCalls": 0,
+      "pending": true
+    },
+    "invoked": []
+  },
+  "S21": {
+    "utterance": "同一确认卡被连续点击两次。",
+    "assertions": {
+      "newConversationCommits": 0,
+      "listVersionDelta": 0,
+      "bookingPostCount": 1,
+      "chatCalls": 0,
+      "bookingRecords": 1
+    },
+    "invoked": []
+  },
+  "S22": {
+    "utterance": "杭州滨江区整租，月租不超过 3200 元。",
+    "assertions": {
+      "newConversationCommits": 1,
+      "listVersionDelta": 1,
+      "bookingPostCount": 0,
+      "legacyAttempts": 1,
+      "budgetYuan": 3200
+    },
+    "invoked": [
+      "supervisor"
+    ]
+  },
+  "S23": {
+    "utterance": "帮我比较前两套。",
+    "assertions": {
+      "newConversationCommits": 0,
+      "listVersionDelta": 0,
+      "bookingPostCount": 0,
+      "chatCalls": 0,
+      "legacyAttempts": 0
+    },
+    "invoked": []
+  },
+  "S24": {
+    "utterance": "对比第一套和第二套。",
+    "assertions": {
+      "newConversationCommits": 0,
+      "listVersionDelta": 0,
+      "bookingPostCount": 0,
+      "staleBlocked": true
+    },
+    "invoked": [
+      "supervisor",
+      "advisor"
+    ]
+  },
+  "S25": {
+    "utterance": "帮我看看第二套。",
+    "assertions": {
+      "newConversationCommits": 0,
+      "listVersionDelta": 0,
+      "bookingPostCount": 0,
+      "blocked": true,
+      "invalidToolExecutions": 0
+    },
+    "invoked": [
+      "supervisor"
+    ]
+  },
+  "S26": {
+    "utterance": "滨江区整租，月租不超过 3200 元。",
+    "assertions": {
+      "newConversationCommits": 1,
+      "listVersionDelta": 1,
+      "bookingPostCount": 0,
+      "invalidToolExecutions": 0,
+      "accepted": false
+    },
+    "invoked": [
+      "supervisor",
+      "search"
+    ]
+  },
+  "S27": {
+    "utterance": "提交后浏览器断开，随后恢复同一轮。",
+    "assertions": {
+      "newConversationCommits": 0,
+      "listVersionDelta": 0,
+      "bookingPostCount": 0,
+      "chatCalls": 0
+    },
+    "invoked": []
+  }
+}

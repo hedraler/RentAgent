@@ -1,3 +1,2 @@
 -r requirements.txt
 pymilvus==3.0.4
-grpcio==1.81.1

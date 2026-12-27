@@ -475,6 +475,60 @@
 .ra-app .ra-after {
   margin-top: 22px;
 }
+.ra-preview {
+  margin-top: 14px;
+  color: var(--ra-secondary);
+  font-size: 14px;
+  line-height: 1.55;
+}
+.ra-app .ra-preview-caption {
+  margin-bottom: 8px;
+}
+.ra-preview-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ra-app .ra-preview-list article {
+  min-width: 0;
+  flex: 1 1 158px;
+  background: var(--ra-card);
+  border: 1px solid var(--ra-line);
+  border-radius: 14px;
+  padding: 12px 16px;
+  color: var(--ra-secondary);
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+.ra-preview-rent {
+  white-space: nowrap;
+}
+.ra-preview-list strong {
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--ra-text);
+}
+.ra-app .ra-send.ra-stop {
+  gap: 8px;
+  min-height: 44px;
+}
+@media (max-width: 580px) {
+  .ra-app .ra-preview-list article {
+    display: grid;
+    width: 100%;
+    flex-basis: 100%;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 8px;
+    align-items: center;
+    padding: 8px 12px;
+  }
+  .ra-preview-rent {
+    grid-area: 1 / 2 / 3 / 3;
+  }
+  .ra-preview-list strong {
+    font-size: 18px;
+  }
+}
 .ra-app .ra-working {
   display: flex;
   align-items: center;
@@ -659,6 +713,7 @@
   background: var(--ra-hover);
 }
 .ra-app .ra-error,
+.ra-app .ra-status,
 .ra-app .ra-picked {
   padding: 9px 12px;
   margin-bottom: 10px;
@@ -672,13 +727,20 @@
   color: var(--theme-danger, #993d35);
   background: var(--theme-danger-soft, #fff3ee);
 }
-.ra-app .ra-error button {
+.ra-app .ra-error button,
+.ra-app .ra-status button {
   text-decoration: underline;
   text-underline-offset: 3px;
+  min-height: 32px;
 }
+.ra-app .ra-status,
 .ra-app .ra-picked {
   color: var(--ra-action);
   background: var(--ra-faint);
+}
+.ra-app .ra-status {
+  gap: 4px 12px;
+  padding-block: 6px;
 }
 .ra-app .ra-inline-error {
   color: var(--theme-danger, #993d35);
@@ -1121,6 +1183,12 @@
   .ra-app .ra-top {
     top: 6px;
   }
+  .ra-app .ra-pending-time {
+    padding-bottom: 9px;
+  }
+  .ra-app .ra-pending-question {
+    margin-bottom: 14px;
+  }
   .ra-home .ra-dock {
     padding-top: 70px;
     padding-bottom: 24px;
@@ -1147,6 +1215,15 @@
   }
 }
 @media (max-height: 465px) and (min-width: 560px) {
+  .ra-app .ra-pending-time {
+    display: none;
+  }
+  .ra-app .ra-preview-list article {
+    padding-block: 6px;
+  }
+  .ra-app .ra-preview {
+    margin-top: 8px;
+  }
   .ra-home .ra-dock {
     padding-block: 50px 14px;
   }

@@ -153,8 +153,8 @@ onBeforeUnmount(() => {
           <option value="乙">租客乙</option>
         </select>
       </label>
-      <button class="ra-side-row" @click="emit('tools', 'preferences')"><Heart :size="18" />长期偏好</button>
-      <button class="ra-side-row" @click="host.orders ? host.orders() : emit('tools', 'calendar')">
+      <button v-if="!host.laboratory" class="ra-side-row" @click="emit('tools', 'preferences')"><Heart :size="18" />长期偏好</button>
+      <button v-if="!host.laboratory" class="ra-side-row" @click="host.orders ? host.orders() : emit('tools', 'calendar')">
         <CalendarDays :size="18" />{{ host.orders ? '我的订单' : '看房日历' }}
       </button>
       <button v-if="!host.transport" class="ra-side-row" @click="emit('tools', 'trace')">

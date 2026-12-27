@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import unicodedata
 from typing import Literal
 
 from langchain_core.prompts import ChatPromptTemplate
@@ -63,7 +64,7 @@ PRIVATE_BATH = (
     r"|(?:不能|不想|拒绝).{0,6}(?:共用|合用)(?:卫生间|卫浴|洗手间)"
 )
 HARD = r"必须|一定|硬性?(?:要求|条件|指标)|务必|非得|前提|只能|必需|底线|不能让步|只要|得有|得能"
-SOFT = r"优先|先看|更好|更合心意|加点?分|最好|优选|偏好|非必须|不是必须|有就好|可选|尽量|希望|可以商量|不强求|不用当硬"
+SOFT = r"优先|先看|更好|更合心意|加点?分|最好|优选|偏好|喜欢|偏爱|非必须|不是必须|有就好|可选|尽量|希望|可以商量|不强求|不用当硬"
 DROP_PRIORITY = r"不(?:再|用再|用)?(?:加分|优先|考虑)|取消优先"
 REVISION = r"改成|改为|换成|换为|变成|调整为"
 
@@ -88,7 +89,9 @@ def attribute_clause(text: str, attr: str) -> str:
     return ""
 
 
-def local_changes(text: str, previous: dict | None = None) -> dict:
+def local_changes(
+    text: str, previous: dict | None = None, *, catalog_elevator: bool = False
+) -> dict:
     t = expand_removals(normalize_numbers(text))
     # A new qualifier immediately introducing a different requirement starts
     # its own clause even when a transcript omits punctuation.
@@ -105,7 +108,7 @@ def local_changes(text: str, previous: dict | None = None) -> dict:
     if previous.get("station"):
         location_text = location_text.replace(previous["station"], "")
     change.update(housing_changes(location_text))
-    change.update(property_changes(location_text, previous))
+    change.update(property_changes(location_text, previous, catalog_elevator=catalog_elevator))
 
     def soft(clause: str) -> bool:
         # A transition describes both the old and the new strength in one phrase.
@@ -223,22 +226,161 @@ commuteMode 只允许地铁、公交、步行、骑行、驾车。condition 是�
 PROMPT = ChatPromptTemplate.from_messages([("system", SYSTEM), ("human", "{text}")])
 
 
+# A label alone is not an identifier. Keep the label and the rest of the
+# question, and remove only the supplied value. Apply this before appending
+# a user message as well as before a model projection.
+_HAN_DIGITS = "零〇○幺一二两三四五六七八九十百千万壹贰叁肆伍陆柒捌玖拾佰仟"
+_DASHES = r"\-－–—‐‑−"
+_ID_SUFFIX = rf"(?:编号|编码|标识(?:符)?|账号|账户|号码?|卡号|[{_DASHES}_ ]?[IＩ][DＤ])"
+_VALUE_LABEL = (
+    # A date following 预约 or a price following 支付 is not an identifier.
+    r"(?:预约(?:申请)?|申请|操作|交易|支付(?:宝)?|付款|收款|退款|商户|工单|合同|"
+    r"员工|职工|会员|社保|公积金|开户)(?:交易|付款|支付)?(?:流水)?"
+    rf"(?:单|凭证|记录)?{_ID_SUFFIX}"
+    r"|(?:订单|流水|身份证|银行卡|信用卡|借记卡|证件|居住证|驾驶证|驾照|通行证|护照|"
+    rf"学生证|微信|手机|电话|联系(?:方式|电话)|座机|QQ){_ID_SUFFIX}?"
+    r"|工号|学号|账号|账户|单号|卡号"
+)
+# NFKC is used additionally by the model boundary. The stored message keeps
+# original punctuation, including full-width forms outside a redacted span.
+_ALNUM = r"A-Za-zＡ-Ｚａ-ｚ\d"
+_CODE = rf"[_＿]?[{_ALNUM}][{_ALNUM}_＿.．/／+＋@＠{_DASHES}]*"
+_VALUE = re.compile(
+    rf"(?i)(?P<label>(?>{_VALUE_LABEL}))[\s:：=＝#＃为是叫]*"
+    rf"(?:[+＋(（]?{_CODE}(?:[)） \t{_DASHES}]+{_CODE})*"
+    rf"|[{_HAN_DIGITS}]{{2,}}(?:[ \t{_DASHES}]+[\d{_HAN_DIGITS}]+)*)"
+)
+# A one-digit layout such as 3室 is not a room address. Protect explicit
+# room/door labels, building sequences and street numbers first. No parsing
+# of a question's length, trailing punctuation or requested action is needed.
+_ADDR_NUM = rf"[\d{_HAN_DIGITS}]"
+_LETTER = r"[A-Za-zＡ-Ｚａ-ｚ甲乙丙丁戊己庚辛壬癸]"
+_ADDR_PART = (
+    rf"(?:(?:{_LETTER}{{1,4}}[ {_DASHES}]?)?{_ADDR_NUM}+"
+    rf"(?:[{_DASHES}]{_ADDR_NUM}+)*{_LETTER}?|{_LETTER})"
+)
+_ADDR_SUFFIX = r"(?:号楼|号院|号房|号(?!线|地铁|站)|[#＃]楼?|单元|幢|栋|楼|座|层|弄|室|房|组)"
+_ADDRESS = re.compile(
+    rf"(?:(?:房间号|房号|门牌(?:号码?)?|楼栋号|单元号|楼号|室号)[\s:：=＝#＃是为第]*"
+    rf"(?:{_CODE}(?: +{_CODE})*|{_ADDR_PART})\s*{_ADDR_SUFFIX}?"
+    rf"|(?:我住|家住|住在)\s*{_ADDR_PART}\s*{_ADDR_SUFFIX}"
+    rf"|[一-龥]{{0,16}}(?:街道|大道|路|街|道|巷|弄|里|小区|村|大厦|公寓|花园)"
+    rf"\s*{_ADDR_PART}\s*(?!室\s*{_ADDR_NUM}厅){_ADDR_SUFFIX}"
+    rf"|{_ADDR_PART}\s*(?:号楼|号院|[#＃]楼|单元|幢|栋|座)"
+    rf"|(?<![月\d])\d+\s*号(?!线|地铁|站)"
+    rf"|(?:\d{{2,}}|{_ADDR_NUM}{{3,}}|[零〇一二三四五六七八九十]{_ADDR_NUM}"
+    rf"|{_LETTER}[{_DASHES}]?{_ADDR_NUM}+)\s*(?:室|号房|房(?!租|价|源)))"
+    rf"(?:[\s{_DASHES}]*{_ADDR_PART}\s*{_ADDR_SUFFIX}){{0,5}}"
+    rf"(?:(?<=[楼院幢栋座元层弄号])[\s{_DASHES}]*(?:单元)?{_ADDR_PART}(?:室|房)?)?"
+)
+
+
 def redacted(text: str) -> str:
-    # A single digit in a listing request can be a bedroom count without a hall count.
-    # Keep address suffixes intact for the address scrubber below.
-    text = re.sub(
-        r"(?<![\d号楼幢栋元路街巷弄])([1-9])室(?=[零一二两三四0-4]厅|[，,。?!？、]|$|朝|带|户型|整租|的|以上|以下)",
-        lambda m: "一二三四五六七八九"[int(m[1]) - 1] + "室",
-        text,
-    )
     text = re.sub(r"(?i)(?:bearer\s+|sk-|token[=: ]+)[\w._-]{6,}", "【凭据】", text)
+    text = _VALUE.sub(r"\g<label>【隐私】", text)
     text = re.sub(r"(?<!\d)(?:\+?86[- ]?)?1[3-9](?:[ -]?\d){9}(?!\d)", "【电话】", text)
-    text = re.sub(
-        r"(?:[\u4e00-\u9fff]{1,8}(?:路|街|巷|弄|小区|大道))?\s*\d+(?:号楼?|幢|栋|单元|室)(?:[\w-]{0,20}(?:室|栋|幢|单元))?",
-        "【地址】",
-        text,
-    )
+    text = re.sub(r"(?<!\d)(?:\(?0\d{2,3}\)?[ -]?)\d{3,4}[ -]?\d{4}(?!\d)", "【电话】", text)
+    text = _ADDRESS.sub("【地址】", text)
+    # Preserve the parser's established layout notation only after addresses
+    # have been removed. A count can occur anywhere in a clause.
+    text = re.sub(r"(?<!\d)([1-9])室", lambda m: "一二三四五六七八九"[int(m[1]) - 1] + "室", text)
     return re.sub(r"[\w.+-]+@[\w.-]+\.\w+", "【邮箱】", text)
+
+
+def _private_spans(t: str) -> str:
+    """Tenant context only. Public listing text has a different provenance."""
+    # A comma, slash or space can separate either longitude/latitude order.
+    # Mask the pair even at low precision. A lone rent or area is unaffected.
+    t = re.sub(
+        r"(?i)(?:经纬度|经度|纬度|gps|坐标|lat(?:itude)?|lon(?:gitude)?|lng)"
+        r"[\s:：=为是(（]*[+-]?\d{1,3}(?:\.\d+)?(?:\s*[,，/;； ]\s*[+-]?\d{1,3}(?:\.\d+)?)?",
+        "【坐标】",
+        t,
+    )
+    t = re.sub(
+        r"(?<![\d.])[+-]?(?:\d{1,3}\.\d+\s*[,，/;； ]\s*[+-]?\d{1,3}(?:\.\d+)?"
+        r"|\d{1,3}\s*[,，/;； ]\s*[+-]?\d{1,3}\.\d+)(?![\d.])",
+        "【坐标】",
+        t,
+    )
+    # A tagged private location is sensitive even without a street or house
+    # number. End at the clause boundary so the next rental constraint survives.
+    t = re.sub(
+        r"(?:我家(?:地址|位于|在|住址|\s*[:：=])|住址|家住|现在住在|目前住在|我住在|"
+        r"(?:我|本人)(?:现在|目前)?住(?=[^,，。;；!！?？\n]{1,48}"
+        r"(?:小区|公寓|花园|社区|村|庄|苑|府|公馆|大厦|酒店|宿舍|新城|家园|路|巷|街))|"
+        r"(?:工作|办公|上班|居住|就读|收货|收件)(?:地点|的地方)\s*(?:是|为|在|位于|[:：=])|"
+        r"(?:我(?:的)?|详细|具体)?地址\s*[:：=是为]|"
+        r"(?:寄件|住宅|私人|家庭|收件|收货|居住|通讯|邮寄|单位|公司|办公|工作|学校|宿舍)地址|"
+        r"(?:住处|住所|居住地|现居地|现住地|宿舍|我住的地方)\s*(?:地址|是|为|在|位于|[:：=])|"
+        r"(?:我|本人)(?:现在|目前)?(?:居住在|租住在|现居|住的是))"
+        r"[^,，。;；!！?？\n]+",
+        "【地址】",
+        t,
+    )
+    # A name can follow its field without a separator. For a non-numeric
+    # contact or account, require assignment to avoid consuming a question.
+    t = re.sub(
+        r"(?:我叫|本人叫|我的名字|姓名|联系人|收件人|持卡人|开户人|"
+        r"(?:微信(?:名|号|账号)?|联系方式|账号|账户|房间号|房号|门牌(?:号码?)?)\s*(?:是|为|叫)|"
+        r"(?:身份证(?:号|号码)?|手机(?:号码?)?|电话(?:号码?)?|联系电话|联系方式|微信(?:名|号|账号)?|"
+        r"银行卡号?|账号|账户|门牌(?:号码?)?|房间号|房号|"
+        r"(?:订单|预约|申请|操作|支付|付款|交易)(?:单|流水)?(?:号|号码|编号|标识))"
+        r"\s*[:：=])\s*[^,，。;；!！?？\n【]+",
+        "【隐私】",
+        t,
+    )
+    # A credential value can contain spaces. Do not stop halfway through it.
+    t = re.sub(
+        r"(?i)(?:https?://|www\.)[^,，。；！？\s]+|"
+        r"(?:[a-z_-]*?(?:token|secret|password|api[_ -]?key|authorization)|密码|密钥|口令|验证码)"
+        r"\s*[=:：＝是为 ]*\s*[^,，。;；!！?？\n]+",
+        "【隐私】",
+        t,
+    )
+    t = re.sub(
+        r"(?:(?:工作单位|就职单位|任职单位|公司名称|单位名称|就读学校|所在学校|学校名称|"
+        r"公司|单位|学校|雇主)\s*(?:叫作?|名为|是|为|位于|在|[:：=])|"
+        r"(?:我|本人|孩子)(?:现在|目前)?(?:任职于|就职于|供职于|就读于))"
+        r"[^,，。;；!！?？\n]+",
+        "【隐私】",
+        t,
+    )
+    # Keep frequency and ordinary expressions such as 在家办公 or 去公司一次.
+    # An unqualified public destination (e.g. a university stop) stays usable.
+    t = re.sub(
+        r"((?:我|本人|孩子)(?:现在|目前|平时)?在)"
+        r"(?:[^,，。;；!！?？\n]{1,48}?(?:公司|集团|研究院|研究所|医院|大学|学院|学校|中学|小学|幼儿园|厂|工作室|门店|商场|中心|大厦|园区|实验室|酒店)"
+        r"(?=工作|上班|实习|任职|上学|就读|读书|学习)|"
+        r"(?!(?:家|家中|家里|家里远程|家中远程|家远程|网上|线上)(?:上班|实习|任职|上学|就读))"
+        r"[一-龥a-zA-Z0-9·]{2,32}?(?=上班|实习|任职|上学|就读))",
+        r"\1【隐私】",
+        t,
+    )
+    # Numbers, contact IDs and tagged payment references were removed by redacted().
+    t = re.sub(
+        r"(?i)(?:(?:经度|纬度|gps|坐标)\s*[:：=]?\s*)?[+-]?\d{1,3}\.\d{3,}(?:\s*[,， /]\s*[+-]?\d{1,3}\.\d+)?",
+        "【坐标】",
+        t,
+    )
+    t = re.sub(r"(?i)[a-z0-9_./+=-]{18,}|(?<!\d)\d{7,}(?!\d)", "【隐私】", t)
+    return re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]", " ", t)
+
+
+def tenant_redacted(text: str) -> str:
+    """Mask tenant text before storing, indexing or reusing a conversation.
+
+    Keep the original punctuation and units in history. A second check on
+    compatibility forms prevents full-width credential labels evading the
+    same rules the model receives. Never truncate before redacting.
+    """
+    source = _private_spans(redacted(text))
+    folded = unicodedata.normalize("NFKC", source)
+    if source != folded:
+        protected = _private_spans(redacted(folded))
+        if protected != folded:
+            return protected
+    return source
 
 
 # Evidence for a topic allows the semantic parser to interpret novel wording.

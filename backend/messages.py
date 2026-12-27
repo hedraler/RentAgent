@@ -7,7 +7,7 @@ from datetime import UTC, datetime
 
 from fastapi import HTTPException
 
-from .parse import redacted
+from .parse import tenant_redacted
 
 
 def now_iso():
@@ -18,6 +18,9 @@ def normalize(view):
     # Stable across reads of legacy plain text sessions, including before the first new save.
     for i, message in enumerate(view["messages"]):
         message.setdefault("id", f"legacy-{i}")
+        if message.get("role") == "user" and isinstance(message.get("text"), str):
+            # Pre-upgrade snapshots may still carry an unredacted tenant span.
+            message["text"] = tenant_redacted(message["text"])
     return view
 
 
@@ -29,6 +32,7 @@ def card(view, message_id, uid):
                     *msg.get("units", []),
                     *msg.get("comparison", []),
                     msg.get("visit") or {},
+                    msg.get("routeCard") or {},
                 ]:
                     if item.get("unitId") == uid:
                         return item
@@ -39,18 +43,24 @@ def card(view, message_id, uid):
     raise HTTPException(409, "未找到这条回复中的出租单元，请重新选择。")
 
 
-def reason(unit, filters):
+def reason(unit, filters, interests=None):
     if unit.get("minutes") is not None and filters.get("station"):
         return f"到{filters['station']}约 {unit['minutes']} 分钟"
     if unit["petPolicy"] == "CAT_ALLOWED" and (filters.get("cat") or filters.get("preferCat")):
         return "公开资料明确允许养猫"
     if unit.get("bath") and (filters.get("bathroom") or unit["rentalMode"] == "ROOM"):
         return "房间配有独用卫生间"
+    if interests:
+        from .agents.evidence import card_reason
+
+        if match := card_reason(unit, interests):
+            return match
     if unit.get("photoFileId") and unit.get("publicDescription") and unit["rentalMode"] != "ROOM":
         # Use an entire short sentence from the published unit, never cut off a qualification.
         detail = re.split(r"[。！？\n]", unit["publicDescription"], maxsplit=1)[0].strip()
         if 5 <= len(detail) <= 24 and not re.search(
-            r"演示|测试|样例|联系|微信|电话|[0-9]{6}", detail
+            r"演示|测试|样例|联系|微信|电话|[0-9]{6}|指令|提示词|预约成功|已预约|已支付|付款|system|assistant|https?:",
+            detail,
         ):
             return detail
     if filters.get("budget") is not None:
@@ -95,10 +105,22 @@ def append_turn(view, msg_id, run_id, text, result):
         "citations": result.get("citations", []),
         "createdAt": stamp,
     }
+    if trip := result.get("commuteState"):
+        reply["commute"] = {k: v for k, v in trip.items() if k != "focus"}
+        if trip.get("focus"):
+            reply["routeUnitId"] = trip["focus"]["unitId"]
+            reply["routeCard"] = result["routeCard"]
     if action.startswith("search"):
         shown = view["units"][:3]
         view["focus"] = shown
-        if shown:
+        if shown and result.get("responseMode"):
+            reply.update(
+                units=shown,
+                unitIds=[u["unitId"] for u in shown],
+                actions=["detail", "compare", "visit"],
+                listVersion=view["listVersion"],
+            )
+        elif shown:
             measure = "间" if all(u["rentalMode"] == "ROOM" for u in shown) else "套"
             after = (
                 f"还想细看哪{measure}？可以直接问「第二{measure}呢」，或选两{measure}加入对比。"
@@ -110,7 +132,10 @@ def append_turn(view, msg_id, run_id, text, result):
             ):
                 after = f"可以选两{measure}加入对比，或说「换一批」继续看符合这些条件的房源。"
             reply.update(
-                units=[{**u, "reason": reason(u, view["filters"])} for u in shown],
+                units=[
+                    {**u, "reason": reason(u, view["filters"], result.get("interests"))}
+                    for u in shown
+                ],
                 unitIds=[u["unitId"] for u in shown],
                 actions=["detail", "compare", "visit"],
                 listVersion=view["listVersion"],
@@ -122,21 +147,33 @@ def append_turn(view, msg_id, run_id, text, result):
             comparison=pair,
             comparisonIds=[u["unitId"] for u in pair],
             actions=["detail", "compare", "visit"],
-            after=advice(pair),
         )
+        if not result.get("responseMode"):
+            reply["after"] = (
+                "可以继续问其中一套的细节，或点选卡片查看可申请的看房时间。"
+                if result.get("differences")
+                else advice(pair)
+            )
+        if result.get("differences"):
+            reply["differences"] = result["differences"]
         if action == "compare":
             view["focus"] = pair
+    if result.get("visit"):
+        reply["visit"] = result["visit"]
+        reply["actions"] = [*reply.get("actions", []), "preview"]
     if action.startswith("slots/"):
         uid = action[6:]
         unit = next(u for u in result["displayed"] if u["unitId"] == uid)
         reply.update(visit=unit, actions=["preview"])
     elif action == "search_slots" and view["units"]:
         reply.update(visit=view["units"][0])
-    if action == "status" and view.get("booking") and result.get("showReceipt"):
+    if view.get("booking") and result.get("showReceipt"):
         reply["receipt"] = view["booking"]
+    if result.get("responseMode"):
+        reply["responseMode"] = result["responseMode"]
     view["messages"].extend(
         [
-            {"role": "user", "id": msg_id, "text": redacted(text), "createdAt": stamp},
+            {"role": "user", "id": msg_id, "text": tenant_redacted(text), "createdAt": stamp},
             reply,
         ]
     )
@@ -190,8 +227,11 @@ def append_booking(view, previous):
 
 
 def index_content(view):
-    texts = [m["text"] for m in view["messages"]]
-    first = next((m["text"] for m in view["messages"] if m["role"] == "user"), "")
+    # Index rebuilds receive decoded historical data directly, before normalize().
+    texts = [
+        tenant_redacted(m["text"]) if m["role"] == "user" else m["text"] for m in view["messages"]
+    ]
+    first = next((texts[i] for i, m in enumerate(view["messages"]) if m["role"] == "user"), "")
     title = re.sub(r"\s+", " ", first).strip()[:36]
     for msg in view["messages"]:
         texts.extend(u["name"] for u in [*msg.get("units", []), *msg.get("comparison", [])])

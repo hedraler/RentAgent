@@ -75,6 +75,9 @@ class RunTrace:
     retrieval: dict = field(default_factory=dict)
     transport: str = "inprocess"
     replans: int = 0
+    agents: list[dict] = field(default_factory=list)
+    stages: dict[str, float] = field(default_factory=dict)
+    callbacks: list[dict] = field(default_factory=list)
     cache_scope: str = field(default="", repr=False)
     # Only the equality check and public unit IDs leave this transient object.
     route_plan: tuple[str, str, str] | None = field(default=None, repr=False)
@@ -94,6 +97,7 @@ class RunTrace:
             "explain",
             "rules",
             "guidance",
+            "directions",
             "memory",
             "status",
             "slots",
@@ -135,6 +139,8 @@ class RunTrace:
                     "reranker",
                     "indexVersion",
                     "candidateCache",
+                    "queryCache",
+                    "scoreCache",
                 )
                 if isinstance(trace.get(k), str)
                 and re.fullmatch(r"[\w./-]{1,64}", trace[k], re.ASCII)
@@ -150,12 +156,34 @@ class RunTrace:
         self.retrieval["timingsMs"] = {
             k: float(v)
             for k, v in trace.get("timingsMs", {}).items()
-            if k in {"total", "rerank", "fusion", "hybrid", "vector", "keyword", "queryEmbedding", "milvus", "pgvector", "pgvectorShadow", "beforeRerankCheck"}
+            if k in {"total", "rerank", "fusion", "hybrid", "vector", "keyword", "queryEmbedding", "queryWait", "scoreWait", "vectorQueue", "joint", "milvus", "pgvector", "pgvectorShadow", "beforeRerankCheck"}
         }
         for code in trace.get("degraded", []):
             self.issue(code)
-        if (stage := trace.get("timeoutStage")) in ("vector_search", "rerank"):
+        if (stage := trace.get("timeoutStage")) in ("vector_search", "vector", "embedding", "rerank"):
             self.issue(stage + "_timeout")
+
+    def failure_reason(self, status):
+        """No user phrases, model arguments or callback bodies enter the failed event."""
+        if status == 403:
+            allowed = {
+                "duplicate_argument",
+                "invalid_call_count",
+                "invalid_call_scope",
+                "invalid_choice_count",
+                "unexpected_argument",
+                "invalid_argument",
+                "malformed_arguments",
+                "invalid_call_envelope",
+                "incomplete_plan",
+                "incomplete_comparison",
+            }
+            return next(
+                (code for code in reversed(self.degraded) if code in allowed), "request_rejected"
+            )
+        return {401: "login_expired", 409: "request_conflict", 429: "rate_limit"}.get(
+            status, "request_rejected"
+        )
 
     def public(self, status="completed") -> dict:
         # Keep the timeout visible even if keyword fallback succeeds.
@@ -179,12 +207,53 @@ class RunTrace:
             routeReuse={k: _ids(self.route_hits[k]) for k in ("session", "redis")},
             rejected=self.rejected,
             replans=self.replans,
+            **({"agents": self.agents} if self.agents else {}),
+            **({"stages": dict(self.stages)} if self.stages else {}),
+            **({"callbacks": self.callbacks} if self.callbacks else {}),
         )
 
 
 def issue(code: str):
     if run := current_run.get():
         run.issue(code)
+
+
+class LoopDelay:
+    """Peak lateness of a lightweight per-turn timer, in ms.
+
+    This is scheduling delay observed locally. It is not an attribution to
+    the provider or an additive stage duration. No separate task or payload
+    is retained after cancellation.
+    """
+
+    INTERVAL = 0.25
+
+    def __init__(self, stages, clock=None):
+        self.loop = clock or asyncio.get_running_loop()
+        self.stages = stages
+        self.stages["loopLagMaxMs"] = 0.0
+        self.due = self.loop.time() + self.INTERVAL
+        self.handle = self.loop.call_at(self.due, self._tick)
+
+    def observe(self):
+        if self.handle is None:
+            return
+        lag = round((self.loop.time() - self.due) * 1000, 2)
+        self.stages["loopLagMaxMs"] = max(lag, self.stages["loopLagMaxMs"])
+
+    def _tick(self):
+        if self.handle is None:
+            return
+        self.observe()
+        # A late timer must not schedule a burst of make-up observations.
+        self.due = self.loop.time() + self.INTERVAL
+        self.handle = self.loop.call_at(self.due, self._tick)
+
+    def close(self):
+        if self.handle is not None:
+            self.observe()
+            self.handle.cancel()
+            self.handle = None
 
 
 class TraceSink:

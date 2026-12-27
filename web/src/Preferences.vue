@@ -10,8 +10,11 @@ const emit=defineEmits<{close:[]}>()
 const names={district:'所在区域',mode:'出租方式',budget:'月租上限',quiet:'偏好安静',cat:'允许养猫',bathroom:'独立卫浴'}
 type Key=keyof typeof names
 type Value=string|number|boolean
-type Preference={key:Key;value:Value;version:number}
+type Preference={key:Key;value:Value;version:number;preferred?:boolean}
+const canRank=(key:Key)=>key==='cat'||key==='bathroom'
 const choices:Partial<Record<Key,[Value,string][]>>={
+  cat:[[true,'必须'],['preferred','优先考虑'],[false,'不要求']],
+  bathroom:[[true,'必须'],['preferred','优先考虑'],[false,'不要求']],
   mode:[['WHOLE','整租'],['ROOM','分间']],
   district:['滨江区','西湖区','上城区','拱墅区','萧山区','钱塘区','临平区','余杭区','富阳区','临安区'].map(d=>[d,d])
 }
@@ -28,13 +31,18 @@ const query='?sessionId='+encodeURIComponent(props.view.sessionId)
 function label(key:Key){
   const item=saved.value[key]
   if(!item) return '未设置'
+  if(canRank(key) && item.preferred) return '优先考虑'
   return key==='budget'?item.value+' 元':options(key).find(([v])=>v===item.value)?.[1] ?? item.value
 }
 function edit(key:Key){
   editing.value=key
   deleting.value=undefined
   feedback.value=''
-  value.value=saved.value[key]?.value ?? props.view.filters[key] ?? (key==='budget'?'':options(key)[0][0])
+  const item=saved.value[key]
+  const filters=props.view.filters
+  const rank=key==='cat'?filters.preferCat:key==='bathroom'?filters.preferBath:false
+  value.value=item?.preferred || (!item && rank)?'preferred':
+    item?.value ?? filters[key] ?? (key==='budget'?'':options(key)[0][0])
   if(!choices[key] && !saved.value[key] && key!=='budget') value.value=true
 }
 async function sync(key?:Key){
@@ -45,7 +53,11 @@ async function sync(key?:Key){
     if(key){
       const version=saved.value[key]?.version ?? 0
       const remove=deleting.value===key
-      await api('/preferences/'+key+query,remove?{version}:{version,value:value.value},remove?'DELETE':'PUT')
+      const ranking=canRank(key) && value.value==='preferred'
+      const payload=remove?{version}:{
+        version, value:ranking?true:value.value, ...(canRank(key)?{preferred:ranking}:{})
+      }
+      await api('/preferences/'+key+query,payload,remove?'DELETE':'PUT')
       feedback.value=names[key]+(remove?'已清除':'已保存')
     }
     editing.value=deleting.value=undefined
@@ -61,7 +73,7 @@ onMounted(()=>sync())
   <Sheet title="长期偏好" :locked="busy" @close="emit('close')">
     <template #icon><Heart :size="17"/></template>
     <h2>{{view.profile==='enjoyrent'?'我':'租客'+view.profile}}的找房偏好</h2>
-    <p class="muted intro">保存后，新对话会沿用这些偏好。本次找房可以单独调整。</p>
+    <p class="muted intro">保存后从新对话生效。选「优先考虑」会影响排序，选「必须」只展示已核实符合的房源。</p>
     <ul v-if="loaded" class="preferences">
       <li v-for="(name,key) of names" :key="key">
         <label :for="'pref-'+key">{{name}}</label>
@@ -99,5 +111,5 @@ li span{flex:1;text-align:right;margin-right:8px}
 .edit{flex:1;border:none;background:none;padding:0;box-shadow:none;gap:10px}
 .edit input,.edit select{min-width:0;width:0;flex:1;border:1px solid #85b6ab;padding:7px 4px;font:inherit;color:inherit;border-radius:6px}
 .edit button{min-height:38px}
-@media(max-width:385px){li{font-size:13px}.edit{gap:5px}}
+@media(max-width:430px){li{font-size:13px}.edit{gap:5px}li:has(.edit){align-items:flex-start;flex-direction:column;gap:6px;padding:10px 0}.edit{width:100%}}
 </style>

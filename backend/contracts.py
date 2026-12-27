@@ -35,6 +35,13 @@ class Health(Wire):
     vectors: Literal["cloud", "offline"]
     index: dict
     langfuse: bool
+    orchestration: dict | None = None
+
+
+class Capabilities(Wire):
+    commute: bool = Field(
+        description="当前租客可按通勤找房。实际路线取决于已核验公共入口与服务状态。"
+    )
 
 
 class Rule(Wire):
@@ -162,7 +169,35 @@ class Window(Wire):
     feeNote: str
 
 
+class CommuteCondition(Wire):
+    name: str
+    district: str
+    day: str
+    departure: str
+    metro: bool
+    strategy: Literal["fast", "walk", "changes", "subway"]
+    limit: int | None = None
+    weekday: bool | None = None
+    maxTransfers: int | None = Field(default=None, ge=0, le=10)
+    maxWalkMeters: int | None = Field(default=None, ge=0, le=20000)
+    maxWalkSeconds: int | None = Field(default=None, ge=0, le=7200)
+    metroLine: int | None = Field(default=None, ge=1, le=99)
+    order: Literal["route"] | None = None
+
+
+class ComparisonDifference(Wire):
+    deltaFen: int
+    deltaAreaM2: float
+    larger: Literal["h1", "h2", "equal"]
+    cheaper: Literal["h1", "h2", "equal"]
+
+
 class Message(Wire):
+    responseMode: Literal["model", "degraded"] | None = None
+    commute: CommuteCondition | None = None
+    routeUnitId: str | None = None
+    routeCard: PublicUnit | None = None
+    differences: ComparisonDifference | None = None
     id: str | None = None
     createdAt: str | None = None
     role: Literal["user", "assistant"]
@@ -195,9 +230,13 @@ class RunInfo(Wire):
     routeReuse: dict[str, list[str]] | None = None
     rejected: dict[str, str]
     replans: int
+    agents: list[dict] | None = None
+    stages: dict | None = None
+    callbacks: list[dict] | None = None
 
 
 class SessionView(Wire):
+    pendingRun: bool | None = None
     sessionId: str
     profile: Literal["甲", "乙", "enjoyrent"]
     version: int
@@ -233,6 +272,7 @@ class Withdrawal(Wire):
 
 
 class PreferenceValue(Wire):
+    preferred: bool = Field(False, description="优先排序，不排除不满足的房源。")
     key: str
     value: bool | str | int | None
     version: int
@@ -240,6 +280,10 @@ class PreferenceValue(Wire):
 
 class Preferences(Wire):
     preferences: list[PreferenceValue]
+
+
+class StopReceipt(Wire):
+    stopped: bool = Field(description="仅当本身份名下指定会话、消息和运行的租约被本次撤销时为真。")
 
 
 class Problem(Wire):
@@ -272,8 +316,15 @@ def responses(model=None, *, pending=False, booking=False):
         {"model": model, "headers": headers}
         if model
         else {
-            "description": "按 seq 递增的 POST SSE。以 completed 或 failed 结束。断线后先查询会话。",
-            "content": {"text/event-stream": {"schema": {"type": "string"}}},
+            "description": (
+                "Run 返回按 seq 递增的 SSE，以 completed 或 failed 结束。"
+                "live 允许提交前的只读 preview 和已核验增量。断线先查询会话。"
+                "StopCommand 只返回 JSON 撤销回执，未撤销时需核对原消息。"
+            ),
+            "content": {
+                "text/event-stream": {"schema": {"type": "string"}},
+                "application/json": {"schema": StopReceipt.model_json_schema()},
+            },
         }
     )
     if pending:

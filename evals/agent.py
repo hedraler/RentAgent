@@ -9,7 +9,6 @@ from pathlib import Path
 
 import httpx
 
-
 from .common import PREFIX, ask, configure, latencies, metadata, new_session, save
 
 # Unordered sets define eligible units; explicit order is scored separately where requested.
@@ -295,9 +294,9 @@ def turn_metrics(rows, incomplete, planned):
 
 def run_suite(args):
     configure(live=args.live, stack=args.stack, experiment=args.variant)
-    from fastapi.testclient import TestClient
-
     from collections import Counter
+
+    from fastapi.testclient import TestClient
 
     from backend import cloud
     from backend.app import create_app

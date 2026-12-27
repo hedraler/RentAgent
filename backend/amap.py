@@ -12,7 +12,6 @@ from types import MappingProxyType
 
 import httpx
 
-
 SHANGHAI = timezone(timedelta(hours=8))
 ENDPOINT = "https://restapi.amap.com/v5/direction/transit/integrated"
 CITY = "0571"

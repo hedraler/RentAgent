@@ -46,6 +46,12 @@ def test_metrics_use_grades_and_reject_unqualified_hits():
         scores(grades, ["x"])
 
 
+def test_ndcg_keeps_the_frozen_reports_accumulation_order():
+    # The final digit differs if a runtime switches to compensated summation.
+    grades = dict(zip("abcde", [1, 2, 2, 2, 2], strict=True))
+    assert scores(grades, list(grades))["ndcg5"] == 0.8480742992651265
+
+
 def test_offline_full_experiment(tmp_path, monkeypatch):
     async def no_cloud(*args, **kwargs):
         raise AssertionError("Unexpected billable call")

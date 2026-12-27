@@ -90,7 +90,10 @@ def housing_changes(text: str) -> dict:
     allow_both = False
     for match in re.finditer(r"整租|整套|合租(?:的?单间)?|分租|分间|单间|与人合住", text):
         before, after = text[: match.start()], text[match.end() :]
-        negative = re.search(rf"(?:{REJECT}|不|别)(?:再|和人|跟人|与人|找)?$", before) or re.match(
+        negative = re.search(
+            rf"(?:{REJECT}|不愿意?|不希望|不|别)(?:再)?(?:[和跟与](?:其他|陌生|别)?人|找|推荐|推|显示|给我推荐|给我看|给我|给)?$",
+            before,
+        ) or re.match(
             rf"(?:房源|房|的)?(?:就|先|都)?(?:{REJECT}|算了|放弃)(?:了|吧|[,。;!?]|$)", after
         )
         rejected |= bool(negative)
@@ -141,6 +144,74 @@ AREA_RANGE = re.compile(rf"(?<![\d.])(\d{{1,4}}){AREA_UNIT}?(?:到|至|[-~—])(
 AREA_MIN = r"面积的?下限|最[低小]面积"
 AREA_MAX = r"面积的?上限|最[高大]面积"
 MONEY = r"(?:租金|价格|预算|月租|房租|价钱)"
+# Keep the supervisor's ambiguity check and the actual search predicate in sync.
+_NONZERO = r"[一二两三四五六七八九]"
+_TENS = rf"{_NONZERO}?十{_NONZERO}?"
+_RENT_NUMBER = (
+    rf"(?:[0-9]{{1,6}}|{_NONZERO}百(?:{_TENS}|零?{_NONZERO})?|{_TENS}|{_NONZERO}(?=元|块))"
+)
+RENT_DELTA = re.compile(
+    r"(?<![至不最顶])(?P<verb>减少|降低|调低|调高|下降|增加|提高|上调|下调|上浮|下浮|扣除|减掉|减去|加上|少|减|降|加|涨|多|提)"
+    rf"(?:了|给|加给|付|出|花)?(?P<n>{_RENT_NUMBER})"
+    r"(?![0-9一二两三四五六七八九十百千万零分米平号年次站倍成折日月时点套间层路步秒%]|公里|小时|个|m2|km)"
+)
+RENT_DECREASE = frozenset(
+    ("少", "减少", "减", "扣除", "减掉", "减去", "降低", "下降", "降", "调低", "下调", "下浮")
+)
+RENT_FLOOR = rf"(?:{MONEY}的?)?下限|最低(?:{MONEY}|价)?"
+RENT_CEILING = rf"(?:{MONEY}的?)?上限|最高(?:{MONEY}|价)?|最多"
+RENT_SIDES = re.compile(
+    r"(?P<both>上下限|上限[与和及、]下限|下限[与和及、]上限)"
+    rf"|(?P<minimum>{RENT_FLOOR})|(?P<budget>{RENT_CEILING})"
+)
+RENT_RATIO = re.compile(
+    r"(?P<verb>少|多|降低|减少|增加|提高|下调|上调|涨|降)([一二两三四五六七八九1-9])成"
+)
+
+
+def signed_rent_delta(match: re.Match) -> int:
+    """Parse the complete amount once for pending questions and direct edits."""
+    number = match["n"]
+    if "百" in number:
+        hundreds, _, tail = number.partition("百")
+        amount = small_number(hundreds) * 100
+        if tail:
+            # 二百五 is 250, 二百零五 is 205.
+            amount += small_number(tail.lstrip("零")) * (
+                10 if len(tail) == 1 and tail != "十" else 1
+            )
+    else:
+        amount = small_number(number)
+    return -amount if match["verb"] in RENT_DECREASE else amount
+
+
+def rent_targets(prefix: str) -> tuple[str, ...]:
+    """An untouched limit mentioned elsewhere cannot own a relative amendment."""
+    sides = list(RENT_SIDES.finditer(prefix))
+    if not sides:
+        return ()
+    marker = sides[-1]
+    if re.search("不变|照旧|不动|维持原样|保持原样", prefix[marker.end() :]):
+        return ()
+    if marker.lastgroup == "both":
+        return ("minimum", "budget")
+    return (marker.lastgroup,)
+
+
+def rent_clauses(text: str):
+    """Adjacent amendments may omit a comma. Split only at a new explicit bound."""
+    for clause in re.split(SPLIT, text):
+        start = 0
+        for side in RENT_SIDES.finditer(clause):
+            prefix = clause[start : side.start()]
+            if (RENT_DELTA.search(prefix) or RENT_RATIO.search(prefix)) and not re.search(
+                r"(?:加|减|放|计|算)(?:在|到|给)$", prefix
+            ):
+                yield prefix
+                start = side.start()
+        yield clause[start:]
+
+
 QUANTITY = re.compile(
     rf"(?P<area>面积|平方数|\d+{AREA_UNIT})"
     rf"|(?P<rent>{MONEY}|\d+(?:元|块))"
@@ -174,11 +245,34 @@ def quantity_clauses(text: str):
         yield current, tail
 
 
+_RENT_SUBJECT = re.compile(
+    rf"(?:^|(?<=[,，;；。]))(?:请|麻烦|帮我|这次|只|先|改|调整|更改|修改|把|关于|的)*"
+    rf"(?:(?:最高|最低)(?:{MONEY}|价)(?:上限|下限)?|(?:{MONEY}的?)?(?:上限|下限|上下限))"
+    r"(?P<pause>[,，])(?:请|帮我|麻烦|再|往上|往下|继续|就|稍微)*"
+)
+
+
+def join_rent_pause(text: str) -> str:
+    """Join only a named rent subject to its immediately following operation.
+
+    Process the original clauses first. Removing travel/area phrases before
+    matching could splice an amount onto an unrelated earlier subject.
+    """
+
+    def join(match):
+        if RENT_DELTA.match(text, match.end()) or RENT_RATIO.match(text, match.end()):
+            i = match.start("pause") - match.start()
+            return match[0][:i] + match[0][i + 1 :]
+        return match[0]
+
+    return _RENT_SUBJECT.sub(join, text)
+
+
 def price_text(text: str) -> str:
     """Both the rule parser and the model guard use the same quantity boundaries."""
     return ",".join(
         clause
-        for topic, clause in quantity_clauses(text)
+        for topic, clause in quantity_clauses(join_rent_pause(text))
         if topic != "area"
         and (topic != "travel" or AMOUNT.search(clause))
         and not (
@@ -301,7 +395,7 @@ def property_resets(clause: str) -> dict:
     return resets
 
 
-def property_changes(text: str, previous: dict) -> dict:
+def property_changes(text: str, previous: dict, *, catalog_elevator: bool = False) -> dict:
     """Only hard filters with checkable support in the public unit data."""
     changes = area_changes(text, previous)
     # An explicit replacement supersedes a quoted old layout. A bare exclusion
@@ -353,12 +447,14 @@ def property_changes(text: str, previous: dict) -> dict:
             if len(directions) > 1 or re.search("不看|不要|排除", clause):
                 raise ClarificationRequired("请指定一个要核验的朝向，例如「只看朝南」。")
             changes["facing"] = directions.pop()
-        if re.search(r"必须|务必|只看|一定要|硬性|仅看", clause) and re.search(
-            "电梯|车位|停车|燃气|空调|精装|学区|短租|长租|朝南北|地暖|楼层|独立厨房|养狗|押一付一|免中介费",
-            clause,
+        if re.search(r"必须|务必|只看|一定要|硬性|仅看", clause) and (
+            unsupported := re.search(
+                "电梯|车位|停车|燃气|空调|精装|学区|短租|长租|朝南北|地暖|楼层|独立厨房|养狗|押一付一|免中介费",
+                clause.replace("电梯", "") if catalog_elevator else clause,
+            )
         ):
             raise ClarificationRequired(
-                "公开资料不足以核验这项硬要求。要保留现有条件，还是调整要求？"
+                f"公开资料不足以核验「{unsupported[0]}」这项硬要求。请确认是否保留现有条件，或调整要求。"
             )
     return changes
 
@@ -428,7 +524,14 @@ def clears(topic: str, text: str) -> bool:
 
 
 def price_changes(text: str, previous: dict) -> dict:
-    text = price_text(text)
+    text = price_text(text.replace("，", ",").replace("；", ";"))
+    # Endpoint inclusion and removal are different operations. Keep a
+    # double negative scoped to the price calculation, not the whole prompt.
+    text = re.sub(
+        r"(?:不|别|不用|不要|无需|不必)排除(?=(?:刚好|正好|恰好|等于|上限|下限|上下限|两端|端点|[0-9]|[,;。]|$))",
+        "包含",
+        text,
+    )
     change = {}
     exclusive = {}
     money = MONEY
@@ -437,18 +540,39 @@ def price_changes(text: str, previous: dict) -> dict:
     for clause in re.split(SPLIT, text):
         if re.search(TRAVEL_LIMIT, clause) and not re.search(money, clause):
             continue
+        # Never drop a bound on an instruction to keep it. A neighbouring
+        # clause may still change the other bound or specify a new value.
+        clause = re.sub(
+            r"(?:不要|不必|无需|不想|别|勿|不)(?:再|先)?(?:取消|去掉|删掉|删除|移除|清除|解除|放开)",
+            "保留",
+            clause,
+        )
+        clause = re.sub(
+            r"(?P<label>上限|下限|最低(?:租金|月租|房租|价格|预算)|最高(?:租金|月租|房租|价格|预算))"
+            r"(?:的|先|那个|这个|那条|这条|要求|限制|条件|就|请|帮我){0,6}(?:删掉|删除|取消|移除|去掉)",
+            r"\g<label>取消",
+            clause,
+        )
         if clears(money, clause) and not re.search(r"上限|下限|最低|最高", clause):
             change.update(budget=None, minimum=None)
+        # A trailing veto may clear one named bound. "不要月租上限增加"
+        # and "不要月租上限超过..." qualify the number and must not erase it.
+        drop = re.search(
+            rf"不要(?:再设|设置|设)?(?:这个|之前的)?{money}的?(上限|下限)(?:了|啦|吧)?$", clause
+        )
+        if drop and not re.search(r"别|不是|不能|不可|并非|并不", clause[: drop.start()]):
+            change["budget" if drop[1] == "上限" else "minimum"] = None
         if clears(lower, clause) or clears("最低", clause):
             change["minimum"] = None
         if clears(upper, re.sub(DURATION_ONLY, "时长", clause)):
             change["budget"] = None
-    if not change and (clears(money, text) or re.search(rf"{money}多少都(?:行|可以)", text)):
+    if not change and re.search(rf"{money}多少都(?:行|可以)", text):
         change.update(budget=None, minimum=None)
 
     # Process both sides independently to preserve e.g. a new ceiling and a removed floor.
     last_bound = None
-    for clause in re.split(SPLIT, text):
+    adjusted = set()
+    for clause in rent_clauses(text):
         if re.search(TRAVEL_LIMIT, clause):
             last_bound = None
         elif re.search(lower, clause):
@@ -463,33 +587,28 @@ def price_changes(text: str, previous: dict) -> dict:
                 rf"(?:{op})(?:之前|原来|上次|先前)?(?:的|那个|这个)?(?:{bound})", clause
             ):
                 change[key + "Exclusive"] = not re.search(rf"(?:不|不能|不得)(?:{op})", clause)
-        if ratio := re.search(
-            r"(少|多|降低|减少|增加|提高|下调|上调)([一二三四五六七八九1-9])成", clause
-        ):
-            if previous.get("budget") is not None:
-                sign = -1 if ratio[1] in {"少", "降低", "减少", "下调"} else 1
-                change["budget"] = previous["budget"] * (10 + sign * small_number(ratio[2])) // 10
-                continue
-        if relative := re.search(
-            r"(?<![至不])(少|减少|减|降低|降|加|增加|提高|涨|多|提|上调|下调|上浮|下浮)(\d{1,4}|[一二两三四五六七八九]百)"
-            r"(?!\d|分|米|平|号|年)(?:元|块)?",
-            clause,
-        ):
-            key = "minimum" if "下限" in clause else "budget"
-            base = previous.get(key)
-            if base is not None and not re.search(r"(最|顶|至)$", clause[: relative.start()]):
-                amount = (
-                    int(relative[2])
-                    if relative[2].isdigit()
-                    else 100 * DIGITS.index(relative[2][0].replace("两", "二"))
-                )
-                delta = amount * (
-                    -1 if relative[1] in {"少", "减少", "减", "降低", "降", "下调", "下浮"} else 1
-                )
-                change[key] = base + delta
-                if "上下限" in clause and previous.get("budget") is not None:
-                    change["budget"] = previous["budget"] + delta
-                continue
+        amendments = [*RENT_DELTA.finditer(clause), *RENT_RATIO.finditer(clause)]
+        if amendments:
+            relative = amendments[0]
+            prefix = clause[: relative.start()]
+            if len(amendments) != 1 or re.search(
+                r"(?:不要|不想|不再|不准|不允许|别|不能|不必|无需|不用)(?:再|继续)?$", prefix
+            ):
+                raise ClarificationRequired("请直接说明希望保留的月租区间。")
+            keys = rent_targets(prefix) or ("budget",)
+            for key in keys:
+                base = previous.get(key)
+                if base is None or key in adjusted:
+                    raise ClarificationRequired("请给出明确的月租上限或下限，再调整金额。")
+                adjusted.add(key)
+                if relative.re is RENT_RATIO:
+                    sign = -1 if relative["verb"] in RENT_DECREASE else 1
+                    change[key] = base * (10 + sign * small_number(relative[2])) // 10
+                else:
+                    change[key] = base + signed_rent_delta(relative)
+                if previous.get(key + "Exclusive"):
+                    exclusive[key] = True
+            continue
         if discount := re.search(r"([一二三四五六七八九1-9])折", clause):
             if previous.get("budget") is not None:
                 change["budget"] = previous["budget"] * small_number(discount[1]) // 10
@@ -503,7 +622,12 @@ def price_changes(text: str, previous: dict) -> dict:
             continue
         for amount in AMOUNT.finditer(clause):
             before, after = clause[: amount.start()], clause[amount.end() :]
-            if re.search("正好|刚好|恰好|等于|含$|不要$|排除$", before):
+            veto = re.match(
+                r"(?:元|块)?(?:的)?(?:整|刚好|正好|恰好)?(?:也|就|都)?"
+                r"(?:嫌贵|太贵|算超预算|超预算|不行|不要|不接受|不考虑|不可以|别推|不算|不看|排除)",
+                after,
+            )
+            if (veto and not before) or re.search("正好|刚好|恰好|等于|含$|不要$|排除$", before):
                 value = int(amount[1])
                 matching = [
                     k for k in ("minimum", "budget") if change.get(k, previous.get(k)) == value
@@ -514,8 +638,13 @@ def price_changes(text: str, previous: dict) -> dict:
                 key = key or "budget"
                 change[key] = value
                 exclusive[key] = bool(
-                    re.search("不含$|不包含$|不要$|排除$", before)
-                    or re.search("别推|不算|不看|排除|不要|不含", after)
+                    re.search(
+                        r"(?:不含|不包含|不包括|不要|不接受|不能|不得|不许|别(?:推荐|推)?|排除|不)"
+                        r"(?:刚好|正好|恰好)?(?:等于|是|为)?$",
+                        before,
+                    )
+                    or veto
+                    or re.search("别推|不算|不看|排除|不要|不含|不行|不接受|不可以", after)
                 )
                 continue
             lower_hint = re.search(
@@ -532,7 +661,7 @@ def price_changes(text: str, previous: dict) -> dict:
                 "不看|不用|不要|不考虑|排除", after
             ):
                 lower_hint = False
-            if re.search(r"(?:低于|低过|不到|少于)$", before) and re.search(
+            if re.search(r"(?:低于|低过|不到|少于|不满)$", before) and re.search(
                 "不看|不用|不要|不考虑|排除", after
             ):
                 lower_hint = True
@@ -544,7 +673,11 @@ def price_changes(text: str, previous: dict) -> dict:
             key = "minimum" if is_min else "budget"
             last_bound = key
             change[key] = int(amount[1])
-            op = r"(?:高于|高过|超过|大于|多于|>)" if is_min else r"(?:低于|低过|小于|少于|不到|<)"
+            op = (
+                r"(?:高于|高过|超过|大于|多于|>)"
+                if is_min
+                else r"(?:低于|低过|小于|少于|不到|不满|<)"
+            )
             exclusive[key] = bool(
                 (re.search(rf"{op}$", before) and not re.search(rf"{negation}{op}$", before))
                 or (not is_min and re.search(r"(?:不能|不得|别|不要)达?到$", before))

@@ -45,6 +45,7 @@ from .storage import DemoStore
 from .telemetry import (
     BOOKING_ENDPOINTS,
     NODE_LABELS,
+    LoopDelay,
     RunTrace,
     TraceSink,
     booking_steps,
@@ -81,6 +82,17 @@ class Reference(Body):
     unitId: str = Field(min_length=1, max_length=64)
 
 
+class Stop(Body):
+    clientMessageId: UUID
+    runId: str = Field(pattern=r"^[0-9a-f]{32}$")
+
+
+class StopCommand(Stop):
+    """Gateway-compatible control command. Cannot carry text or alter any turn inputs."""
+
+    command: Literal["stop"]
+
+
 class Run(Body):
     text: str = Field(min_length=1, max_length=500)
     clientMessageId: UUID
@@ -88,6 +100,8 @@ class Run(Body):
     cardRefs: list[Reference] = Field(default_factory=list, max_length=2)
     version: int | None = Field(default=None, ge=0, strict=True)
     listVersion: int | None = Field(default=None, ge=0, strict=True)
+    streamFormat: Literal["v1", "compact", "delta", "live"] = "v1"
+    readScope: Literal["housing"] | None = None
 
     @field_validator("text")
     @classmethod
@@ -100,6 +114,35 @@ class Run(Body):
             "【凭据】",
             value.strip(),
         )
+
+
+class QueueExpired(TimeoutError):
+    """The workflow admission deadline elapsed before acquiring a slot."""
+
+
+def guard_housing(snapshot, prefs):
+    """No mixed history, journey, saved preference or booking in a housing-only turn.
+
+    Execute inside the session claim transaction, before any planning request.
+    An earlier unscoped turn cannot be reclassified by a new request.
+    """
+    memory = snapshot.get("assistantContext") or {}
+    history = snapshot.get("messages") or []
+    prior = ((snapshot.get("lastRun") or {}).get("stages") or {}).get("housingOnly")
+    if (
+        prefs
+        or any(snapshot.get(k) for k in ("draft", "booking", "bookingOperation", "routeMemo"))
+        or memory.get("commute")
+        or memory.get("pendingRoute")
+        or history
+        and (type(prior) is not int or prior != 1)
+        or any(
+            msg.get(k)
+            for msg in history
+            for k in ("commute", "routeCard", "visit", "receipt", "preview")
+        )
+    ):
+        raise HTTPException(409, "该会话含其他上下文，不能用于仅查房源的请求。")
 
 
 class RunResponse(StreamingResponse):
@@ -123,15 +166,41 @@ class RunResponse(StreamingResponse):
                     await asyncio.to_thread(self.cleanup)
 
 
+async def _before_commit(awaitable, stop):
+    """Cancel a read or queue wait promptly, never interrupt an ambiguous commit."""
+    if stop is None:
+        return await awaitable
+    operation = asyncio.create_task(awaitable)
+    watcher = asyncio.create_task(stop.wait())
+    try:
+        await asyncio.wait((operation, watcher), return_when=asyncio.FIRST_COMPLETED)
+        if stop.is_set():
+            raise HTTPException(409, "已停止生成。")
+        return await operation
+    finally:
+        for task in (operation, watcher):
+            if not task.done():
+                task.cancel()
+        with anyio.CancelScope(shield=True):
+            await asyncio.gather(operation, watcher, return_exceptions=True)
+
+
 class Events:
-    def __init__(self, run_id):
+    def __init__(self, run_id, kind="v1"):
         self.run_id = run_id
+        self.kind = kind
         self.seq = 0
 
     def make(self, name: str, **data):
         self.seq += 1
         # v1's original top-level fields remain readable by the Windows client.
-        packet = {**data, "runId": self.run_id, "seq": self.seq, "type": name, "data": data}
+        packet = {
+            **(data if self.kind == "v1" else {}),
+            "runId": self.run_id,
+            "seq": self.seq,
+            "type": name,
+            "data": data,
+        }
         return f"event: {name}\nid: {self.seq}\ndata: {json.dumps(packet, ensure_ascii=False)}\n\n"
 
 
@@ -235,13 +304,16 @@ class ScopeMiddleware:
             try:
                 if request.app.state.contract_transport:
                     # Historical upstream contract tests have an injected in-memory HTTP stub.
-                    client = EnjoyRent(request.app.state.http, request.headers.get("authorization", ""))
+                    client = EnjoyRent(
+                        request.app.state.http, request.headers.get("authorization", "")
+                    )
                     request.state.platform_owner = await client.authenticate()
                 else:
                     owner, assertion, trace_id = delegation.verify(request)
                     client = EnjoyRent(
                         request.app.state.http, assertion, delegated=True, verified_owner=owner
                     )
+                    client.rpc = getattr(request.app.state, "tool_rpc", None)
                     request.state.platform_owner = owner
             except HTTPException as exc:
                 return await JSONResponse(
@@ -279,7 +351,10 @@ class ScopeMiddleware:
             if trace_id != "-":
                 delegation.logger.info(
                     "request=%s agentMs=%.2f status=%s callbacks=%d meCalls=0",
-                    trace_id, 1000 * (time.monotonic() - started), http_status, client.calls,
+                    trace_id,
+                    1000 * (time.monotonic() - started),
+                    http_status,
+                    client.calls,
                 )
             delegation.request_id.reset(trace_context)
             live.reset(platform_context)
@@ -311,7 +386,9 @@ def create_app(
     if integrated:
         url = platform_url()
         if os.getenv("RENT_PARSER", "local") != "local" or os.getenv("RENT_AMAP_ACTIVE") == "1":
-            raise ValueError("享租客接入模式仅启用本地解析，不使用地图服务")
+            raise ValueError(
+                "站内模式禁止启用独立演示解析器与直连地图，请使用受控的聊天模型和平台通勤接口"
+            )
         root = root / ("enjoyrent-" + hashlib.sha256(url.encode()).hexdigest()[:12])
         postgres = os.getenv("RENT_AGENT_POSTGRES_URL")
         if postgres is not None and not postgres.startswith("postgresql://"):
@@ -349,7 +426,12 @@ def create_app(
             rerank=rerank,
         )
     sink = TraceSink(root / "traces.jsonl", trace_client)
-    slots = asyncio.Semaphore(2)
+    from .agents.runtime import TurnPolicy
+
+    policy = TurnPolicy.environment(integrated)
+    slots = asyncio.Semaphore(policy.base.slots)
+    # At most one extension per waiting stream, only after real progress.
+    queued_streams: dict[asyncio.Timeout, float] = {}
     secure = os.getenv("RENT_SECURE_COOKIE") == "1"
 
     @asynccontextmanager
@@ -370,7 +452,19 @@ def create_app(
             async with AsyncExitStack() as cleanup:
                 cleanup.push_async_callback(redis.close)
                 provider = None
+                app.state.chat = None
+                if policy.base.describe()["enabled"]:
+                    from .agents.model import Qwen
+
+                    app.state.chat = Qwen()
+                    cleanup.push_async_callback(app.state.chat.close)
                 if not contract:
+                    app.state.tool_rpc = None
+                    if os.getenv("RENT_RPC_ENDPOINTS"):
+                        from .tool_rpc import ToolChannel
+
+                        app.state.tool_rpc = ToolChannel.from_env()
+                        cleanup.push_async_callback(app.state.tool_rpc.close)
                     backend = os.getenv("RENT_PLATFORM_VECTORS", "milvus")
                     if os.getenv("RENT_ENV") not in ("dev", "test", "exercise", "bench", "prod"):
                         raise ValueError("正式接入需要明确环境")
@@ -381,16 +475,21 @@ def create_app(
                     if backend in {"milvus", "shadow"} or percent < 100:
                         if os.getenv("RENT_MILVUS", "1") != "1":
                             raise ValueError("所选检索模式需要 Milvus Standalone")
-                        projection = Projection(os.getenv("RENT_INDEX_DIR", root / "index"), Connection.load())
+                        projection = Projection(
+                            os.getenv("RENT_INDEX_DIR", root / "index"), Connection.load()
+                        )
                     if use_cloud:
                         provider = cloud.SearchClient()
                         cleanup.push_async_callback(provider.close)
                     index = PlatformRetriever(
-                        projection, backend=backend, pgvector_percent=percent,
+                        projection,
+                        backend=backend,
+                        pgvector_percent=percent,
                         embedder=provider,
                         ranker=provider if rerank else None,
                         concurrency=int(os.getenv("RENT_VECTOR_CONCURRENCY", "4")),
                     )
+                    index.configure()
                     app.state.index = index
                 cleanup.push_async_callback(index.close)
                 await asyncio.to_thread(store.initialize)
@@ -404,7 +503,11 @@ def create_app(
                     transport=platform_transport,
                 ) as client:
                     app.state.http = client
-                    app.state.index_info = {"source": PROFILE, "refresh": "contract-fixture"} if contract else index.info()
+                    app.state.index_info = (
+                        {"source": PROFILE, "refresh": "contract-fixture"}
+                        if contract
+                        else index.info()
+                    )
                     yield
             return
         if source != "demo":
@@ -495,6 +598,12 @@ def create_app(
             )
         # A quiet system must observe Redis recovery even before the next search.
         await redis.start()
+        settings = await policy.snapshot()
+        if settings is None:
+            return JSONResponse(
+                {"service": "RentAgent", "mode": "unavailable", "detail": "助手开关配置无效。"},
+                status_code=503,
+            )
         return {
             "service": "RentAgent",
             "mode": source,
@@ -502,14 +611,20 @@ def create_app(
             "storage": store.dialect,
             "cache": "redis" if redis.available else "local",
             "mcp": mode if not pool or pool.ready.is_set() else "reconnecting",
-            "routes": "unavailable"
+            **({"orchestration": settings.describe()} if integrated else {}),
+            "routes": ("amap" if "route" in settings.describe()["roles"] else "unavailable")
             if integrated
             else "amap"
             if route_provider.enabled()
             else "sample",
             "vectors": "cloud" if use_cloud else "offline",
-            "index": dict(index.info(), environment=os.getenv("RENT_ENV"))
-            if integrated and not contract else getattr(app.state, "index_info", {}),
+            "index": dict(
+                index.info(),
+                environment=os.getenv("RENT_ENV"),
+                jointRead=settings.flow == "supervised" and settings.joint_read,
+            )
+            if integrated and not contract
+            else getattr(app.state, "index_info", {}),
             "appSha256": APP_SHA256,
             "langfuse": bool(sink.client),
         }
@@ -569,10 +684,53 @@ def create_app(
     ):
         return store.history(owner, active_profile.get() or "甲", q, offset, limit)
 
+    # A local signal closes the provider socket immediately. The DB lease is
+    # the cross-worker commit fence even if the original HTTP client disappeared.
+    stops: dict[tuple[str, str, str, str], asyncio.Event] = {}
+
     @app.get(PREFIX + "/sessions/{sid}", responses=contracts.responses(contracts.SessionView))
-    def get(sid: str, ra_device: str = Depends(request_owner)):
+    def get(sid: str, pending: UUID | None = None, ra_device: str = Depends(request_owner)):
         with store.transaction() as db:
-            return public_view(store.read(db, ra_device, sid))
+            view = public_view(store.read(db, ra_device, sid))
+            if pending is not None:
+                lease = db.execute(
+                    "SELECT expires_at FROM active_runs WHERE sid=? AND msgid=?",
+                    (sid, str(pending)),
+                ).fetchone()
+                view["pendingRun"] = bool(lease and lease["expires_at"] > time.time())
+            return view
+
+    @app.post(
+        PREFIX + "/sessions/{sid}/runs/stop",
+        responses=contracts.responses(contracts.StopReceipt),
+    )
+    async def stop_turn(sid: str, body: Stop, owner: str = Depends(request_owner)):
+        loop = asyncio.get_running_loop()
+        key = (owner, sid, str(body.clientMessageId), body.runId)
+
+        def notify():
+            if signal := stops.get(key):
+                signal.set()
+
+        def revoke():
+            with store.transaction() as db:
+                store.read(db, owner, sid)
+                stopped = (
+                    db.execute(
+                        "DELETE FROM active_runs WHERE sid=? AND msgid=? AND run_id=?",
+                        (sid, str(body.clientMessageId), body.runId),
+                    ).rowcount
+                    == 1
+                )
+            # The caller can disconnect while the transaction is committing.
+            # Dispatch from the thread that knows the durable outcome, but
+            # touch the event and registry only on the owner's event loop.
+            if stopped and not loop.is_closed():
+                loop.call_soon_threadsafe(notify)
+            return stopped
+
+        stopped = await asyncio.to_thread(revoke)
+        return {"stopped": stopped}
 
     @app.post(PREFIX + "/sessions/{sid}/check", responses=contracts.responses(contracts.PublicUnit))
     async def verify_card(sid: str, body: Reference, owner: str = Depends(request_owner)):
@@ -597,7 +755,28 @@ def create_app(
         response_class=StreamingResponse,
         responses=contracts.responses(),
     )
-    async def run(sid: str, body: Run, ra_device: str = Depends(request_owner)):
+    async def run(
+        sid: str, body: Run | StopCommand, request: Request, ra_device: str = Depends(request_owner)
+    ):
+        if isinstance(body, StopCommand):
+            return JSONResponse(await stop_turn(sid, body, ra_device))
+        entered = time.monotonic()
+        # A turn captures one immutable policy. A malformed live switch must not
+        # silently substitute the legacy graph or change in-flight permissions.
+        eligible = integrated and policy.base.enabled(ra_device)
+        settings = await policy.snapshot() if eligible else policy.base
+        policy_ready = time.monotonic()
+        supervised = bool(eligible and (settings is None or settings.enabled(ra_device)))
+        # A live EnjoyRent deployment cannot enter the standalone rule graph.
+        # Archived offline HTTP contracts inject an in-memory platform, with no real traffic.
+        standalone = not integrated or (contract and policy.base.flow == "legacy")
+        if not supervised and not standalone:
+            raise HTTPException(403, "当前账号没有启用模型助手，未改用其他方式处理。")
+        if body.readScope == "housing":
+            if not supervised or settings is None or not settings.streaming:
+                raise HTTPException(403, "此模式不能保证仅查房源。")
+            settings = settings.housing()
+        deadline = min(entered + 25, getattr(request.state, "delegate_until", entered + 25))
         msg = str(body.clientMessageId)
         run_id = uuid4().hex
         if integrated:
@@ -606,7 +785,9 @@ def create_app(
         def begin():
             with store.transaction() as db:
                 snapshot = store.read(db, ra_device, sid)
-                duplicate = store.repeat(db, sid, msg, body.text)
+                # The session is locked. A rejected version, policy or card
+                # rolls back this claim before any external read or response.
+                duplicate = store.claim(db, sid, msg, body.text, run_id)
                 top = snapshot["units"][:3]
                 selected = [u for u in top if u["unitId"] in body.displayedIds]
                 if not duplicate:
@@ -633,27 +814,40 @@ def create_app(
                     if (
                         body.version is None
                         and body.listVersion is None
+                        and standalone
                         and (body.displayedIds or graph.requires_list_version(body.text))
                     ):
                         raise HTTPException(409, "请刷新列表后再选择具体房源。")
-                    store.claim(db, sid, msg, body.text, run_id)
+                    if (
+                        supervised
+                        and (snapshot.get("focus") or top)
+                        and (body.version is None or body.listVersion is None)
+                    ):
+                        raise HTTPException(409, "请刷新会话和房源列表后再试。")
+                    if settings is None:
+                        raise HTTPException(503, "助手开关暂时无法核验，原会话已保留。")
                 elif msg != snapshot.get("lastMessageId"):
                     duplicate = "sync"
                 prefs = store.preferences(db, ra_device + snapshot["profile"])
+                if body.readScope == "housing":
+                    guard_housing(snapshot, prefs)
                 return snapshot, selected or snapshot.get("focus", top), duplicate, prefs
 
-        committed = False
+        committed = released = False
 
         def release():
-            if not committed:
+            nonlocal released
+            if not committed and not released:
                 with store.transaction() as db:
                     store.release(db, sid, run_id)
+                released = True
 
         # Cancelling to_thread does not stop its DB transaction. Wait for it to
         # settle before releasing this run's lease, even before a response exists.
         beginning = asyncio.create_task(asyncio.to_thread(begin))
         try:
             snapshot, selected, duplicate, prefs = await asyncio.shield(beginning)
+            lease_ready = time.monotonic()
         except asyncio.CancelledError:
             with anyio.CancelScope(shield=True):
                 await asyncio.gather(beginning, return_exceptions=True)
@@ -661,7 +855,7 @@ def create_app(
             raise
         # The replay is a new event stream. Its sole event must not collide
         # with seq=1 of the original run; the view retains that run's ID.
-        events = Events(run_id)
+        events = Events(run_id, body.streamFormat)
         latest_booking = None
 
         def calendar():
@@ -671,51 +865,87 @@ def create_app(
 
         def commit(result, summary):
             with store.transaction() as db:
-                view = store.read(db, ra_device, sid)
-                if view["version"] != snapshot["version"]:
-                    raise HTTPException(409, "会话已更新，请刷新后再试。")
-                action = result["action"]
-                if action == "status" and latest_booking:
-                    view["booking"] = latest_booking
-                    result["showReceipt"] = integrated
-                    op = view.get("bookingOperation") or {}
-                    if op.get("requestId") and op["requestId"] == latest_booking.get("requestId"):
-                        op.update(booking=latest_booking, message=result["answer"])
-                if action.startswith("search"):
-                    if integrated:
-                        seen = result.get("seen_ids", []) if action == "search_more" else []
-                        view["seenIds"] = seen + [u["unitId"] for u in result["units"][:3]]
-                    view.update(
-                        filters=result["filters"],
-                        units=result["units"],
-                        routeMemo=result.get("route_memo", {}),
-                        draft=None,
-                        listVersion=view["listVersion"] + 1,
-                    )
-                if action == "search_slots" and result["units"]:
-                    action = "slots/" + result["units"][0]["unitId"]
-                if (
-                    action.startswith("slots/")
-                    and (view.get("draft") or {}).get("unitId") != action[6:]
-                ):
-                    view["draft"] = None
-                user = ra_device + view["profile"]
-                # Like PUT /preferences, a saved default applies on the next session.
-                # Changing current filters here would mislabel already verified units.
-                for key, value in result.get("remember", {}).items():
-                    store.put_preference(db, user, key, value, prefs.get(key, {}).get("version", 0))
-                for key in result.get("forget", []):
-                    store.delete_preference(db, user, key, prefs[key]["version"])
-                view["parser"] = result.get("parser", view["parser"])
-                view["lastRun"] = summary
-                # A client that missed the last SSE frame can recover the visible
-                # comparison or slot picker from the exact committed turn.
-                view["lastAction"] = action
-                view["lastMessageId"] = msg
-                view["actions"] = [*view.get("actions", [])[-2:], action.split("/")[0]]
-                append_turn(view, msg, run_id, body.text, result)
-                store.finish(db, sid, msg, body.text, run_id, action)
-                store.save(db, view)
+                with store.edit_turn(db, ra_device, sid) as view:
+                    if view["version"] != snapshot["version"]:
+                        raise HTTPException(409, "会话已更新，请刷新后再试。")
+                    action = result["action"]
+                    if latest_booking and (action == "status" or supervised):
+                        if integrated:
+                            from .booking.platform import reconcile_in_turn
+
+                            reconcile_in_turn(db, view, ra_device, latest_booking)
+                        view["booking"] = latest_booking
+                        result["showReceipt"] = integrated
+                        op = view.get("bookingOperation") or {}
+                        if op.get("requestId") and op["requestId"] == latest_booking.get(
+                            "requestId"
+                        ):
+                            op.update(booking=latest_booking, message=result["answer"])
+                    if action.startswith("search"):
+                        if integrated:
+                            # A supervised comparison can finish a "more" turn.
+                            # Preserve exclusion history for the next page.
+                            continuing = action == "search_more" or (
+                                action == "search_compare" and result.get("continuing") is True
+                            )
+                            seen = result.get("seen_ids", []) if continuing else []
+                            view["seenIds"] = list(
+                                dict.fromkeys(
+                                    seen
+                                    + (
+                                        result.get("examinedIds")
+                                        or [u["unitId"] for u in result["units"][:3]]
+                                    )
+                                )
+                            )
+                        view.update(
+                            filters=result["filters"],
+                            units=result["units"],
+                            routeMemo=result.get("route_memo", {}),
+                            draft=None,
+                            listVersion=view["listVersion"] + 1,
+                        )
+                    if action == "search_slots" and result["units"]:
+                        action = "slots/" + result["units"][0]["unitId"]
+                    if (
+                        action.startswith("slots/")
+                        # In the live supervisor a window read is a query only,
+                        # whether asked alone or together with another task.
+                        # A new list or an explicit new preview still supersedes
+                        # a WAITING draft through the existing booking protocol.
+                        and not (supervised and settings.streaming)
+                        and (view.get("draft") or {}).get("unitId") != action[6:]
+                    ):
+                        view["draft"] = None
+                    user = ra_device + view["profile"]
+                    # Like PUT /preferences, a saved default applies on the next session.
+                    # Changing current filters here would mislabel already verified units.
+                    for key, value in result.get("remember", {}).items():
+                        store.put_preference(
+                            db,
+                            user,
+                            key,
+                            value,
+                            prefs.get(key, {}).get("version", 0),
+                            preferred=key in result.get("preferred", []),
+                        )
+                    for key in result.get("forget", []):
+                        store.delete_preference(db, user, key, prefs[key]["version"])
+                    view["parser"] = result.get("parser", view["parser"])
+                    view["lastRun"] = summary
+                    # A client that missed the last SSE frame can recover the visible
+                    # comparison or slot picker from the exact committed turn.
+                    view["lastAction"] = action
+                    view["lastMessageId"] = msg
+                    view["actions"] = [*view.get("actions", [])[-2:], action.split("/")[0]]
+                    if supervised:
+                        from .agents.adapter import remember
+
+                        remember(view, result)
+                    elif action.startswith("search"):
+                        view.pop("assistantContext", None)
+                    append_turn(view, msg, run_id, body.text, result)
+                    store.finish(db, sid, msg, body.text, run_id, action)
                 return public_view(view), action
 
         async def stream():
@@ -724,6 +954,15 @@ def create_app(
                 yield events.make("completed", view=public_view(snapshot), action=duplicate)
                 return
             acquired, status = False, "failed"
+            failure = None
+            incremental = supervised and settings.streaming and body.streamFormat == "live"
+            published = []
+            stop_key = (ra_device, sid, msg, run_id)
+            stop_signal = asyncio.Event()
+            if incremental:
+                stops[stop_key] = stop_signal
+            from .cloud_stream import mark
+
             with cloud.collect_usage(run_id) as usage:
                 trace = RunTrace(
                     run_id, usage, transport=mode, cache_scope=redis.key("session", sid)
@@ -731,18 +970,26 @@ def create_app(
                 token = current_run.set(trace)
                 ix = graph.retriever.set(index)
                 tmp = graph.cache.set(redis)
+                lag = LoopDelay(trace.stages) if supervised else None
+                if body.readScope == "housing":
+                    trace.stages["housingOnly"] = 1
                 try:
                     if not await redis.allow(
                         ra_device + snapshot["profile"], int(os.getenv("RENT_RATE_LIMIT", "60"))
                     ):
                         raise HTTPException(429, "请求过于频繁，请稍后重试。")
+                    trace.stages.update(
+                        policyMs=round(1000 * (policy_ready - entered), 2),
+                        admissionMs=round(1000 * (lease_ready - policy_ready), 2),
+                        firstProgressMs=round(1000 * (time.monotonic() - entered), 2),
+                    )
                     yield events.make("progress", message="正在整理找房条件")
                     note = ""
-                    if integrated and graph.is_booking_status(body.text):
+                    if standalone and integrated and graph.is_booking_status(body.text):
                         from .booking.platform import status_note
 
                         note, latest_booking = await status_note(snapshot)
-                    elif graph.is_booking_status(body.text):
+                    elif not integrated and graph.is_booking_status(body.text):
                         started = time.perf_counter()
                         try:
                             records = await asyncio.wait_for(asyncio.to_thread(calendar), 4)
@@ -766,61 +1013,212 @@ def create_app(
                         "seen_ids": snapshot.get(
                             "seenIds", [u["unitId"] for u in snapshot["units"][:3]]
                         ),
-                        "explicit_selection": bool(body.cardRefs),
+                        "explicit_selection": bool(body.cardRefs or body.displayedIds),
+                        "protected_search": integrated
+                        and not supervised
+                        and any(
+                            (snapshot.get("assistantContext") or {}).get(key)
+                            for key in ("commute", "interests", "pendingRoute", "pendingAmount")
+                        ),
                         "route_memo": snapshot.get("routeMemo", {}),
                         "context": prompt_context(snapshot),
                         "preferences": prefs,
                         "booking_status": note,
                     }
+                    if supervised:
+                        from .agents.adapter import attach_references
+
+                        attach_references(inputs, snapshot, body.cardRefs)
+                        mem = snapshot.get("assistantContext", {})
+                        focus = (mem.get("pendingRoute") or mem.get("commute") or {}).get(
+                            "focus", {}
+                        )
+                        if focus.get("messageId") and not body.cardRefs:
+                            inputs["stored_focus"] = card(
+                                snapshot, focus["messageId"], focus["unitId"]
+                            )
                     result = dict(inputs)
-                    await asyncio.wait_for(slots.acquire(), 5)
-                    acquired = True
-                    last = time.perf_counter()
-                    async with asyncio.timeout(28):
-                        async for changes in workflow.astream(inputs, stream_mode="updates"):
-                            for node, patch in changes.items():
-                                if patch:
-                                    result.update(patch)
-                                now = time.perf_counter()
-                                if node in NODE_LABELS:
-                                    trace.steps.append(
-                                        {
-                                            "name": NODE_LABELS[node],
-                                            "ms": round((now - last) * 1000, 2),
-                                        }
-                                    )
-                                last = now
-                                if node == "plan":
-                                    trace.plan = result["plan"]
-                                    yield events.make(
-                                        "progress", message=trace.plan[0], plan=trace.plan
-                                    )
-                                elif node == "retrieve":
-                                    yield events.make(
-                                        "progress",
-                                        message=f"找到 {len(result['candidates'])} 个候选，正在核验可租状态",
-                                    )
-                                elif node == "verify" and graph.needs_route(result) == "commute":
-                                    yield events.make("progress", message="正在核对通勤路线")
-                                elif node == "collect" and result["replan"]:
-                                    yield events.make("progress", message="正在补查其他候选")
-                    if integrated and not result.get("clarify"):
+                    queued = time.monotonic()
+                    slot_start = queued
+
+                    async def acquire_slot():
+                        nonlocal acquired, slot_start
+                        await slots.acquire()
+                        # Record acquisition here, before racing cancellation can resume
+                        # the consumer and reach its outer finally.
+                        acquired = True
+                        slot_start = time.monotonic()
+
+                    limit = max(0.0, min(1.2, deadline - queued - 3))
+                    timeout = asyncio.timeout(min(0.6, limit) if supervised else 5)
+                    try:
+                        async with timeout:
+                            if supervised and settings.streaming and limit > 0.6:
+                                queued_streams[timeout] = asyncio.get_running_loop().time() + limit
+                            await _before_commit(
+                                acquire_slot(), stop_signal if incremental else None
+                            )
+                    except TimeoutError:
+                        raise QueueExpired from None
+                    finally:
+                        queued_streams.pop(timeout, None)
+                        trace.stages["queueMs"] = round(1000 * (time.monotonic() - queued), 2)
+                    last = start_graph = time.perf_counter()
+                    async with asyncio.timeout(
+                        max(0, deadline - time.monotonic() - 3) if supervised else 28
+                    ):
+                        if supervised:
+                            from .agents.adapter import updates
+
+                            live.get().check_retry_until = deadline - 3
+                            live.get().allow_joint_read = settings.joint_read
+                            stream_updates = updates(
+                                inputs,
+                                snapshot,
+                                app.state.chat,
+                                settings,
+                                deadline - 3,
+                                **({"stop": stop_signal} if incremental else {}),
+                            )
+                            try:
+                                async for change in stream_updates:
+                                    if stop_signal.is_set():
+                                        raise HTTPException(409, "已停止生成。")
+                                    if "progress" in change:
+                                        yield events.make(
+                                            "progress", message=change["progress"], plan=trace.plan
+                                        )
+                                    elif "preview" in change:
+                                        if incremental:
+                                            mark("preview")
+                                            yield events.make(
+                                                "preview",
+                                                units=change["preview"],
+                                                readOnly=True,
+                                                clientMessageId=msg,
+                                                version=snapshot["version"],
+                                                listVersion=snapshot["listVersion"] + 1,
+                                            )
+                                    elif "answer_delta" in change:
+                                        if incremental:
+                                            mark("textSent")
+                                            published.append(change["answer_delta"])
+                                            yield events.make(
+                                                "answer_delta",
+                                                text=change["answer_delta"],
+                                                version=snapshot["version"],
+                                                listVersion=snapshot["listVersion"],
+                                                clientMessageId=msg,
+                                            )
+                                    else:
+                                        result.update(change["final"])
+                                        latest_booking = result.pop("latest_booking", None)
+                            finally:
+                                await stream_updates.aclose()
+                        elif standalone:
+                            async for changes in workflow.astream(inputs, stream_mode="updates"):
+                                for node, patch in changes.items():
+                                    if patch:
+                                        result.update(patch)
+                                    now = time.perf_counter()
+                                    if node in NODE_LABELS:
+                                        trace.steps.append(
+                                            {
+                                                "name": NODE_LABELS[node],
+                                                "ms": round((now - last) * 1000, 2),
+                                            }
+                                        )
+                                    last = now
+                                    if node == "plan":
+                                        trace.plan = result["plan"]
+                                        yield events.make(
+                                            "progress", message=trace.plan[0], plan=trace.plan
+                                        )
+                                    elif node == "retrieve":
+                                        yield events.make(
+                                            "progress",
+                                            message=f"找到 {len(result['candidates'])} 个候选，正在核验可租状态",
+                                        )
+                                    elif (
+                                        node == "verify" and graph.needs_route(result) == "commute"
+                                    ):
+                                        yield events.make("progress", message="正在核对通勤路线")
+                                    elif node == "collect" and result["replan"]:
+                                        yield events.make("progress", message="正在补查其他候选")
+                    trace.stages["workflowMs"] = round(
+                        1000 * (time.perf_counter() - start_graph), 2
+                    )
+                    if published and "".join(published) != result["answer"]:
+                        raise ConnectionError("Uncommitted stream mismatch")
+                    if supervised and settings.streaming:
+                        from .agents.response_evidence import verified_cards
+
+                        cards = verified_cards(result)
+                        if cards:
+                            async with asyncio.timeout(max(0, deadline - time.monotonic() - 0.4)):
+                                await _before_commit(
+                                    live.get().recheck(
+                                        cards, check_origins=bool(result.get("commuteState"))
+                                    ),
+                                    stop_signal if incremental else None,
+                                )
+                        mark("rechecked")
+                    elif integrated and not result.get("clarify"):
                         if result["action"] == "compare":
-                            await live.get().recheck(result.get("comparison", []))
+                            pair = result.get("comparison", [])
+                            if supervised and result.get("commuteState"):
+                                await live.get().recheck(pair, check_origins=True)
+                            else:
+                                await live.get().recheck(pair)
                         elif result["action"].startswith("slots/"):
                             await live.get().recheck(
                                 [u for u in selected if u["unitId"] == result["action"][6:]]
                             )
                         elif result["action"] == "explain" and result.get("explained"):
                             await live.get().recheck([result["explained"]])
+                    if supervised and not settings.streaming and result.get("visit"):
+                        await live.get().recheck([result["visit"]])
+                    if stop_signal.is_set():
+                        raise HTTPException(409, "已停止生成。")
+                    if supervised and time.monotonic() >= deadline:
+                        raise TimeoutError
+                    if result.get("differences"):
+                        trace.steps.append({"name": "核算面积与月租差额", "ms": 0})
                     trace.outcome(result)
                     if trace.evidence["pricesMatch"] is False:
                         trace.issue("inconsistent_price")
                         raise ConnectionError("Unverified price")
+                    if lag:
+                        lag.observe()
                     summary = trace.public("partial" if result.get("partial") else "completed")
-                    view, action = await asyncio.to_thread(commit, result, summary)
+                    saving = time.monotonic()
+                    write = asyncio.create_task(asyncio.to_thread(commit, result, summary))
+                    try:
+                        view, action = await asyncio.shield(write)
+                    except asyncio.CancelledError:
+                        with anyio.CancelScope(shield=True):
+                            await asyncio.gather(write, return_exceptions=True)
+                            if not write.cancelled() and write.exception() is None:
+                                committed, status = True, summary["status"]
+                        raise
+                    finally:
+                        trace.stages["commitMs"] = round(1000 * (time.monotonic() - saving), 2)
                     committed, status = True, summary["status"]
-                    if result.get("clarify"):
+                    # The workflow has no more model/tool I/O and the state is durable.
+                    # A client reading the committed frames slowly must not occupy a worker.
+                    trace.stages["slotHoldMs"] = round(1000 * (time.monotonic() - slot_start), 2)
+                    slots.release()
+                    acquired = False
+                    # Never extend a stalled queue on errors, cancellations or a partial reply.
+                    if status == "completed" and queued_streams:
+                        now = asyncio.get_running_loop().time()
+                        for waiter, cap in queued_streams.items():
+                            if not waiter.expired() and now < waiter.when() < cap:
+                                waiter.reschedule(cap)
+                        queued_streams.clear()
+                    if supervised and settings.streaming:
+                        mark("committed")
+                    if result.get("clarify") and not incremental:
                         yield events.make("clarification", text=result["answer"])
                     elif result["action"].startswith("search"):
                         yield events.make(
@@ -839,9 +1237,59 @@ def create_app(
                         yield events.make("citations", citations=result["citations"])
                     if view.get("draft"):
                         yield events.make("approval_required", draft=view["draft"])
-                    for i in range(0, len(result["answer"]), 18):
-                        yield events.make("answer_delta", text=result["answer"][i : i + 18])
-                    yield events.make("completed", view=view, action=action, status=status)
+                    if result.get("transient"):
+                        yield events.make(
+                            "commute",
+                            **result["transient"],
+                            listVersion=view["listVersion"],
+                            version=view["version"],
+                            messageId=run_id,
+                        )
+                    if not published:
+                        # Controlled/degraded and old clients receive one atomic post-commit message.
+                        yield events.make(
+                            "answer_delta",
+                            text=result["answer"],
+                            **(
+                                {
+                                    "clientMessageId": msg,
+                                    "version": snapshot["version"],
+                                    "listVersion": snapshot["listVersion"],
+                                    "degraded": True,
+                                }
+                                if incremental
+                                else {}
+                            ),
+                        )
+                    # This frame is emitted only after commit. Transaction latency is not
+                    # known while persisting lastRun. A replay reuses the stored view.
+                    elapsed = {
+                        **trace.stages,
+                        "readyMs": round(1000 * (time.monotonic() - entered), 2),
+                    }
+                    if (
+                        body.streamFormat in ("delta", "live")
+                        and body.version == snapshot["version"]
+                    ):
+                        view = {**view, "messages": view["messages"][len(snapshot["messages"]) :]}
+                        yield events.make(
+                            "completed",
+                            view=view,
+                            action=action,
+                            status=status,
+                            baseVersion=snapshot["version"],
+                            baseMessages=len(snapshot["messages"]),
+                            timings=elapsed,
+                        )
+                    else:
+                        yield events.make(
+                            "completed", view=view, action=action, status=status, timings=elapsed
+                        )
+                except asyncio.CancelledError:
+                    if not committed:
+                        status = "cancelled"
+                        trace.issue("client_cancelled")
+                    raise
                 except HTTPException as exc:
                     trace.issue(
                         "rate_limit"
@@ -850,23 +1298,64 @@ def create_app(
                         if exc.status_code == 409
                         else "request_rejected"
                     )
-                    yield events.make("failed", message=exc.detail)
+                    reason = trace.failure_reason(exc.status_code)
+                    detail = exc.detail
+                    if reason in {
+                        "duplicate_argument",
+                        "invalid_call_count",
+                        "invalid_choice_count",
+                        "unexpected_argument",
+                        "invalid_argument",
+                        "malformed_arguments",
+                        "invalid_call_envelope",
+                        "incomplete_plan",
+                        "incomplete_comparison",
+                    }:
+                        detail = (
+                            "助手未能生成有效的操作参数，本轮没有保存结果。请重试或分开说明条件。"
+                        )
+                    failure = events.make(
+                        "failed", message=detail, httpStatus=exc.status_code, reason=reason
+                    )
+                except QueueExpired:
+                    trace.issue("queue_timeout")
+                    failure = events.make(
+                        "failed",
+                        reason="queue_timeout",
+                        message="当前请求较多，请稍后重试。本轮没有保存新结果。",
+                    )
                 except (TimeoutError, ConnectionError) as exc:
                     reason = "timeout" if isinstance(exc, TimeoutError) else "connection_error"
                     trace.issue(reason)
-                    yield events.make(
+                    failure = events.make(
                         "failed", message="本轮暂时无法完成，请刷新会话后重试。", reason=reason
                     )
                 except Exception:  # noqa: BLE001 - preserve the SSE error contract without emitting upstream details
                     trace.issue("run_error")
-                    yield events.make("failed", message="本轮未能完成，请恢复会话后重试。")
+                    failure = events.make("failed", message="本轮未能完成，请恢复会话后重试。")
                 finally:
+                    stops.pop(stop_key, None)
+                    if not committed and stop_signal.is_set():
+                        trace.issue("client_cancelled")
+                        status = "cancelled"
                     if acquired:
+                        trace.stages["slotHoldMs"] = round(
+                            1000 * (time.monotonic() - slot_start), 2
+                        )
                         slots.release()
-                    sink.record(summary if committed else trace.public(status), usage)
+                    if lag:
+                        lag.close()
+                    trace.stages["endMs"] = round(1000 * (time.monotonic() - entered), 2)
+                    sink.record(trace.public(status), usage)
                     current_run.reset(token)
                     graph.retriever.reset(ix)
                     graph.cache.reset(tmp)
+            # A stalled downstream must not keep a failed turn pending. The
+            # RunResponse cleanup is still the backstop for early disconnects.
+            if failure is not None:
+                with anyio.CancelScope(shield=True):
+                    await asyncio.to_thread(release)
+                yield failure
 
         return RunResponse(stream(), cleanup=None if duplicate else release)
 
@@ -875,6 +1364,21 @@ def create_app(
         from .booking.platform import install_platform_booking
 
         install_platform_booking(app, store, PREFIX)
+
+        @app.get(PREFIX + "/capabilities", responses=contracts.responses(contracts.Capabilities))
+        async def capabilities(owner: str = Depends(request_owner)):
+            """Per-viewer UI hints only. Each turn repeats policy and identity checks."""
+            if not policy.base.enabled(owner):
+                return {"commute": False}
+            settings = await policy.snapshot()
+            if settings is None:
+                raise HTTPException(503, "暂时无法核验可用功能。")
+            return {
+                "commute": settings.enabled(owner)
+                and settings.allows("search")
+                and settings.allows("route")
+            }
+
         # Authentication runs before routing, so it is not inferred from FastAPI dependencies.
         spec = app.openapi()
         spec["components"]["securitySchemes"] = {

@@ -22,6 +22,13 @@ from .catalog import ROOT, Batch
 from .contracts import PublicUnit
 from .telemetry import TOOL_NAMES, current_run, issue
 
+# Cold process imports take the majority of the startup window on a busy host.
+# One deadline covers both initialize and tool discovery. Normal reads keep
+# their own stricter limit and never inherit that longer handshake timeout.
+MCP_START_SECONDS = 20
+MCP_HANDSHAKE_SECONDS = 18
+MCP_READ_TIMEOUT = timedelta(seconds=4)
+
 
 class Check(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True)
@@ -55,14 +62,22 @@ class StdioPool:
         )
         with open(os.devnull, "w") as errlog:  # noqa: ASYNC230 - local null device for subprocess stderr
             async with stdio_client(params, errlog=errlog) as (read, write):
-                async with ClientSession(
-                    read, write, read_timeout_seconds=timedelta(seconds=4)
-                ) as session:
-                    await session.initialize()
-                    self.names = {t.name for t in (await session.list_tools()).tools}
-                    if self.names != TOOL_NAMES:
-                        raise ValueError("MCP registry differs from allowlist")
-                    yield session
+                async with ClientSession(read, write) as session:
+                    async with asyncio.timeout(MCP_HANDSHAKE_SECONDS):
+                        await session.initialize()
+                        catalog = await session.list_tools()
+                        names = {t.name for t in catalog.tools}
+                        if (
+                            names != TOOL_NAMES
+                            or len(catalog.tools) != len(names)
+                            or getattr(catalog, "nextCursor", None) is not None
+                        ):
+                            raise ValueError("MCP registry differs from allowlist")
+                    self.names = names
+                    try:
+                        yield session
+                    finally:
+                        self.names.clear()
 
     async def _manage(self):
         while True:
@@ -83,7 +98,7 @@ class StdioPool:
     async def start(self):
         self.task = asyncio.create_task(self._manage())
         try:
-            await asyncio.wait_for(self.ready.wait(), 20)
+            await asyncio.wait_for(self.ready.wait(), MCP_START_SECONDS)
         except BaseException:
             await self.close()
             raise
@@ -98,11 +113,20 @@ class StdioPool:
             if not run or not run.route_clock:
                 raise ConnectionError("Missing route context")
             meta = {"rentagentRun": run.run_id, "rentagentClock": run.route_clock}
+        session = self.session
+        if session is None:
+            raise ConnectionError("MCP transport unavailable")
         try:
-            result = await self.session.call_tool(name, arguments, meta=meta)
+            async with asyncio.timeout(MCP_READ_TIMEOUT.total_seconds()):
+                result = await session.call_tool(
+                    name, arguments, meta=meta, read_timeout_seconds=MCP_READ_TIMEOUT
+                )
         except Exception:  # noqa: BLE001 - restart on protocol and connection exceptions; never forward payloads
-            self.ready.clear()
-            self.restart.set()
+            # Several reads can share a child. A second failure on the old
+            # session must not tear down a replacement that is already ready.
+            if session is self.session:
+                self.ready.clear()
+                self.restart.set()
             raise ConnectionError("MCP transport unavailable") from None
         if result.isError:
             raise ConnectionError("MCP tool error")

@@ -397,6 +397,23 @@
               "type": "string",
               "title": "Sid"
             }
+          },
+          {
+            "name": "pending",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Pending"
+            }
           }
         ],
         "responses": {
@@ -406,6 +423,106 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/SessionView"
+                }
+              }
+            },
+            "headers": {}
+          },
+          "403": {
+            "description": "请求来源不匹配",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "对象不存在或当前身份不可见",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "会话、预约或版本冲突",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "参数校验失败",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "数据源暂不可核验",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "请登录享租客或刷新已过期的登录凭据",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/agent/v1/sessions/{sid}/runs/stop": {
+      "post": {
+        "summary": "Stop Turn",
+        "operationId": "stop_turn_api_agent_v1_sessions__sid__runs_stop_post",
+        "parameters": [
+          {
+            "name": "sid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Sid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Stop"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StopReceipt"
                 }
               }
             },
@@ -594,18 +711,43 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/Run"
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/Run"
+                  },
+                  {
+                    "$ref": "#/components/schemas/StopCommand"
+                  }
+                ],
+                "title": "Body"
               }
             }
           }
         },
         "responses": {
           "200": {
-            "description": "按 seq 递增的 POST SSE。以 completed 或 failed 结束。断线后先查询会话。",
+            "description": "Run 返回按 seq 递增的 SSE，以 completed 或 failed 结束。live 允许提交前的只读 preview 和已核验增量。断线先查询会话。StopCommand 只返回 JSON 撤销回执，未撤销时需核对原消息。",
             "content": {
               "text/event-stream": {
                 "schema": {
                   "type": "string"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "stopped": {
+                      "description": "仅当本身份名下指定会话、消息和运行的租约被本次撤销时为真。",
+                      "title": "Stopped",
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "stopped"
+                  ],
+                  "title": "StopReceipt",
+                  "type": "object"
                 }
               }
             }
@@ -1655,10 +1797,275 @@
           }
         }
       }
+    },
+    "/api/agent/v1/capabilities": {
+      "get": {
+        "summary": "Capabilities",
+        "description": "Per-viewer UI hints only. Each turn repeats policy and identity checks.",
+        "operationId": "capabilities_api_agent_v1_capabilities_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "headers": {},
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Capabilities"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "请求来源不匹配",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "对象不存在或当前身份不可见",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "会话、预约或版本冲突",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "参数校验失败",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "数据源暂不可核验",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "请登录享租客或刷新已过期的登录凭据",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
     "schemas": {
+      "Capabilities": {
+        "properties": {
+          "commute": {
+            "type": "boolean",
+            "title": "Commute",
+            "description": "当前租客可按通勤找房。实际路线取决于已核验公共入口与服务状态。"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "commute"
+        ],
+        "title": "Capabilities"
+      },
+      "CommuteCondition": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "district": {
+            "type": "string",
+            "title": "District"
+          },
+          "day": {
+            "type": "string",
+            "title": "Day"
+          },
+          "departure": {
+            "type": "string",
+            "title": "Departure"
+          },
+          "metro": {
+            "type": "boolean",
+            "title": "Metro"
+          },
+          "strategy": {
+            "type": "string",
+            "enum": [
+              "fast",
+              "walk",
+              "changes",
+              "subway"
+            ],
+            "title": "Strategy"
+          },
+          "limit": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Limit"
+          },
+          "weekday": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Weekday"
+          },
+          "maxTransfers": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 10.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Maxtransfers"
+          },
+          "maxWalkMeters": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 20000.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Maxwalkmeters"
+          },
+          "maxWalkSeconds": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 7200.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Maxwalkseconds"
+          },
+          "metroLine": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 99.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Metroline"
+          },
+          "order": {
+            "anyOf": [
+              {
+                "type": "string",
+                "const": "route"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Order"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "name",
+          "district",
+          "day",
+          "departure",
+          "metro",
+          "strategy"
+        ],
+        "title": "CommuteCondition"
+      },
+      "ComparisonDifference": {
+        "properties": {
+          "deltaFen": {
+            "type": "integer",
+            "title": "Deltafen"
+          },
+          "deltaAreaM2": {
+            "type": "number",
+            "title": "Deltaaream2"
+          },
+          "larger": {
+            "type": "string",
+            "enum": [
+              "h1",
+              "h2",
+              "equal"
+            ],
+            "title": "Larger"
+          },
+          "cheaper": {
+            "type": "string",
+            "enum": [
+              "h1",
+              "h2",
+              "equal"
+            ],
+            "title": "Cheaper"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "deltaFen",
+          "deltaAreaM2",
+          "larger",
+          "cheaper"
+        ],
+        "title": "ComparisonDifference"
+      },
       "Confirm": {
         "properties": {
           "draftVersion": {
@@ -1865,6 +2272,18 @@
           "langfuse": {
             "type": "boolean",
             "title": "Langfuse"
+          },
+          "orchestration": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Orchestration"
           }
         },
         "additionalProperties": false,
@@ -2179,6 +2598,62 @@
       },
       "Message": {
         "properties": {
+          "responseMode": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "model",
+                  "degraded"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Responsemode"
+          },
+          "commute": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CommuteCondition"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "routeUnitId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Routeunitid"
+          },
+          "routeCard": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PublicUnit"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "differences": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ComparisonDifference"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "id": {
             "anyOf": [
               {
@@ -2475,6 +2950,12 @@
               }
             ],
             "title": "Value"
+          },
+          "preferred": {
+            "type": "boolean",
+            "title": "Preferred",
+            "description": "仅允许养猫和独卫设为排序偏好。",
+            "default": false
           }
         },
         "additionalProperties": false,
@@ -2487,6 +2968,12 @@
       },
       "PreferenceValue": {
         "properties": {
+          "preferred": {
+            "type": "boolean",
+            "title": "Preferred",
+            "description": "优先排序，不排除不满足的房源。",
+            "default": false
+          },
           "key": {
             "type": "string",
             "title": "Key"
@@ -3107,6 +3594,29 @@
               }
             ],
             "title": "Listversion"
+          },
+          "streamFormat": {
+            "type": "string",
+            "enum": [
+              "v1",
+              "compact",
+              "delta",
+              "live"
+            ],
+            "title": "Streamformat",
+            "default": "v1"
+          },
+          "readScope": {
+            "anyOf": [
+              {
+                "type": "string",
+                "const": "housing"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Readscope"
           }
         },
         "additionalProperties": false,
@@ -3221,6 +3731,48 @@
           "replans": {
             "type": "integer",
             "title": "Replans"
+          },
+          "agents": {
+            "anyOf": [
+              {
+                "items": {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Agents"
+          },
+          "stages": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Stages"
+          },
+          "callbacks": {
+            "anyOf": [
+              {
+                "items": {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Callbacks"
           }
         },
         "additionalProperties": false,
@@ -3243,6 +3795,17 @@
       },
       "SessionView": {
         "properties": {
+          "pendingRun": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pendingrun"
+          },
           "sessionId": {
             "type": "string",
             "title": "Sessionid"
@@ -3381,6 +3944,70 @@
         "additionalProperties": false,
         "type": "object",
         "title": "Start"
+      },
+      "Stop": {
+        "properties": {
+          "clientMessageId": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Clientmessageid"
+          },
+          "runId": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{32}$",
+            "title": "Runid"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "clientMessageId",
+          "runId"
+        ],
+        "title": "Stop"
+      },
+      "StopCommand": {
+        "properties": {
+          "clientMessageId": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Clientmessageid"
+          },
+          "runId": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{32}$",
+            "title": "Runid"
+          },
+          "command": {
+            "type": "string",
+            "const": "stop",
+            "title": "Command"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "clientMessageId",
+          "runId",
+          "command"
+        ],
+        "title": "StopCommand",
+        "description": "Gateway-compatible control command. Cannot carry text or alter any turn inputs."
+      },
+      "StopReceipt": {
+        "properties": {
+          "stopped": {
+            "type": "boolean",
+            "title": "Stopped",
+            "description": "仅当本身份名下指定会话、消息和运行的租约被本次撤销时为真。"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "stopped"
+        ],
+        "title": "StopReceipt"
       },
       "Version": {
         "properties": {

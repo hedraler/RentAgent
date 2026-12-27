@@ -20,11 +20,46 @@ def test_published_contracts_match_runtime(tmp_path):
     tools = [t.model_dump(mode="json", exclude_none=True) for t in asyncio.run(mcp.list_tools())]
     assert tools == json.loads((DOCS / "mcp.json").read_text("utf8"))["tools"]
     assert {t["name"] for t in tools} == {"check_units", "estimate_routes", "list_viewing_slots"}
-    stream = spec["paths"][PREFIX + "/sessions/{sid}/runs"]["post"]["responses"]
-    assert list(stream["200"]["content"]) == ["text/event-stream"]
+    check_run_protocol(spec)
     confirm = spec["paths"][PREFIX + "/booking-drafts/{draft_id}/confirm"]["post"]["responses"]
     assert {"200", "202", "403", "404", "409", "422", "503"} <= set(confirm)
     assert "X-Run-Id" in confirm["202"]["headers"]
+
+
+def check_run_protocol(spec):
+    path = PREFIX + "/sessions/{sid}/runs"
+    operation = spec["paths"][path]["post"]
+    variants = operation["requestBody"]["content"]["application/json"]["schema"]["anyOf"]
+    assert {v["$ref"].split("/")[-1] for v in variants} == {"Run", "StopCommand"}
+    schemas = spec["components"]["schemas"]
+    assert schemas["Run"]["properties"]["streamFormat"]["enum"] == [
+        "v1",
+        "compact",
+        "delta",
+        "live",
+    ]
+    command = schemas["StopCommand"]
+    assert command["additionalProperties"] is False
+    assert (
+        set(command["required"])
+        == set(command["properties"])
+        == {"command", "runId", "clientMessageId"}
+    )
+    assert command["properties"]["command"]["const"] == "stop"
+    assert command["properties"]["clientMessageId"]["format"] == "uuid"
+    assert command["properties"]["runId"]["pattern"] == "^[0-9a-f]{32}$"
+    content = operation["responses"]["200"]["content"]
+    assert set(content) == {"text/event-stream", "application/json"}
+    assert content["text/event-stream"]["schema"] == {"type": "string"}
+    assert content["application/json"]["schema"] == contracts.StopReceipt.model_json_schema()
+    direct = spec["paths"][path + "/stop"]["post"]["responses"]["200"]
+    assert direct["content"]["application/json"]["schema"]["$ref"].endswith("/StopReceipt")
+    for suffix in ("", "/stop"):
+        op = spec["paths"][path + suffix]["post"]
+        assert {"403", "404", "422"} <= op["responses"].keys()
+        if "security" in spec:
+            assert op.get("security", spec["security"]) == [{"EnjoyRent": []}]
+            assert "401" in op["responses"]
 
 
 def test_integrated_contract_matches_runtime_and_requires_auth(tmp_path, monkeypatch):
@@ -33,6 +68,7 @@ def test_integrated_contract_matches_runtime_and_requires_auth(tmp_path, monkeyp
     spec = create_app(tmp_path / "assistant.sqlite3").openapi()
     assert spec == json.loads((DOCS / "openapi-enjoyrent.json").read_text("utf8"))
     assert spec["security"] == [{"EnjoyRent": []}]
+    check_run_protocol(spec)
     paths = spec["paths"]
     assert paths[PREFIX + "/health"]["get"]["security"] == []
     assert PREFIX + "/profiles/activate" not in paths
@@ -66,7 +102,7 @@ def test_offline_payloads_conform_to_the_published_types(tmp_path):
         endpoint = PREFIX + "/booking-drafts/" + draft.draftId + "/confirm"
         confirmed = c.post(
             endpoint,
-            json={"confirmationToken": draft.confirmationToken, "draftVersion": draft.draftVersion},
+            json=draft.model_dump(include={"confirmationToken", "draftVersion"}),
         )
         result = contracts.SessionView.model_validate(confirmed.json())
         assert result.booking.status == "REQUESTED"

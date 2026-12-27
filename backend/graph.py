@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import re
 import time
+import unicodedata
 from contextvars import ContextVar
 from datetime import datetime
 from typing import TypedDict
@@ -16,6 +17,7 @@ from .catalog import SHANGHAI, UNITS, read_tool
 from .constraints import ClarificationRequired, layout_counts
 from .contracts import InventoryFilters
 from .enjoy import live, region_changes
+from .facility_facts import facility_fact
 from .memory import memory_action
 from .messages import yuan
 from .parse import Filters, extract, redacted
@@ -42,6 +44,7 @@ class Turn(TypedDict, total=False):
     comparison: list[dict]
     explained: dict
     explicit_selection: bool
+    protected_search: bool
     route_memo: dict
     parser: str
     units: list[dict]
@@ -51,11 +54,13 @@ class Turn(TypedDict, total=False):
     context: dict
     preferences: dict
     remember: dict
+    preferred: list[str]
     forget: list[str]
     citations: list[dict]
     plan: list[str]
     candidates: list[str]
     remaining: list[str]
+    proofs: dict
     verified: list[dict]
     target: str
     booking_status: str
@@ -80,7 +85,11 @@ def empty_view() -> dict:
     }
 
 
-OLD_LIST = re.compile("原来|上次|之前|上[一个]*版|旧列表|上一轮|刚开始|上一批|上一组")
+HISTORICAL_BATCH = re.compile(
+    r"(?:上|前)(?:一|个|一个|那一|那)?(?:批|组|页|份列表|列表)|"
+    r"(?:上次|之前|刚才|最早)(?:的|那|那一|的那一)?(?:批|组|页|列表)|旧列表"
+)
+OLD_LIST = re.compile(r"原来|上次|之前|上[一个]*版|上一轮|刚开始|" + HISTORICAL_BATCH.pattern)
 
 
 def booking_unit_ids(text: str) -> set[str]:
@@ -267,12 +276,26 @@ ORDINAL = re.compile(
 )
 LAST_UNIT = re.compile(r"(?:最后|末尾)(?:的)?(?:那|这)?[一1]?(?:套|间|个(?!周|月|时段|星期))")
 LAST_PAIR = re.compile(r"(?:最后|后)[两二2](?:套|间|个(?!周|月|时段|星期))")
-FIRST_PAIR = re.compile(r"前[两二2](?:套|间|个(?!周|月|时段|星期))")
+FIRST_PAIR = re.compile(
+    r"(?:最?前面?的?|头|最先的?)[两二2](?:套|间|个(?!周|月|时段|星期|工作日|小时|站|车站|地铁站|换乘))"
+)
+
+# 两类省略表达。无“第”时必须有“两套”等标记，以免把金额、日期、户型识别成卡片。
+SPOKEN_PAIR = re.compile(
+    r"(?<!倒数)第([一二三四五六七八九1-9])(?:和|与|及|、|,|，)([一二三四五六七八九1-9])(?=套|间|个房源)"
+    r"|(?<![第零一二三四五六七八九十\d])([一二三四五六七八九1-9])(?:和|与|及|、|,|，)?([一二三四五六七八九1-9])(?=两(?:套|间|个房源))"
+)
 
 
 def requires_list_version(text: str) -> bool:
     """Every position resolved against an old screen needs its version."""
-    if ORDINAL.search(text) or LAST_UNIT.search(text) or LAST_PAIR.search(text):
+    text = re.sub(r"\s+", "", unicodedata.normalize("NFKC", text))
+    if (
+        SPOKEN_PAIR.search(text)
+        or ORDINAL.search(text)
+        or LAST_UNIT.search(text)
+        or LAST_PAIR.search(text)
+    ):
         return True
     if FIRST_PAIR.search(text):
         # "Search again and compare the top two" refers to a future result.
@@ -294,6 +317,8 @@ def _unit_references(state: Turn, *, compare: bool) -> set[str] | None:
     named, text = named_references(text, visible)
     requested.update(named)
     positions = ORDINAL.findall(text)
+    for pair in SPOKEN_PAIR.finditer(text):
+        positions.extend(("", n) for n in pair.groups() if n)
     if LAST_UNIT.search(text):
         positions.append(("倒数", "一"))
     if LAST_PAIR.search(text):
@@ -372,6 +397,20 @@ def is_booking_status(text: str) -> bool:
             re.sub(r"\s+", "", text),
         )
     )
+
+
+def preserve_search(state: Turn) -> Turn | None:
+    """A legacy turn must not start discovery for new-graph conditions it cannot carry."""
+    if state.get("protected_search") and not re.search(
+        "重新找|重置|清空条件|全部房源", state["text"]
+    ):
+        return {
+            "action": "guidance",
+            "clarify": True,
+            "plan": ["保留已有条件"],
+            "answer": "当前为基础找房模式，无法沿用之前的偏好或通勤条件。原列表已保留，可继续查看卡片，或说「重新找」并给出新的筛选条件。",
+        }
+    return None
 
 
 async def interpret(state: Turn) -> Turn:
@@ -496,6 +535,8 @@ async def interpret(state: Turn) -> Turn:
             f"{comparison_facts(lead, text)}"
             f"模拟资料（{lead['sourceRef']}）写明「{lead['publicDescription']}」安静程度未做实测，建议看房时再确认。",
         }
+    if keep := preserve_search(state):
+        return keep
     try:
         reset = bool(re.search("重新找|重置|清空条件|全部房源", text))
         require_inventory_evidence(text)
@@ -507,8 +548,11 @@ async def interpret(state: Turn) -> Turn:
             changes.update(
                 region_changes(
                     text,
-                    await platform.current_regions(text, await retriever.get().regions_for(platform), changes)
-                    if platform.delegated else await platform.inventory(),
+                    await platform.current_regions(
+                        text, await retriever.get().regions_for(platform), changes
+                    )
+                    if platform.delegated
+                    else await platform.inventory(),
                     changes,
                     {} if reset else state["filters"],
                 )
@@ -570,6 +614,9 @@ def plan(state: Turn) -> Turn:
     if action == "rules":
         steps = ["检索生效条款", "核对适用范围与出处"]
     elif action.startswith("search"):
+        # Covers early search_more / direct node entry as well.
+        if keep := preserve_search(state):
+            return keep
         f = InventoryFilters(**state["filters"])
         if (f.minutes or f.order == "route") and not f.station:
             return {
@@ -616,32 +663,18 @@ async def rules(state: Turn) -> Turn:
 
 
 def quiet_evidence(u: dict) -> bool:
-    if live.get() and re.search(
-        "不太?安静|无法保证安静|有噪[声音]|不隔音|并不远离主路", u.get("publicDescription", "")
-    ):
-        return False
+    return facility_fact(u, "安静").state == "listed"
+
+
+def quiet_preference(u: dict) -> bool:
+    # Keep the standalone demo's soft location clues out of hard filters and evidence.
+    if live.get():
+        return quiet_evidence(u)
     return bool(re.search("内院|安静|远离主路|不临街", u.get("publicDescription", "")))
 
 
 def balcony_evidence(u: dict) -> bool:
-    if live.get():
-        description = u.get("publicDescription", "")
-        if re.search(r"(?:没有|不带|不含|无|未配备)(?:独立|生活)?阳台", description):
-            return False
-        # For shared rentals only claim a private balcony if this room is named.
-        if u.get("rentalMode") == "ROOM":
-            name = u.get("name", "").split(" · ")[-1]
-            return any(
-                part
-                and re.search(re.escape(part) + r"(?:带|有|通|连着|配有)(?:独立)?阳台", description)
-                for part in (name, name[-2:], "本房间", "本卧室")
-            )
-        return bool(
-            re.search(
-                r"(?:有|带|配备|通|设有|在|向)(?:独立|生活)?阳台|阳台朝[东西南北]", description
-            )
-        )
-    return bool(re.search(r"(?<![没不无])(?:有|带|配备)阳台", u.get("publicDescription", "")))
+    return facility_fact(u, "阳台").state == "listed"
 
 
 def matches(u: dict, f: Filters) -> bool:
@@ -669,22 +702,36 @@ def matches(u: dict, f: Filters) -> bool:
     )
 
 
-async def retrieve(state: Turn) -> Turn:
+async def retrieve(state: Turn, *, priority=None) -> Turn:
     f = InventoryFilters(**state["filters"])
     platform = live.get()
     skip = set(state.get("seen_ids", [])) if state["action"] == "search_more" else set()
     run = current_run.get()
     if platform and platform.delegated:
         result = await retriever.get().candidates(
-            platform, state["text"], f, skip, state.get("target"), matches
+            platform,
+            state.get("descriptors", ()),
+            f,
+            skip,
+            state.get("target"),
+            matches,
+            **({"priority": priority} if priority else {}),
         )
         run.index(result["trace"])
-        return dict(candidates=result["ids"], remaining=result["ids"], units=[], verified=[],
-                    note=result["note"], partial=bool(result["note"]),
-                    limited_empty=result.get("limited_empty", False))
+        return dict(
+            candidates=result["ids"],
+            remaining=result["ids"],
+            units=[],
+            verified=[],
+            proofs=result.get("proofs", {}),
+            note=result["note"],
+            partial=bool(result["note"]),
+            limited_empty=result.get("limited_empty", False),
+        )
     inventory = await platform.inventory() if platform else UNITS
     eligible = [
-        uid for uid, u in inventory.items()
+        uid
+        for uid, u in inventory.items()
         if uid not in skip and matches(u, f) and (not state.get("target") or uid == state["target"])
     ]
     prefs = " ".join(
@@ -702,10 +749,13 @@ async def retrieve(state: Turn) -> Turn:
         result = await retriever.get().contract_search(query, eligible, inventory)
     else:
         result = await retriever.get().cached_units(query, eligible, cache.get(), run.cache_scope)
-    run.index(result["trace"])
     candidates = [uid for uid in result["ids"] if uid in eligible]
     if platform and f.order == "rent":
         candidates = sorted(eligible, key=lambda uid: (inventory[uid]["monthlyRentFen"], uid))
+    if priority and platform:
+        candidates.sort(key=lambda uid: priority(inventory[uid]))
+        result["trace"]["rankedIds"] = candidates
+    run.index(result["trace"])
     return {"candidates": candidates, "remaining": candidates, "units": [], "verified": []}
 
 
@@ -739,7 +789,18 @@ async def verify(state: Turn) -> Turn:
             }
         for uid in batch:
             unit = checked.get(uid)
-            if unit and unit.get("unitId") == uid and matches(unit, f):
+            expected = state.get("proofs", {}).get(uid)
+            identity = (
+                tuple(unit.get(k) for k in ("propertyId", "revision", "monthlyRentFen"))
+                if unit
+                else None
+            )
+            if (
+                unit
+                and unit.get("unitId") == uid
+                and matches(unit, f)
+                and (not expected or identity == tuple(expected))
+            ):
                 verified.append(unit)
                 run.prices[uid] = unit["monthlyRentFen"]
             else:
@@ -867,16 +928,24 @@ def collect(state: Turn) -> Turn:
     return {"units": items, "replan": again}
 
 
-def rank(state: Turn) -> Turn:
+def rank(state: Turn, *, evidence_only=False) -> Turn:
     f = InventoryFilters(**state["filters"])
     positions = {uid: i for i, uid in enumerate(state["candidates"])}
-    semantic = bool(
-        re.search("阳台|采光|绿地|朝南|南向|向阳|客厅|窗|朝向|大一点|宽敞", state["text"])
+    semantic = (
+        bool(state["descriptors"])
+        if "descriptors" in state
+        else bool(
+            re.search("阳台|采光|绿地|朝南|南向|向阳|客厅|窗|朝向|大一点|宽敞", state["text"])
+        )
     )
+
+    ranked_interests = (state.get("interests") or {}).get("rank", [])
+    spacious = "宽敞" in ranked_interests and f.order == "match"
+    semantic = semantic or bool(ranked_interests)
 
     def key(u: dict):
         boost = (
-            int(f.quiet and quiet_evidence(u))
+            int(f.quiet and quiet_preference(u))
             + int(f.preferCat and u["petPolicy"] == "CAT_ALLOWED")
             + int(bool(f.preferBath and u["bath"]))
         )
@@ -887,9 +956,17 @@ def rank(state: Turn) -> Turn:
             if f.order == "route"
             else -boost
         )
-        return primary, positions[u["unitId"]] if semantic or (live.get() and live.get().delegated) else 0, u["monthlyRentFen"], u["unitId"]
+        return (
+            primary,
+            -u["area"] if spacious else 0,
+            positions[u["unitId"]] if semantic or (live.get() and live.get().delegated) else 0,
+            u["monthlyRentFen"],
+            u["unitId"],
+        )
 
     units = sorted(state["units"], key=key)
+    if evidence_only:
+        return {"units": units, "answer": ""}
     answer = state.get("note", "")
     scope = ""
     if state.get("limited_empty") and not units:
@@ -897,7 +974,8 @@ def rank(state: Turn) -> Turn:
     if state["action"] == "search_more" and not units and not state["remaining"] and not answer:
         return {
             "action": "guidance",
-            "answer": scope + "符合当前条件的房源都看过了。可以放宽预算或换个区域，也可以继续问上一组。",
+            "answer": scope
+            + "符合当前条件的房源都看过了。可以放宽预算或换个区域，也可以继续问上一组。",
         }
     if live.get() and units:
         shown = units[:3]

@@ -1,4 +1,5 @@
 """Offline boundary checks for the delegated retrieval path."""
+
 import asyncio
 from unittest.mock import AsyncMock
 
@@ -34,8 +35,16 @@ def test_only_complete_restricted_candidate_set_can_report_empty(size):
     assert result["trace"]["degraded"] == ["query_embedding"]
     context = live.set(object())
     try:
-        state = dict(text="整租", filters={"budget": 500}, candidates=[], remaining=[],
-                     units=[], action="search", note=result["note"], limited_empty=True)
+        state = dict(
+            text="整租",
+            filters={"budget": 500},
+            candidates=[],
+            remaining=[],
+            units=[],
+            action="search",
+            note=result["note"],
+            limited_empty=True,
+        )
         answer = rank(state)["answer"]
         assert "未启用云端" in answer and "没有同时符合" in answer and "不限预算" in answer
         assert "未启用云端" in rank(dict(state, action="search_more"))["answer"]
@@ -44,9 +53,14 @@ def test_only_complete_restricted_candidate_set_can_report_empty(size):
         live.reset(context)
 
 
-@pytest.mark.parametrize("reason,size", [
-    ("http_503", 0), ("milvus_unavailable", 1), ("cloud_disabled", 200),
-])
+@pytest.mark.parametrize(
+    "reason,size",
+    [
+        ("http_503", 0),
+        ("milvus_unavailable", 1),
+        ("cloud_disabled", 200),
+    ],
+)
 def test_indeterminate_results_are_not_described_as_no_match(reason, size):
     with pytest.raises(HTTPException) as error:
         query(CloudError(reason), size)
@@ -61,7 +75,11 @@ def test_unexpected_errors_propagate_before_any_restricted_response():
 
 
 def test_fixed_descriptors_only():
-    assert search_terms("北路 199 号，私密备注 123456，地铁", InventoryFilters(mode="WHOLE")) == "整租 地铁"
+    assert (
+        search_terms("北路 199 号，私密备注 123456，地铁", InventoryFilters(mode="WHOLE")) == "整租"
+    )
+    assert search_terms(("地铁", "私密备注"), InventoryFilters(mode="WHOLE")) == "整租 地铁"
+
 
 def test_new_district_verified_without_inventory_scan_or_vector_writes():
     api = EnjoyRent(None, "fixture", delegated=True)
@@ -71,7 +89,13 @@ def test_new_district_verified_without_inventory_scan_or_vector_writes():
     api.candidates.assert_awaited_once_with("", {"city": "宁波", "district": "鄞州区"}, limit=1)
     assert region_changes(query, regions, {}) == {"city": "宁波", "district": "鄞州区"}
     api.candidates.reset_mock()
-    for phrase in ("宁波市鄞州区", "杭州和宁波海曙区", "不考虑宁波海曙区", "宁波东湖小区", "杭州整租"):
+    for phrase in (
+        "宁波市鄞州区",
+        "杭州和宁波海曙区",
+        "不考虑宁波海曙区",
+        "宁波东湖小区",
+        "杭州整租",
+    ):
         assert asyncio.run(api.current_regions(phrase, regions, {})) == regions
     api.candidates.assert_not_awaited()
 

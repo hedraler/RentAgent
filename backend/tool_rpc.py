@@ -1,0 +1,303 @@
+"""Gateway-only, authenticated, bounded unary gRPC tools. No model-provided network targets."""
+
+from __future__ import annotations
+
+import asyncio
+import hashlib
+import hmac
+import os
+import re
+import struct
+import time
+import uuid
+from collections import Counter
+from dataclasses import dataclass
+from typing import Any
+
+import grpc
+from fastapi import HTTPException
+from google.protobuf.json_format import ParseDict
+from google.protobuf.message import Message
+
+from .rpc_v1 import enjoy_pb2 as pb
+from .rpc_v1.enjoy_pb2_grpc import AgentToolsStub
+
+BASE = "/api/rent-assistant/"
+OPERATIONS = {
+    ("GET", "vector-context"): "context",
+    ("GET", "window"): "window",
+    ("POST", "candidates"): "candidates",
+    ("POST", "vector-candidates"): "recall",
+    ("POST", "units/check"): "check",
+    ("POST", "destinations/resolve"): "resolve",
+    ("POST", "commutes/estimate"): "estimate",
+    ("POST", "preview"): "preview",
+    ("POST", "bookings"): "confirm",
+}
+UUID = re.compile(r"[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}")
+UNAVAILABLE = "暂时无法核验享租客数据，请稍后重试。也可以返回享租客继续找房。"
+
+
+def operation(path, body):
+    if not path.startswith(BASE):
+        return None
+    relative = path[len(BASE) :]
+    if body is None and relative.startswith("bookings/") and UUID.fullmatch(relative[9:]):
+        return "lookup"
+    return OPERATIONS.get(("GET" if body is None else "POST", relative))
+
+
+def _encode(value):
+    return value.SerializeToString(deterministic=True)
+
+
+def _mac(key: bytes, method: str, proof: pb.ServiceProof, message: Message) -> bytes:
+    signer = hmac.new(key, digestmod=hashlib.sha256)
+
+    def part(data):
+        signer.update(struct.pack(">I", len(data)))
+        signer.update(data)
+
+    part(("enjoy.v1.AgentTools/" + method).encode("ascii"))
+    clean = pb.ServiceProof()
+    clean.CopyFrom(proof)
+    clean.ClearField("mac")
+    part(_encode(clean))
+    raw = type(message)()
+    raw.CopyFrom(message)
+    if isinstance(raw, pb.Challenge):
+        part(_encode(raw))
+    else:
+        raw.ClearField("proof")
+        if isinstance(raw, pb.ToolReply) and raw.HasField("recall"):
+            pairs = sorted(raw.recall.keys.items())
+            raw.recall.ClearField("keys")
+            part(_encode(raw))
+            for k, value in pairs:
+                part(struct.pack(">q", k))
+                part(value.encode("utf8"))
+        else:
+            part(_encode(raw))
+    return signer.digest()
+
+
+def _values(message):
+    """Preserve int64 money as integers and explicit zero/false vs absent optional fields."""
+    out = {}
+    for field in message.DESCRIPTOR.fields:
+        if field.has_presence and not message.HasField(field.name):
+            continue
+        item = getattr(message, field.name)
+        if field.is_repeated:
+            if field.message_type and field.message_type.GetOptions().map_entry:
+                item = {str(k): v for k, v in item.items()}
+            else:
+                item = [_values(x) for x in item] if field.message_type else list(item)
+        elif field.message_type:
+            item = _values(item)
+        out[field.json_name] = item
+    if isinstance(message, pb.Recalled) and not out.pop("includesKeywords", False):
+        out.pop("keywords", None)
+    if isinstance(message, (pb.Checks, pb.CandidateList)):
+        return out["items"]
+    return out
+
+
+@dataclass(slots=True)
+class ToolResult:
+    status_code: int
+    headers: dict[str, str]
+    data: Any = None
+    message: str | None = None
+
+    def json(self):
+        return {
+            "code": 0 if self.status_code == 200 else self.status_code,
+            "data": self.data,
+            "message": self.message,
+        }
+
+    def raise_for_status(self):
+        if self.status_code != 200:
+            raise HTTPException(503, UNAVAILABLE)
+
+
+@dataclass(slots=True)
+class Endpoint:
+    stub: AgentToolsStub
+    channel: grpc.aio.Channel
+    index: int
+    identity: str
+    ready_until: float = 0
+    retry_at: float = 0
+
+
+class ToolChannel:
+    """Per-event-loop channel pool. Only authenticated Ready responses join the rotation."""
+
+    @classmethod
+    def from_env(cls):
+        endpoints = os.environ["RENT_RPC_ENDPOINTS"].split(",")
+        env = os.environ["RENT_ENV"]
+        secret = os.environ.get("ER_TOOL_KEY", "")
+        allowed = {
+            "dev": {25100},
+            "test": {25200},
+            "bench": {25400},
+            "exercise": {25300, 25600, 25610},
+        }
+        hosts = {f"[::1]:{port}" for port in allowed.get(env, set())}
+        if (
+            not set(endpoints) <= hosts
+            or len(set(endpoints)) != len(endpoints)
+            or not re.fullmatch("[a-f0-9]{64}", secret)
+        ):
+            raise ValueError("Invalid internal tool deployment")
+        return cls(env, endpoints, bytes.fromhex(secret))
+
+    def __init__(self, env, endpoints, key):
+        self._key = key
+        self._agent = f"erms/{env}/agent"
+        self._gateway = f"erms/{env}/gateway"
+        self._pool: list[Endpoint] = []
+        self._stats = Counter()
+        self._cursor = 0
+        self._lock = asyncio.Lock()
+        self._slots = asyncio.BoundedSemaphore(12)
+        for i, host in enumerate(endpoints):
+            channel = grpc.aio.insecure_channel(
+                host,
+                options=(
+                    ("grpc.enable_retries", 0),
+                    ("grpc.enable_http_proxy", 0),
+                    ("grpc.max_send_message_length", 4 * 1024 * 1024),
+                    ("grpc.max_receive_message_length", 4 * 1024 * 1024),
+                    ("grpc.initial_reconnect_backoff_ms", 200),
+                    ("grpc.max_reconnect_backoff_ms", 2000),
+                ),
+            )
+            identity = self._gateway + "@" + host.rsplit(":", 1)[1]
+            self._pool.append(Endpoint(AgentToolsStub(channel), channel, i, identity))
+
+    def _verify(self, peer, method, nonce, proof, message):
+        if (
+            proof.issuer != peer.identity
+            or proof.audience != self._agent
+            or proof.nonce != nonce
+            or abs(time.time() * 1000 - proof.sent_at_ms) > 10000
+            or not hmac.compare_digest(proof.mac, _mac(self._key, method, proof, message))
+        ):
+            self._stats["identity_denied"] += 1
+            raise HTTPException(503, UNAVAILABLE)
+
+    def _remove(self, endpoint):
+        endpoint.ready_until = 0
+        endpoint.retry_at = time.monotonic() + 1
+        self._stats["removed"] += 1
+
+    async def _select(self):
+        async with self._lock:
+            for _ in self._pool:
+                endpoint = self._pool[self._cursor]
+                self._cursor = (self._cursor + 1) % len(self._pool)
+                now = time.monotonic()
+                if endpoint.retry_at > now:
+                    continue
+                if now >= endpoint.ready_until:
+                    value = pb.Challenge(nonce=str(uuid.uuid4()))
+                    try:
+                        ready = await endpoint.stub.Ready(value, timeout=0.8, wait_for_ready=False)
+                        self._verify(endpoint, "Ready", value.nonce, ready.proof, value)
+                    except (grpc.aio.AioRpcError, HTTPException):
+                        self._remove(endpoint)
+                        continue
+                    endpoint.ready_until = now + 3
+                    self._stats["ready"] += 1
+                return endpoint
+        self._stats["no_ready_endpoint"] += 1
+        raise HTTPException(503, UNAVAILABLE)
+
+    def _build(self, peer, path, data, callback, trace):
+        name = operation(path, data)
+        if not name or not UUID.fullmatch(trace) or not callback or len(callback) > 6144:
+            raise HTTPException(403, "不在助手委托范围内。")
+        if name == "lookup":
+            data = {"requestId": path.rsplit("/", 1)[-1]}
+        if name == "check":
+            data = {"items": data}
+        if name == "confirm" and (not isinstance(data, dict) or data.get("confirmed") is not True):
+            raise HTTPException(403, "预约需要本人确认。")
+        method = "Submit" if name == "confirm" else "Read"
+        request = pb.ToolCall(callback=callback, trace=trace)
+        part = getattr(request, name)
+        part.SetInParent()
+        if data is not None:
+            ParseDict(data, part, ignore_unknown_fields=False)
+        proof = pb.ServiceProof(
+            issuer=self._agent,
+            audience=peer.identity,
+            nonce=str(uuid.uuid4()),
+            sent_at_ms=time.time_ns() // 1_000_000,
+        )
+        proof.mac = _mac(self._key, method, proof, request)
+        request.proof.CopyFrom(proof)
+        return name, method, request
+
+    async def request(self, path, body, callback, trace):
+        if self._slots.locked():
+            self._stats["rejected"] += 1
+            return ToolResult(429, {})
+        async with self._slots:
+            end = time.monotonic() + 6
+            try:
+                async with asyncio.timeout(6):
+                    if operation(path, body) is None:
+                        raise HTTPException(403, "不在助手委托范围内。")
+                    peer = await self._select()
+                    name, method, query = self._build(peer, path, body, callback, trace)
+                    self._stats[name] += 1
+                    self._stats[f"peer_{peer.index}"] += 1
+                    fn = peer.stub.Submit if method == "Submit" else peer.stub.Read
+                    try:
+                        reply = await fn(
+                            query, timeout=max(0.001, end - time.monotonic()), wait_for_ready=False
+                        )
+                    except grpc.aio.AioRpcError as exc:
+                        code = exc.code()
+                        self._stats[code.name] += 1
+                        if code in (grpc.StatusCode.UNAVAILABLE, grpc.StatusCode.DEADLINE_EXCEEDED):
+                            self._remove(peer)
+                        status = {
+                            grpc.StatusCode.UNAUTHENTICATED: 401,
+                            grpc.StatusCode.PERMISSION_DENIED: 403,
+                            grpc.StatusCode.RESOURCE_EXHAUSTED: 429,
+                        }.get(code, 503)
+                        return ToolResult(status, {})
+                    self._verify(peer, method, query.proof.nonce, reply.proof, reply)
+                    if not UUID.fullmatch(reply.trace):
+                        raise HTTPException(503, UNAVAILABLE)
+                    data = None
+                    if reply.status == 200:
+                        if reply.absent:
+                            if name != "lookup" or reply.WhichOneof("output"):
+                                raise ValueError("Invalid receipt")
+                        elif reply.WhichOneof("output") != name:
+                            raise ValueError("Wrong result type")
+                        else:
+                            data = _values(getattr(reply, name))
+                    self._stats["ok" if reply.status == 200 else "denied_or_failed"] += 1
+                    return ToolResult(
+                        reply.status, {"X-Request-ID": reply.trace}, data, reply.message or None
+                    )
+            except TimeoutError:
+                self._stats["timeout"] += 1
+                return ToolResult(504, {})
+            except asyncio.CancelledError:
+                self._stats["cancelled"] += 1
+                raise
+
+    async def close(self):
+        await asyncio.gather(*(p.channel.close() for p in self._pool))
+
+    def stats(self):
+        return dict(self._stats)

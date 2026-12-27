@@ -46,6 +46,43 @@ def exercise_booking_store(url, dialect):
         store.delete_preference(db, owner, "quiet", 1)
         assert not store.preferences(db, owner)
 
+    # One logical field covers both the old hard default and ranking-only
+    # intent. Verify on this real SQL dialect, including rollback after the
+    # marker is updated and two editors using the same revision.
+    with store.transaction() as db:
+        store.put_preference(db, owner, "cat", True, 0, preferred=True)
+    with pytest.raises(RuntimeError, match="rollback preference"):
+        with store.transaction() as db:
+            store.put_preference(db, owner, "cat", True, 1, preferred=False)
+            raise RuntimeError("rollback preference")
+    inherited = rig.view(rig.session())["filters"]
+    assert inherited["preferCat"] and not inherited["cat"]
+    with store.transaction() as db:
+        assert store.preferences(db, owner) == {
+            "cat": {"preferred": True, "value": True, "version": 1}
+        }
+
+    def compete(priority):
+        try:
+            with store.transaction() as db:
+                store.put_preference(db, owner, "cat", True, 1, preferred=priority)
+            return priority
+        except HTTPException as error:
+            assert error.status_code == 409
+            return None
+
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        (priority,) = [choice for choice in pool.map(compete, [True, False]) if choice is not None]
+    new = rig.view(rig.session())["filters"]
+    assert new["preferCat"] is priority and new["cat"] is not priority
+    with store.transaction() as db:
+        assert store.preferences(db, owner)["cat"]["version"] == 2
+        store.delete_preference(db, owner, "cat", 2)
+        assert not store.preferences(db, owner)
+        assert not db.execute(
+            "SELECT 1 AS n FROM preferences WHERE owner=? AND pref_value IS NOT NULL", (owner,)
+        ).fetchone()
+
     def claim(run):
         with store.transaction() as db:
             store.read(db, rig.device, sid)

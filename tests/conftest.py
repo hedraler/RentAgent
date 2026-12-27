@@ -2,7 +2,6 @@
 
 import os
 
-
 for key in (
     "DASHSCOPE_API_KEY",
     "AMAP_WEB_SERVICE_KEY",

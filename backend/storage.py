@@ -15,6 +15,12 @@ from uuid import uuid4
 from fastapi import HTTPException
 
 from .messages import append_booking, index_content, normalize
+from .parse import tenant_redacted
+
+# A ranking-only preference has a false legacy *requirement* and a marker
+# pinned to that revision. Old readers cannot unintentionally exclude homes.
+_RANKING = {"cat": "preferCat", "bathroom": "preferBath"}
+
 
 # Keep the original three tables (including their column order) usable in place.
 # Key lengths also fit InnoDB's utf8mb4 composite index limit.
@@ -289,7 +295,11 @@ class DemoStore:
             ).fetchall()
         return {
             "items": [
-                {"sessionId": r["sid"], "title": r["title"], "updatedAt": r["touched"]}
+                {
+                    "sessionId": r["sid"],
+                    "title": tenant_redacted(r["title"]),
+                    "updatedAt": r["touched"],
+                }
                 for r in items[:limit]
             ],
             "more": len(items) > limit,
@@ -308,7 +318,8 @@ class DemoStore:
             prefs = self.preferences(db, owner + profile)
             for key in ("quiet", "cat", "bathroom", "district", "mode", "budget"):
                 if key in prefs:
-                    view["filters"][key] = prefs[key]["value"]
+                    field = _RANKING[key] if prefs[key].get("preferred") else key
+                    view["filters"][field] = prefs[key]["value"]
             db.execute(
                 "INSERT INTO sessions VALUES(?,?,?)",
                 (view["sessionId"], owner, json.dumps(view, ensure_ascii=False)),
@@ -317,12 +328,16 @@ class DemoStore:
 
     @staticmethod
     def read(db, owner: str, sid: str, *, lock=True) -> dict:
-        from .identity import require_active
-
         row = db.execute(
             "SELECT state FROM sessions WHERE id=? AND owner=?" + (db.lock if lock else ""),
             (sid, owner),
         ).fetchone()
+        return DemoStore._view(row)
+
+    @staticmethod
+    def _view(row):
+        from .identity import require_active
+
         if not row:
             raise HTTPException(404, "找不到当前会话，请重新开始。")
         view = normalize(json.loads(row["state"]))
@@ -334,6 +349,24 @@ class DemoStore:
             view["draft"] = None
         return view
 
+    @classmethod
+    @contextmanager
+    def edit_turn(cls, db, owner, sid):
+        """One locked read for a chat commit, including the previous draft.
+
+        The original JSON stays private to this transaction. Callers that
+        edited a snapshot outside this lock must still use save().
+        """
+        previous = db.execute(
+            "SELECT owner,state FROM sessions WHERE id=? AND owner=?" + db.lock,
+            (sid, owner),
+        ).fetchone()
+        view = cls._view(previous)
+        yield view
+        if view["sessionId"] != sid:
+            raise HTTPException(409, "会话引用发生变化，请刷新后再试。")
+        cls._save_locked(db, view, previous, chat_turn=True)
+
     @staticmethod
     def save(db, view):
         # Target the old primary key directly. A session can have only one live draft.
@@ -341,6 +374,11 @@ class DemoStore:
         previous = db.execute(
             "SELECT owner,state FROM sessions WHERE id=?" + db.lock, (sid,)
         ).fetchone()
+        DemoStore._save_locked(db, view, previous, chat_turn=False)
+
+    @staticmethod
+    def _save_locked(db, view, previous, *, chat_turn):
+        sid = view["sessionId"]
         before = json.loads(previous["state"])
         if before["version"] != view["version"]:
             raise HTTPException(409, "会话已更新，请刷新后再试。")
@@ -365,7 +403,10 @@ class DemoStore:
                     (old["draftId"], sid),
                 )
         view["version"] += 1
-        append_booking(view, before)
+        # append_turn already binds any freshly verified receipt to the reply.
+        # Never backfill an older booking as a third message in a chat delta.
+        if not chat_turn:
+            append_booking(view, before)
         if len(view["messages"]) != len(before["messages"]):
             DemoStore._index(db, view, previous["owner"], time.time_ns() // 1_000_000)
         db.execute(
@@ -407,6 +448,20 @@ class DemoStore:
         action = cls.repeat(db, sid, msgid, text)
         if action:
             return action
+        if db.dialect == "postgresql":
+            # Never overwrite a live lease. The old run ID remains fenced
+            # out by finish() even after a new worker claims an expired turn.
+            now = int(time.time())
+            changed = db.execute(
+                "INSERT INTO active_runs (sid,run_id,msgid,expires_at) VALUES(?,?,?,?) "
+                "ON CONFLICT(sid) DO UPDATE SET run_id=excluded.run_id, "
+                "msgid=excluded.msgid,expires_at=excluded.expires_at "
+                "WHERE active_runs.expires_at<=?",
+                (sid, run_id, msgid, now + ttl, now),
+            ).rowcount
+            if changed != 1:
+                raise HTTPException(409, "本会话正在处理上一条消息，请稍后重试。")
+            return None
         cls.ensure_idle(db, sid)
         db.execute(
             "INSERT INTO active_runs VALUES(?,?,?,?)",
@@ -416,9 +471,26 @@ class DemoStore:
 
     @classmethod
     def finish(cls, db, sid, msgid, text, run_id, action):
+        # A lease that GET already considers expired must not become a
+        # completed answer simply because no other run has claimed it yet.
+        now = int(time.time())
+        if db.dialect == "postgresql":
+            # No receipt without the exact original lease. The row and
+            # the session update are committed together by the caller.
+            inserted = db.execute(
+                "WITH finished AS ("
+                "DELETE FROM active_runs WHERE sid=? AND run_id=? AND msgid=? "
+                "AND expires_at>? RETURNING sid,msgid"
+                ") INSERT INTO turns (sid,msgid,text,action) "
+                "SELECT sid,msgid,?,? FROM finished",
+                (sid, run_id, msgid, now, cls._digest(sid, msgid, text), action),
+            ).rowcount
+            if inserted != 1:
+                raise HTTPException(409, "任务已失效，请刷新会话。")
+            return
         if not db.execute(
-            "DELETE FROM active_runs WHERE sid=? AND run_id=? AND msgid=?",
-            (sid, run_id, msgid),
+            "DELETE FROM active_runs WHERE sid=? AND run_id=? AND msgid=? AND expires_at>?",
+            (sid, run_id, msgid, now),
         ).rowcount:
             raise HTTPException(409, "任务已失效，请刷新会话。")
         db.execute(
@@ -436,16 +508,32 @@ class DemoStore:
             "WHERE owner=? AND pref_value IS NOT NULL ORDER BY pref_key",
             (user,),
         )
-        return {
+        prefs = {
             row["pref_key"]: {
                 "value": json.loads(row["pref_value"]),
                 "version": row["version"],
             }
             for row in rows
         }
+        for key, flag in _RANKING.items():
+            marker = prefs.pop(flag, None)
+            base = prefs.get(key)
+            # An old editor can update/delete the requirement on its own. An
+            # orphan or stale marker must never reactivate after that.
+            if (
+                marker
+                and base
+                and base["value"] is False
+                and marker["version"] == base["version"]
+                and marker["value"] is True
+            ):
+                base.update(value=True, preferred=True)
+        return prefs
 
     @staticmethod
-    def put_preference(db, user, key, value, version=None):
+    def put_preference(db, user, key, value, version=None, *, preferred=False):
+        if key in _RANKING.values() or preferred and (key not in _RANKING or value is not True):
+            raise ValueError("Invalid preference scope")
         # A tombstone preserves the sequence across delete/recreate, without retaining the value.
         insert = "INSERT INTO preferences VALUES(?,?,NULL,0)"
         insert += (
@@ -464,12 +552,28 @@ class DemoStore:
         if value is None and not current:
             raise HTTPException(404, "找不到该偏好。")
         next_version = row["version"] + 1
-        raw = json.dumps(value, ensure_ascii=False) if value is not None else None
+        raw = (
+            json.dumps(False if preferred else value, ensure_ascii=False)
+            if value is not None
+            else None
+        )
         db.execute(
             "UPDATE preferences SET pref_value=?,version=? WHERE owner=? AND pref_key=?",
             (raw, next_version, user, key),
         )
-        return {"key": key, "value": value, "version": next_version}
+        entry = {"key": key, "value": value, "version": next_version}
+        if key in _RANKING:
+            # The primary row lock and the enclosing transaction fence both
+            # writes. No DDL, separate grant or independent version sequence.
+            flag = _RANKING[key]
+            db.execute("DELETE FROM preferences WHERE owner=? AND pref_key=?", (user, flag))
+            if preferred:
+                db.execute(
+                    "INSERT INTO preferences(owner,pref_key,pref_value,version) VALUES(?,?,?,?)",
+                    (user, flag, "true", next_version),
+                )
+                entry["preferred"] = True
+        return entry
 
     @classmethod
     def delete_preference(cls, db, user, key, version=None):

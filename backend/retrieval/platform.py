@@ -4,14 +4,18 @@ from __future__ import annotations
 
 import asyncio
 import math
+import os
+import time
+from collections import OrderedDict
 from contextlib import asynccontextmanager
 from time import perf_counter
 
 from fastapi import HTTPException
 
-from ..cloud import CloudError
+from ..cloud import CloudError, fingerprint
 from .documents import INDEX_VERSION, document
 from .index import DIM, MODEL
+from .public_rank import RANK_VERSION, public_terms, rank_documents
 from .rank import rrf
 from .remote import RemoteVectors
 from .standalone import chunks
@@ -39,33 +43,29 @@ def criteria(f):
     }
 
 
-def search_terms(text, f):
-    """Map intent to fixed public descriptors. Never forward a raw utterance or personal details."""
-    words = []
-    for label, condition in [
-        ("整租", f.mode == "WHOLE"),
-        ("分间", f.mode == "ROOM"),
-        ("安静", f.quiet or f.quietRequired),
-        ("允许养猫", f.cat or f.preferCat),
-        ("独卫", f.bathroom or f.preferBath),
-        ("阳台", f.balcony or "阳台" in text),
-        ("地铁", "地铁" in text),
-        ("采光", any(k in text for k in ("采光", "明亮", "向阳", "阳光"))),
-        ("朝南", f.facing == "南" or "朝南" in text),
-        ("绿地", "绿地" in text),
-        ("通勤", "通勤" in text),
-        ("书桌", "书桌" in text),
-        ("客厅", "客厅" in text),
-        ("电梯", "电梯" in text),
-        ("开间", "开间" in text),
-    ]:
-        if condition:
-            words.append(label)
+def search_terms(descriptors, f):
+    """Compile public catalog terms from validated dimensions, never a tenant sentence."""
+    allowed = ("书桌","采光","地铁","宽敞","客厅","阳台","绿地","电梯")
+    labels = set(descriptors) if isinstance(descriptors, (tuple,list)) else set()
+    flags = [
+        ("整租", f.mode=="WHOLE"), ("分间", f.mode=="ROOM"),
+        ("安静",f.quiet or f.quietRequired), ("允许养猫",f.cat or f.preferCat),
+        ("独卫",f.bathroom or f.preferBath), ("阳台",f.balcony), ("朝南",f.facing=="南"),
+    ]
+    words = [word for word,enabled in flags if enabled]
+    words.extend(k for k in allowed if k in labels and k not in words)
     return " ".join(words) or "可租房源"
 
 
 def ms(start):
     return round((perf_counter() - start) * 1000, 3)
+
+
+def platform_document(row):
+    """Reproduce the public-index payload; live-only travel references are not vector documents."""
+    if "publicPlaceId" in row:
+        row = {k: v for k, v in row.items() if k != "publicPlaceId"}
+    return document(row)
 
 
 class PlatformRetriever:
@@ -91,6 +91,45 @@ class PlatformRetriever:
         self.timeout = timeout
         self._backend = None
         self._lock = asyncio.Lock()
+        self._tag_cache = OrderedDict()
+        self._score_cache = OrderedDict()
+        self._score_locks = [asyncio.Lock() for _ in range(32)]
+        self._tag_locks = [asyncio.Lock() for _ in range(32)]
+        self._last_success = None
+        self._last_failure = None
+        self._computations = None
+        self._checks = asyncio.BoundedSemaphore(8)
+        self._parallel = False
+
+    def configure(self):
+        """Called only by the integrated runtime or its isolated experiment."""
+        from .shared_cache import PublicComputations
+
+        if self._computations is not None:
+            raise RuntimeError("retrieval cache already configured")
+        mode = os.getenv("RENT_RETRIEVAL_CACHE", "original")
+        if mode != "original":
+            self._computations = PublicComputations(mode)
+        self._parallel = os.getenv("RENT_VERIFY_PARALLEL", "false") == "true"
+
+    def cache_stats(self):
+        if self._computations is None:
+            return {"mode": "original"}
+        return dict(self._computations.snapshot(), vectors=len(self._tag_cache), rankings=len(self._score_cache))
+
+    @staticmethod
+    def _shareable(platform):
+        return (getattr(platform, "delegated", False) is True
+                and type(getattr(platform, "vector_bucket", None)) is int
+                and 0 <= platform.vector_bucket < 100)
+
+    def _digest(self, kind, generation, query, extra=()):
+        public_terms(query)
+        return fingerprint((
+            "retrieval-public-1", os.getenv("RENT_ENV"), "enjoyrent", "public-verified",
+            self.backend, kind, MODEL, DIM, self._computations.revision, INDEX_VERSION,
+            str(generation), RANK_VERSION, "terms-v1", query, extra,
+        ))
 
     def _uses_pgvector(self, platform):
         if self.backend != "pgvector":
@@ -113,6 +152,8 @@ class PlatformRetriever:
         return self.projection.regions() if self.projection else {}
 
     async def close(self):
+        if self._computations is not None:
+            await self._computations.close()
         async with self._lock:
             if self._backend:
                 await asyncio.to_thread(self._backend.close)
@@ -129,6 +170,10 @@ class PlatformRetriever:
             )
             if self.backend == "pgvector":
                 result["pgvectorPercent"] = self.pgvector_percent
+                if self._computations is not None:
+                    result["retrievalCache"] = self.cache_stats()
+                result.update(contextFresh=bool(ctx), projection=self._remote.health(),
+                              lastVectorSuccess=self._last_success, lastVectorFailure=self._last_failure)
                 if self.pgvector_percent < 100:
                     result["controlReady"] = bool(self.projection.active())
             return result
@@ -183,32 +228,181 @@ class PlatformRetriever:
         if not self.embedder:
             raise CloudError("cloud_disabled")
         start = perf_counter()
-        vectors = await asyncio.wait_for(self.embedder.embed([query], kind="query"), self.timeout)
-        trace["timingsMs"]["queryEmbedding"] = ms(start)
+        try:
+            vectors = await asyncio.wait_for(self.embedder.embed([query], kind="query"), self.timeout)
+        finally:
+            trace["timingsMs"]["queryEmbedding"] = ms(start)
         if len(vectors) != 1:
             raise CloudError("invalid_vectors")
         return vectors[0]
 
-    async def _recall(self, query, hard, target, skip, trace, platform, keyword_ids):
+    async def _query_vector(self, query, trace, *, generation=None, platform=None):
+        # Only fixed search_terms descriptors reach this process-local cache.
+        # Neither a result set, a tenant's filters nor a platform permission is reusable.
+        if self._computations is not None:
+            key = self._digest("embedding", generation, query)
+            before = perf_counter()
+            try:
+                return await self._computations.get(
+                    "embedding", key, DIM, self._tag_cache, lambda: self._embed(query, trace),
+                    trace, shared=bool(generation) and self._shareable(platform)
+                )
+            finally:
+                trace["timingsMs"]["queryCompute"] = ms(before)
+        key = (MODEL, INDEX_VERSION, DIM, query)
+        wait = perf_counter()
+        async with self._tag_locks[hash(key) % len(self._tag_locks)]:
+            hit = self._tag_cache.get(key)
+            if hit and hit[0] > perf_counter():
+                trace["queryCache"] = "hit"
+                trace["timingsMs"]["queryWait"] = ms(wait)
+                self._tag_cache.move_to_end(key)
+                return hit[1]
+            trace["queryCache"] = "miss"
+            vector = await self._embed(query, trace)
+            if (not isinstance(vector, (list, tuple)) or len(vector) != DIM or not any(vector)
+                    or not all(type(v) in (int, float) and abs(v) <= 65504 for v in vector)):
+                raise CloudError("invalid_vectors")
+            self._tag_cache[key] = (perf_counter() + 90, tuple(vector))
+            self._tag_cache.move_to_end(key)
+            while len(self._tag_cache) > 128:
+                self._tag_cache.popitem(last=False)
+            return vector
+
+    async def _scores(self, query, docs, trace, *, platform=None):
+        """Share only validated scores for an identical, already-authorized input.
+
+        We never use cached membership. This runs after fresh public checks and
+        version checks. Order in the key is the order of the public documents
+        supplied to the reranker. The value cannot identify any property.
+        """
+        passages = rank_documents(query, docs)
+        if self._computations is not None:
+            generation = trace.get("collection")
+            key = self._digest("rerank", generation, query, (
+                "qwen3-rerank", "public-id-ascending-v1", [d.key for d in docs], passages
+            ))
+            return await self._computations.get(
+                "rerank", key, len(docs), self._score_cache,
+                lambda: self._rank(query, passages), trace,
+                shared=bool(generation) and self._shareable(platform) and self._uses_pgvector(platform),
+            )
+        key = fingerprint(
+            ("qwen3-rerank", INDEX_VERSION, RANK_VERSION, query, [d.key for d in docs], passages)
+        )
+        start = perf_counter()
+        async with self._score_locks[hash(key) % len(self._score_locks)]:
+            hit = self._score_cache.get(key)
+            if hit and hit[0] > perf_counter():
+                trace["scoreCache"] = "hit"
+                self._score_cache.move_to_end(key)
+                trace["timingsMs"]["scoreWait"] = ms(start)
+                return hit[1]
+            trace["scoreCache"] = "miss"
+            scores = await self._rank(query, passages)
+            self._score_cache[key] = (perf_counter() + 45, scores)
+            self._score_cache.move_to_end(key)
+            while len(self._score_cache) > 96:
+                self._score_cache.popitem(last=False)
+            return scores
+
+    async def _rank(self, query, passages):
+        order = await asyncio.wait_for(self.ranker.rerank(query, passages), self.timeout)
+        if (
+            not isinstance(order, (list, tuple))
+            or len(order) != len(passages)
+            or any(type(i) is not int or type(v) not in (int, float)
+                   or not math.isfinite(v) for i, v in order)
+            or sorted(i for i, _ in order) != list(range(len(passages)))
+        ):
+            raise ValueError("invalid rerank response")
+        return tuple(v for _, v in sorted(order))
+
+    def _joint_input(self, query, platform, skip):
+        # Require a supervised, verified request AND a current server capability.
+        # Never pre-embed a cold query or reuse another tenant's candidates.
+        if (getattr(platform, "allow_joint_read", False) is not True
+                or not platform.delegated or type(getattr(platform, "vector_bucket", None)) is not int
+                or not 0 <= platform.vector_bucket < 100 or len(skip) > 500
+                or not self._uses_pgvector(platform)):
+            return None
+        ctx = self._remote.current()
+        if not ctx or not ctx.get("jointRead"):
+            return None
+        key = (MODEL, INDEX_VERSION, DIM, query)
+        if self._computations is not None:
+            if self._computations.mode == "off":
+                return None
+            key = self._digest("embedding", ctx["generation"], query)
+        hit = self._tag_cache.get(key)
+        if hit is None or hit[0] <= perf_counter():
+            return None
+        if self._computations is not None:
+            from .shared_cache import valid
+
+            if not valid("embedding", hit[1], DIM):
+                self._tag_cache.pop(key, None)
+                self._computations.metrics["embedding_l1_invalid"] += 1
+                return None
+        self._tag_cache.move_to_end(key)
+        return ctx, hit[1]
+
+    async def _recall(self, query, hard, target, skip, trace, platform, keyword_ids, *, joint=None):
         if self.backend == "off":
             raise CloudError("cloud_disabled")
+        queued = perf_counter()
         try:
-            await asyncio.wait_for(self._slots.acquire(), 0.3)
+            # Let one earlier burst drain within the existing 3.6s vector
+            # budget. Do not increase concurrent index or provider reads.
+            wait = min(self.timeout, 0.85) if self._uses_pgvector(platform) else 0.3
+            await asyncio.wait_for(self._slots.acquire(), wait)
         except TimeoutError:
-            raise CloudError("index_unavailable") from None
+            trace["timeoutStage"] = "vector_queue"
+            raise CloudError("vector_queue") from None
+        finally:
+            trace["timingsMs"]["vectorQueue"] = ms(queued)
         try:
             if self._uses_pgvector(platform):
                 if len(skip) > 500:
                     raise CloudError("index_unavailable")
+                if joint is not None:
+                    context, vector = joint
+                    if self._computations is not None:
+                        self._computations.joint_hit(trace)
+                    trace["queryCache"] = "hit"
+                    start = perf_counter()
+                    try:
+                        (hits, keys), generation, rows = await self._remote.joint(
+                            platform, context, vector, hard, target, skip, query
+                        )
+                    finally:
+                        # No separate ES / PG durations can be inferred from a joint callback.
+                        trace["timingsMs"]["joint"] = ms(start)
+                    trace["collection"] = str(generation)
+                    trace["vectorBackend"] = "pgvector/" + MODEL
+                    self._last_success = int(time.time())
+                    return hits, keys, rows
+                # A slow optional stage cannot consume the whole 11s read-tool
+                # budget. Include lock waits and any index-generation retry.
                 context = await self._remote.context(platform)
-                vector = await self._embed(query, trace)
+                try:
+                    async with asyncio.timeout(min(1.8, self.timeout)):
+                        vector = await self._query_vector(
+                            query, trace, generation=context["generation"], platform=platform
+                        )
+                except TimeoutError:
+                    trace["timeoutStage"] = "embedding"
+                    raise
                 start = perf_counter()
-                (hits, keys), generation = await self._remote.recall(
-                    platform, context, vector, hard, target, skip, keyword_ids
-                )
-                trace["timingsMs"]["pgvector"] = ms(start)
+                try:
+                    (hits, keys), generation = await self._remote.recall(
+                        platform, context, vector, hard, target, skip, keyword_ids
+                    )
+                finally:
+                    trace["timingsMs"]["pgvector"] = ms(start)
                 trace["collection"] = str(generation)
                 trace["vectorBackend"] = "pgvector/" + MODEL
+                self._last_success = int(time.time())
                 return hits, keys
 
             async with self._milvus(trace) as ix:
@@ -244,9 +438,40 @@ class PlatformRetriever:
         finally:
             self._slots.release()
 
-    async def candidates(self, platform, text, filters, skip, target, matches):
+    async def _batches(self, platform, pool, accepted):
+        if not self._parallel or not self._shareable(platform):
+            for batch in chunks(pool, 20):
+                yield batch, await platform.check(batch)
+            return
+
+        async def read(batch):
+            async with self._checks:
+                return await platform.check(batch)
+
+        batches = list(chunks(pool, 20))
+        i = 0
+        while i < len(batches):
+            # A second batch is inevitable only if even a perfect first batch cannot fill 30.
+            count = 2 if len(accepted) + len(batches[i]) < 30 else 1
+            pair = batches[i:i + count]
+            i += len(pair)
+            if len(pair) == 1:
+                yield pair[0], await read(pair[0])
+                continue
+            tasks = [asyncio.create_task(read(batch)) for batch in pair]
+            try:
+                results = await asyncio.gather(*tasks)
+            finally:
+                for task in tasks:
+                    if not task.done():
+                        task.cancel()
+                await asyncio.gather(*tasks, return_exceptions=True)
+            for batch, fresh in zip(pair, results, strict=True):
+                yield batch, fresh
+
+    async def candidates(self, platform, descriptors, filters, skip, target, matches, *, priority=None):
         start = perf_counter()
-        query = search_terms(text, filters)
+        query = search_terms(descriptors, filters)
         hard = criteria(filters)
         timings = {}
         issues = []
@@ -268,26 +493,42 @@ class PlatformRetriever:
                 or (filters.minArea and filters.maxArea and filters.minArea > filters.maxArea)):
             trace["keywordBackend"] = "skipped"
             return dict(ids=[], trace=trace, note="")
-        es = await platform.candidates(query, hard)
-        timings["keyword"] = ms(start)
-        trace["esReturned"] = len(es)
-
         def wanted(uid):
             return uid not in skip and (not target or uid == target)
 
-        by_id = {str(r["unitId"]): r for r in es if wanted(str(r["unitId"]))}
-        trace["keywordIds"] = [uid for uid, r in by_id.items() if r["score"] > 0]
-        trace["keywordMatches"] = len(trace["keywordIds"])
+        def by_unit(rows):
+            return {str(r["unitId"]): r for r in rows if wanted(str(r["unitId"]))}
+
+        joint = self._joint_input(query, platform, skip)
+        es = None
+        if joint is None:
+            es = await platform.candidates(query, hard)
+            timings["keyword"] = ms(start)
         stamp = perf_counter()
         notes = []
         planned_restriction = False
         hits, known = [], {}
         try:
-            hits, known = await self._recall(query, hard, target, skip, trace, platform, list(by_id))
+            async with asyncio.timeout(3.6 if self._uses_pgvector(platform) else None):
+                if joint is None:
+                    hits, known = await self._recall(query, hard, target, skip, trace, platform, list(by_unit(es)))
+                else:
+                    hits, known, es = await self._recall(query, hard, target, skip, trace, platform, (), joint=joint)
         except (CloudError, TimeoutError, ValueError, OSError) as exc:
             trace["vectorBackend"] = "unavailable"
             why = str(exc) if isinstance(exc, CloudError) else ""
-            if why in {"milvus_unavailable", "index_unavailable"}:
+            if isinstance(exc, TimeoutError) and not trace.get("timeoutStage"):
+                trace["timeoutStage"] = "vector"
+                why = "index_unavailable"
+            if self.backend == "pgvector" and why != "vector_queue":
+                self._last_failure = dict(at=int(time.time()), reason=why if why in {
+                    "index_unavailable", "cloud_disabled", "key_missing", "invalid_vectors",
+                    "http_429", "http_503", "connect_error", "network_error"
+                } else "vector_unavailable")
+            if why == "vector_queue":
+                issues.append("vector_queue")
+                notes.append("向量检索排队时间较长，本次仅按平台搜索结果筛选。")
+            elif why in {"milvus_unavailable", "index_unavailable"}:
                 issues.append("vector_store")
                 notes.append("向量索引暂不可用，本次仅按平台搜索结果筛选。")
             else:
@@ -297,7 +538,18 @@ class PlatformRetriever:
                     notes.append("本次未启用云端检索，仅依据平台关键词与筛选条件展示。")
                 else:
                     notes.append("云端向量检索未完成，本次仅按平台搜索结果筛选。")
-        timings["vector"] = ms(stamp)
+        if joint is None:
+            timings["vector"] = ms(stamp)
+        elif es is None:
+            # Discard the entire failed response. Authorization and cancellation
+            # exceptions propagate above without performing a fallback read.
+            stamp = perf_counter()
+            es = await platform.candidates(query, hard)
+            timings["keyword"] = ms(stamp)
+        trace["esReturned"] = len(es)
+        by_id = by_unit(es)
+        trace["keywordIds"] = [uid for uid, r in by_id.items() if r["score"] > 0]
+        trace["keywordMatches"] = len(trace["keywordIds"])
         stamp = perf_counter()
         vector_keys = {uid: key for key, uid, _ in hits if wanted(uid)}
         candidates = rrf(list(vector_keys), trace["keywordIds"])
@@ -310,18 +562,18 @@ class PlatformRetriever:
         timings["fusion"] = ms(stamp)
         stamp = perf_counter()
         units = {}
+        docs = {}
         vector_ids = []
         stale = 0
         rejected = 0
         # Visibility is checked before reranking, then checked again by the graph before rendering.
-        for batch in chunks(pool, 20):
-            fresh = await platform.check(batch)
+        async for batch, fresh in self._batches(platform, pool, units):
             for uid in batch:
                 row = fresh.get(uid)
                 if not row or row["availability"] != "AVAILABLE" or not matches(row, filters):
                     rejected += 1
                     continue
-                doc = document(row)
+                doc = platform_document(row)
                 ok = known.get(uid) == doc.key
                 if uid in vector_keys:
                     if ok and doc.key == vector_keys[uid]:
@@ -337,6 +589,7 @@ class PlatformRetriever:
                 )
                 if es_current or uid in vector_ids:
                     units[uid] = row
+                    docs[uid] = doc
                 else:
                     rejected += 1
             if len(units) >= 30:
@@ -364,7 +617,7 @@ class PlatformRetriever:
         stamp = perf_counter()
         ranked = fused
         if not issues and fused:
-            current = [uid for uid in fused if known.get(uid) == document(units[uid]).key]
+            current = [uid for uid in fused if known.get(uid) == docs[uid].key]
             if len(current) != len(fused):
                 notes.append("部分房源资料刚更新，仅依据平台当前公开信息展示。")
                 issues.append("stale_projection")
@@ -374,20 +627,16 @@ class PlatformRetriever:
                 try:
                     # Sort by public ID for reproducible tie handling.
                     ordered = sorted(current, key=int)
-                    order = await asyncio.wait_for(
-                        self.ranker.rerank(query, [document(units[uid]).text for uid in ordered]),
-                        self.timeout,
-                    )
-                    if sorted(pos for pos, _ in order) != list(range(len(current))) or not all(
-                        math.isfinite(v) for _, v in order
-                    ):
-                        raise ValueError("invalid rerank response")
-                    scores = {ordered[pos]: score for pos, score in order}
+                    async with asyncio.timeout(min(self.timeout, 1.6) if self._uses_pgvector(platform) else None):
+                        values = await self._scores(query, [docs[uid] for uid in ordered], trace, platform=platform)
+                    scores = dict(zip(ordered, values, strict=True))
                     ranked = sorted(current, key=lambda uid: -scores[uid]) + [
                         uid for uid in fused if uid not in current
                     ]
                     trace["reranker"] = "cloud/qwen3-rerank"
-                except (OSError, TimeoutError, ValueError, RuntimeError, TypeError, IndexError):
+                except (OSError, TimeoutError, ValueError, RuntimeError, TypeError, IndexError) as exc:
+                    if isinstance(exc, TimeoutError):
+                        trace["timeoutStage"] = "rerank"
                     trace["reranker"] = "unavailable"
                     issues.append("rerank")
                     notes.append("云端重排暂不可用，本次保留召回顺序。")
@@ -397,6 +646,9 @@ class PlatformRetriever:
                 notes.append("本次未启用云端重排。")
         if filters.order == "rent":
             ranked = sorted(fused, key=lambda uid: (units[uid]["monthlyRentFen"], int(uid)))
+        if priority:
+            # This ordering is turn-specific. Do not modify shared model scores.
+            ranked = sorted(ranked, key=lambda uid: priority(units[uid]))
         trace["rankedIds"] = ranked
         timings["rerank"] = ms(stamp)
         timings["total"] = ms(start)
@@ -407,6 +659,8 @@ class PlatformRetriever:
             raise HTTPException(503, "检索服务暂不可用，请稍后重试。")
         return {
             "ids": ranked,
+            "proofs": {uid: (units[uid]["propertyId"], units[uid]["revision"], units[uid]["monthlyRentFen"])
+                       for uid in ranked},
             "trace": trace,
             "note": "".join(notes),
             "limited_empty": limited_empty,
