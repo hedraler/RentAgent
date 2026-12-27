@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-import re
-
 from ..constraints import ClarificationRequired
 from ..contracts import InventoryFilters
 from .interests import Interests
@@ -60,7 +58,7 @@ def housing(v, session, call, *, transit=False):
     for key in ("city", "district"):
         if key in patch:
             value = patch[key]
-            if not re.fullmatch("[一-龥]{2,18}", value):
+            if not 2 <= len(value) <= 18 or not all("一" <= c <= "龥" for c in value):
                 raise ClarificationRequired("请核对要查询的城市和区县。")
             if key == "city":
                 value = value.removesuffix("市")

@@ -63,7 +63,23 @@ class RouteEvidence(Wire):
     checkedAt: str
 
 
+class RentalAttributes(Wire):
+    """Only reviewed per-unit fields. Null means unknown, including legacy snapshots."""
+
+    rooms: int | None = Field(None, ge=1, le=9)
+    halls: int | None = Field(None, ge=0, le=4)
+    petPolicy: Literal["CAT_ALLOWED", "NO_CATS", "NO_PETS"] | None = None
+    desk: bool | None = None
+    light: bool | None = None
+    lift: bool | None = None
+    metro: bool | None = None
+    green: bool | None = None
+    quiet: bool | None = None
+    balcony: bool | None = None
+
+
 class PublicUnit(Wire):
+    attributes: RentalAttributes | None = None
     unitId: str
     propertyId: str
     revision: int

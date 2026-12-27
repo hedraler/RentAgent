@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from ..facility_facts import Fact, facility_fact
+from ..rental_fields import pet_policy
 from .interests import Interests
 
 FEATURE = {
@@ -42,7 +43,7 @@ def fact(unit, key):
         )
     elif key == "cat":
         state = {"CAT_ALLOWED": "listed", "NO_CATS": "no", "NO_PETS": "no"}.get(
-            unit.get("petPolicy"), "unknown"
+            pet_policy(unit), "unknown"
         )
     else:
         return facility_fact(unit, FEATURE[key])

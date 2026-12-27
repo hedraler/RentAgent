@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-import re
-
 from .policy import scrub
 
 TOPICS = ("lifestyle", "priority")
@@ -149,7 +147,15 @@ def preferences(inputs):
         pref = inputs.get("preferences", {}).get(key, {})
         val = pref.get("value")
         if type(val) in {int, bool} or (
-            isinstance(val, str) and re.fullmatch(r"WHOLE|ROOM|[一-龥]{2,16}[区县]", val)
+            isinstance(val, str)
+            and (
+                val in ("WHOLE", "ROOM")
+                or (
+                    3 <= len(val) <= 17
+                    and val[-1] in ("区", "县")
+                    and all("一" <= c <= "龥" for c in val[:-1])
+                )
+            )
         ):
             confirmed[key] = dict(value=val, preferred=pref.get("preferred", False) is True)
     return confirmed

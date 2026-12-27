@@ -8,9 +8,11 @@ from dataclasses import dataclass
 from datetime import datetime
 from decimal import Decimal
 
+from .. import rental_fields
 from ..booking.platform import LABELS, TERMINAL_OPERATION_NOTES
 from ..catalog import SHANGHAI
 from ..messages import yuan
+from ..proof_mode import references_active
 from . import dialogue, evidence
 from .advisor import facts
 from .language import CONFIRM_GOAL, HELP_GOAL, unresolved_scope
@@ -122,7 +124,10 @@ def card_facts(unit, requested=(), narrow=False, attributes=None):
     }
     if u.get("facing") in ("东", "南", "西", "北", "东北", "东南", "西北", "西南"):
         record["朝向"] = u["facing"]
-    if re.fullmatch(
+    if references_active() or u.get("attributes") is not None:
+        if layout := rental_fields.layout(u):
+            record["户型"] = layout
+    elif re.fullmatch(
         r"开间|[\d一二两三四五六七八九]+[室居](?:[\d一二两三四五六七八九]+厅)?(?:[\d一二两三四五六七八九]+卫)?",
         u.get("layout", ""),
     ):
@@ -458,9 +463,10 @@ def build(s, result):
         ("cat", "cat"),
         ("balcony", "balcony"),
         ("rooms", "layout"),
+        ("halls", "layout"),
         ("facing", "facing"),
     ):
-        if filters.get(field):
+        if filters.get(field) or (field == "halls" and filters.get(field) == 0):
             attributes.add(key)
     checked = {
         labels[u["unitId"]]: card_facts(

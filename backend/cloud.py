@@ -94,7 +94,12 @@ def _validate(url, payload, kind):
         ):
             raise CloudError("platform_chat_disabled")
         if kind != "platform_chat":
-            from .agents.language import valid_payload as valid_language
+            from .proof_mode import references_active
+
+            if references_active():
+                from .agents.reference_frames import valid_payload as valid_language
+            else:
+                from .agents.language import valid_payload as valid_language
 
             if (
                 model != "qwen-plus"

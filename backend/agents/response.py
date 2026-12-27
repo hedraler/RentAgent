@@ -10,8 +10,9 @@ import anyio
 from fastapi import HTTPException
 
 from ..cloud_stream import mark
+from ..proof_mode import references_active
 from ..telemetry import current_run, issue
-from . import dialogue, language
+from . import dialogue, language, reference_frames
 from .grounding import admissible, violation
 from .policy import Unavailable
 from .response_evidence import build, writer_projection
@@ -49,25 +50,48 @@ async def generate_response(s):
     trace = current_run.get()
     repeat_tail_audit = False
 
-    async def approve(part, *, final):
-        part = language.bind_values(part, language.value_refs(ledger.content))
-        token = violation.set(None)
-        try:
-            if not admissible(ledger, part):
+    use_refs = references_active()
+
+    async def approve(part, *, final, projection):
+        options = {}
+        if use_refs:
+            try:
+                segment = reference_frames.parse(part, projection, ledger.content)
+            except reference_frames.InvalidFrame:
+                if trace:
+                    trace.stages["invalidReference"] = trace.stages.get("invalidReference", 0) + 1
                 error = Rejected("unsupported_fact")
-                error.correction = language.fact_feedback(violation.get())
-                raise error
-        finally:
-            violation.reset(token)
+                error.correction = (
+                    "仅用单行 JSON。parts 里用整数引用显示值，sources 中列出对应来源。"
+                )
+                raise error from None
+            part = segment.text
+            options["segment"] = segment
+        else:
+            part = language.bind_values(part, language.value_refs(ledger.content))
+            token = violation.set(None)
+            try:
+                if not admissible(ledger, part):
+                    error = Rejected("unsupported_fact")
+                    error.correction = language.fact_feedback(violation.get())
+                    raise error
+            finally:
+                violation.reset(token)
         before = "".join(chunks)
         if before and (part.startswith(before) or len(before) + 1 + len(part) > 1100):
             raise Rejected("unverified_claim")
         check = time.perf_counter()
-        accepted = "S" if not before and final and exact_value(ledger.content, part) else False
+        accepted = (
+            "S"
+            if not use_refs and not before and final and exact_value(ledger.content, part)
+            else False
+        )
         if not accepted:
             accepted = await budget.expression(
                 "verify_response",
-                lambda: language.verify(model, ledger.content, before, part, final=final),
+                lambda: language.verify(
+                    model, ledger.content, before, part, final=final, **options
+                ),
                 final_repair_audit=bool(repeat_tail_audit and final and before),
             )
         elif trace:
@@ -79,6 +103,9 @@ async def generate_response(s):
         if accepted not in ("Y", "S") or (final and accepted != "S"):
             raise Rejected("unverified_claim", accepted)
         budget.remaining()
+        if trace and use_refs:
+            trace.stages["reviewedFrames"] = trace.stages.get("reviewedFrames", 0) + 1
+            trace.stages["boundScalars"] = trace.stages.get("boundScalars", 0) + len(segment.used)
         prefix = "\n" if before else ""
         mark("trusted")
         chunks.append(prefix + part)
@@ -121,7 +148,9 @@ async def generate_response(s):
                         if head.strip():
                             # Read on while the independent audit is running. No unverified token is queued.
                             mark("headReady")
-                            first = asyncio.create_task(approve(head.strip(), final=False))
+                            first = asyncio.create_task(
+                                approve(head.strip(), final=False, projection=info)
+                            )
             coverage = await first if first else None
             if pending.strip():
                 try:
@@ -137,7 +166,9 @@ async def generate_response(s):
                     # Keep the reasoning and any suggested checks together.
                     # Dropping just the unsafe line can erase the entire reason
                     # for a recommendation while leaving a plausible ending.
-                    await approve("\n".join(lines), final=True)
+                    if use_refs and len(lines) != 1:
+                        raise Rejected("unsupported_fact")
+                    await approve("\n".join(lines), final=True, projection=info)
                 except Rejected:
                     # The writer MUST have reached a valid stop + DONE. Only the
                     # independent verifier may designate a fully sufficient answer.
@@ -146,7 +177,11 @@ async def generate_response(s):
                     # advisor. A provisional head vote cannot waive it when
                     # the writer actually supplied an unsafe second part.
                     # Repair and audit the entire exchange or abort this turn.
-                    if coverage != "S" or ledger.content["任务结果"].get("需要现场核实方法"):
+                    if (
+                        use_refs
+                        or coverage != "S"
+                        or ledger.content["任务结果"].get("需要现场核实方法")
+                    ):
                         raise
                     if trace:
                         trace.stages["discardedSupplement"] = 1

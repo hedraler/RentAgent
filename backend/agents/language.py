@@ -7,6 +7,7 @@ import re
 from contextlib import aclosing
 
 from .. import cloud, cloud_stream
+from ..proof_mode import references_active
 from .dialogue import FILTERS
 from .policy import Unavailable
 
@@ -933,18 +934,35 @@ def valid_payload(body, kind):
 
 async def write(model, info):
     try:
-        async with aclosing(cloud_stream.generate(model.http, payload(info))) as stream:
+        if references_active():
+            from . import reference_frames
+
+            try:
+                request = reference_frames.payload(info)
+            except reference_frames.InvalidFrame:
+                raise Unavailable("invalid_response_payload") from None
+        else:
+            request = payload(info)
+        async with aclosing(cloud_stream.generate(model.http, request)) as stream:
             async for text in stream:
                 yield text
     except cloud.CloudError as e:
         raise Unavailable(str(e)) from None
 
 
-async def verify(model, info, before, part, *, final=True):
+async def verify(model, info, before, part, *, final=True, segment=None):
     try:
+        if references_active():
+            from . import reference_frames
+
+            if not isinstance(segment, reference_frames.Segment) or segment.text != part:
+                raise Unavailable("invalid_response_payload")
+            request = reference_frames.payload(info, segment=segment, before=before, final=final)
+        else:
+            request = payload(info, review=True, before=before, candidate=part, final=final)
         data = await cloud._request(
             cloud.CHAT,
-            payload(info, review=True, before=before, candidate=part, final=final),
+            request,
             "platform_verify",
             _http=model.http,
         )

@@ -503,6 +503,15 @@ class IncompletePlan(Denied):
         self.missing = missing
 
 
+def _valid_call_id(value):
+    return (
+        isinstance(value, str)
+        and 1 <= len(value) <= 128
+        and value.isascii()
+        and all(c.isalnum() or c in ("_", "-") for c in value)
+    )
+
+
 def decode(body, names):
     try:
         choices = body["choices"]
@@ -535,7 +544,7 @@ def decode(body, names):
         if c["type"] != "function" or name not in names or name not in SCHEMAS:
             issue("invalid_call_scope")
             raise Denied()
-        if not re.fullmatch(r"[A-Za-z0-9_-]{1,128}", c["id"]):
+        if not _valid_call_id(c["id"]):
             issue("invalid_call_envelope")
             raise Denied()
         if not isinstance(f["arguments"], str) or len(f["arguments"]) > 2400:
@@ -886,7 +895,7 @@ def _receipt(messages, role):
     if (
         set(call) != {"type", "id", "function"}
         or call["type"] != "function"
-        or not re.fullmatch(r"[A-Za-z0-9_-]{1,128}", call["id"])
+        or not _valid_call_id(call["id"])
         or tool["tool_call_id"] != call["id"]
         or set(call["function"]) != {"name", "arguments"}
     ):
@@ -960,10 +969,12 @@ def valid_payload(payload):
             set(m) != {"role", "content"} or not isinstance(m["content"], str) for m in messages[:2]
         ):
             return False
-        role_tag = re.match(r"^你是享租客站内([a-z]+)。", messages[0]["content"])
-        if not role_tag:
+        # Only the locally generated system envelope can select a capability boundary.
+        header, separator, _ = messages[0]["content"].partition("。")
+        roles = {"你是享租客站内" + role: role for role in (*ACTIONS, "supervisor")}
+        if not separator or header not in roles:
             return False
-        role = role_tag[1]
+        role = roles[header]
         prior = _receipt(messages, role) if len(messages) == 4 else None
         tools = payload["tools"]
         if not isinstance(tools, list) or not 1 <= len(tools) <= 5:

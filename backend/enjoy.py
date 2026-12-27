@@ -17,10 +17,11 @@ import httpx
 from fastapi import HTTPException
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
-from . import delegation
+from . import delegation, rental_fields
 from .constraints import ClarificationRequired
-from .contracts import PublicUnit
+from .contracts import PublicUnit, RentalAttributes
 from .parse import redacted
+from .proof_mode import references_active
 
 BASE = "/api/rent-assistant"
 PROFILE = "enjoyrent"
@@ -129,25 +130,38 @@ class Published(BaseModel):
     description: str
     photoFileId: int | None = Field(default=None, gt=0)
 
+    attributes: RentalAttributes | None = None
+
     def public(self):
         label = self.title.strip()
         if self.rentalMode == "ROOM":
             label = f"{self.community} · {self.unitName}"
         description = redacted(self.description.strip())
-        layout = re.search(
-            r"[\d一二三四五六七八九两]+[室居](?:[0-9零一二三四五两]+厅)?(?:[0-9一二三四两]+卫)?",
-            f"{self.unitName} {self.title} {self.description}",
+        attrs = (
+            self.attributes.model_dump(exclude_none=True) if self.attributes is not None else None
         )
-        # A generic "可养宠物" or the absence of a prohibition is not evidence for cats.
-        policy = "UNKNOWN"
-        if denied := re.search(
-            r"(?:不允许|禁止|不能|不可|谢绝|不可以)(?:饲)?养(猫|宠物)", description
-        ):
-            policy = "NO_PETS" if denied[1] == "宠物" else "NO_CATS"
-        elif re.search(
-            r"(?:^|[，。；、,\s])(?:允许|可以|可)(?:饲)?养猫(?:[，。；、,\s]|$)", description
-        ):
-            policy = "CAT_ALLOWED"
+        typed = references_active() or attrs is not None
+        if typed:
+            row = {"attributes": attrs}
+            layout_text = rental_fields.layout(row)
+            policy = rental_fields.pet_policy(row)
+        else:
+            layout = re.search(
+                r"[\d一二三四五六七八九两]+[室居](?:[0-9零一二三四五两]+厅)?(?:[0-9一二三四两]+卫)?",
+                f"{self.unitName} {self.title} {self.description}",
+            )
+            # A generic "可养宠物" or the absence of a prohibition is not evidence for cats.
+            policy = "UNKNOWN"
+            if denied := re.search(
+                r"(?:不允许|禁止|不能|不可|谢绝|不可以)(?:饲)?养(猫|宠物)", description
+            ):
+                policy = "NO_PETS" if denied[1] == "宠物" else "NO_CATS"
+            elif re.search(
+                r"(?:^|[，。；、,\s])(?:允许|可以|可)(?:饲)?养猫(?:[，。；、,\s]|$)", description
+            ):
+                policy = "CAT_ALLOWED"
+            layout_text = layout[0] if layout else "开间" if "开间" in label else ""
+        facing = (self.facing or "").removeprefix("朝")
         return PublicUnit(
             unitId=str(self.unitId),
             propertyId=str(self.propertyId),
@@ -159,8 +173,9 @@ class Published(BaseModel):
             rentalMode=self.rentalMode,
             monthlyRentFen=self.monthlyRentFen,
             area=self.area,
-            facing=(self.facing or "").removeprefix("朝"),
-            layout=layout[0] if layout else "开间" if "开间" in label else "",
+            facing=facing if not typed or facing in rental_fields.FACING else "",
+            layout=layout_text,
+            **({"attributes": attrs} if attrs is not None else {}),
             bath=self.bath,
             petPolicy=policy,
             publicDescription=description,
@@ -448,6 +463,19 @@ class EnjoyRent:
                     409,
                     f"{card['name']}月租已调整为 {value // 100}.{value % 100:02d} 元，请重新搜索并核对。",
                 )
+            if references_active() and any(
+                card.get(field) != unit.get(field)
+                for field in (
+                    "attributes",
+                    "area",
+                    "rentalMode",
+                    "bath",
+                    "facing",
+                    "layout",
+                    "petPolicy",
+                )
+            ):
+                raise HTTPException(409, "房源核验信息已变更，请重新搜索。")
             if card["propertyId"] != unit["propertyId"] or card["revision"] != unit["revision"]:
                 raise HTTPException(409, f"{card['name']}资料已更新，请重新搜索并核对。")
 

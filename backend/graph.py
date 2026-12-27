@@ -11,7 +11,7 @@ from typing import TypedDict
 
 from langgraph.graph import END, START, StateGraph
 
-from . import route_provider
+from . import rental_fields, route_provider
 from .cache import TransientCache
 from .catalog import SHANGHAI, UNITS, read_tool
 from .constraints import ClarificationRequired, layout_counts
@@ -21,6 +21,7 @@ from .facility_facts import facility_fact
 from .memory import memory_action
 from .messages import yuan
 from .parse import Filters, extract, redacted
+from .proof_mode import references_active
 from .retrieval import Retriever, is_rule_query
 from .retrieval.platform import PlatformRetriever
 from .search_policy import (
@@ -668,7 +669,7 @@ def quiet_evidence(u: dict) -> bool:
 
 def quiet_preference(u: dict) -> bool:
     # Keep the standalone demo's soft location clues out of hard filters and evidence.
-    if live.get():
+    if references_active() or live.get():
         return quiet_evidence(u)
     return bool(re.search("内院|安静|远离主路|不临街", u.get("publicDescription", "")))
 
@@ -678,7 +679,11 @@ def balcony_evidence(u: dict) -> bool:
 
 
 def matches(u: dict, f: Filters) -> bool:
-    rooms, halls = layout_counts(u.get("layout", ""))
+    rooms, halls = (
+        rental_fields.counts(u)
+        if references_active() or u.get("attributes") is not None
+        else layout_counts(u.get("layout", ""))
+    )
     return (
         u.get("availability") == "AVAILABLE"
         and (
@@ -696,7 +701,7 @@ def matches(u: dict, f: Filters) -> bool:
         and (f.minArea is None or u.get("area", 0) >= f.minArea)
         and (f.maxArea is None or 0 < u.get("area", 0) <= f.maxArea)
         and (not f.balcony or balcony_evidence(u))
-        and (not f.cat or u["petPolicy"] == "CAT_ALLOWED")
+        and (not f.cat or rental_fields.pet_policy(u) == "CAT_ALLOWED")
         and (not f.quietRequired or quiet_evidence(u))
         and (not f.bathroom or u["bath"] is True)
     )
@@ -932,8 +937,8 @@ def rank(state: Turn, *, evidence_only=False) -> Turn:
     f = InventoryFilters(**state["filters"])
     positions = {uid: i for i, uid in enumerate(state["candidates"])}
     semantic = (
-        bool(state["descriptors"])
-        if "descriptors" in state
+        bool(state.get("descriptors"))
+        if references_active() or "descriptors" in state
         else bool(
             re.search("阳台|采光|绿地|朝南|南向|向阳|客厅|窗|朝向|大一点|宽敞", state["text"])
         )
@@ -946,7 +951,7 @@ def rank(state: Turn, *, evidence_only=False) -> Turn:
     def key(u: dict):
         boost = (
             int(f.quiet and quiet_preference(u))
-            + int(f.preferCat and u["petPolicy"] == "CAT_ALLOWED")
+            + int(f.preferCat and rental_fields.pet_policy(u) == "CAT_ALLOWED")
             + int(bool(f.preferBath and u["bath"]))
         )
         primary = (
