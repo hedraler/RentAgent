@@ -150,7 +150,7 @@ class PlatformRetriever:
 
     async def regions_for(self, platform):
         if self.backend == "catalog":
-            rows, _ = await read_catalog(platform, {"sort": "latest"}, self._batches)
+            rows, _, _ = await read_catalog(platform, {"sort": "latest"}, self._batches)
             return {uid: {"city": u["city"], "district": u["district"]} for uid, u in rows.items()}
         if self._uses_pgvector(platform):
             return await self._remote.regions(platform)

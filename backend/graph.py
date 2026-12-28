@@ -823,6 +823,11 @@ async def verify(state: Turn) -> Turn:
                 run.prices[uid] = unit["monthlyRentFen"]
             else:
                 if state.get("reviewed_catalog"):
+                    from .retrieval.verified import withdrawn
+
+                    if withdrawn(uid, unit):
+                        run.rejected[uid] = "unavailable"
+                        continue
                     run.rejected[uid] = "catalog_changed"
                     issue("catalog_changed")
                     return dict(remaining=[], verified=[], partial=True, note="房源信息已变化，请重新查询。")

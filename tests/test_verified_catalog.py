@@ -153,6 +153,50 @@ def test_full_page_is_not_proof_of_exhaustion():
         api.check.assert_not_awaited()
 
 
+@pytest.mark.parametrize("state", ["RENTED", "OFFLINE"])
+@pytest.mark.parametrize("phase", ["before_rank", "before_display", "contract"])
+def test_authoritative_exclusion_preserves_independently_verified_peers(state, phase):
+    with inventory(3) as (api, rows, trace):
+        graph.retriever.set(engine())
+        query = request(order="rent")
+        if phase == "contract":
+            api.inventory = AsyncMock(return_value=rows)
+            api.delegated = False
+        if phase == "before_rank":
+            rows["2"] = {"unitId": "2", "availability": state}
+        query.update(run(query))
+        if phase == "before_rank":
+            assert query["candidates"] == ["3", "1"]
+            assert trace.retrieval["esReturned"] == 3 and trace.retrieval["removed"] == 1
+        else:
+            rows["2"] = {"unitId": "2", "availability": state}
+        checked = asyncio.run(graph.verify(query))
+        assert [u["unitId"] for u in checked["verified"]] == ["3", "1"]
+        assert not checked.get("partial") and not trace.degraded and "2" not in trace.prices
+        if phase != "before_rank":
+            assert trace.rejected["2"] == "unavailable"
+
+
+@pytest.mark.parametrize(
+    "row",
+    [
+        {"unitId": "2", "availability": "RENTED"},
+        {"unitId": "1", "availability": "UNKNOWN"},
+        {"unitId": "1", "availability": "OFFLINE", "monthlyRentFen": 5},
+        {},
+    ],
+)
+def test_uncertain_final_result_is_not_a_valid_exclusion(row):
+    with inventory() as (_, rows, trace):
+        graph.retriever.set(engine())
+        state = request()
+        state.update(run(state))
+        rows["1"] = row
+        result = asyncio.run(graph.verify(state))
+        assert not result["verified"] and result["partial"]
+        assert "catalog_changed" in trace.degraded
+
+
 def test_rechecked_price_change_aborts_display():
     with inventory() as (_, rows, trace):
         graph.retriever.set(engine())

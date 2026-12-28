@@ -71,6 +71,20 @@ def select_verified(inventory, filters, skip, target, matches, priority, *, star
     )
 
 
+def withdrawn(uid, row):
+    """Only a typed, ID-bound negative status is a definitive exclusion.
+
+    EnjoyRent.check normalizes rented or offline units to just these two fields.
+    An omitted, malformed or stale response still fails the entire read.
+    """
+    return (
+        isinstance(row, dict)
+        and row.keys() == {"unitId", "availability"}
+        and row["unitId"] == uid
+        and row["availability"] in ("RENTED", "OFFLINE")
+    )
+
+
 async def read_catalog(platform, hard, batches):
     """No keyword search, vector requests, fallback reads or cross-tenant result cache."""
     _require_references()
@@ -89,26 +103,30 @@ async def read_catalog(platform, hard, batches):
     if len(expected) != len(hits):
         raise HTTPException(503, "候选信息不一致，请重新查询。")
     inventory = {}
+    removed = set()
     stamp = perf_counter()
     async for ids, checked in batches(platform, list(expected), inventory):
         if set(checked) != set(ids):
             raise HTTPException(503, "候选核验不完整，请重新查询。")
         for uid in ids:
             row = checked[uid]
+            if uid in inventory or uid in removed or uid not in expected:
+                raise HTTPException(503, "候选核验不完整，请重新查询。")
+            if withdrawn(uid, row):
+                removed.add(uid)
+                continue
             if (
-                uid in inventory
-                or uid not in expected
-                or not row
+                not row
                 or row.get("unitId") != uid
                 or row.get("availability") != "AVAILABLE"
                 or _proof(row) != expected[uid]
             ):
                 raise HTTPException(503, "候选房源信息已变化，请重新查询。")
             inventory[uid] = row
-    if inventory.keys() != expected.keys():
+    if inventory.keys() | removed != expected.keys():
         raise HTTPException(503, "候选核验不完整，请重新查询。")
     timings["beforeRerankCheck"] = _elapsed(stamp)
-    return inventory, timings
+    return inventory, timings, len(removed)
 
 
 async def catalog_candidates(platform, hard, batches, filters, skip, target, matches, priority):
@@ -123,9 +141,9 @@ async def catalog_candidates(platform, hard, batches, filters, skip, target, mat
         or (target and target in skip)
         or (filters.minArea and filters.maxArea and filters.minArea > filters.maxArea)
     ):
-        inventory, timings = {}, {}
+        inventory, timings, removed = {}, {}, 0
     else:
-        inventory, timings = await read_catalog(platform, hard, batches)
+        inventory, timings, removed = await read_catalog(platform, hard, batches)
     result = select_verified(
         inventory,
         filters,
@@ -136,5 +154,6 @@ async def catalog_candidates(platform, hard, batches, filters, skip, target, mat
         start=start,
         timings=timings,
     )
-    result["trace"]["esReturned"] = len(inventory)
+    result["trace"]["esReturned"] = len(inventory) + removed
+    result["trace"]["removed"] += removed
     return result
