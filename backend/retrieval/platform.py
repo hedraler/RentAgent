@@ -389,7 +389,9 @@ class PlatformRetriever:
         self._tag_cache.move_to_end(key)
         return ctx, hit[1]
 
-    async def _recall(self, query, hard, target, skip, trace, platform, keyword_ids, *, joint=None):
+    async def _recall(
+        self, query, hard, target, skip, trace, platform, keyword_ids, *, joint=None, revisions=None
+    ):
         if self.backend == "off":
             raise CloudError("cloud_disabled")
         queued = perf_counter()
@@ -438,7 +440,8 @@ class PlatformRetriever:
                 start = perf_counter()
                 try:
                     (hits, keys), generation = await self._remote.recall(
-                        platform, context, vector, hard, target, skip, keyword_ids
+                        platform, context, vector, hard, target, skip, keyword_ids,
+                        **({"revisions": revisions} if revisions is not None else {}),
                     )
                 finally:
                     trace["timingsMs"]["pgvector"] = ms(start)

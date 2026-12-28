@@ -144,9 +144,12 @@ async def semantic_candidates(engine, platform, descriptors, filters, skip, targ
     ):
         clock["total"] = _elapsed(start)
         return dict(ids=[], trace=trace, proofs={}, note="")
+    revisions = {}
     try:
         async with asyncio.timeout(3.6):
-            hits, known = await engine._recall(query, hard, target, skip, trace, platform, ())
+            hits, known = await engine._recall(
+                query, hard, target, skip, trace, platform, (), revisions=revisions
+            )
     except (CloudError, TimeoutError, ValueError, OSError) as exc:
         trace["vectorBackend"] = "unavailable"
         clock["vector"] = clock["total"] = _elapsed(start)
@@ -176,6 +179,7 @@ async def semantic_candidates(engine, platform, descriptors, filters, skip, targ
     if (
         len(keys) != len(hits)
         or set(known) != set(keys)
+        or set(revisions) != set(keys)
         or any(uid in skip or (target and target != uid) for uid in keys)
     ):
         _unavailable(trace, "invalid_vector_candidates")
@@ -198,8 +202,12 @@ async def semantic_candidates(engine, platform, descriptors, filters, skip, targ
             if not row or row.get("unitId") != uid or row.get("availability") != "AVAILABLE":
                 _unavailable(trace, "incomplete_check")
             doc = platform_document(row)
-            if doc.key != keys[uid] or doc.key != known[uid]:
+            if doc.revision > revisions[uid]:
+                # This offer changed while the public projection was catching up.
+                # Exclude the stale hit before computing scores, retain current peers.
                 trace["stale"] += 1
+                continue
+            if doc.revision != revisions[uid] or doc.key != keys[uid] or doc.key != known[uid]:
                 _unavailable(trace, "stale_projection")
             if matches(row, filters):
                 docs[uid] = doc
@@ -208,6 +216,8 @@ async def semantic_candidates(engine, platform, descriptors, filters, skip, targ
     clock["beforeRerankCheck"] = _elapsed(stamp)
     if len(seen) != len(keys) and (len(docs) < 30 or filters.order == "rent"):
         _unavailable(trace, "incomplete_check")
+    if trace["stale"] and (not docs or filters.order == "rent"):
+        _unavailable(trace, "stale_projection")
     if not docs and len(hits) == 80:
         _unavailable(trace, "incomplete_vector_window")
     trace["removed"] = len(seen) - len(docs)
@@ -246,4 +256,8 @@ async def semantic_candidates(engine, platform, descriptors, filters, skip, targ
     for uid in ranked:
         row = docs[uid].original
         proofs[uid] = row["propertyId"], row["revision"], row["monthlyRentFen"]
-    return dict(ids=ranked, trace=trace, proofs=proofs, note="")
+    note = ""
+    if trace["stale"]:
+        trace["degraded"].append("stale_projection")
+        note = "部分房源资料刚更新，已略过待核验房源。"
+    return dict(ids=ranked, trace=trace, proofs=proofs, note=note)

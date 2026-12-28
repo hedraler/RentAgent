@@ -102,6 +102,11 @@ def test_public_vector_then_cloud_rank_only(monkeypatch, mode):
         assert "private" not in prompt and "untrusted" not in prompt
         assert "400000" not in str(docs)
         units["1"]["revision"] += 1
+        changed = await query(engine, api)
+        assert changed["ids"] == ["2"] and "1" not in changed["proofs"]
+        assert changed["trace"]["degraded"] == ["stale_projection"] and changed["note"]
+        assert changed["trace"]["reranker"] == "skipped"
+        units["2"]["revision"] += 1
         with pytest.raises(HTTPException) as error:
             await query(engine, api)
         assert error.value.status_code == 503
@@ -163,6 +168,21 @@ def test_no_local_or_keyword_fallback(monkeypatch, fault):
     if fault in ("unauthorized", "unavailable"):
         engine.embedder.embed.assert_not_awaited()
     api.candidates.assert_not_awaited()
+
+
+def test_stale_price_window_and_rollback_are_never_trusted(monkeypatch):
+    engine, api, units = fixture(monkeypatch)
+    units["1"]["revision"] += 1
+    units["1"]["monthlyRentFen"] = 260000
+    result = asyncio.run(query(engine, api))
+    assert result["ids"] == ["2"] and result["trace"]["stale"] == 1
+    assert result["trace"]["degraded"] == ["stale_projection"]
+    with pytest.raises(HTTPException):
+        asyncio.run(query(engine, api, order="rent"))
+    units["1"]["revision"] -= 2
+    with pytest.raises(HTTPException):
+        asyncio.run(query(engine, api))
+    engine.ranker.rerank.assert_not_awaited()
 
 
 def test_withdrawn_and_filtered_units_never_reranked(monkeypatch):
