@@ -19,6 +19,7 @@ from .public_rank import RANK_VERSION, public_terms, rank_documents
 from .rank import rrf
 from .remote import RemoteVectors
 from .standalone import chunks
+from .verified import catalog_candidates, read_catalog
 
 
 def _vector_errors():
@@ -75,11 +76,17 @@ class PlatformRetriever:
         self, projection, *, embedder, ranker, timeout=12, backend="milvus", concurrency=4,
         pgvector_percent=100,
     ):
-        if backend not in {"milvus", "shadow", "pgvector", "off"} or not 1 <= concurrency <= 32:
+        if backend not in {"milvus", "shadow", "pgvector", "off", "catalog"} or not 1 <= concurrency <= 32:
             raise ValueError("Unsupported platform vector configuration")
         if (type(pgvector_percent) is not int or pgvector_percent not in (5, 25, 100)
                 or pgvector_percent != 100 and (backend != "pgvector" or projection is None)):
             raise ValueError("A partial pgvector rollout requires a Milvus control projection")
+        if backend == "catalog":
+            from ..proof_mode import references_active
+
+            if (not references_active() or projection is not None or embedder is not None
+                    or ranker is not None):
+                raise ValueError("Catalog mode requires reviewed fields and no vector provider")
         self.pgvector_percent = pgvector_percent
         self.backend = backend
         self._remote = RemoteVectors() if backend in {"pgvector", "shadow"} else None
@@ -142,6 +149,9 @@ class PlatformRetriever:
         return bucket < self.pgvector_percent
 
     async def regions_for(self, platform):
+        if self.backend == "catalog":
+            rows, _ = await read_catalog(platform, {"sort": "latest"}, self._batches)
+            return {uid: {"city": u["city"], "district": u["district"]} for uid, u in rows.items()}
         if self._uses_pgvector(platform):
             return await self._remote.regions(platform)
         if self.projection is None:
@@ -160,6 +170,10 @@ class PlatformRetriever:
                 self._backend = None
 
     def info(self):
+        if self.backend == "catalog":
+            return dict(source="enjoyrent", refresh="enjoy-search", engine="catalog",
+                        collection=None, dimension=None, model=None, rerank="reviewed_fields",
+                        keyword="off", ready=True, retrievalCache={"mode": "bypass"})
         if self.backend in {"pgvector", "off"}:
             ctx = self._remote.current() if self._remote else None
             result = dict(
@@ -470,6 +484,13 @@ class PlatformRetriever:
                 yield batch, fresh
 
     async def candidates(self, platform, descriptors, filters, skip, target, matches, *, priority=None):
+        if self.backend == "catalog":
+            hard = criteria(filters)
+            if hard["sort"] == "relevance":
+                hard["sort"] = "latest"
+            return await catalog_candidates(
+                platform, hard, self._batches, filters, skip, target, matches, priority,
+            )
         start = perf_counter()
         query = search_terms(descriptors, filters)
         hard = criteria(filters)

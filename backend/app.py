@@ -478,6 +478,11 @@ def create_app(
                         projection = Projection(
                             os.getenv("RENT_INDEX_DIR", root / "index"), Connection.load()
                         )
+                    if backend == "catalog" and (
+                        policy.base.flow != "supervised" or use_cloud
+                        or os.getenv("RENT_RERANK", "0") != "0"
+                    ):
+                        raise ValueError("Catalog search requires offline supervised retrieval")
                     if use_cloud:
                         provider = cloud.SearchClient()
                         cleanup.push_async_callback(provider.close)
@@ -621,7 +626,8 @@ def create_app(
             "index": dict(
                 index.info(),
                 environment=os.getenv("RENT_ENV"),
-                jointRead=settings.flow == "supervised" and settings.joint_read,
+                jointRead=settings.flow == "supervised" and settings.joint_read
+                and index.backend == "pgvector",
             )
             if integrated and not contract
             else getattr(app.state, "index_info", {}),

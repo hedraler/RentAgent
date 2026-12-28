@@ -62,6 +62,7 @@ class Turn(TypedDict, total=False):
     candidates: list[str]
     remaining: list[str]
     proofs: dict
+    reviewed_catalog: bool
     verified: list[dict]
     target: str
     booking_status: str
@@ -712,16 +713,27 @@ async def retrieve(state: Turn, *, priority=None) -> Turn:
     platform = live.get()
     skip = set(state.get("seen_ids", [])) if state["action"] == "search_more" else set()
     run = current_run.get()
-    if platform and platform.delegated:
-        result = await retriever.get().candidates(
-            platform,
-            state.get("descriptors", ()),
-            f,
-            skip,
-            state.get("target"),
-            matches,
-            **({"priority": priority} if priority else {}),
-        )
+    if platform and (platform.delegated or references_active()):
+        if platform.delegated:
+            result = await retriever.get().candidates(
+                platform,
+                state.get("descriptors", ()),
+                f,
+                skip,
+                state.get("target"),
+                matches,
+                **({"priority": priority} if priority else {}),
+            )
+        else:
+            # The explicit in-memory contract should exercise the same reviewed
+            # fields as the platform, without building a query from user text.
+            from .retrieval.verified import select_verified
+
+            start = time.perf_counter()
+            result = select_verified(
+                await platform.inventory(), f, skip, state.get("target"), matches, priority,
+                start=start, timings={},
+            )
         run.index(result["trace"])
         return dict(
             candidates=result["ids"],
@@ -729,6 +741,7 @@ async def retrieve(state: Turn, *, priority=None) -> Turn:
             units=[],
             verified=[],
             proofs=result.get("proofs", {}),
+            reviewed_catalog=result["trace"].get("indexVersion") == "reviewed-catalog-v1",
             note=result["note"],
             partial=bool(result["note"]),
             limited_empty=result.get("limited_empty", False),
@@ -809,6 +822,10 @@ async def verify(state: Turn) -> Turn:
                 verified.append(unit)
                 run.prices[uid] = unit["monthlyRentFen"]
             else:
+                if state.get("reviewed_catalog"):
+                    run.rejected[uid] = "catalog_changed"
+                    issue("catalog_changed")
+                    return dict(remaining=[], verified=[], partial=True, note="房源信息已变化，请重新查询。")
                 run.rejected[uid] = (
                     "unavailable"
                     if not unit or unit.get("availability") != "AVAILABLE"

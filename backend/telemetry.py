@@ -156,7 +156,7 @@ class RunTrace:
         self.retrieval["timingsMs"] = {
             k: float(v)
             for k, v in trace.get("timingsMs", {}).items()
-            if k in {"total", "rerank", "fusion", "hybrid", "vector", "keyword", "queryEmbedding", "queryWait", "scoreWait", "vectorQueue", "joint", "milvus", "pgvector", "pgvectorShadow", "beforeRerankCheck"}
+            if k in {"total", "catalog", "rerank", "fusion", "hybrid", "vector", "keyword", "queryEmbedding", "queryWait", "scoreWait", "vectorQueue", "joint", "milvus", "pgvector", "pgvectorShadow", "beforeRerankCheck"}
         }
         for code in trace.get("degraded", []):
             self.issue(code)
