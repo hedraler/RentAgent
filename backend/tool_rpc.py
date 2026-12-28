@@ -213,6 +213,33 @@ class ToolChannel:
         endpoint.retry_at = time.monotonic() + 1
         self._stats["removed"] += 1
 
+    async def prepare(self):
+        """Connect this lifespan's actual channel before discovery advertises the Agent.
+
+        Only the existing signed Ready operation may run here. No delegated request
+        or cached permissions. Directory and identity expiry still apply on every read.
+        """
+        if self._directory is None:
+            return
+        denied = self._stats["identity_denied"]
+        try:
+            async with asyncio.timeout(6):
+                while True:
+                    try:
+                        peer = await self._select()
+                    except HTTPException as exc:
+                        if exc.status_code != 503 or self._stats["identity_denied"] != denied:
+                            raise
+                        await asyncio.sleep(0.5)
+                    else:
+                        # Startup owns the pool until lifespan yields. Do not advance
+                        # the rotation past the verified peer before the first user.
+                        self._cursor = peer.index
+                        self._stats["prepared"] += 1
+                        return
+        except TimeoutError as exc:
+            raise RuntimeError("No verified Gateway at Agent startup") from exc
+
     async def _select(self):
         async with self._lock:
             active = await self._directory.allowed(self._stats) if self._directory else None
