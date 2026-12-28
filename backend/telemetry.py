@@ -146,6 +146,16 @@ class RunTrace:
                 and re.fullmatch(r"[\w./-]{1,64}", trace[k], re.ASCII)
             }
         )
+        generation = trace.get("collection")
+        if (
+            isinstance(generation, str)
+            and 1 <= len(generation) <= 19
+            and generation.isascii()
+            and generation.isdecimal()
+            and 0 < int(generation) < 2**63
+            and generation == str(int(generation))
+        ):
+            self.retrieval["generation"] = int(generation)
         if re.fullmatch(r"er_(?:dev|test)_units_[0-9a-f]{16}", str(trace.get("collection"))):
             self.retrieval["collection"] = trace["collection"]
         if re.fullmatch("[0-9a-f-]{36}", request_id.get()):

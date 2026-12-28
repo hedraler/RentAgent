@@ -63,6 +63,7 @@ class Turn(TypedDict, total=False):
     remaining: list[str]
     proofs: dict
     reviewed_catalog: bool
+    cloud_ranked: bool
     verified: list[dict]
     target: str
     booking_status: str
@@ -714,15 +715,26 @@ async def retrieve(state: Turn, *, priority=None) -> Turn:
     skip = set(state.get("seen_ids", [])) if state["action"] == "search_more" else set()
     run = current_run.get()
     if platform and (platform.delegated or references_active()):
+        cloud_ranked = False
         if platform.delegated:
+            cloud_ranked = getattr(retriever.get(), "cloud_only", False) is True
+            match = matches
+            if cloud_ranked:
+                from .agents.interests import Interests
+
+                interests = Interests.load(state.get("interests"))
+
+                def match(row, request):
+                    return matches(row, request) and interests.accepts(row)
+
             result = await retriever.get().candidates(
                 platform,
                 state.get("descriptors", ()),
                 f,
                 skip,
                 state.get("target"),
-                matches,
-                **({"priority": priority} if priority else {}),
+                match,
+                **({"priority": priority} if priority and not cloud_ranked else {}),
             )
         else:
             # The explicit in-memory contract should exercise the same reviewed
@@ -741,7 +753,8 @@ async def retrieve(state: Turn, *, priority=None) -> Turn:
             units=[],
             verified=[],
             proofs=result.get("proofs", {}),
-            reviewed_catalog=result["trace"].get("indexVersion") == "reviewed-catalog-v1",
+            cloud_ranked=cloud_ranked,
+            reviewed_catalog=cloud_ranked or result["trace"].get("indexVersion") == "reviewed-catalog-v1",
             note=result["note"],
             partial=bool(result["note"]),
             limited_empty=result.get("limited_empty", False),
@@ -971,6 +984,13 @@ def rank(state: Turn, *, evidence_only=False) -> Turn:
     semantic = semantic or bool(ranked_interests)
 
     def key(u: dict):
+        if state.get("cloud_ranked"):
+            position = positions[u["unitId"]]
+            if f.order == "rent":
+                return u["monthlyRentFen"], position
+            if f.order == "route":
+                return u.get("minutes", 9999), position
+            return (position,)
         boost = (
             int(f.quiet and quiet_preference(u))
             + int(f.preferCat and rental_fields.pet_policy(u) == "CAT_ALLOWED")

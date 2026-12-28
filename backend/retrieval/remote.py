@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import asyncio
 import math
-import re
 import time
 
 from fastapi import HTTPException
@@ -175,7 +174,8 @@ class RemoteVectors:
             or len(rows) > 80
             or len(keys) > 280
             or not all(
-                isinstance(v, str) and re.fullmatch("[a-f0-9]{64}", v) for v in keys.values()
+                isinstance(v, str) and len(v) == 64 and all(c in "0123456789abcdef" for c in v)
+                for v in keys.values()
             )
         ):
             raise CloudError("index_unavailable")

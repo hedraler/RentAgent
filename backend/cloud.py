@@ -318,10 +318,16 @@ async def embed(texts: list[str], *, kind: str = "document", _http=None) -> list
     result = await _request(EMBED, embedding_payload(texts), "embed_" + kind, _http=_http)
     try:
         rows = sorted(result["data"], key=lambda r: r["index"])
-        if [r["index"] for r in rows] != list(range(len(texts))):
+        if any(type(r["index"]) is not int for r in rows) or [
+            r["index"] for r in rows
+        ] != list(range(len(texts))):
             raise ValueError
         vectors = [r["embedding"] for r in rows]
-        if not all(len(v) == 1024 and all(math.isfinite(x) for x in v) for v in vectors):
+        if not all(
+            isinstance(v, list) and len(v) == 1024 and any(v)
+            and all(type(x) in (float, int) and abs(x) <= 65504 and math.isfinite(x) for x in v)
+            for v in vectors
+        ):
             raise ValueError
         if kind == "query":
             _save_sample("embed_query", embedding_payload(texts), vectors)
@@ -343,7 +349,13 @@ async def rerank(query: str, documents: list[str], *, _http=None) -> list[tuple[
         raise ValueError("rerank_batch")
     result = await _request(RERANK, rerank_payload(query, documents), "rerank", _http=_http)
     try:
-        pairs = [(r["index"], float(r["relevance_score"])) for r in result["output"]["results"]]
+        rows = result["output"]["results"]
+        if not isinstance(rows, list) or any(
+            type(r["index"]) is not int or type(r["relevance_score"]) not in (int, float)
+            for r in rows
+        ):
+            raise ValueError
+        pairs = [(r["index"], float(r["relevance_score"])) for r in rows]
         if sorted(i for i, _ in pairs) != list(range(len(documents))) or not all(
             math.isfinite(s) for _, s in pairs
         ):
@@ -351,5 +363,5 @@ async def rerank(query: str, documents: list[str], *, _http=None) -> list[tuple[
         pairs = sorted(pairs, key=lambda x: -x[1])
         _save_sample("rerank", rerank_payload(query, documents), pairs)
         return pairs
-    except (KeyError, TypeError, ValueError):
+    except (KeyError, TypeError, ValueError, OverflowError):
         raise CloudError("invalid_ranking") from None

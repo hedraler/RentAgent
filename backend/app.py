@@ -478,6 +478,16 @@ def create_app(
                         projection = Projection(
                             os.getenv("RENT_INDEX_DIR", root / "index"), Connection.load()
                         )
+                    search_policy = os.getenv("RENT_SEARCH_POLICY", "standard")
+                    if search_policy not in ("standard", "approved-cloud-v1"):
+                        raise ValueError("Invalid retrieval policy")
+                    strict_search = search_policy == "approved-cloud-v1"
+                    if strict_search and (
+                        policy.base.flow != "supervised" or not use_cloud or not rerank
+                        or backend != "pgvector" or percent != 100
+                        or os.getenv("RENT_INDEX_DOCUMENTS") == "1"
+                    ):
+                        raise ValueError("Incomplete online cloud search configuration")
                     if backend == "catalog" and (
                         policy.base.flow != "supervised" or use_cloud
                         or os.getenv("RENT_RERANK", "0") != "0"
@@ -490,6 +500,7 @@ def create_app(
                         projection,
                         backend=backend,
                         pgvector_percent=percent,
+                        cloud_only=strict_search,
                         embedder=provider,
                         ranker=provider if rerank else None,
                         concurrency=int(os.getenv("RENT_VECTOR_CONCURRENCY", "4")),
@@ -627,7 +638,7 @@ def create_app(
                 index.info(),
                 environment=os.getenv("RENT_ENV"),
                 jointRead=settings.flow == "supervised" and settings.joint_read
-                and index.backend == "pgvector",
+                and index.backend == "pgvector" and not index.cloud_only,
             )
             if integrated and not contract
             else getattr(app.state, "index_info", {}),
