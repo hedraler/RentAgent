@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import asyncio
 import os
-import re
 import time
 import unicodedata
 from collections.abc import Awaitable, Callable
@@ -80,7 +79,9 @@ class Settings:
         if (
             not 1 <= slots <= 12
             or roles - ROLES
-            or not all(re.fullmatch("[1-9][0-9]{0,17}", s) for s in users)
+            or not all(
+                1 <= len(s) <= 18 and s[0] != "0" and s.isascii() and s.isdecimal() for s in users
+            )
         ):
             raise ValueError("Invalid agent policy")
         response = os.getenv("RENT_AGENT_RESPONSE", "controlled")
@@ -126,7 +127,14 @@ class Settings:
 def scrub(text):
     """The model sees the same protected tenant spans as persisted history."""
     t = tenant_redacted(unicodedata.normalize("NFKC", text))
-    return re.sub(r"[\x00-\x1f\x7f]", " ", t)[:500]
+    return "".join(" " if ord(c) < 32 or ord(c) == 127 else c for c in t[:500])
+
+
+def _safe_code(error):
+    value = str(error)
+    if 2 <= len(value) <= 32 and all(c == "_" or "a" <= c <= "z" or "0" <= c <= "9" for c in value):
+        return value
+    return "unavailable"
 
 
 def tool_evidence(name, value):
@@ -191,7 +199,7 @@ class TurnBudget:
             status = "timeout"
             raise Unavailable("response_timeout") from None
         except Unavailable as e:
-            status = str(e) if re.fullmatch(r"[a-z_0-9]{2,32}", str(e)) else "unavailable"
+            status = _safe_code(e)
             raise
         finally:
             self.event("supervisor", self.settings.model, "chat", start, status, selection=purpose)
@@ -276,7 +284,7 @@ class TurnBudget:
             result = "blocked"
             raise
         except Unavailable as e:
-            result = str(e) if re.fullmatch(r"[a-z_0-9]{2,32}", str(e)) else "unavailable"
+            result = _safe_code(e)
             raise
         finally:
             self.event(role, self.settings.model, "chat", start, result, **info)

@@ -29,6 +29,7 @@ UNIT_FIELDS = frozenset(
         "area",
         "facing",
         "petPolicy",
+        "attributes",
         "bath",
         "sourceRef",
     ]
@@ -118,6 +119,13 @@ def document(row: dict, kind="units") -> Document:
             if deleted
             else {k: v for k, v in row.items() if k in UNIT_FIELDS}
         )
+        if not deleted and original.get("attributes") is not None:
+            # Never widen the existing document allowlist to arbitrary nested data.
+            from ..contracts import RentalAttributes
+
+            original["attributes"] = RentalAttributes.model_validate(
+                original["attributes"]
+            ).model_dump(exclude_none=True)
         text = "" if deleted else unit_text(original)
         if not deleted and not text:
             raise ValueError("empty unit document")

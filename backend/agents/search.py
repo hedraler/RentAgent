@@ -7,6 +7,7 @@ from ..constraints import ClarificationRequired
 from ..contracts import InventoryFilters
 from ..enjoy import live
 from ..listing_facts import UNSAFE
+from ..rental_fields import pet_policy
 from ..telemetry import current_run, issue
 from .contracts import child_graph
 from .interests import Interests
@@ -54,7 +55,7 @@ def shortlist(data):
             return (mandatory,)
         count = sum(interests.accepts(u, require=(k,)) for k in interests.rank if k != "宽敞")
         count += int(bool(f.get("quiet") and graph.quiet_evidence(u)))
-        count += int(bool(f.get("preferCat") and u.get("petPolicy") == "CAT_ALLOWED"))
+        count += int(bool(f.get("preferCat") and pet_policy(u) == "CAT_ALLOWED"))
         count += int(bool(f.get("preferBath") and u.get("bath")))
         return mandatory, -count, -u["area"] if "宽敞" in interests.rank else 0
 

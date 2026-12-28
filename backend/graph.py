@@ -11,7 +11,7 @@ from typing import TypedDict
 
 from langgraph.graph import END, START, StateGraph
 
-from . import route_provider
+from . import rental_fields, route_provider
 from .cache import TransientCache
 from .catalog import SHANGHAI, UNITS, read_tool
 from .constraints import ClarificationRequired, layout_counts
@@ -21,6 +21,7 @@ from .facility_facts import facility_fact
 from .memory import memory_action
 from .messages import yuan
 from .parse import Filters, extract, redacted
+from .proof_mode import references_active
 from .retrieval import Retriever, is_rule_query
 from .retrieval.platform import PlatformRetriever
 from .search_policy import (
@@ -61,6 +62,8 @@ class Turn(TypedDict, total=False):
     candidates: list[str]
     remaining: list[str]
     proofs: dict
+    reviewed_catalog: bool
+    cloud_ranked: bool
     verified: list[dict]
     target: str
     booking_status: str
@@ -668,7 +671,7 @@ def quiet_evidence(u: dict) -> bool:
 
 def quiet_preference(u: dict) -> bool:
     # Keep the standalone demo's soft location clues out of hard filters and evidence.
-    if live.get():
+    if references_active() or live.get():
         return quiet_evidence(u)
     return bool(re.search("内院|安静|远离主路|不临街", u.get("publicDescription", "")))
 
@@ -678,7 +681,11 @@ def balcony_evidence(u: dict) -> bool:
 
 
 def matches(u: dict, f: Filters) -> bool:
-    rooms, halls = layout_counts(u.get("layout", ""))
+    rooms, halls = (
+        rental_fields.counts(u)
+        if references_active() or u.get("attributes") is not None
+        else layout_counts(u.get("layout", ""))
+    )
     return (
         u.get("availability") == "AVAILABLE"
         and (
@@ -696,7 +703,7 @@ def matches(u: dict, f: Filters) -> bool:
         and (f.minArea is None or u.get("area", 0) >= f.minArea)
         and (f.maxArea is None or 0 < u.get("area", 0) <= f.maxArea)
         and (not f.balcony or balcony_evidence(u))
-        and (not f.cat or u["petPolicy"] == "CAT_ALLOWED")
+        and (not f.cat or rental_fields.pet_policy(u) == "CAT_ALLOWED")
         and (not f.quietRequired or quiet_evidence(u))
         and (not f.bathroom or u["bath"] is True)
     )
@@ -707,16 +714,38 @@ async def retrieve(state: Turn, *, priority=None) -> Turn:
     platform = live.get()
     skip = set(state.get("seen_ids", [])) if state["action"] == "search_more" else set()
     run = current_run.get()
-    if platform and platform.delegated:
-        result = await retriever.get().candidates(
-            platform,
-            state.get("descriptors", ()),
-            f,
-            skip,
-            state.get("target"),
-            matches,
-            **({"priority": priority} if priority else {}),
-        )
+    if platform and (platform.delegated or references_active()):
+        cloud_ranked = False
+        if platform.delegated:
+            cloud_ranked = getattr(retriever.get(), "cloud_only", False) is True
+            match = matches
+            if cloud_ranked:
+                from .agents.interests import Interests
+
+                interests = Interests.load(state.get("interests"))
+
+                def match(row, request):
+                    return matches(row, request) and interests.accepts(row)
+
+            result = await retriever.get().candidates(
+                platform,
+                state.get("descriptors", ()),
+                f,
+                skip,
+                state.get("target"),
+                match,
+                **({"priority": priority} if priority and not cloud_ranked else {}),
+            )
+        else:
+            # The explicit in-memory contract should exercise the same reviewed
+            # fields as the platform, without building a query from user text.
+            from .retrieval.verified import select_verified
+
+            start = time.perf_counter()
+            result = select_verified(
+                await platform.inventory(), f, skip, state.get("target"), matches, priority,
+                start=start, timings={},
+            )
         run.index(result["trace"])
         return dict(
             candidates=result["ids"],
@@ -724,6 +753,8 @@ async def retrieve(state: Turn, *, priority=None) -> Turn:
             units=[],
             verified=[],
             proofs=result.get("proofs", {}),
+            cloud_ranked=cloud_ranked,
+            reviewed_catalog=cloud_ranked or result["trace"].get("indexVersion") == "reviewed-catalog-v1",
             note=result["note"],
             partial=bool(result["note"]),
             limited_empty=result.get("limited_empty", False),
@@ -804,6 +835,15 @@ async def verify(state: Turn) -> Turn:
                 verified.append(unit)
                 run.prices[uid] = unit["monthlyRentFen"]
             else:
+                if state.get("reviewed_catalog"):
+                    from .retrieval.verified import withdrawn
+
+                    if withdrawn(uid, unit):
+                        run.rejected[uid] = "unavailable"
+                        continue
+                    run.rejected[uid] = "catalog_changed"
+                    issue("catalog_changed")
+                    return dict(remaining=[], verified=[], partial=True, note="房源信息已变化，请重新查询。")
                 run.rejected[uid] = (
                     "unavailable"
                     if not unit or unit.get("availability") != "AVAILABLE"
@@ -932,8 +972,8 @@ def rank(state: Turn, *, evidence_only=False) -> Turn:
     f = InventoryFilters(**state["filters"])
     positions = {uid: i for i, uid in enumerate(state["candidates"])}
     semantic = (
-        bool(state["descriptors"])
-        if "descriptors" in state
+        bool(state.get("descriptors"))
+        if references_active() or "descriptors" in state
         else bool(
             re.search("阳台|采光|绿地|朝南|南向|向阳|客厅|窗|朝向|大一点|宽敞", state["text"])
         )
@@ -944,9 +984,16 @@ def rank(state: Turn, *, evidence_only=False) -> Turn:
     semantic = semantic or bool(ranked_interests)
 
     def key(u: dict):
+        if state.get("cloud_ranked"):
+            position = positions[u["unitId"]]
+            if f.order == "rent":
+                return u["monthlyRentFen"], position
+            if f.order == "route":
+                return u.get("minutes", 9999), position
+            return (position,)
         boost = (
             int(f.quiet and quiet_preference(u))
-            + int(f.preferCat and u["petPolicy"] == "CAT_ALLOWED")
+            + int(f.preferCat and rental_fields.pet_policy(u) == "CAT_ALLOWED")
             + int(bool(f.preferBath and u["bath"]))
         )
         primary = (

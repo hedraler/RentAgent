@@ -18,7 +18,9 @@ from .index import DIM, MODEL
 from .public_rank import RANK_VERSION, public_terms, rank_documents
 from .rank import rrf
 from .remote import RemoteVectors
+from .semantic import VERSION, SemanticQuery, semantic_candidates
 from .standalone import chunks
+from .verified import catalog_candidates, read_catalog
 
 
 def _vector_errors():
@@ -73,13 +75,28 @@ class PlatformRetriever:
 
     def __init__(
         self, projection, *, embedder, ranker, timeout=12, backend="milvus", concurrency=4,
-        pgvector_percent=100,
+        pgvector_percent=100, cloud_only=False,
     ):
-        if backend not in {"milvus", "shadow", "pgvector", "off"} or not 1 <= concurrency <= 32:
+        if backend not in {"milvus", "shadow", "pgvector", "off", "catalog"} or not 1 <= concurrency <= 32:
             raise ValueError("Unsupported platform vector configuration")
         if (type(pgvector_percent) is not int or pgvector_percent not in (5, 25, 100)
                 or pgvector_percent != 100 and (backend != "pgvector" or projection is None)):
             raise ValueError("A partial pgvector rollout requires a Milvus control projection")
+        if backend == "catalog":
+            from ..proof_mode import references_active
+
+            if (not references_active() or projection is not None or embedder is not None
+                    or ranker is not None):
+                raise ValueError("Catalog mode requires reviewed fields and no vector provider")
+        if type(cloud_only) is not bool:
+            raise ValueError("Invalid cloud policy")
+        if cloud_only:
+            from ..proof_mode import references_active
+
+            if (not references_active() or backend != "pgvector" or pgvector_percent != 100
+                    or projection is not None or embedder is None or ranker is None):
+                raise ValueError("Cloud retrieval requires pgvector, embeddings and reranking")
+        self.cloud_only = cloud_only
         self.pgvector_percent = pgvector_percent
         self.backend = backend
         self._remote = RemoteVectors() if backend in {"pgvector", "shadow"} else None
@@ -124,11 +141,17 @@ class PlatformRetriever:
                 and 0 <= platform.vector_bucket < 100)
 
     def _digest(self, kind, generation, query, extra=()):
-        public_terms(query)
+        if self.cloud_only:
+            if type(query) is not SemanticQuery:
+                raise ValueError("Missing approved semantic input")
+            identity = (VERSION, query.mode, query.features, query.area, query.south, query.text)
+        else:
+            public_terms(query)
+            identity = query
         return fingerprint((
             "retrieval-public-1", os.getenv("RENT_ENV"), "enjoyrent", "public-verified",
             self.backend, kind, MODEL, DIM, self._computations.revision, INDEX_VERSION,
-            str(generation), RANK_VERSION, "terms-v1", query, extra,
+            str(generation), RANK_VERSION, "terms-v1", identity, extra,
         ))
 
     def _uses_pgvector(self, platform):
@@ -142,6 +165,9 @@ class PlatformRetriever:
         return bucket < self.pgvector_percent
 
     async def regions_for(self, platform):
+        if self.backend == "catalog":
+            rows, _, _ = await read_catalog(platform, {"sort": "latest"}, self._batches)
+            return {uid: {"city": u["city"], "district": u["district"]} for uid, u in rows.items()}
         if self._uses_pgvector(platform):
             return await self._remote.regions(platform)
         if self.projection is None:
@@ -160,6 +186,10 @@ class PlatformRetriever:
                 self._backend = None
 
     def info(self):
+        if self.backend == "catalog":
+            return dict(source="enjoyrent", refresh="enjoy-search", engine="catalog",
+                        collection=None, dimension=None, model=None, rerank="reviewed_fields",
+                        keyword="off", ready=True, retrievalCache={"mode": "bypass"})
         if self.backend in {"pgvector", "off"}:
             ctx = self._remote.current() if self._remote else None
             result = dict(
@@ -169,6 +199,8 @@ class PlatformRetriever:
                 keyword="enjoy-search/elasticsearch", ready=bool(ctx),
             )
             if self.backend == "pgvector":
+                if self.cloud_only:
+                    result.update(policy=VERSION, keyword="off", retrievalCache=self.cache_stats())
                 result["pgvectorPercent"] = self.pgvector_percent
                 if self._computations is not None:
                     result["retrievalCache"] = self.cache_stats()
@@ -229,7 +261,8 @@ class PlatformRetriever:
             raise CloudError("cloud_disabled")
         start = perf_counter()
         try:
-            vectors = await asyncio.wait_for(self.embedder.embed([query], kind="query"), self.timeout)
+            text = query.text if self.cloud_only else query
+            vectors = await asyncio.wait_for(self.embedder.embed([text], kind="query"), self.timeout)
         finally:
             trace["timingsMs"]["queryEmbedding"] = ms(start)
         if len(vectors) != 1:
@@ -249,7 +282,7 @@ class PlatformRetriever:
                 )
             finally:
                 trace["timingsMs"]["queryCompute"] = ms(before)
-        key = (MODEL, INDEX_VERSION, DIM, query)
+        key = (MODEL, INDEX_VERSION, DIM, query, generation) if self.cloud_only else (MODEL, INDEX_VERSION, DIM, query)
         wait = perf_counter()
         async with self._tag_locks[hash(key) % len(self._tag_locks)]:
             hit = self._tag_cache.get(key)
@@ -276,7 +309,14 @@ class PlatformRetriever:
         version checks. Order in the key is the order of the public documents
         supplied to the reranker. The value cannot identify any property.
         """
-        passages = rank_documents(query, docs)
+        if self.cloud_only:
+            if type(query) is not SemanticQuery or not 1 <= len(docs) <= 30:
+                raise ValueError("Unapproved rerank input")
+            passages = [query.passage(doc) for doc in docs]
+            text = query.text
+        else:
+            passages = rank_documents(query, docs)
+            text = query
         if self._computations is not None:
             generation = trace.get("collection")
             key = self._digest("rerank", generation, query, (
@@ -284,11 +324,13 @@ class PlatformRetriever:
             ))
             return await self._computations.get(
                 "rerank", key, len(docs), self._score_cache,
-                lambda: self._rank(query, passages), trace,
+                lambda: self._rank(text, passages), trace,
                 shared=bool(generation) and self._shareable(platform) and self._uses_pgvector(platform),
             )
         key = fingerprint(
-            ("qwen3-rerank", INDEX_VERSION, RANK_VERSION, query, [d.key for d in docs], passages)
+            ("qwen3-rerank", INDEX_VERSION, RANK_VERSION,
+             (VERSION, trace.get("collection"), text) if self.cloud_only else text,
+             [d.key for d in docs], passages)
         )
         start = perf_counter()
         async with self._score_locks[hash(key) % len(self._score_locks)]:
@@ -299,7 +341,7 @@ class PlatformRetriever:
                 trace["timingsMs"]["scoreWait"] = ms(start)
                 return hit[1]
             trace["scoreCache"] = "miss"
-            scores = await self._rank(query, passages)
+            scores = await self._rank(text, passages)
             self._score_cache[key] = (perf_counter() + 45, scores)
             self._score_cache.move_to_end(key)
             while len(self._score_cache) > 96:
@@ -347,7 +389,9 @@ class PlatformRetriever:
         self._tag_cache.move_to_end(key)
         return ctx, hit[1]
 
-    async def _recall(self, query, hard, target, skip, trace, platform, keyword_ids, *, joint=None):
+    async def _recall(
+        self, query, hard, target, skip, trace, platform, keyword_ids, *, joint=None, revisions=None
+    ):
         if self.backend == "off":
             raise CloudError("cloud_disabled")
         queued = perf_counter()
@@ -396,7 +440,8 @@ class PlatformRetriever:
                 start = perf_counter()
                 try:
                     (hits, keys), generation = await self._remote.recall(
-                        platform, context, vector, hard, target, skip, keyword_ids
+                        platform, context, vector, hard, target, skip, keyword_ids,
+                        **({"revisions": revisions} if revisions is not None else {}),
                     )
                 finally:
                     trace["timingsMs"]["pgvector"] = ms(start)
@@ -470,6 +515,15 @@ class PlatformRetriever:
                 yield batch, fresh
 
     async def candidates(self, platform, descriptors, filters, skip, target, matches, *, priority=None):
+        if self.cloud_only:
+            return await semantic_candidates(self, platform, descriptors, filters, skip, target, matches)
+        if self.backend == "catalog":
+            hard = criteria(filters)
+            if hard["sort"] == "relevance":
+                hard["sort"] = "latest"
+            return await catalog_candidates(
+                platform, hard, self._batches, filters, skip, target, matches, priority,
+            )
         start = perf_counter()
         query = search_terms(descriptors, filters)
         hard = criteria(filters)

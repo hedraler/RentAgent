@@ -7,7 +7,6 @@ import asyncio
 import json
 import math
 import os
-import re
 import sqlite3
 import ssl
 import time
@@ -119,7 +118,9 @@ class Worker:
                 or task["model"] != MODEL
                 or task["dimensions"] != DIM
                 or task["template"] != INDEX_VERSION
-                or not re.fullmatch("[a-f0-9]{64}", task["sourceDigest"])
+                or type(task["sourceDigest"]) is not str
+                or len(task["sourceDigest"]) != 64
+                or any(c not in "0123456789abcdef" for c in task["sourceDigest"])
                 or str(UUID(task["leaseId"])) != task["leaseId"]
                 or not task["unit"]
             ):

@@ -11,7 +11,9 @@ import re
 import unicodedata
 from typing import Literal, NamedTuple
 
+from . import rental_fields
 from .listing_facts import CLAUSE, CURRENT, OTHER, ROOM, UNSAFE, unit_claims
+from .proof_mode import references_active
 
 
 class Fact(NamedTuple):
@@ -115,6 +117,13 @@ def _normalized(value):
 
 def facility_fact(unit: dict, feature: str) -> Fact:
     """Report a catalog assertion, never a promise of actual quality or availability."""
+    if references_active() or unit.get("attributes") is not None:
+        value, label = rental_fields.declaration(unit, feature)
+        return Fact("listed", label) if value is True else ABSENT if value is False else UNKNOWN
+    return _legacy_declaration(unit, feature)
+
+
+def _legacy_declaration(unit, feature):
     rule = _RULES[feature]
     fields = ("publicDescription", "layout", "name")
     if any(not isinstance(unit.get(field) or "", str) for field in fields):

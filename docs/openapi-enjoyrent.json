@@ -3201,6 +3201,16 @@
       },
       "PublicUnit": {
         "properties": {
+          "attributes": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RentalAttributes"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "unitId": {
             "type": "string",
             "title": "Unitid"
@@ -3446,6 +3456,133 @@
           "unitId"
         ],
         "title": "Reference"
+      },
+      "RentalAttributes": {
+        "properties": {
+          "rooms": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 9.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rooms"
+          },
+          "halls": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 4.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Halls"
+          },
+          "petPolicy": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "CAT_ALLOWED",
+                  "NO_CATS",
+                  "NO_PETS"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Petpolicy"
+          },
+          "desk": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Desk"
+          },
+          "light": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Light"
+          },
+          "lift": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lift"
+          },
+          "metro": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Metro"
+          },
+          "green": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Green"
+          },
+          "quiet": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Quiet"
+          },
+          "balcony": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Balcony"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "RentalAttributes",
+        "description": "Only reviewed per-unit fields. Null means unknown, including legacy snapshots."
       },
       "RouteEvidence": {
         "properties": {

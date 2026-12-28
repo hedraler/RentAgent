@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import asyncio
 import math
-import re
 import time
 
 from fastapi import HTTPException
@@ -97,14 +96,18 @@ class RemoteVectors:
             return {}
         return {str(i): dict(r) for i, r in enumerate(context["regions"])}
 
-    async def recall(self, platform, context, embedding, hard, target, skip, keyword_ids):
-        result, generation, _ = await self._request(platform, context, embedding, hard, target, skip, keyword_ids)
+    async def recall(self, platform, context, embedding, hard, target, skip, keyword_ids, *, revisions=None):
+        result, generation, _ = await self._request(
+            platform, context, embedding, hard, target, skip, keyword_ids, revisions=revisions
+        )
         return result, generation
 
     async def joint(self, platform, context, embedding, hard, target, skip, query):
         return await self._request(platform, context, embedding, hard, target, skip, (), query=query)
 
-    async def _request(self, platform, context, embedding, hard, target, skip, keyword_ids, *, query=None):
+    async def _request(
+        self, platform, context, embedding, hard, target, skip, keyword_ids, *, query=None, revisions=None
+    ):
         if (
             not isinstance(embedding, (list, tuple))
             or len(embedding) != DIM
@@ -153,7 +156,10 @@ class RemoteVectors:
                         ids = [row["unitId"] for row in keywords]
                         if any(str(uid) in skip or (target and str(uid) != target) for uid in ids):
                             raise CloudError("index_unavailable")
-                    return self.validate(reply, ids), context["generation"], keywords
+                    rows = self.validate(reply, ids)
+                    if revisions is not None:
+                        revisions.update({str(r["unitId"]): r["revision"] for r in reply["hits"]})
+                    return rows, context["generation"], keywords
             except HTTPException as exc:
                 if exc.status_code in (401, 403):
                     raise
@@ -175,7 +181,8 @@ class RemoteVectors:
             or len(rows) > 80
             or len(keys) > 280
             or not all(
-                isinstance(v, str) and re.fullmatch("[a-f0-9]{64}", v) for v in keys.values()
+                isinstance(v, str) and len(v) == 64 and all(c in "0123456789abcdef" for c in v)
+                for v in keys.values()
             )
         ):
             raise CloudError("index_unavailable")

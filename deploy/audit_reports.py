@@ -48,11 +48,26 @@ def check_diagnostics():
     }
 
 
-def parsing():
+def parsing(*, current=False):
+    """Recompute the published study against its exact parser or require today's tree.
+
+    The archived pair is opaque data. Never import or execute code from a report.
+    The deployment check always requires the current parser, even if a local
+    historical snapshot is available.
+    """
     frozen = read("verified/freeze.json")
     review = read("verified/prospective-review.json")
     data = read("verified/parsing-prospective.json")
     source = b"".join((ROOT / "backend" / f).read_bytes() for f in ("parse.py", "constraints.py"))
+    if not current and hashlib.sha256(source).hexdigest() != frozen["parserSha256"]:
+        original = ROOT / "reports/verified/archived-parser.bin"
+        require(original.is_file(), "Missing historical parser input")
+        source = original.read_bytes()
+        require(
+            hashlib.sha256(source).hexdigest()
+            == "15c7795960ec01131dd682db51ed3868d1082f6ac51936e5b1dedbf09c0e1a69",
+            "Historical parser input changed",
+        )
     cases = cases_for("prospective")
     digest = hashlib.sha256(
         json.dumps(cases, ensure_ascii=False, sort_keys=True).encode()
@@ -435,7 +450,7 @@ def main():
     checks = {
         "business": lambda: business(sha),
         "comparison": lambda: comparison(sha),
-        "parsing": parsing,
+        "parsing": lambda: parsing(current=True),
         "ranking": ranking,
         "diagnostics": check_diagnostics,
         "traces": lambda: traces(read("langfuse-business.json"), sha),

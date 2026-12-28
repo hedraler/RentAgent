@@ -137,7 +137,10 @@ class ToolChannel:
 
     @classmethod
     def from_env(cls):
-        endpoints = os.environ["RENT_RPC_ENDPOINTS"].split(",")
+        discovery = os.getenv("RENT_RPC_DISCOVERY")
+        if discovery not in (None, "nacos") or (discovery and os.getenv("RENT_RPC_ENDPOINTS")):
+            raise ValueError("Select a single tool discovery method")
+        endpoints = os.getenv("RENT_RPC_ENDPOINTS", "").split(",")
         env = os.environ["RENT_ENV"]
         secret = os.environ.get("ER_TOOL_KEY", "")
         allowed = {
@@ -146,16 +149,31 @@ class ToolChannel:
             "bench": {25400},
             "exercise": {25300, 25600, 25610},
         }
-        hosts = {f"[::1]:{port}" for port in allowed.get(env, set())}
+        family = os.environ.get("MS_RPC_LOOPBACK", "ipv6")
+        if family not in ("ipv4", "ipv6"):
+            raise ValueError("Expected an RPC loopback family")
+        address = "127.0.0.1" if family == "ipv4" else "[::1]"
+        hosts = {f"{address}:{port}" for port in allowed.get(env, set())}
+        directory = None
+        if discovery:
+            endpoints = sorted(hosts)
         if (
-            not set(endpoints) <= hosts
+            not endpoints
+            or not set(endpoints) <= hosts
             or len(set(endpoints)) != len(endpoints)
-            or not re.fullmatch("[a-f0-9]{64}", secret)
+            or len(secret) != 64
+            or not all(c in "0123456789abcdef" for c in secret)
         ):
             raise ValueError("Invalid internal tool deployment")
-        return cls(env, endpoints, bytes.fromhex(secret))
+        if discovery:
+            from .discovery import Settings
+            from .tool_directory import ToolDirectory
 
-    def __init__(self, env, endpoints, key):
+            directory = ToolDirectory(Settings.load(os.environ), allowed[env])
+        return cls(env, endpoints, bytes.fromhex(secret), directory=directory)
+
+    def __init__(self, env, endpoints, key, *, directory=None):
+        self._directory = directory
         self._key = key
         self._agent = f"erms/{env}/agent"
         self._gateway = f"erms/{env}/gateway"
@@ -195,12 +213,46 @@ class ToolChannel:
         endpoint.retry_at = time.monotonic() + 1
         self._stats["removed"] += 1
 
+    async def prepare(self):
+        """Connect this lifespan's actual channel before discovery advertises the Agent.
+
+        Only the existing signed Ready operation may run here. No delegated request
+        or cached permissions. Directory and identity expiry still apply on every read.
+        """
+        if self._directory is None:
+            return
+        denied = self._stats["identity_denied"]
+        try:
+            async with asyncio.timeout(6):
+                while True:
+                    try:
+                        peer = await self._select()
+                    except HTTPException as exc:
+                        if exc.status_code != 503 or self._stats["identity_denied"] != denied:
+                            raise
+                        await asyncio.sleep(0.5)
+                    else:
+                        # Startup owns the pool until lifespan yields. Do not advance
+                        # the rotation past the verified peer before the first user.
+                        self._cursor = peer.index
+                        self._stats["prepared"] += 1
+                        return
+        except TimeoutError as exc:
+            raise RuntimeError("No verified Gateway at Agent startup") from exc
+
     async def _select(self):
         async with self._lock:
+            active = await self._directory.allowed(self._stats) if self._directory else None
+            if active is not None:
+                for peer in self._pool:
+                    if int(peer.identity.rpartition("@")[2]) not in active:
+                        peer.ready_until = 0
             for _ in self._pool:
                 endpoint = self._pool[self._cursor]
                 self._cursor = (self._cursor + 1) % len(self._pool)
                 now = time.monotonic()
+                if active is not None and int(endpoint.identity.rpartition("@")[2]) not in active:
+                    continue
                 if endpoint.retry_at > now:
                     continue
                 if now >= endpoint.ready_until:
@@ -297,7 +349,11 @@ class ToolChannel:
                 raise
 
     async def close(self):
-        await asyncio.gather(*(p.channel.close() for p in self._pool))
+        try:
+            await asyncio.gather(*(p.channel.close() for p in self._pool))
+        finally:
+            if self._directory is not None:
+                await self._directory.close()
 
     def stats(self):
         return dict(self._stats)

@@ -460,7 +460,7 @@ def create_app(
                     cleanup.push_async_callback(app.state.chat.close)
                 if not contract:
                     app.state.tool_rpc = None
-                    if os.getenv("RENT_RPC_ENDPOINTS"):
+                    if os.getenv("RENT_RPC_ENDPOINTS") or os.getenv("RENT_RPC_DISCOVERY"):
                         from .tool_rpc import ToolChannel
 
                         app.state.tool_rpc = ToolChannel.from_env()
@@ -478,6 +478,25 @@ def create_app(
                         projection = Projection(
                             os.getenv("RENT_INDEX_DIR", root / "index"), Connection.load()
                         )
+                    search_policy = os.getenv("RENT_SEARCH_POLICY", "standard")
+                    if search_policy not in ("standard", "approved-cloud-v1"):
+                        raise ValueError("Invalid retrieval policy")
+                    strict_search = search_policy == "approved-cloud-v1"
+                    if strict_search and (
+                        policy.base.flow != "supervised"
+                        or not use_cloud
+                        or not rerank
+                        or backend != "pgvector"
+                        or percent != 100
+                        or os.getenv("RENT_INDEX_DOCUMENTS") == "1"
+                    ):
+                        raise ValueError("Incomplete online cloud search configuration")
+                    if backend == "catalog" and (
+                        policy.base.flow != "supervised"
+                        or use_cloud
+                        or os.getenv("RENT_RERANK", "0") != "0"
+                    ):
+                        raise ValueError("Catalog search requires offline supervised retrieval")
                     if use_cloud:
                         provider = cloud.SearchClient()
                         cleanup.push_async_callback(provider.close)
@@ -485,6 +504,7 @@ def create_app(
                         projection,
                         backend=backend,
                         pgvector_percent=percent,
+                        cloud_only=strict_search,
                         embedder=provider,
                         ranker=provider if rerank else None,
                         concurrency=int(os.getenv("RENT_VECTOR_CONCURRENCY", "4")),
@@ -508,6 +528,8 @@ def create_app(
                         if contract
                         else index.info()
                     )
+                    if not contract and app.state.tool_rpc is not None:
+                        await app.state.tool_rpc.prepare()
                     yield
             return
         if source != "demo":
@@ -621,7 +643,10 @@ def create_app(
             "index": dict(
                 index.info(),
                 environment=os.getenv("RENT_ENV"),
-                jointRead=settings.flow == "supervised" and settings.joint_read,
+                jointRead=settings.flow == "supervised"
+                and settings.joint_read
+                and index.backend == "pgvector"
+                and not index.cloud_only,
             )
             if integrated and not contract
             else getattr(app.state, "index_info", {}),
