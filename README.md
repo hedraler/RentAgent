@@ -62,3 +62,13 @@ Docker 版使用 MySQL 和 Redis。请先停止占用 `8018` 的本地演示，�
 ```
 
 用平台账号登录 [站内助手](http://127.0.0.1:24131/agent)。网页通过统一网关访问 [站内 API](docs/openapi-enjoyrent.json)，会话和预约与 `8018` 离线演示相互独立。
+
+## dev-hk 的多 Agent 实例与云检索
+
+在已配置网关、PostgreSQL、Nacos 和受限主体的站内环境中，启动器使用 [backend.discovery](backend/discovery.py)。每个进程在回环地址上申请一个动态端口。监督器和找房、顾问、通勤、预约四个角色共享同一个 FastAPI 生命周期，在 Nacos 中合计注册为一个 `enjoy-agent` 临时实例。扩容时启动另一套完整应用。健康检查失败时撤销实例，恢复后重新注册。
+
+网关通过 `/api/agent/v1/health` 暴露健康状态。检查 `orchestration.flow=supervised`、四个角色、`intent=model_function_calling` 和 `ruleFallback=false`。模型通过工具调用决定如何处理请求。[找房角色](backend/agents/scheduler.py) 生成参数时可提前校验网关的签名就绪响应。这一步不读取房源，真正调用工具时还要重新检查服务身份与本轮授权。
+
+在 [approved-cloud-v1](backend/retrieval/semantic.py) 下，百炼 `text-embedding-v4` 生成文档和查询向量，平台用 PostgreSQL 的 pgvector 召回候选。核对房源发布版本、价格和可租状态后，由百炼 `qwen3-rerank` 重排。展示前再次校验业务事实。该策略关闭关键词召回，云服务失败时保留失败状态。模型配置、索引就绪和付费权限分别检查。
+
+验证一次真实查询时，核对查询向量与重排的供应商回执、检索代际和网关子请求。再比较页面上的房源顺序、两次读取的版本与会话刷新结果。[流式解码](backend/structured_stream.py) 只交付结构完整的片段，引用和回答还需通过审核。相关测试见 [服务发现](tests/test_discovery.py)、[通道授权](tests/test_search_channel.py)、[检索](tests/test_m75_retrieval.py) 与 [流式结构](tests/test_structured_stream.py)。
