@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+from contextlib import nullcontext
 from datetime import date
 from typing import TypedDict
 
@@ -371,10 +372,24 @@ async def verify_reselection(s, calls):
     return True
 
 
+def _search_channel(roles):
+    """No tool or index read before a valid tool proposal and its approval."""
+    platform = live.get()
+    if (
+        "search" in roles
+        and getattr(platform, "delegated", False) is True
+        and getattr(graph.retriever.get(None), "cloud_only", False) is True
+        and (rpc := getattr(platform, "rpc", None)) is not None
+    ):
+        return rpc.search_proposal()
+    return nullcontext()
+
+
 async def prepare(s):
     roles = s["plan"].jobs
     s["budget"].notify("正在核对所需工具和条件")
-    proposals = await parallel([propose(s, role) for role in roles])
+    async with _search_channel(roles):
+        proposals = await parallel([propose(s, role) for role in roles])
     calls = dict(zip(roles, proposals, strict=True))
     for call in proposals:
         if call.name == "ask":

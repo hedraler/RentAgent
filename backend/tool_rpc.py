@@ -11,6 +11,8 @@ import struct
 import time
 import uuid
 from collections import Counter
+from contextlib import asynccontextmanager, contextmanager
+from contextvars import Context
 from dataclasses import dataclass
 from typing import Any
 
@@ -132,6 +134,25 @@ class Endpoint:
     retry_at: float = 0
 
 
+@contextmanager
+def _read_stage(name, phase):
+    """Measure the caller's waits, including a cancelled read with no signed response."""
+    if name not in ("context", "recall"):
+        yield
+        return
+    from .telemetry import current_run
+
+    run = current_run.get()
+    start = time.perf_counter()
+    try:
+        yield
+    finally:
+        if run is not None:
+            key = name + phase + "Ms"
+            elapsed = 1000 * (time.perf_counter() - start)
+            run.stages[key] = round(run.stages.get(key, 0.0) + elapsed, 3)
+
+
 class ToolChannel:
     """Per-event-loop channel pool. Only authenticated Ready responses join the rotation."""
 
@@ -240,16 +261,64 @@ class ToolChannel:
         except TimeoutError as exc:
             raise RuntimeError("No verified Gateway at Agent startup") from exc
 
-    async def _select(self):
+    async def _prime_search(self):
+        # The coroutine is scheduled separately, so recheck contention here. Never
+        # queue speculative work behind an active tool or reserve a business slot.
+        if self._lock.locked() or self._slots.locked():
+            self._stats["prime_busy"] += 1
+            return False
+        try:
+            await self._select(probe=True)
+        except HTTPException:
+            # _select has discarded failed peers. The actual read still goes
+            # through all ordinary directory, readiness and identity checks.
+            self._stats["prime_unavailable"] += 1
+            return False
+        self._stats["prime_ready"] += 1
+        return True
+
+    @asynccontextmanager
+    async def search_proposal(self):
+        """Overlap only directory lookup and signed Ready with a search proposal."""
+        if self._directory is None:
+            yield
+            return
+        from .telemetry import current_run
+
+        started = time.perf_counter()
+
+        async def ready():
+            ok = await self._prime_search()
+            return ok, time.perf_counter() - started
+
+        # Isolate the probe from the turn's tenant, delegation and model context.
+        check = asyncio.create_task(ready(), context=Context())
+        try:
+            yield
+        finally:
+            if not check.done():
+                check.cancel()
+            (outcome,) = await asyncio.gather(check, return_exceptions=True)
+            if isinstance(outcome, asyncio.CancelledError):
+                self._stats["prime_cancelled"] += 1
+            elif isinstance(outcome, BaseException):
+                raise outcome
+            elif outcome[0] and (run := current_run.get()) is not None:
+                run.stages["searchReadyMs"] = round(1000 * outcome[1], 3)
+
+    async def _select(self, *, probe=False):
         async with self._lock:
             active = await self._directory.allowed(self._stats) if self._directory else None
             if active is not None:
                 for peer in self._pool:
                     if int(peer.identity.rpartition("@")[2]) not in active:
                         peer.ready_until = 0
+            cursor = self._cursor
             for _ in self._pool:
-                endpoint = self._pool[self._cursor]
-                self._cursor = (self._cursor + 1) % len(self._pool)
+                endpoint = self._pool[cursor]
+                cursor = (cursor + 1) % len(self._pool)
+                if not probe:
+                    self._cursor = cursor
                 now = time.monotonic()
                 if active is not None and int(endpoint.identity.rpartition("@")[2]) not in active:
                     continue
@@ -303,17 +372,22 @@ class ToolChannel:
             end = time.monotonic() + 6
             try:
                 async with asyncio.timeout(6):
-                    if operation(path, body) is None:
+                    kind = operation(path, body)
+                    if kind is None:
                         raise HTTPException(403, "不在助手委托范围内。")
-                    peer = await self._select()
+                    with _read_stage(kind, "Select"):
+                        peer = await self._select()
                     name, method, query = self._build(peer, path, body, callback, trace)
                     self._stats[name] += 1
                     self._stats[f"peer_{peer.index}"] += 1
                     fn = peer.stub.Submit if method == "Submit" else peer.stub.Read
                     try:
-                        reply = await fn(
-                            query, timeout=max(0.001, end - time.monotonic()), wait_for_ready=False
-                        )
+                        with _read_stage(name, "Read"):
+                            reply = await fn(
+                                query,
+                                timeout=max(0.001, end - time.monotonic()),
+                                wait_for_ready=False,
+                            )
                     except grpc.aio.AioRpcError as exc:
                         code = exc.code()
                         self._stats[code.name] += 1
