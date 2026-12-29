@@ -11,6 +11,7 @@ from fastapi import HTTPException
 
 from ..cloud_stream import mark
 from ..proof_mode import references_active
+from ..structured_stream import InvalidEnvelope
 from ..telemetry import current_run, issue
 from . import dialogue, language, reference_frames
 from .grounding import admissible, violation
@@ -61,9 +62,7 @@ async def generate_response(s):
                 if trace:
                     trace.stages["invalidReference"] = trace.stages.get("invalidReference", 0) + 1
                 error = Rejected("unsupported_fact")
-                error.correction = (
-                    "仅用单行 JSON。parts 里用整数引用显示值，sources 中列出对应来源。"
-                )
+                error.correction = "用一个 JSON 对象。segments 仅一项，parts 中的整数取自可用引用第一列，sources 列出对应来源代码。"
                 raise error from None
             part = segment.text
             options["segment"] = segment
@@ -192,6 +191,14 @@ async def generate_response(s):
                 raise Rejected("missing_coverage", "C")
             if len(chunks) == previous:
                 raise Unavailable("empty_response")
+        except InvalidEnvelope:
+            if trace:
+                trace.stages["invalidEnvelope"] = trace.stages.get("invalidEnvelope", 0) + 1
+            error = Rejected("unsupported_fact")
+            error.correction = (
+                "只输出一个 JSON 对象，segments 数组仅含一项，提供 parts 和 sources 两个数组。"
+            )
+            raise error from None
         finally:
             if first:
                 if not first.done():

@@ -12,6 +12,7 @@ import httpx
 
 from . import cloud
 from .cloud import CloudError
+from .structured_stream import InvalidEnvelope, Segments
 from .telemetry import current_run
 
 MAX_BODY = 512_000
@@ -180,6 +181,11 @@ async def parse(response, row):
 async def generate(http, payload):
     url, kind = cloud.CHAT, "platform_response"
     cloud._validate(url, payload, kind)
+    # The validated reference writer uses JSON Object, one envelope per model stream.
+    # The legacy plain-text writer keeps its original wire format.
+    segments = None
+    if payload.get("response_format") == {"type": "json_object"}:
+        segments = Segments(json.loads(payload["messages"][1]["content"])["段数上限"])
     key = cloud._secret(platform_chat=True)
     row = dict(
         model=payload["model"], kind=kind, input_tokens=0, output_tokens=0, status="pending", ms=0.0
@@ -210,8 +216,17 @@ async def generate(http, payload):
                 raise CloudError("unexpected_stream_type")
             async with aclosing(parse(response, row)) as stream:
                 async for text in stream:
-                    yield text
+                    if segments is None:
+                        yield text
+                    elif (frame := segments.feed(text)) is not None:
+                        yield frame
             row["status"] = "ok" if row["input_tokens"] else "usage_missing"
+            if segments is not None:
+                yield segments.finish()
+    except InvalidEnvelope:
+        # Keep the provider's usage, even though the writer did not meet the contract.
+        row["status"] = "invalid_envelope"
+        raise
     except CloudError as e:
         row["status"] = str(e)
         raise
