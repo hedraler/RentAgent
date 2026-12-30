@@ -12,7 +12,8 @@ from backend import cloud, cloud_stream
 from backend.agents import reference_frames as rf
 from backend.cloud_stream import generate as provider_stream
 from backend.structured_stream import InvalidEnvelope, Segments
-from tests.model_fixtures import send, tenant  # noqa: F401
+from tests.model_fixtures import call, send, tenant  # noqa: F401
+from tests.test_amenity_review import PROPOSAL, QUESTION
 from tests.test_m74_response import completed, event, flowing, natural  # noqa: F401
 from tests.test_reference_frames import INFO
 
@@ -314,3 +315,92 @@ def test_malformed_completed_http_reply_keeps_observed_usage(registered, monkeyp
         assert "本批已核验" not in str(usage.records)
 
     asyncio.run(run())
+
+
+NO_MATCH = "这次没查到能核实符合要求的房源。"
+CLARIFY = "允许养猫和采光这两个条件，哪些是必须满足的？"
+
+
+def amenity_search(rec, monkeypatch, decision):
+    script = rec.p.script
+    script.set(search=("search_homes", {**PROPOSAL, "count": 1}))
+    original = script.request
+    decisions = []
+
+    async def request(url, payload, kind, **kwargs):
+        if payload["tool_choice"] == {"type": "function", "function": {"name": "verify_amenities"}}:
+            cloud._validate(url, payload, kind)
+            decisions.append(payload)
+            return call("verify_amenities", decision)
+        return await original(url, payload, kind, **kwargs)
+
+    monkeypatch.setattr(script, "request", request)
+    return decisions
+
+
+@pytest.mark.parametrize(
+    "decision", [{}, {"requiredAmenities": []}, {"requiredAmenities": ["采光"]}]
+)
+def test_initial_amenity_dispute_only_asks_a_question(registered, monkeypatch, decision):
+    rec = registered
+    votes = amenity_search(rec, monkeypatch, decision)
+    bodies = [[envelope(part(CLARIFY, source="tenant"))]]
+    requests = http_writer(monkeypatch, rec, bodies)
+    prior = rec.p.get()
+    turn = rec.turn(QUESTION)
+    events = send(rec.p, turn)
+    answer = completed(events)
+    after = rec.p.get()
+    assert answer["responseMode"] == "model" and answer["text"] == CLARIFY
+    assert rec.checks == [CLARIFY] and after["messages"][-1] == answer
+    assert not any(e["type"] == "preview" for e in events)
+    assert not [a for a in after["lastRun"]["agents"] if a["kind"] == "tool"]
+    assert all(after[k] == prior[k] for k in ("filters", "listVersion", "units"))
+    assert requests[0]["证据"]["任务结果"]["必要性未确认"]
+    assert requests[0]["段数上限"] == 1 and "cards" not in requests[0]["来源"]
+    assert len(send(rec.p, turn)) == len(votes) == len(requests) == 1
+
+
+@pytest.mark.parametrize("damage", ["none", "cards", "extra"])
+def test_verified_empty_search_is_one_atomic_reply(registered, monkeypatch, damage):
+    rec = registered
+    votes = amenity_search(rec, monkeypatch, {"requiredAmenities": ["养猫"]})
+    clean = part(NO_MATCH, source="task")
+    bodies = [[envelope(clean)]]
+    if damage == "extra":
+        bodies.insert(0, two_deltas(part("不能提前展示。", source="task"), TAIL))
+    if damage == "cards":
+        bodies.insert(0, [envelope(TAIL)])
+    requests = http_writer(monkeypatch, rec, bodies)
+    turn = rec.turn(QUESTION)
+    events = send(rec.p, turn)
+    answer = completed(events)
+    after = rec.p.get()
+    assert answer["text"] == NO_MATCH and answer["responseMode"] == "model"
+    assert not answer.get("units") and not after["units"]
+    assert [a["name"] for a in after["lastRun"]["agents"] if a["kind"] == "tool"] == [
+        "search_homes"
+    ]
+    assert after["messages"][-1] == answer
+    assert rec.checks == [NO_MATCH]
+    assert [e["data"]["text"] for e in events if e["type"] == "answer_delta"] == [NO_MATCH]
+    assert "不能提前展示" not in str(events)
+    assert all(r["段数上限"] == 1 and "cards" not in r["来源"] for r in requests)
+    assert requests[0]["证据"]["任务结果"]["本批展示"] == 0
+    assert len(send(rec.p, turn)) == len(votes) == 1 and len(requests) == len(bodies)
+
+
+def test_empty_search_has_no_phantom_card_example_or_mutable_limit():
+    empty = {"租客本轮": QUESTION, "任务结果": {"动作": "search", "本批展示": 0, "当前列表套数": 0}}
+    request = rf.payload(empty)
+    assert rf.valid_payload(request, "platform_response")
+    assert "cards" not in request["messages"][0]["content"]
+    data = json.loads(request["messages"][1]["content"])
+    assert data["段数上限"] == 1
+    assert all(item[1] == "task" for item in data["可用引用"])
+    data["段数上限"] = 2
+    request["messages"][1]["content"] = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
+    assert not rf.valid_payload(request, "platform_response")
+    for other in ("通勤核验", "差值", "申请核验", "可租房源核验"):
+        mixed = rf.payload({**empty, other: {}})
+        assert json.loads(mixed["messages"][1]["content"])["段数上限"] == 2

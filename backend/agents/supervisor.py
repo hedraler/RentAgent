@@ -190,7 +190,8 @@ def projection(inputs, session, role="supervisor", plan=None):
         if role == "search" and session.get("natural"):
             context["硬性要求的核对"] = (
                 "根据租客原话独立决定哪些设施缺失就应排除该房。愿望、重视、优先均属 prefer。"
-                "要求房源介绍有记录就是硬要求，必须填入 must，否则检索会返回无记录的房屋。不要由某项需求联想到其他设施。"
+                "租客明确要求某种居住行为被允许时，将对应许可视为硬要求。"
+                "要求有明确记录的条件也属于硬要求。不要把对体验的期待推导为其他设施或朝向限制。"
             )
             context["区间和排序"] = (
                 "务必区分要求和排斥。例如排除小户型意味着需要面积够大，只填写 minArea；"

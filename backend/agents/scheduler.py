@@ -20,7 +20,16 @@ from .commute_conditions import select
 from .contracts import Task, Worker, clarify, schedule
 from .dialogue import conditions, tenant_span
 from .filters import PREFERENCES, housing
-from .model import AreaDecision, Call, Plan, Qwen, Search, choices
+from .model import (
+    AmenityDecision,
+    AreaDecision,
+    Call,
+    MissingPlanFields,
+    Plan,
+    Qwen,
+    Search,
+    choices,
+)
 from .policy import Denied, TurnBudget, Unavailable
 
 
@@ -151,47 +160,24 @@ def _initial_amenity_gap(s, call):
         and not (plan.requiredFacing or plan.areaLimits)
         and plan.jobs == ["search"]
         and plan.maps in {"unused", "declined"}
-        and fields <= {"city", "district", "mode", "budget", "must", "prefer", *_FACILITIES}
+        and fields
+        <= {"city", "district", "mode", "budget", "count", "must", "prefer", *_FACILITIES}
         and len(set(call.args.must + call.args.prefer))
         == len(call.args.must) + len(call.args.prefer)
     )
 
 
 async def _first_amenity_vote(s, proposed):
-    """Confirm the missing field only. Do not show the model the disputed answer."""
-    plan = s["plan"]
-    vote = await s["model"].choose(
-        s["budget"],
-        "supervisor",
-        "只调用 plan。你在独立审查这次初次找房对公开描述的最低要求。设想有一套房，"
-        "总价、位置等其余条件全部满足，唯独介绍里没写某项。按租客明确说出的要求，"
-        "哪些项目如果连说明都没有，这套就一定不能入选？只把这种项目列在 requiredAmenities。"
-        "若未明确要求有相关记录，或只是一般意愿、偏好、重视，填空数组。不能从别的要求推断。"
-        "此次只审查这一个问题。jobs 为 search，maps 保持 "
-        + plan.maps
-        + "。delivery=message，sessionUpdate=keep，areaLimits=[]。不要填写任何其他字段。",
-        {"本轮": tenant_span(s["inputs"]["text"])},
-        ["plan"],
-        retry=False,
-    )
-    if vote.name != "plan" or not isinstance(vote.args, Plan):
+    """Only one field may be confirmed. The original plan retains all authority."""
+    vote = await s["model"].assess_amenities(s["budget"], tenant_span(s["inputs"]["text"]))
+    if vote.name != "verify_amenities" or not isinstance(vote.args, AmenityDecision):
         raise Denied()
-    answer = vote.args
-    if (
-        answer.jobs != plan.jobs
-        or answer.maps != plan.maps
-        or answer.areaLimits
-        or answer.sessionUpdate != "keep"
-        or answer.delivery != "message"
-        or answer.model_fields_set
-        != {"jobs", "maps", "delivery", "areaLimits", "sessionUpdate", "requiredAmenities"}
-        or len(answer.requiredAmenities) != len(proposed)
-        or set(answer.requiredAmenities) != proposed
-    ):
+    required = vote.args.requiredAmenities
+    if len(required) != len(proposed) or set(required) != proposed:
         return s
     if trace := current_run.get():
         trace.stages["initialAmenityReviewed"] = 1
-    return {**s, "plan": plan.model_copy(update={"requiredAmenities": answer.requiredAmenities})}
+    return {**s, "plan": s["plan"].model_copy(update={"requiredAmenities": required})}
 
 
 async def _reconcile(s, call):
@@ -243,13 +229,14 @@ async def _reconcile(s, call):
             + json.dumps(original.jobs)
             + "，maps="
             + original.maps
-            + "。该次投票不更新记忆，sessionUpdate=keep，delivery=message。"
+            + "。该次投票不更新记忆，sessionUpdate=keep，delivery=message，areaLimits=[]。明确提交 requiredAmenities 数组。"
             "只在租客明确表示缺了就不考虑时列入 requiredAmenities。表达不满、纠正关注点、希望、看重、优先均不足以排除房源，填空数组。不得增加筛选要求。",
             supervisor.projection(s["inputs"], s["session"]),
             ["plan"],
             retry=False,
         )
-    except Unavailable:
+    except (Unavailable, MissingPlanFields):
+        # An inconclusive review cannot authorize a read. bind() will ask the tenant.
         return s
     if vote.name != "plan" or not isinstance(vote.args, Plan):
         raise Denied()
@@ -257,6 +244,8 @@ async def _reconcile(s, call):
         vote.args.jobs != original.jobs
         or vote.args.maps != original.maps
         or vote.args.requiredFacing != original.requiredFacing
+        or "requiredAmenities" not in vote.args.model_fields_set
+        or len(vote.args.requiredAmenities) != len(proposed)
         or set(vote.args.requiredAmenities) != proposed
     ):
         return s
