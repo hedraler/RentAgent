@@ -8,11 +8,13 @@ from types import SimpleNamespace
 import pytest
 
 from backend.agents import model, scheduler
+from backend.agents.dialogue import tenant_span
 from backend.agents.grounding import admissible
 from backend.agents.language import payload, valid_payload
-from backend.agents.policy import Settings, TurnBudget, Unavailable
+from backend.agents.policy import Denied, Settings, TurnBudget, Unavailable
 from backend.agents.response_evidence import build, writer_projection
 from backend.contracts import InventoryFilters
+from tests.model_fixtures import call
 from tests.test_m74_communication import comparison
 
 
@@ -28,24 +30,14 @@ def run(overrides=None, initial=None, patch=None, params=None, fail=False):
     )
     verification = []
 
-    async def choose(local, role, prompt, context, names, *, retry):
-        assert local is budget and not retry and names == ["plan"] and role == "supervisor"
-        assert set(context) == {"本轮"} and "13800138000" not in context["本轮"]
-        verification.append(context)
+    async def assess_amenities(local, text):
+        assert local is budget and not local.retried
+        assert text == tenant_span(turn["inputs"]["text"]) and "13800138000" not in text
+        verification.append(text)
         if fail:
             raise Unavailable("timeout")
-        return model.Call(
-            "plan",
-            model.Plan(
-                **{
-                    **base,
-                    "delivery": "message",
-                    "requiredAmenities": ["采光"],
-                    **(overrides or {}),
-                }
-            ),
-            "second",
-        )
+        values = {"requiredAmenities": ["采光"], **(overrides or {})}
+        return model.decode(call("verify_amenities", values), ["verify_amenities"])
 
     request = model.Call(
         "search_homes", model.Search(**(patch or {"city": "杭州", "must": ["采光"]})), "first"
@@ -61,7 +53,7 @@ def run(overrides=None, initial=None, patch=None, params=None, fail=False):
         },
         "plan": model.Plan(**{**base, **(initial or {})}),
         "calls": {"search": request},
-        "model": SimpleNamespace(choose=choose),
+        "model": SimpleNamespace(assess_amenities=assess_amenities),
         "budget": budget,
     }
     for section, edits in (params or {}).items():
@@ -71,11 +63,16 @@ def run(overrides=None, initial=None, patch=None, params=None, fail=False):
             for key, value in edits.items():
                 setattr(turn[section], key, value)
     previous = deepcopy((turn["inputs"], turn["session"], turn["plan"], turn["calls"]))
-    revised = asyncio.run(scheduler._reconcile(turn, request))
+    try:
+        revised = asyncio.run(scheduler._reconcile(turn, request))
+    except Denied:
+        assert len(verification) == 1
+        raise
+    finally:
+        assert previous == (turn["inputs"], turn["session"], turn["plan"], turn["calls"])
+        assert not budget.tools and not budget.retried
     assert revised["calls"]["search"] == request
-    assert previous == (turn["inputs"], turn["session"], turn["plan"], turn["calls"])
     assert revised["plan"].delivery == "overview"
-    assert not budget.tools
     return len(verification), revised["plan"].requiredAmenities
 
 
@@ -100,7 +97,12 @@ def test_fresh_independent_proof_before_reading():
     ],
 )
 def test_unrelated_vote_cannot_authorize_a_restriction(change):
-    assert run(overrides=change) == (1, [])
+    if set(change) == {"requiredAmenities"}:
+        assert run(overrides=change) == (1, [])
+    else:
+        # An unrelated parameter is now outside the tool schema altogether.
+        with pytest.raises(Denied):
+            run(overrides=change)
 
 
 @pytest.mark.parametrize(
