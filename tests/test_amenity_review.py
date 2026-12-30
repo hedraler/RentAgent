@@ -254,3 +254,189 @@ def test_a_forged_vote_with_duplicate_keys_stays_blocked(first):
     with pytest.raises(Denied):
         first.run(PROPOSAL, vote)
     assert len(first.frames) == 2 and "initialAmenityReviewed" not in first.trace.stages
+
+
+@pytest.fixture
+def pending(first):
+    first.inputs["text"] = "只看杭州有明确养猫许可记录的房子，采光好优先。"
+    first.session.update(
+        version=1,
+        pendingKind="amenities",
+        afterGuidance=True,
+        dialogue=[["租客", QUESTION], ["上次回复", "请说明哪些条件必不可少。"]],
+    )
+    return first
+
+
+@pytest.mark.parametrize(
+    "patch,required",
+    [
+        ({**PROPOSAL, "count": 1}, ["养猫"]),
+        ({"city": "杭州", "must": ["电梯"], "bathroom": "must"}, ["独卫", "电梯"]),
+        ({"district": "西湖区", "quiet": "must", "prefer": ["书桌"]}, ["安静"]),
+    ],
+)
+def test_clarified_vote_can_only_confirm_a_pending_first_search(pending, patch, required):
+    if "cat" not in patch:
+        pending.inputs["text"] = "只考虑明确有记录的" + "和".join(required) + "。"
+    result = pending.run(patch, call("verify_amenities", {"requiredAmenities": required}))
+    assert result["calls"]["search"].args.model_dump(exclude_unset=True) == patch
+    assert result["calls"]["search"].id == "original"
+    assert pending.trace.stages.get("clarifiedAmenityReviewed") == 1
+    assert "initialAmenityReviewed" not in pending.trace.stages
+    assert not pending.trace.degraded
+    assert len(pending.frames) == 2
+    assert json.loads(pending.frames[1]["messages"][1]["content"]) == {
+        "本轮原话": tenant_span(pending.inputs["text"])
+    }
+    assert "requiredAmenities" not in pending.plan.model_fields_set
+    assert pending.plan.maps == "declined"
+
+
+@pytest.mark.parametrize(
+    "changes",
+    [
+        {"afterGuidance": False},
+        {"pendingKind": "conditions"},
+        {"version": 0},
+        {"dialogue": []},
+        {"dialogue": [["租客", QUESTION]]},
+        {"dialogue": [["租客", QUESTION], ["已处理", "通勤筛选"]]},
+        {"listVersion": 1},
+        {"interests": {"must": ["采光"]}},
+        {"pendingRoute": {"housing": {"filters": {"budget": 3500}}}},
+        {"commute": {"focus": {"unitId": "private"}}},
+        {"notes": {"priority": "历史偏好"}},
+        {"outsideFocus": {"unitId": "private"}},
+    ],
+)
+def test_wrong_or_protected_history_cannot_reopen_a_dispute(pending, changes):
+    pending.session.update(changes)
+    blocked(pending, pending.run(PROPOSAL), 1)
+
+
+@pytest.mark.parametrize(
+    "patch",
+    [
+        {"reset": True},
+        {"remove": ["书桌"]},
+        {"clear": ["preferences"]},
+        {"bathroom": "clear"},
+        {"budgetDelta": 200},
+        {"order": "rent"},
+        {"facing": "南"},
+        {"prefer": ["采光", "采光"]},
+    ],
+)
+def test_clarified_vote_is_not_a_general_search_editor(pending, patch):
+    blocked(pending, pending.run({**PROPOSAL, **patch}), 1)
+
+
+@pytest.mark.parametrize(
+    "inputs",
+    [
+        {"filters": InventoryFilters(city="杭州", budget=3500).model_dump()},
+        {"displayed": [{"unitId": "private"}]},
+        {"preferences": {"cat": {"value": True}}},
+        {"units": [{"unitId": "private"}]},
+    ],
+)
+def test_existing_context_cannot_be_replaced_by_a_new_vote(pending, inputs):
+    pending.inputs.update(inputs)
+    blocked(pending, pending.run(PROPOSAL), 1)
+
+
+@pytest.mark.parametrize("decision", [[], ["采光"], ["养猫", "养猫"], ["养猫", "电梯"], None])
+def test_pending_disagreement_stays_unresolved(pending, decision):
+    vote = call("verify_amenities", {"requiredAmenities": decision} if decision is not None else {})
+    blocked(pending, pending.run(PROPOSAL, vote), 2)
+    assert "clarifiedAmenityReviewed" not in pending.trace.stages
+
+
+@pytest.mark.parametrize("explicit", [[], ["采光"]])
+def test_pending_dispute_is_not_ordinary_dislike_feedback(pending, explicit):
+    pending.plan.requiredAmenities = explicit
+    blocked(pending, pending.run({"cat": "must", "prefer": ["采光"]}), 1)
+
+
+def test_pending_vote_cannot_replace_supervisor_requirements_with_preferences(pending):
+    pending.plan.requiredAmenities = ["养猫"]
+    blocked(pending, pending.run({"city": "杭州", "cat": "prefer"}), 1)
+
+
+def test_pending_vote_never_confers_map_or_other_authority(pending):
+    with pytest.raises(Denied):
+        pending.run(
+            PROPOSAL, call("verify_amenities", {"requiredAmenities": ["养猫"], "jobs": ["route"]})
+        )
+    assert len(pending.frames) == 2
+
+
+@pytest.mark.parametrize("calls,seconds", [(4, 20), (1, 5)])
+def test_pending_vote_respects_remaining_budget(pending, calls, seconds):
+    pending.budget.calls = calls
+    pending.budget.deadline = time.monotonic() + seconds
+    blocked(pending, pending.run(PROPOSAL), 1)
+
+
+def test_pending_vote_does_not_retry_a_failed_decision(pending):
+    blocked(pending, pending.run(PROPOSAL, TimeoutError()), 2)
+    assert not pending.budget.retried
+
+
+def test_pending_vote_propagates_cancellation(pending):
+    with pytest.raises(asyncio.CancelledError):
+        pending.run(PROPOSAL, asyncio.CancelledError())
+    assert pending.budget.ledger[-1]["status"] == "cancelled"
+
+
+@pytest.mark.parametrize(
+    "field", ["draft", "receipt", "lastPosition", "pendingAmount", "pairActive"]
+)
+def test_pending_confirmation_does_not_resume_a_different_operation(pending, field):
+    pending.session[field] = True
+    blocked(pending, pending.run(PROPOSAL), 1)
+
+
+@pytest.mark.parametrize(
+    "jobs, maps",
+    [
+        (["search", "advisor"], "unused"),
+        (["search"], "requested"),
+        (["search", "route"], "requested"),
+    ],
+)
+def test_no_cross_role_grants_during_amenity_confirmation(pending, jobs, maps):
+    from backend.agents.scheduler import _reconcile
+
+    pending.plan.jobs = jobs
+    pending.plan.maps = maps
+    state = dict(
+        inputs=pending.inputs, session=pending.session, plan=pending.plan, budget=pending.budget
+    )
+    proposal = model.Call("search_homes", model.Search(**PROPOSAL), "a")
+    assert asyncio.run(_reconcile(state, proposal)) is state
+    assert not pending.frames and not pending.budget.ledger
+
+
+def test_non_amenity_feedback_keeps_its_existing_prompt(pending):
+    from backend.agents.supervisor import projection
+
+    pending.session.update(pendingKind="conditions")
+    supervisor = projection(pending.inputs, pending.session)
+    worker = projection(pending.inputs, pending.session, "search", pending.plan)
+    assert "澄清中的个人取舍" in worker
+    assert "待确认的检索条件" not in supervisor and "待确认的检索条件" not in worker
+
+
+def test_selected_card_is_not_an_answer_to_a_housing_question(pending):
+    from backend.agents.supervisor import projection
+
+    pending.inputs["explicit_selection"] = True
+    assert "待确认的检索条件" not in projection(pending.inputs, pending.session)
+    assert "待确认的检索条件" not in projection(
+        pending.inputs, pending.session, "search", pending.plan
+    )
+    result = pending.run(PROPOSAL)
+    assert result["result"]["pending"] == "scope"
+    assert len(pending.frames) == 1 and not pending.budget.tools

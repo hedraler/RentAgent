@@ -404,3 +404,106 @@ def test_empty_search_has_no_phantom_card_example_or_mutable_limit():
     for other in ("通勤核验", "差值", "申请核验", "可租房源核验"):
         mixed = rf.payload({**empty, other: {}})
         assert json.loads(mixed["messages"][1]["content"])["段数上限"] == 2
+
+
+@pytest.mark.parametrize("explicit", [False, True])
+def test_reply_to_amenity_question_actually_searches_and_commits_once(
+    registered, monkeypatch, explicit
+):
+    rec = registered
+    decision = {"requiredAmenities": []}
+    votes = amenity_search(rec, monkeypatch, decision)
+    requests = http_writer(
+        monkeypatch,
+        rec,
+        [[envelope(part(CLARIFY, source="tenant"))], [envelope(part(NO_MATCH, source="task"))]],
+    )
+    initial = rec.turn(QUESTION)
+    assert completed(send(rec.p, initial))["text"] == CLARIFY
+    before = rec.p.get()
+    assert not [a for a in before["lastRun"]["agents"] if a["kind"] == "tool"]
+    assert before["listVersion"] == 0 and len(votes) == 1
+    script = rec.p.script
+    script.set(search=("search_homes", {**PROPOSAL, "count": 1}))
+    script.plan["delivery"] = "overview"
+    decision["requiredAmenities"] = ["养猫"]
+    if explicit:
+        script.plan.update(decision)
+    turn = rec.turn("在杭州找，必须明确允许养猫。采光好优先，没写采光也可以。")
+    events = send(rec.p, turn)
+    answer = completed(events)
+    after = rec.p.get()
+    assert [a["name"] for a in after["lastRun"]["agents"] if a["kind"] == "tool"] == [
+        "search_homes"
+    ]
+    assert not after["lastRun"].get("degraded")
+    assert after["filters"]["cat"] and after["filters"]["city"] == "杭州"
+    assert not after["filters"].get("balcony")
+    assert not after["units"] and not answer.get("units")
+    assert after["version"] == before["version"] + 1
+    assert after["listVersion"] == 1
+    assert after["messages"][-1] == answer
+    assert answer["responseMode"] == "model" and answer["text"] == NO_MATCH
+    assert rec.checks == [CLARIFY, NO_MATCH]
+    assert [e["data"]["text"] for e in events if e["type"] == "answer_delta"] == [NO_MATCH]
+    assert requests[0]["证据"]["任务结果"]["必要性未确认"]
+    assert requests[1]["证据"]["任务结果"]["动作"] == "search"
+    assert requests[1]["证据"]["任务结果"]["本批展示"] == 0
+    assert all(r["段数上限"] == 1 and "cards" not in r["来源"] for r in requests)
+    supervisor, worker = [json.loads(f[2]["messages"][1]["content"]) for f in script.frames[:2]]
+    assert "待确认的检索条件" in supervisor and "待确认的检索条件" in worker
+    assert "先前背景（全部已处理，仅供指代和省略使用）" not in supervisor
+    assert "澄清中的个人取舍" not in worker
+    assert "requiredAmenities" not in worker
+    assert len(send(rec.p, turn)) == 1 and rec.p.get() == after
+    assert len(votes) == (1 if explicit else 2) and len(requests) == 2
+
+
+def test_approved_home_survives_with_unknown_light_but_not_unknown_permission(
+    registered, monkeypatch
+):
+    rec = registered
+    rows = rec.p.platform.units
+    rows[0].update(description="允许养猫，阳光充足。", attributes={"light": True})
+    rows[1].update(attributes={"petPolicy": "NO_CATS", "light": True})
+    rows[2].update(attributes={"petPolicy": "CAT_ALLOWED"})
+    decision = {"requiredAmenities": []}
+    votes = amenity_search(rec, monkeypatch, decision)
+    body = part(1, "的月租是", 11, "。")
+    requests = http_writer(
+        monkeypatch, rec, [[envelope(part(CLARIFY, source="tenant"))], [envelope(body)]]
+    )
+    assert completed(send(rec.p, rec.turn(QUESTION)))["text"] == CLARIFY
+    decision["requiredAmenities"] = ["养猫"]
+    turn = rec.turn("只看明确允许养猫的，采光没有记录也行。")
+    answer = completed(send(rec.p, turn))
+    view = rec.p.get()
+    assert view["messages"][-1] == answer and answer["responseMode"] == "model"
+    assert [str(item["unitId"]) for item in answer["units"]] == ["13"]
+    assert answer["text"] == "第一套的月租是3210元。"
+    assert view["filters"]["cat"] and view["filters"]["city"] == "杭州"
+    assert not view["lastRun"].get("degraded")
+    assert len(send(rec.p, turn)) == 1
+    assert len(votes) == len(rec.checks) == len(requests) == 2
+
+
+def test_amenity_question_is_not_a_grant_to_continue_on_cancellation(registered, monkeypatch):
+    rec = registered
+    votes = amenity_search(rec, monkeypatch, {"requiredAmenities": []})
+    stopped = "好的，先不找了。"
+    requests = http_writer(
+        monkeypatch,
+        rec,
+        [[envelope(part(CLARIFY, source="tenant"))], [envelope(part(stopped, source="tenant"))]],
+    )
+    assert completed(send(rec.p, rec.turn(QUESTION)))["text"] == CLARIFY
+    before = rec.p.get()
+    rec.p.script.set(jobs=["dialogue"])
+    rec.p.script.plan["delivery"] = "acknowledge"
+    turn = rec.turn("先不找了。")
+    assert completed(send(rec.p, turn))["text"] == stopped
+    after = rec.p.get()
+    assert all(after[k] == before[k] for k in ("filters", "listVersion", "units"))
+    assert not [a for a in after["lastRun"]["agents"] if a["kind"] == "tool"]
+    assert len(rec.p.script.frames) == len(votes) == 1 and len(requests) == 2
+    assert len(send(rec.p, turn)) == 1

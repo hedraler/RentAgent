@@ -438,6 +438,10 @@ def function(name, prior=None):
         # Keep the two meanings explicit in the tool contract. A preference
         # does not authorize filtering otherwise eligible inventory.
         hard = attrs.pop("must")
+        attrs["cat"]["description"] = (
+            "房源的养猫许可。明确要求允许养猫、缺少许可记录就不能接受时用 must。"
+            "仅有偏好且可接受缺失时用 prefer。撤销已生效条件用 clear。"
+        )
         attrs["prefer"]["description"] = (
             "可协商的偏好。愿望、加分项、最好有或尽量满足的设施放这里，不能排除其他房子。"
         )

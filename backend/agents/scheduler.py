@@ -144,20 +144,31 @@ async def _review_search(s, call, allowed, expected_preferred):
     return {**s, "calls": {**s.get("calls", {}), "search": reviewed}}
 
 
-def _initial_amenity_gap(s, call):
-    """No prior grant, preference, list, or explicit supervisor denial to overturn."""
+def _uncommitted_amenity_gap(s, call):
+    """No prior filters, list, or explicit supervisor decision to overturn."""
     v, session, plan = s["inputs"], s["session"], s["plan"]
     fields = call.args.model_fields_set
     return (
-        session.get("version") == session.get("listVersion") == 0
+        session.get("listVersion") == 0
         and not any(
             session.get(k)
-            for k in ("dialogue", "interests", "notes", "pendingRoute", "commute", "pendingKind")
+            for k in (
+                "interests",
+                "notes",
+                "pendingRoute",
+                "commute",
+                "outsideFocus",
+                "lastPosition",
+                "pendingAmount",
+                "pairActive",
+                "draft",
+                "receipt",
+            )
         )
         and not any(v.get(k) for k in ("displayed", "preferences", "units", "explicit_selection"))
         and not conditions(v.get("filters", {}))
         and "requiredAmenities" not in plan.model_fields_set
-        and not (plan.requiredFacing or plan.areaLimits)
+        and not (plan.requiredAmenities or plan.requiredFacing or plan.areaLimits)
         and plan.jobs == ["search"]
         and plan.maps in {"unused", "declined"}
         and fields
@@ -167,7 +178,18 @@ def _initial_amenity_gap(s, call):
     )
 
 
-async def _first_amenity_vote(s, proposed):
+def _initial_amenity_gap(s, call):
+    session = s["session"]
+    return (
+        session.get("version") == 0
+        and not (
+            session.get("dialogue") or session.get("pendingKind") or session.get("afterGuidance")
+        )
+        and _uncommitted_amenity_gap(s, call)
+    )
+
+
+async def _confirm_amenity_gap(s, proposed, *, clarified):
     """Only one field may be confirmed. The original plan retains all authority."""
     vote = await s["model"].assess_amenities(s["budget"], tenant_span(s["inputs"]["text"]))
     if vote.name != "verify_amenities" or not isinstance(vote.args, AmenityDecision):
@@ -176,7 +198,7 @@ async def _first_amenity_vote(s, proposed):
     if len(required) != len(proposed) or set(required) != proposed:
         return s
     if trace := current_run.get():
-        trace.stages["initialAmenityReviewed"] = 1
+        trace.stages["clarifiedAmenityReviewed" if clarified else "initialAmenityReviewed"] = 1
     return {**s, "plan": s["plan"].model_copy(update={"requiredAmenities": required})}
 
 
@@ -217,9 +239,19 @@ async def _reconcile(s, call):
     try:
         if budget.remaining() < 6:
             return s
+        # An answer to a pending question is not a correction of ordinary
+        # feedback. Never use a preference re-vote to relax the disputed item.
+        if s["session"].get("pendingKind") == "amenities":
+            if (
+                review_search
+                and supervisor.awaiting_amenities(s["inputs"], s["session"])
+                and _uncommitted_amenity_gap(s, call)
+            ):
+                return await _confirm_amenity_gap(s, proposed, clarified=True)
+            return s
         if review_search:
             if _initial_amenity_gap(s, call):
-                return await _first_amenity_vote(s, proposed)
+                return await _confirm_amenity_gap(s, proposed, clarified=False)
             return await _review_search(s, call, allowed, expected_preferred)
         vote = await s["model"].choose(
             budget,
@@ -427,7 +459,21 @@ def bind(s, calls):
             # inventory on the basis of a new, non-negotiable amenity.
             # No inspection of the tenant's wording or silent softening.
             restrictions = _amenities(calls["search"], "must")
-            if restrictions != set(s["plan"].requiredAmenities):
+            required = set(s["plan"].requiredAmenities)
+            if restrictions != required:
+                if trace := current_run.get():
+                    # Log only the direction of disagreement, never the fields,
+                    # proposals, prior dialogue or tenant text.
+                    kind = (
+                        "amenityPlanOmitted"
+                        if "requiredAmenities" not in s["plan"].model_fields_set
+                        else "amenityWorkerStricter"
+                        if restrictions > required
+                        else "amenityPlanStricter"
+                        if required > restrictions
+                        else "amenitySetsDiffer"
+                    )
+                    trace.stages[kind] = 1
                 issue("amenity_conflict")
                 return dict(result=clarify("", pending="amenities"))
         homes = housing(v, session, calls["search"], transit="route" in calls)

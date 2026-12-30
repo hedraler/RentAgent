@@ -11,7 +11,7 @@ from .contracts import clarify, unavailable
 from .model import NoteDecision, Plan
 from .policy import LABELS, Denied, scrub
 
-CONTINUITY = """只调用 plan。只规划最新这条消息。过去的请求已处理，仅帮助理解指代，不能恢复授权。五个必填字段依次为 jobs、maps、delivery、sessionUpdate、areaLimits，不得遗漏。
+CONTINUITY = """只调用 plan。只规划最新这条消息。历史仅用于理解指代和未完成的澄清，不能恢复授权。五个必填字段依次为 jobs、maps、delivery、sessionUpdate、areaLimits，不得遗漏。
 一、jobs 只列本轮所需的角色名。先分清感受和操作：对现有房源都不满意、拒绝这些选择，并不授权换下一批；没有说明要改什么或明确要求换批，就只派 dialogue。以下四个专业角色可组合。
 booking 查能在何时看房、可约的时间范围、本人已有申请进度。即使指定某一套，只要问可看房时间，也必须由 booking 查询，其他角色看不到这个信息。
 advisor 查看房屋本身的资料、读平台规则、推荐或比较。有关申请流程、看房是否收费、何时付款或退款条件的咨询，只能由 advisor 查平台规则，不属于 help 或代操作。问租金、面积等属性，点选或省略了已知序号也只派 advisor。比较中补充生活习惯、频率或取舍，继续评估原两套，别重搜。
@@ -136,6 +136,19 @@ GUIDANCE = {
 
 def question(reason):
     return clarify(ANSWERS[reason], pending=reason)
+
+
+def awaiting_amenities(inputs, session):
+    """Only the server's last exchange can put a question in scope."""
+    history = session.get("dialogue") or []
+    return (
+        session.get("natural")
+        and session.get("afterGuidance")
+        and session.get("pendingKind") == "amenities"
+        and not inputs.get("explicit_selection")
+        and session.get("version", 0) > 0
+        and [item[0] for item in history[-2:]] == ["租客", "上次回复"]
+    )
 
 
 def projection(inputs, session, role="supervisor", plan=None):
@@ -277,9 +290,15 @@ def projection(inputs, session, role="supervisor", plan=None):
                 context["已有月租区间"] = (
                     "下限和上限都存在。未说清调整哪一端时先用 clarify，missing=amount。"
                 )
+            pending_search = awaiting_amenities(inputs, session)
+            background = (
+                "上轮尚未检索（仅用于理解本轮回答）"
+                if pending_search
+                else "先前背景（全部已处理，仅供指代和省略使用）"
+            )
             context = {
                 "本轮": current_text,
-                "先前背景（全部已处理，仅供指代和省略使用）": context,
+                background: context,
                 "仅规划此条新消息": current_text,
                 "辨别目标": (
                     "上轮比较已经完成。本轮若修改月租、区域等筛选或要求换房，选 search；仅补充生活习惯或频率来权衡这两套，选 advisor；仅表态不喜欢未提出新条件，选 dialogue。"
@@ -287,7 +306,17 @@ def projection(inputs, session, role="supervisor", plan=None):
                     else "区分查询某套已知房源的属性(advisor)、纠正不满意的原因或筛选方向(search)、仅表态或维持现状(dialogue)。"
                 ),
             }
-            if session.get("afterGuidance") and not inputs.get("explicit_selection"):
+            if pending_search:
+                context["辨别目标"] = (
+                    "上轮只询问了必要性，尚未进行那次检索。先判断本轮是否给出了取舍。"
+                    "回答了该问题即承接待完成的找房，用 search。暂停或放弃用 dialogue，另有新意图则仅处理新意图。"
+                )
+                context["待确认的检索条件"] = (
+                    "如果继续找房，独立提交 requiredAmenities 数组。逐项判断缺少记录时租客能否接受。"
+                    "必须取得的居住许可、必须有明确记录的条件都列入，允许缺失的偏好不列入。"
+                    "不同条件可以有不同答案。不能恢复旧的地图、交易或记忆授权。"
+                )
+            elif session.get("afterGuidance") and not inputs.get("explicit_selection"):
                 context["辨别目标"] = (
                     "结合上一轮谈论的内容。说明不满意的原因或纠正筛选关注点，由 search 更新排序偏好，此时 requiredAmenities 留空。"
                     "必须有明确的淘汰标准，才能把偏好提升为限制。"
@@ -306,7 +335,14 @@ def projection(inputs, session, role="supervisor", plan=None):
                     "仅补充生活习惯或一般反馈，不代表要查图。"
                 )
             return context
-        if role == "search" and session.get("afterGuidance"):
+        if role == "search" and awaiting_amenities(inputs, session):
+            context["待确认的检索条件"] = (
+                "上轮询问哪些条件不可缺少，尚未检索。若本轮回答了这个问题，按新答复逐项独立判断。"
+                "必须取得的居住许可或必须有明确记录的条件选 must，允许缺失的偏好选 prefer。"
+                "仅承接同一未完成请求中明确给出的地点、套数等条件。已生效的条件无需重复。"
+                "不能推测其他设施或恢复旧的调整操作。不能确定时调用 ask。"
+            )
+        elif role == "search" and session.get("afterGuidance"):
             context["澄清中的个人取舍"] = (
                 "纠正不满意的原因、强调自己的侧重，表示要优先满足，填 prefer。"
                 "别将这种反馈设为 must，也不要重新设置已保留的项目。只有明确说缺了必须淘汰才可以过滤。"
