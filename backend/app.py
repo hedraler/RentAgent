@@ -15,44 +15,47 @@ from typing import Literal
 from urllib.parse import urlsplit
 from uuid import UUID, uuid4
 
-import anyio
-import httpx
-import pymysql
-from dotenv import load_dotenv
-from fastapi import Cookie, Depends, FastAPI, HTTPException, Query, Request, Response
-from fastapi.exceptions import RequestValidationError
-from fastapi.responses import JSONResponse, StreamingResponse
-from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from ._startup import dependency_imports
 
-from . import cloud, contracts, delegation, graph, route_provider
-from .booking import install_booking
-from .booking.calendar_time import CalendarTime, calendar_time
-from .booking.recovery import recovery_worker
-from .cache import TransientCache
-from .catalog import ROOT, client_session, list_unit_changes
-from .enjoy import PROFILE, EnjoyRent, live, platform_url
-from .identity import PROFILES, active_profile, request_owner, require_active, set_device
-from .memory import install_preferences, prompt_context
-from .messages import append_turn, card
-from .parse import redacted
-from .retrieval import Retriever, active_rules
-from .retrieval.platform import PlatformRetriever
-from .retrieval.projection import Projection
-from .retrieval.standalone import Connection
-from .revision import app_fingerprint
-from .storage import DemoStore
-from .telemetry import (
-    BOOKING_ENDPOINTS,
-    NODE_LABELS,
-    LoopDelay,
-    RunTrace,
-    TraceSink,
-    booking_steps,
-    current_run,
-)
-from .tools import StdioPool
-from .views import public_view
+with dependency_imports():
+    import anyio
+    import httpx
+    import pymysql
+    from dotenv import load_dotenv
+    from fastapi import Cookie, Depends, FastAPI, HTTPException, Query, Request, Response
+    from fastapi.exceptions import RequestValidationError
+    from fastapi.responses import JSONResponse, StreamingResponse
+    from fastapi.staticfiles import StaticFiles
+    from pydantic import BaseModel, ConfigDict, Field, field_validator
+
+    from . import cloud, contracts, delegation, graph, route_provider
+    from .booking import install_booking
+    from .booking.calendar_time import CalendarTime, calendar_time
+    from .booking.recovery import recovery_worker
+    from .cache import TransientCache
+    from .catalog import ROOT, client_session, list_unit_changes
+    from .enjoy import PROFILE, EnjoyRent, live, platform_url
+    from .identity import PROFILES, active_profile, request_owner, require_active, set_device
+    from .memory import install_preferences, prompt_context
+    from .messages import append_turn, card
+    from .parse import redacted
+    from .retrieval import Retriever, active_rules
+    from .retrieval.platform import PlatformRetriever
+    from .retrieval.projection import Projection
+    from .retrieval.standalone import Connection
+    from .revision import app_fingerprint
+    from .storage import DemoStore
+    from .telemetry import (
+        BOOKING_ENDPOINTS,
+        NODE_LABELS,
+        LoopDelay,
+        RunTrace,
+        TraceSink,
+        booking_steps,
+        current_run,
+    )
+    from .tools import StdioPool
+    from .views import public_view
 
 if os.getenv("RENT_SOURCE", "demo") == "demo":
     load_dotenv(ROOT / ".env", override=False)

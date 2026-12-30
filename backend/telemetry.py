@@ -12,6 +12,7 @@ from contextvars import ContextVar
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from ._startup import dependency_imports
 from .cloud import Usage
 from .delegation import request_id
 
@@ -281,18 +282,19 @@ class TraceSink:
             and all(os.getenv(k) for k in ("LANGFUSE_PUBLIC_KEY", "LANGFUSE_SECRET_KEY"))
         ):
             try:
-                from langfuse import Langfuse
-                from opentelemetry.sdk.resources import Resource
-                from opentelemetry.sdk.trace import TracerProvider
+                with dependency_imports():
+                    from langfuse import Langfuse
+                    from opentelemetry.sdk.resources import Resource
+                    from opentelemetry.sdk.trace import TracerProvider
 
-                # Dedicated provider deliberately excludes FastAPI/HTTP instrumentations.
-                self.client = Langfuse(
-                    timeout=2,
-                    environment="local",
-                    tracer_provider=TracerProvider(
-                        resource=Resource({"service.name": "rentagent"})
-                    ),
-                )
+                    # Dedicated provider deliberately excludes FastAPI/HTTP instrumentations.
+                    self.client = Langfuse(
+                        timeout=2,
+                        environment="local",
+                        tracer_provider=TracerProvider(
+                            resource=Resource({"service.name": "rentagent"})
+                        ),
+                    )
             except Exception:  # noqa: BLE001 - a corrupt or incompatible optional SDK must not block startup
                 self.failures += 1
         if self.client:
